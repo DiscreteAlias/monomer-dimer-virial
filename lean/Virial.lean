@@ -2,11 +2,14 @@ import Virial.BlockGeometry
 import Virial.Bounds
 import Virial.Circle
 import Virial.Consequences
+import Virial.Contacts
 import Virial.Crystal
 import Virial.Dimension
 import Virial.Disks
 import Virial.Examples
 import Virial.Frames
+import Virial.Hex
+import Virial.HexSpace
 import Virial.Multiplicity
 import Virial.Network
 import Virial.PeriodGap

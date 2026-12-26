@@ -98,6 +98,7 @@ theorem permute_period (σ : Equiv.Perm (Color n)) (F : E ≃ₗᵢ[ℝ] E)
 
 variable [NeZero n]
 
+omit [InnerProductSpace ℝ E] in
 private theorem bijOn_of_inverse (f : E ≃ᵢ E) {S : Set E}
     (h : Set.MapsTo f S S) (k : Set.MapsTo f.symm S S) : Set.BijOn f S S :=
   ⟨h, f.injective.injOn, fun y hy => ⟨f.symm y, k hy, f.apply_symm_apply y⟩⟩

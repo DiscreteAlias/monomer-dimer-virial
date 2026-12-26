@@ -37,8 +37,8 @@ private theorem rep_add {x y : E} {t u : ℤ} (h : Rep q x t) (g : Rep q y u) :
 private theorem rep_neg {x : E} {t : ℤ} (h : Rep q x t) : Rep q (-x) (-t) := by
   obtain ⟨a, b, rfl, rfl⟩ := h
   refine ⟨fun i => -a i, fun i => -b i, ?_, ?_⟩
-  · simp [tot, Finset.sum_neg_distrib, neg_add]
-  · simp [weigh, neg_smul, Finset.sum_neg_distrib, neg_add]
+  · simp only [tot, Finset.sum_neg_distrib, neg_add]
+  · simp only [weigh, Int.cast_neg, neg_smul, Finset.sum_neg_distrib, neg_add]
 
 private theorem rep_vertex (q : Color n → E) (i : Color n) : Rep q (q i) 1 := by
   rcases i with ⟨p, i⟩
@@ -65,12 +65,13 @@ private theorem weigh_row (hn : 1 < n) (hq : Gram q) (p : Bool) (a : Fin n → �
   have hn' : 1 < (n : ℝ) := by exact_mod_cast hn
   have h (j : Fin n) :
       ((n : ℝ) - 1) * ⟪q (p, i), q (p, j)⟫_ℝ = (if j = i then (n : ℝ) else 0) - 1 := by
+    rw [hq _ _]
     by_cases he : j = i
     · subst j
-      simp [hq]
-    · simp only [hq, Prod.mk.injEq, true_and, eq_self_iff_true, if_true,
-        if_neg he, if_neg (Ne.symm he)]
-      rw [mul_comm, div_mul_cancel₀ _ (sub_pos.mpr hn').ne', zero_sub]
+      simp
+    · have hij : (p, i) ≠ (p, j) := fun e => he (congrArg Prod.snd e.symm)
+      rw [if_neg hij, if_pos rfl, if_neg he, mul_comm,
+        div_mul_cancel₀ _ (sub_pos.mpr hn').ne', zero_sub]
   unfold weigh
   rw [inner_sum, Finset.mul_sum]
   calc
@@ -98,12 +99,12 @@ private theorem weigh_sq (hn : 1 < n) (hq : Gram q) (p : Bool) (a : Fin n → �
       ring
     _ = _ := by
       simp only [Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.sum_mul, mass, tot,
-        Int.cast_sum, Int.cast_pow, sq]
+        Int.cast_sum, Int.cast_mul, sq]
 
 private theorem half_sum_zero (hn : 1 < n) (hq : Gram q) (p : Bool) :
     ∑ i, q (p, i) = 0 := by
   have h := weigh_sq hn hq p (fun _ => 1)
-  simp [mass, tot, weigh, nsmul_eq_mul] at h
+  simp [mass, tot, weigh] at h
   have hn' : 1 < (n : ℝ) := by exact_mod_cast hn
   apply norm_eq_zero.mp
   apply sq_eq_zero_iff.mp
@@ -117,13 +118,13 @@ private theorem reduce_half (hn : 1 < n) (hq : Gram q) (p : Bool) (a : Fin n →
   let k := (tot a + 1) / (n : ℤ)
   let b := fun i => a i - k
   have ht : tot b = tot a - (n : ℤ) * k := by
-    simp [b, tot, Finset.sum_sub_distrib, nsmul_eq_mul]
+    simp [b, tot, Finset.sum_sub_distrib]
   refine ⟨b, k, ?_, ht, ?_⟩
   · simp [weigh, b, sub_smul, Finset.sum_sub_distrib, ← Finset.smul_sum, half_sum_zero hn hq]
   · have hn' : 0 < (n : ℤ) := by omega
     have h0 := Int.emod_nonneg (tot a + 1) hn'.ne'
     have h1 := Int.emod_lt_of_pos (tot a + 1) hn'
-    have he := Int.emod_add_ediv (tot a + 1) (n : ℤ)
+    have he := Int.emod_add_mul_ediv (tot a + 1) (n : ℤ)
     dsimp only [k] at ht
     omega
 
@@ -131,6 +132,7 @@ private theorem norm_formula (hn : 1 < n) (hq : Gram q) (a b : Fin n → ℤ) :
     ((n : ℝ) - 1) * ‖weigh q false a + weigh q true b‖ ^ 2 =
       (n : ℝ) * ((mass a : ℝ) + (mass b : ℝ)) - (tot a : ℝ) ^ 2 - (tot b : ℝ) ^ 2 := by
   have hp : ⟪weigh q false a, weigh q true b⟫_ℝ = 0 := by
+    unfold Gram at hq
     simp [weigh, sum_inner, inner_sum, real_inner_smul_left, real_inner_smul_right, hq]
   rw [norm_add_sq_real, hp]
   linarith only [weigh_sq hn hq false a, weigh_sq hn hq true b]
@@ -292,9 +294,8 @@ theorem coset_gap (hn : n = 3 ∨ n = 4) (hq : Gram q) {x : E}
   · exact Or.inl h
   · right
     rw [norm_add_sq_real, norm_neg, norm_neg, ← real_inner_self_eq_norm_sq,
-      ← real_inner_self_eq_norm_sq]
-    simp [inner_neg_left, inner_neg_right, hq]
-    <;> norm_num
+      ← real_inner_self_eq_norm_sq, inner_neg_neg, hq _ _, hq _ _, hq _ _]
+    norm_num
   · exact Or.inr (by linarith only [h])
 
 end Virial.Crystal
