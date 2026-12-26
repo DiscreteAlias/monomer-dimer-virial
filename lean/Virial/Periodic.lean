@@ -33,7 +33,7 @@ theorem make {R : Type*} [Fintype R] (e : T × R ≃ V) (card : Fintype.card R =
     (span : Submodule.span ℝ (Set.range L) = ⊤)
     (gap : ∀ t : T, t ≠ 0 → 1 / 2 ≤ ‖L t‖ ^ 2) : Cell p L m :=
   ⟨span, gap, (Equiv.prodCongr (Equiv.refl T) (Fintype.equivFinOfCardEq card).symm).trans e,
-    fun t i => acts t _⟩
+    fun t i => acts t ((Fintype.equivFinOfCardEq card).symm i)⟩
 
 theorem faithful (h : Cell p L m) : Function.Injective L := by
   intro x y e

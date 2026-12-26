@@ -53,7 +53,7 @@ theorem radial [FiniteDimensional ℝ E] (hn : n = 3 ∨ n = 4) (hq : Gram q)
     intro h
     have e : q (true,0) - q (base n) = 0 := congrArg Subtype.val h
     have ef := hq.distinct (by omega) (sub_eq_zero.mp e)
-    exact Bool.true_ne_false (congrArg Prod.fst ef)
+    exact (show true ≠ false by decide) (congrArg Prod.fst ef)
   exact assemble (cell hn hq hp) _ hne (connected q) (wiring q).bipartite
     (wiring q).regular (transitive hq hs)
     (by rcases hn with rfl | rfl <;> norm_num [optSq])

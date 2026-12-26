@@ -23,11 +23,14 @@ private def indices : Triple × (Phase × Bool × Label) ≃ Site where
   right_inv _ := rfl
 
 theorem cell : Cell place shifts 36 := by
-  apply Cell.make indices _ _ full_rank shift_discrete
+  refine Cell.make (p := place) (L := shifts) indices ?_ ?_ ?_ ?_
   · simp [Label, Crystal.Color, Phase]
   · rintro t ⟨k,b,i⟩
     change embed (shift t + motif b k i) = embed (shift t) + embed (shift 0 + motif b k i)
     rw [map_zero, zero_add, map_add]
+  · change Submodule.span ℝ (Set.range (fun z => embed (shift z))) = ⊤
+    exact full_rank
+  · exact shift_discrete
 
 /-- An infinite transitive Euclidean contact graph in six dimensions
 with degree four and global nonedge minimum √(3/2). -/

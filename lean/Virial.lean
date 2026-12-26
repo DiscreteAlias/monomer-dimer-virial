@@ -26,6 +26,7 @@ import Virial.Pressure
 import Virial.Pringsheim
 import Virial.Radial
 import Virial.ReturnTail
+import Virial.Shear
 import Virial.SignRadii
 import Virial.Signs
 import Virial.Symmetry
