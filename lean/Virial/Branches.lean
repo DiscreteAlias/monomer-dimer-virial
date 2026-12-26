@@ -34,6 +34,7 @@ lemma mem_children {r : V} {l : List V} {x : V} :
 lemma tip_mem (r : V) (l : List V) : tip r l ∈ seen r l := by
   cases l <;> simp [tip, seen]
 
+omit [G.LocallyFinite] in
 lemma Valid.distance {E : Type*} [MetricSpace E] {p : V → E}
     (hu : ∀ x y, G.Adj x y → dist (p x) (p y) = 1) {r : V} {l : List V}
     (h : Valid G r l) {u : V} (hs : u ∈ seen r l) :

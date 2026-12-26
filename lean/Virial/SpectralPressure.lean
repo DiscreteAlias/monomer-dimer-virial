@@ -163,7 +163,6 @@ private lemma log_derivative {z : ℂ} {y : ℝ} (hz : 0 < z.im) (hy : 0 ≤ y) 
   rw [Pressure.kernel, heq, div_neg]
   norm_num
   field_simp
-  ring
 
 /-- The holomorphic derivative agrees with the density transform. -/
 theorem V_deriv {z : ℂ} (hz : 0 < z.im) :

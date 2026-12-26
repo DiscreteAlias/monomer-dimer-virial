@@ -45,6 +45,7 @@ import Virial.Pringsheim
 import Virial.Radial
 import Virial.ResolventColumn
 import Virial.ReturnTail
+import Virial.RootLaw
 import Virial.Shear
 import Virial.ShearBonds
 import Virial.ShearFar
@@ -52,12 +53,15 @@ import Virial.ShearSymmetry
 import Virial.Sheared
 import Virial.SignRadii
 import Virial.Signs
+import Virial.SpectralActivity
 import Virial.SpectralMeasure
 import Virial.SpectralMeasureCFC
 import Virial.SpectralMeasureUnit
 import Virial.SpectralMeasureVector
+import Virial.SpectralMoments
 import Virial.SpectralPressure
 import Virial.Symmetry
+import Virial.Thermodynamics
 import Virial.Tilt
 import Virial.TiltBonds
 import Virial.TiltContacts

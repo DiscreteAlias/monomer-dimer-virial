@@ -1,4 +1,4 @@
-import Virial.SpectralMeasureCFC
+import Virial.SpectralMoments
 import Virial.SpectralMeasureVector
 
 /-!
@@ -21,6 +21,7 @@ theorem represent {A : H →L[ℂ] H} {e : H} {B : ℝ} (ha : IsSelfAdjoint A)
     (hodd : ∀ z : ℂ, z.im ≠ 0 → green A e (-z) = -green A e z) :
     ∃ μ : Measure ℝ, IsProbabilityMeasure μ ∧ μ (Icc 0 (B ^ 2))ᶜ = 0 ∧
       (∫ y in Icc 0 (B ^ 2), y ∂μ) = ‖A e‖ ^ 2 ∧
+      (∀ k : ℕ, (∫ y : ℝ, y ^ k ∂μ) = ‖(A ^ k) e‖ ^ 2) ∧
       ∀ z : ℂ, 0 < z.im →
         1 - z * green A e z = ∫ y in Icc 0 (B ^ 2), Pressure.kernel z y ∂μ := by
   letI : Nontrivial H := ⟨⟨e, 0, by
@@ -40,7 +41,7 @@ theorem represent {A : H →L[ℂ] H} {e : H} {B : ℝ} (ha : IsSelfAdjoint A)
     rw [Measure.map_apply hq measurableSet_Icc.compl, hempty, measure_empty]
   have hr : (ν.map q).restrict (Icc 0 (B ^ 2)) = ν.map q :=
     Measure.restrict_eq_self_of_ae_mem hs
-  refine ⟨ν.map q, Measure.isProbabilityMeasure_map hq.aemeasurable, hs, ?_, ?_⟩
+  refine ⟨ν.map q, Measure.isProbabilityMeasure_map hq.aemeasurable, hs, ?_, spectrum_moments ha ν hν, ?_⟩
   · rw [hr]
     exact (integral_map (μ := ν) (f := fun y : ℝ => y) hq.aemeasurable
       measurable_id.aestronglyMeasurable).trans (spectrum_moment ha ν hν)
