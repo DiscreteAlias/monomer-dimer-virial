@@ -20,6 +20,7 @@ import Virial.Disks
 import Virial.Entropy
 import Virial.EntropySeries
 import Virial.Examples
+import Virial.FirstHit
 import Virial.Frames
 import Virial.Green
 import Virial.Hex
@@ -61,8 +62,10 @@ import Virial.ReturnBlock
 import Virial.ReturnCases
 import Virial.ReturnComparison
 import Virial.ReturnDisk
+import Virial.ReturnEntry
 import Virial.ReturnFlux
 import Virial.ReturnFork
+import Virial.ReturnLimit
 import Virial.ReturnPorts
 import Virial.ReturnPrefix
 import Virial.ReturnResidual
