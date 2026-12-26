@@ -51,6 +51,8 @@ open Lean
 #check Virial.Spectral.RootLaw.four_signs_of_contour
 #check Virial.Spectral.RootLaw.four_signs_of_circle
 #check Virial.ReturnTail.return_tail
+#check Virial.Signs.euler_series
+#check Virial.Signs.coefficient_identity_of_euler
 #check Virial.Signs.pringsheim
 #check Virial.Signs.sign_conclusion
 #check Virial.Pressure.four_signs_of_contour

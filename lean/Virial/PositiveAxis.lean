@@ -38,6 +38,7 @@ theorem RootLaw.fullRange (law : RootLaw G r n A μ) (hd : G.IsRegularOfDegree (
       pow_le_pow_left₀ hpos.le (sub_le_sub_left h.le _) 2
     have he : u * ((n : ℝ) + 1) * (1 - p) ^ 2 = 1 := by
       rw [mul_assoc]
+      unfold u
       rw [one_div, inv_mul_cancel₀ (by positivity)]
     have h1 := (mul_le_mul_of_nonneg_left hle (show 0 ≤ u * ((n : ℝ) + 1) by positivity)).trans
       (law.vacancy_bound hd hb hs hu)

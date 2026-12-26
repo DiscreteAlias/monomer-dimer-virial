@@ -16,6 +16,7 @@ import Virial.Crystals
 import Virial.DensityLimit
 import Virial.Dimension
 import Virial.Disks
+import Virial.EntropySeries
 import Virial.Examples
 import Virial.Frames
 import Virial.Green
