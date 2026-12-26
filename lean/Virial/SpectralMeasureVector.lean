@@ -42,8 +42,8 @@ private lemma complexify_mono (L : C(X, ℂ) →ₗ[ℂ] ℂ)
     intro x
     change conj (Real.sqrt (g x - f x) : ℂ) * (Real.sqrt (g x - f x) : ℂ) =
       (g x : ℂ) - (f x : ℂ)
-    rw [Complex.conj_ofReal, ← Complex.ofReal_mul, Real.mul_self_sqrt (sub_nonneg.mpr (h x)),
-      Complex.ofReal_sub]
+    have hnn : 0 ≤ g x - f x := sub_nonneg.mpr (h x)
+    rw [Complex.conj_ofReal, ← Complex.ofReal_mul, Real.mul_self_sqrt hnn, Complex.ofReal_sub]
   have hp := hpos u
   rw [hu, map_sub, Complex.sub_re] at hp
   exact sub_nonneg.mp hp
@@ -64,7 +64,8 @@ private def realFunctional (L : C(X, ℂ) →ₗ[ℂ] ℂ)
       apply ContinuousMap.ext
       intro x
       exact Complex.ofReal_mul c (f x)
-    rw [hsmul, map_smul, smul_eq_mul, Complex.re_ofReal_mul] <;> rfl
+    rw [hsmul, map_smul, smul_eq_mul, Complex.re_ofReal_mul]
+    rfl
   monotone' _ _ h := complexify_mono L hpos h
 
 variable [CompactSpace X] [T2Space X] [MeasurableSpace X] [BorelSpace X]
@@ -128,6 +129,6 @@ theorem vector_measure (Φ : C(X, ℂ) →⋆ₐ[ℂ] (H →L[ℂ] H)) {e : H} (
     change 0 ≤ (⟪e, Φ (star u * u) e⟫_ℂ).re
     rw [map_mul, map_star, ContinuousLinearMap.mul_apply, ContinuousLinearMap.star_eq_adjoint,
       ContinuousLinearMap.adjoint_inner_right]
-    exact inner_self_nonneg
+    exact inner_self_nonneg (𝕜 := ℂ) (x := Φ u e)
 
 end Virial.Spectral

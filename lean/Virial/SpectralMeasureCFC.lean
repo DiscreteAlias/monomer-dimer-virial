@@ -35,8 +35,6 @@ private lemma resolvent_function (ha : IsSelfAdjoint A) (hz : z.im ≠ 0) :
   have hmul : r * (algebraMap ℂ C(spectrum ℂ A, ℂ) z - t) = 1 := by
     apply ContinuousMap.ext
     intro x
-    rw [ContinuousMap.mul_apply, ContinuousMap.sub_apply, ContinuousMap.algebraMap_apply,
-      smul_eq_mul, mul_one]
     exact inv_mul_cancel₀ (sub_spectrum_ne ha hz x)
   have heq := congrArg (cfcHom (R := ℂ) ha.isStarNormal) hmul
   dsimp only [t] at heq
@@ -51,7 +49,7 @@ private lemma kernel_identity {w : ℂ} (hw : conj w = w)
   rw [Pressure.kernel, ← Complex.normSq_eq_norm_sq, Complex.normSq_eq_conj_mul_self, hw,
     show w * w - z ^ 2 = (z - w) * (-z - w) by ring]
   field_simp
-  <;> ring
+  ring
 
 /-- The first moment after squaring is the squared norm of the image of
 the vector, by the adjoint identity. -/
@@ -68,12 +66,13 @@ theorem spectrum_moment (ha : IsSelfAdjoint A) (ν : Measure (spectrum ℂ A))
       rw [← integral_complex_ofReal]
       apply integral_congr_ae
       exact Filter.Eventually.of_forall fun x => by
+        change ((‖x.val‖ ^ 2 : ℝ) : ℂ) = conj x.val * x.val
         rw [← Complex.normSq_eq_norm_sq, Complex.normSq_eq_conj_mul_self]
-        rfl
     _ = ((‖A e‖ ^ 2 : ℝ) : ℂ) := by
       rw [hν, map_mul, map_star, ht, ContinuousLinearMap.mul_apply,
         ContinuousLinearMap.star_eq_adjoint, ContinuousLinearMap.adjoint_inner_right,
         inner_self_eq_norm_sq_to_K, Complex.ofReal_pow]
+      rfl
 
 /-- Pairing the two Cauchy kernels recovers the pressure kernel whenever
 the scalar Green function is odd. -/

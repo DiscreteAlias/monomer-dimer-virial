@@ -40,7 +40,7 @@ private lemma map_changeParity (C : List V → Finset V)
   rw [← Finset.mul_sum]
   ring
 
-private lemma root_resolvent_iff (hs : IsSelfAdjoint A) {z : ℂ} (hz : z.im ≠ 0)
+lemma root_resolvent_iff (hs : IsSelfAdjoint A) {z : ℂ} (hz : z.im ≠ 0)
     (w : TreeSpace V) :
     resolvent A z (root V) = w ↔ ∀ l, z * w l - A w l = root V l := by
   let B := algebraMap ℂ (TreeSpace V →L[ℂ] TreeSpace V) z - A

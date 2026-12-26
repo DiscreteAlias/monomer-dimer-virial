@@ -285,6 +285,7 @@ theorem pressure_deriv (s : Finset V) (hs : s.Nonempty) {t : ℝ} (ht : 0 < t) :
   convert h using 1
   unfold vacancy
   rw [← Finset.sum_div, sum_Z_erase]
-  field_simp <;> ring
+  field_simp
+  ring
 
 end Virial.Dimer

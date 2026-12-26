@@ -17,10 +17,10 @@ namespace Virial.Spectral
 
 variable {V : Type*} [DecidableEq V] {n : ℕ}
 
-private def nextSet (C : List V → Finset V) (s : Finset (List V)) : Finset (List V) :=
+def nextSet (C : List V → Finset V) (s : Finset (List V)) : Finset (List V) :=
   (s.sigma (α := fun _ => V) C).image fun p => p.2 :: p.1
 
-private lemma sum_nextSet (C : List V → Finset V) (s : Finset (List V))
+lemma sum_nextSet (C : List V → Finset V) (s : Finset (List V))
     (g : List V → ℝ) :
     ∑ k ∈ nextSet C s, g k = ∑ l ∈ s, ∑ x ∈ C l, g (x :: l) := by
   unfold nextSet
@@ -30,11 +30,11 @@ private lemma sum_nextSet (C : List V → Finset V) (s : Finset (List V))
   obtain ⟨rfl, rfl⟩ := List.cons.inj h
   rfl
 
-private lemma tree_sum_sq (f : TreeSpace V) (s : Finset (List V)) :
+lemma tree_sum_sq (f : TreeSpace V) (s : Finset (List V)) :
     ∑ l ∈ s, ‖f l‖ ^ 2 ≤ ‖f‖ ^ 2 := by
   simpa [Real.rpow_two] using lp.sum_rpow_le_norm_rpow (by norm_num) f s
 
-private lemma child_energy (C : List V → Finset V) (f : TreeSpace V)
+lemma child_energy (C : List V → Finset V) (f : TreeSpace V)
     (s : Finset (List V)) :
     ∑ l ∈ s, ∑ x ∈ C l, ‖f (x :: l)‖ ^ 2 ≤ ‖f‖ ^ 2 - ‖f []‖ ^ 2 := by
   have h : [] ∉ nextSet C s := by simp [nextSet]
@@ -86,7 +86,7 @@ private lemma parent_energy (C : List V → Finset V)
     _ ≤ _ := add_le_add_left (mul_le_mul_of_nonneg_left (tree_sum_sq f t)
       (Nat.cast_nonneg n)) _
 
-private lemma children_cauchy (s : Finset V) (b : V → ℂ) :
+lemma children_cauchy (s : Finset V) (b : V → ℂ) :
     ‖∑ x ∈ s, b x‖ ^ 2 ≤ (s.card : ℝ) * ∑ x ∈ s, ‖b x‖ ^ 2 := by
   refine (pow_le_pow_left₀ (norm_nonneg _) (norm_sum_le s b) 2).trans ?_
   simpa using Finset.sum_mul_sq_le_sq_mul_sq s (fun _ => (1 : ℝ)) (fun x => ‖b x‖)

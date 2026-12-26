@@ -2,6 +2,7 @@ import Virial.Actions
 import Virial.Attainment
 import Virial.BlockGeometry
 import Virial.Bounds
+import Virial.Cavity
 import Virial.Cells
 import Virial.Circle
 import Virial.Consequences
@@ -24,6 +25,7 @@ import Virial.HexPrimitive
 import Virial.HexSpace
 import Virial.HexSymmetry
 import Virial.Matching
+import Virial.MatchingLimit
 import Virial.Multiplicity
 import Virial.Network
 import Virial.PathOperator
@@ -36,6 +38,7 @@ import Virial.Pressure
 import Virial.Primitive
 import Virial.Pringsheim
 import Virial.Radial
+import Virial.ResolventColumn
 import Virial.ReturnTail
 import Virial.Shear
 import Virial.ShearBonds
