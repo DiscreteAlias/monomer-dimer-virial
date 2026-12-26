@@ -10,13 +10,14 @@ Start at the repository root with Python 3.10 or newer. The complete run also ne
 | `python3 -B verify.py --core` | The ten low-dimensional archive checks and all additional runs, using Python only |
 | `python3 -B verify.py --new` | Additional implementation and regression checks only |
 | `python3 -B audit/replay.py --python` | The 19 original Python checks, omitting the independent C++ enumeration |
+| `python3 -B -m checks.first_return` | Enumerate block paths, check local caps and count length-six returns from all 64 oriented representatives |
 | `python3 -B -m checks.walks` | Print the new return tables and the sum of squared endpoint counts |
 
 The workflow in [verify.yml](../.github/workflows/verify.yml) runs the first command on an Ubuntu runner. All mathematical tests run locally without downloading data. The C++ executable is built in a temporary subdirectory, so the checkout must be writable.
 
 A successful full run reports `Checks passed: 20` followed by `All three additional contour certificates passed.` A Python exception, a failed hash, a log mismatch or an incomplete run warrants investigation. A missing compiler alone can be bypassed with the Python subsets above, which cover fewer claims.
 
-## Check the geometric theorems
+## Check the Lean theorems
 
 With Elan installed, run the same Lean build and axiom audit as [the workflow](../.github/workflows/lean.yml) from a clean checkout.
 
@@ -28,6 +29,16 @@ lake env lean Audit.lean
 ```
 
 [The geometry index](../lean/README.md#infinite-periodic-graphs) lists the six placements of the three graphs. Read [the common statement](../lean/Virial/Periodic.lean) alongside the theorem for each placement. The distance parameters in Lean are squared. The [primitive cell proofs](../lean/Virial/Cells.lean) identify the full group of translations before interpreting the orbit counts. The archived checks and contour computations above are separate from this kernel check.
+
+The [first-return proof guide](../lean/README.md#first-returns-and-turn-weights) describes how the kernel proofs relate to the computational enclosures. The [small controls](../checks/first_return.py) use direct integer simplex coordinates and a separate phase coordinate for the lift. With the first edge fixed, the number of first returns of length six depends on the number of switches between halves as follows. The seam is excluded from the turn count.
+
+| Graph | 0 switches | 1 | 2 | 3 | 4 | 5 | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Degree 4 in four dimensions | 2 | 0 | 0 | 12 | 6 | 12 | 32 |
+| Degree 4 in six dimensions | 2 | 0 | 0 | 0 | 0 | 3 | 5 |
+| Degree 5 in six dimensions | 6 | 0 | 0 | 24 | 12 | 0 | 42 |
+
+The test compares each row across all initial labels, both sides and every relevant phase. Longer nonbacktracking return counts can include nonsimple walks. The tables used in the contour replay are still verified computationally.
 
 ## What the numbers mean
 

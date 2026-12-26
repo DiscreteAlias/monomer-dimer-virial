@@ -2,7 +2,7 @@
 
 [Research audit](../docs/Lunars-Dimension-Audit.pdf) · [Main implications](Virial/PhysicalSigns.lean) · [Axiom check](Audit.lean) · [Computational replay](../docs/verification.md)
 
-**Lean proves the infinite periodic geometry, path-tree spectral representation and thermodynamic pressure for all three graphs.** Both Euclidean placements of each graph give the same pressure and entropy coefficients. Lean proves their [normalization and continuation](#positive-axis-continuation-and-entropy). The sign conclusions still depend on the [remaining hypotheses](#what-remains-to-connect).
+**Lean proves the infinite periodic geometry, path-tree spectral representation and thermodynamic pressure for all three graphs.** Both Euclidean placements of each graph give the same pressure and entropy coefficients. Lean proves their [normalization and continuation](#positive-axis-continuation-and-entropy). Lean also proves the [first-return estimates and per-exit weights](#first-returns-and-turn-weights) on the actual path trees. The sign conclusions still depend on the [remaining hypotheses](#what-remains-to-connect).
 
 ## Check this revision
 
@@ -179,6 +179,69 @@ For every $1<q<1/R$ they also give a strictly increasing sequence of indices $k_
 | [SignRadii](Virial/SignRadii.lean) and [Signs](Virial/Signs.lean) | Radius equality for the sign parts, rate estimates and the coefficient transfer $m_k=1/k-(k-1)a_k$ |
 | [Consequences](Virial/Consequences.lean) | Equality of complex and real scalar radii, and the abstract implications before specialization to physical coefficients |
 
+### First returns and turn weights
+
+[GraphReturns](Virial/GraphReturns.lean) applies the estimate to the actual root operator in each [thermodynamic theorem](Virial/Thermodynamics.lean). The same graph covers both placements. The three entry points are in `Virial.FirstReturn`. The two trial amplitudes match the [numerical replay](../checks/error.py).
+
+| Theorem | Graph | $\alpha$ | $\beta$ | Estimate |
+|---|---|---:|---:|---|
+| `four` | Degree 4 in $\mathbb R^4$ | $.420-.100i$ | $.100-.050i$ | Split by turn |
+| `lift` | Degree 4 in $\mathbb R^6$ | $.380-.110i$ | $.074-.107i$ | Joint cost |
+| `five` | Degree 5 in $\mathbb R^6$ | $.350-.140i$ | $.064-.058i$ | Joint cost |
+
+**Inputs and conclusion.** Fix $z=\lambda$ with $\eta=\operatorname{Im}z>0$. The [reference equations](Virial/ReturnBlock.lean) for $G,h,b_j$ have the following division-free form. It suffices to supply any solution with $A<1$ as defined below.
+
+$
+zG=1+Gh+nGb_1,\qquad zh=1+nhb_1,\qquad
+zb_j=1+b_jh+(n-\lceil j/2\rceil)b_jb_{j+1}\quad(1\le j<2n).
+$
+
+The last coefficient of $b_{2n}$ vanishes. Lean bounds the difference $|g_X(z)-(1-zG)|$. Each bound uses the supremum of nonnegative, finite-depth return sums on the actual center wiring. [ReturnCosts](Virial/ReturnCosts.lean) defines those suprema and the finite local maxima. The graph theorems do not require a supplied residual bound or a numerical return table.
+
+**Local flux argument.** [ReturnDisk](Virial/ReturnDisk.lean) compares the actual resolvent column $u$ and a trial column $f$ on one edge. Write $v,p$ for the respective parent values. A disk $(c,s)$ certifies
+
+$
+|up-vf+c|\le s+\operatorname{Im}((v-p)\overline{(u-f)}).
+$
+
+At the root the two parent values are one, so the flux term vanishes. The column equation and completion of a square let a node add the disks of its children and one atom $(fr+ir^2/(2\eta),|r|^2/(2\eta))$ for its residual $r$. [ReturnFlux](Virial/ReturnFlux.lean) proves that the unmodified column has nonnegative flux on every branch by square summability, including at arbitrary depth. This gives a terminal inequality on the infinite tree.
+
+**What a cut costs.** [ReturnPorts](Virial/ReturnPorts.lean) identifies the genuine children by removing visited ports. [ReturnCases](Virial/ReturnCases.lean) proves the exact count $k$ of children at a return and an upper bound $T$ on the number of children of each of those $k$ sites. Thus the padded total is $kT$. In both six-dimensional examples $k\le n$ and $T=n$ suffices. In four dimensions an ordinary earlier passage gives $k\le2$ and $T=2$. Only immediate departure from the root needs the additional pairs $(k,kT)=(2,6),(3,6)$.
+
+The missing child costs the atom at $f=1,r=h$. An available child uses trial values $\alpha$ and $\beta$ in the next two levels. With $a=h-\alpha$, $b=z\alpha-1-k\beta$, $w=z\beta-\alpha$, [TrialResidual](Virial/TrialResidual.lean) gives
+
+$
+c=a+\alpha b+k\beta w+\frac{i}{2\eta}(a^2+b^2+kw^2+kT\beta^2),
+\qquad
+s=\frac{|a|^2+|b|^2+k|w|^2+kT|\beta|^2}{2\eta}.
+$
+
+[ReturnResidual](Virial/ReturnResidual.lean) proves the padding step. Each extra zero-trial atom has radius equal to the modulus of its center, so enlarging the total preserves the disk inequality. [ReturnFork](Virial/ReturnFork.lean) charges the bridge while retaining all of the parent's internal continuations. For the coarse access test, setting both trial values to zero gives the bound $|h|+(1+|h|^2)/\eta$.
+
+**Per-exit multiplicities.** [TurnWeights](Virial/TurnWeights.lean) sums the legal paths by erasure, and [ReturnBlock](Virial/ReturnBlock.lean) applies that recurrence to the actual path tree. For one specified exit, odd lengths go to the opposite half and even lengths stay on the same half.
+
+| Block | $j=1$ | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| $K_{3,3}$ | 1 | 3 | 4 | 6 | 4 | 0 | 0 |
+| $K_{4,4}$ | 1 | 4 | 9 | 24 | 36 | 48 | 36 |
+
+Write $d_j$ for the entries in the row and $p_j=\prod_{\ell=1}^j b_\ell$. Let $O,S$ be the odd and even sums of $d_j|p_j|^2$. The mass turn weights are $o=|h|^2O$ and $s=|h|^2S$. The phase weights $o',s'$ use the modulus of each sum of $d_j h^2 p_j^2$. Define
+
+$
+Z=nO+(n-1)S,\quad A=|h|^2 Z,\quad P=\frac{1+Z}{1-A}.
+$
+
+**Grouping and taking the limit.** [FirstHit](Virial/FirstHit.lean) keeps the costs of the previously visited blocks fixed. On arrival at a fresh block it sums every legal internal continuation for each departure label. Linearity separates the contributions from previously recorded centers and the new target. [ReturnComparison](Virial/ReturnComparison.lean) takes absolute values only after this grouping and proves the seam restriction. The majorant counts nonbacktracking center words, weighting each of the $L-1$ interior turns of a length-$L$ return. It can include words with earlier collisions.
+
+[ReturnPrefix](Virial/ReturnPrefix.lean) and [ReturnLimit](Virial/ReturnLimit.lean) send the artificial bridge frontier to infinity. For ordinary and exceptional departure budgets $B,E$ the density error is at most $|z||G|^2(E+(P-1)B)$. With $W,W'$ the mass and phase word bounds respectively, [ReturnBounds](Virial/ReturnBounds.lean) gives the two forms used by the replay.
+
+- Both six-dimensional examples use $|z||G|^2 P\,\max(|c|+s) W$.
+- The four-dimensional example uses $|z||G|^2[(V_1+(P-1)V_0)W+PC_0 W']$, with $V_0$ the ordinary radius maximum, $V_1$ the full radius maximum and $C_0$ the full $|c|$ maximum.
+
+**A finite alternative for the word sums.** [WordTruncation](Virial/WordTruncation.lean) proves that the mass row sum is $A$ and the phase row sum is at most $A$. Hence the depth-$k$ sum plus $A^k/(1-A)$ suffices. [ReturnOrigins](Virial/ReturnOrigins.lean) reduces this test to 12, 36 and 16 oriented departures respectively. This direct tail can be much looser than the half-walk bound. The accepted contour calculations still use the tighter return tables.
+
+The [independent Python controls](../checks/first_return.py) check all block passages, both exceptional caps, and length-six first returns for all 64 oriented departures. They use direct simplex coordinates. They run in the verification workflow separately from the kernel proofs.
+
 ### Estimates used by the replay
 
 [ReturnTail](Virial/ReturnTail.lean) proves a quadratic kernel bound and the summable geometric majorant for all omitted return lengths. Its hypotheses include symmetry, the row count bound and the comparison obtained by dropping both joins. [Bounds](Virial/Bounds.lean) proves the scalar flux inequality and exact sector and height cutoffs. [Disks](Virial/Disks.lean) proves the product error bound given center-rounding inequalities and the modulus and clearance consequences of disk acceptance.
@@ -187,7 +250,7 @@ For every $1<q<1/R$ they also give a strictly increasing sequence of indices $k_
 
 The following are proof obligations for an end-to-end result.
 
-1. Derive the first-return residual bound and turn weights for the actual graphs. Connect the finite return tables to the kernel hypotheses.
-2. Check the finite enclosures in Lean. For the circles these must imply the scalar-product, error, peak and access bounds through height eight. The four-dimensional rectangle also requires a formal passage from its winding certificate to the analytic zero count.
+1. Certify numerical bounds for the scalar word sums. To use the replay's efficient method, connect the finite return tables and the half-walk kernel hypotheses to the actual wiring, including the first-edge symmetry and the two discarded joins. The finite-depth alternative above gives another route if its error is small enough.
+2. Certify the reference equations on parameter disks and the outward-rounded inequalities for the finite enclosures in Lean. For the circles these must imply the scalar-product, error, peak and access bounds through height eight. The four-dimensional rectangle also requires a formal passage from its winding certificate to the analytic zero count.
 
 The larger prescribed-neighborhood constructions and earlier first-negative indices are separate results in [the archive](../audit/README.md). They are outside this formalization.

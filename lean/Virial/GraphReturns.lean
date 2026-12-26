@@ -56,14 +56,21 @@ theorem four {q : Color 3 → EuclideanSpace ℝ (Fin 4)} {r : Site q}
     ‖g A z - (1 - z*G)‖ ≤ (fourTrial z G h v).sharpError (wiring q) :=
   sharp_exact (w:=wiring q) law ref hz hr rfl
 
+/-- Resolve equality on the center first, as in the generic block proof. -/
+private def portEq (Y : Type*) [DecidableEq Y] (m : ℕ) :
+    DecidableEq (Port Y m) := inferInstance
+
 open scoped Classical in
 theorem lift {r : Port Hex.Index 3}
     {A : TreeSpace (Port Hex.Index 3) →L[ℂ] TreeSpace (Port Hex.Index 3)}
     (law : RootLaw Hex.wiring.graph r 3 A μ) {z G h : ℂ} {v : ℕ → ℂ}
     (ref : Reference (liftTrial z G h v) 3) (hz : 0 < z.im)
     (hr : (liftTrial z G h v).ratio 3 < 1) :
-    ‖g A z - (1 - z*G)‖ ≤ (liftTrial z G h v).coarseError Hex.wiring :=
-  coarse_exact (w:=Hex.wiring) law ref hz hr rfl
+    ‖g A z - (1 - z*G)‖ ≤ (liftTrial z G h v).coarseError Hex.wiring := by
+  have hd : (inferInstance : DecidableEq (Port Hex.Index 3)) = portEq Hex.Index 3 :=
+    Subsingleton.elim _ _
+  rw [hd] at law ⊢
+  exact coarse_exact (w:=Hex.wiring) law ref hz hr rfl
 
 open scoped Classical in
 theorem five {q : Color 4 → EuclideanSpace ℝ (Fin 6)} {r : Site q}
