@@ -49,7 +49,13 @@ The statements below are unconditional. The final two columns show **squared** d
 
 For any two sites there is an isometry of the entire Euclidean space that maps one to the other and preserves the whole point set bijectively. [Actions.lean](Virial/Actions.lean) derives the corresponding graph automorphism and identifies the integer rank of the period group with the real dimension of the ambient space using mathlib's lattice theorem.
 
-The [cell description](Virial/Periodic.lean) gives an additive translation map whose image spans the space and has a positive lower bound on nonzero lengths. `Cell.translated` proves invariance of the point set. `Cell.unique` uses injectivity to give a unique representative and shift for each point. Cell sizes refer to the displayed period subgroups. The formalization does not assert that these are the full translation groups or classify every symmetry.
+The [cell description](Virial/Periodic.lean) gives an additive translation map whose image spans the space and has a positive lower bound on nonzero lengths. `Cell.translated` proves invariance of the point set. `Cell.unique` uses injectivity to give a unique representative and shift for each point. The [joint statements](Virial/Cells.lean) prove that each displayed lattice is the **full group of translations** preserving its point set. This determines the primitive cell sizes. The transitivity argument only needs a subgroup of the other Euclidean symmetries.
+
+#### Why the periods are primitive
+
+The [translation criterion](Virial/Primitive.lean) uses one directed unit bond. Every translation preserving the point set must send this bond to a copy with the same displacement. If its possible starting points form a single orbit of the proposed lattice, every translation is already in the lattice. The argument works without assuming that a translation preserves the chosen blocks.
+
+[The simplex proof](Virial/CrystalPrimitive.lean) distinguishes the bond by projecting onto the base simplex vector. The [untilted](Virial/HexPrimitive.lean) and [tilted](Virial/TiltPrimitive.lean) proofs distinguish a directed external bond at phase zero. The primitive-cell statements are `Virial.Crystal.primitive_four`, `Virial.Crystal.primitive_six` and `Virial.Hex.primitive_six`.
 
 #### How the constructions fit together
 

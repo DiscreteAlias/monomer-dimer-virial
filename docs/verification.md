@@ -27,7 +27,7 @@ lake build
 lake env lean Audit.lean
 ```
 
-[The geometry index](../lean/README.md#infinite-periodic-graphs) lists the six placements of the three graphs. Read [the common statement](../lean/Virial/Periodic.lean) alongside the theorem for each placement. The distance parameters in Lean are squared. Period cell sizes count translation orbits for the given lattice. The archived checks and contour computations above are separate from this kernel check.
+[The geometry index](../lean/README.md#infinite-periodic-graphs) lists the six placements of the three graphs. Read [the common statement](../lean/Virial/Periodic.lean) alongside the theorem for each placement. The distance parameters in Lean are squared. The [primitive cell proofs](../lean/Virial/Cells.lean) identify the full group of translations before interpreting the orbit counts. The archived checks and contour computations above are separate from this kernel check.
 
 ## What the numbers mean
 

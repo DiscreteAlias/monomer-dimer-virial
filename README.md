@@ -10,13 +10,13 @@ Can the virial coefficients and the entropy corrections of a regular bipartite l
 
 All bonds have length one. In the displayed placements the minimum distance across different blocks, after excluding bonds, is exactly $\sqrt 3$. The first and third graphs admit a second placement attaining $\sqrt{2+\sqrt 2}$.
 
-| Site degree | Ambient space | Block | Sites in a period cell | Closest nonedge overall | Virial radius |
+| Site degree | Ambient space | Block | Sites in a primitive cell | Closest nonedge overall | Virial radius |
 |---:|---|---|---:|---|---:|
 | 4 | $\mathbb R^4$ | $K_{3,3}$ | 12 | $\sqrt{3/2}$ | $<0.9932$ |
 | 4 | $\mathbb R^6$ | $K_{3,3}$ | 36 | $\sqrt{3/2}$ | $<0.9700$ |
 | 5 | $\mathbb R^6$ | $K_{4,4}$ | 16 | $\sqrt{4/3}$ | $<0.9400$ |
 
-Each point set has full-rank periods and a transitive group of Euclidean symmetries. The counts use the exhibited lattices of translations. Its contact graph is connected, bipartite and regular. The two examples in six dimensions use separate point sets. The dimension lower bounds four and six require the specified induced blocks at their optimal global nonedge gap.
+Each point set has full-rank periods and a transitive group of Euclidean symmetries. Lean also proves that the [displayed cells are primitive](lean/Virial/Cells.lean). Its contact graph is connected, bipartite and regular. The two examples in six dimensions use separate point sets. The dimension lower bounds four and six require the specified induced blocks at their optimal global nonedge gap.
 
 **Lean entry points.** [The two simplex constructions](lean/Virial/Sheared.lean) give each graph at both zero and fifteen degrees. [The tilted lift](lean/Virial/Tilted.lean) and [its untilted version](lean/Virial/Twisted.lean) give degree four in six dimensions. Each [realization](lean/Virial/Periodic.lean) identifies unit distance with adjacency, excludes shorter distances and proves both nonedge minima are attained. See the [theorem map](lean/README.md#infinite-periodic-graphs) for the precise statements.
 

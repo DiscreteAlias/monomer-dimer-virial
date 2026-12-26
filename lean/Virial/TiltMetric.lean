@@ -40,7 +40,7 @@ private theorem orth (z w : Triple) : ⟪embed (H z), embed (V w)⟫_ℝ = 0 := 
   rw [inner_sum_energy, he, Int.cast_add]
   ring
 
-private theorem split_cost (z w : Triple) :
+theorem split_cost (z w : Triple) :
     2 * ‖scale z + (1/129 : ℝ) • embed w‖ ^ 2 =
       cost P (H z) (H w) + cost Y (V z) (V w) := by
   have he : scale z + (1/129 : ℝ) • embed w =

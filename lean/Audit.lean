@@ -15,6 +15,9 @@ open Lean
 #check Virial.Crystal.Shear.four
 #check Virial.Crystal.Shear.six
 #check Virial.Hex.Tilt.six
+#check Virial.Crystal.primitive_four
+#check Virial.Crystal.primitive_six
+#check Virial.Hex.primitive_six
 #check Virial.Cell.translated
 #check Virial.Cell.unique
 #check Virial.Cell.rank

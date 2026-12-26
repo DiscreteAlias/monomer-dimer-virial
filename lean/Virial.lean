@@ -2,10 +2,12 @@ import Virial.Actions
 import Virial.Attainment
 import Virial.BlockGeometry
 import Virial.Bounds
+import Virial.Cells
 import Virial.Circle
 import Virial.Consequences
 import Virial.Contacts
 import Virial.Crystal
+import Virial.CrystalPrimitive
 import Virial.Crystals
 import Virial.Dimension
 import Virial.Disks
@@ -17,6 +19,7 @@ import Virial.HexFiber
 import Virial.HexNetwork
 import Virial.HexNorm
 import Virial.HexPeriods
+import Virial.HexPrimitive
 import Virial.HexSpace
 import Virial.HexSymmetry
 import Virial.Multiplicity
@@ -24,6 +27,7 @@ import Virial.Network
 import Virial.PeriodGap
 import Virial.Periodic
 import Virial.Pressure
+import Virial.Primitive
 import Virial.Pringsheim
 import Virial.Radial
 import Virial.ReturnTail
@@ -40,6 +44,7 @@ import Virial.TiltBonds
 import Virial.TiltContacts
 import Virial.TiltFar
 import Virial.TiltMetric
+import Virial.TiltPrimitive
 import Virial.TiltSymmetry
 import Virial.TiltVertical
 import Virial.Tilted
