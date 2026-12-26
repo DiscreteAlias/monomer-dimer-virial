@@ -39,6 +39,7 @@ import Virial.MatchingLimit
 import Virial.MatchingTaylor
 import Virial.Multiplicity
 import Virial.Network
+import Virial.PackedDigits
 import Virial.PackedWalk
 import Virial.PathOperator
 import Virial.PathOperatorBound

@@ -30,13 +30,13 @@ def signed (b : Bool) (x : ℤ) := if b then -x else x
 def four : Code 3 where
   slots := 3563
   letters := labels3
-  next s _ := (!s.1,0)
+  next s _ := (!s.1,s.2)
   offset s i := (signed s.1 (f4 i) % 3563).toNat
 
 def five : Code 4 where
   slots := 52539
   letters := labels4
-  next s _ := (!s.1,0)
+  next s _ := (!s.1,s.2)
   offset s i := (signed s.1 (f5 i) % 52539).toNat
 
 def lift : Code 3 where

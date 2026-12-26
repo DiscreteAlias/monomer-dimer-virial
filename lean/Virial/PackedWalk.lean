@@ -42,7 +42,7 @@ def turn {n : ℕ} (m : Mode) (i j : Color n) (x : ℕ) : ℕ :=
   if m.split && (i.1 != j.1) then x <<< bits else x
 
 def rotate (size shift x : ℕ) : ℕ :=
-  ((x <<< shift) &&& ((1 <<< size)-1)) + (x >>> (size-shift))
+  ((x &&& ((1 <<< (size-shift))-1)) <<< shift) + ((x >>> (size-shift)) &&& ((1 <<< shift)-1))
 
 variable {n : ℕ} (c : Code n) (m : Mode) (a : Color n)
 
