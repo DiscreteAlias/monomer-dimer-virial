@@ -4,7 +4,7 @@ Can the virial coefficients and the entropy corrections of a regular bipartite l
 
 [Read the 14-page audit](docs/Lunars-Dimension-Audit.pdf) · [Follow the proof](audit/Dimensions.tex) · [Reproduce the checks](docs/verification.md) · [Lean proofs and scope](lean/README.md) · [Review the additional calculation](docs/analysis.md)
 
-**Status — research release for review.** The proof combines mathematical arguments with finite integer checks. The project is AI-assisted. Lean verifies the finite block bounds, a real Pringsheim theorem and conditional steps from contour estimates to signs. The graph-specific inputs still rely on the written proof and separate calculations. External peer review and an end-to-end formal proof remain open.
+**Status — research release for review.** The proof combines mathematical arguments with finite integer checks. The project is AI-assisted. Lean verifies all three infinite periodic graphs, their Euclidean symmetries, the sharp block bounds and a real Pringsheim theorem. The sign implications in Lean remain conditional on analytic and numerical inputs for the graphs. External peer review and an end-to-end formal proof remain open.
 
 ## Main examples
 
@@ -16,7 +16,9 @@ All bonds have length one. In the displayed placements the minimum distance acro
 | 4 | $\mathbb R^6$ | $K_{3,3}$ | 36 | $\sqrt{3/2}$ | $<0.9700$ |
 | 5 | $\mathbb R^6$ | $K_{4,4}$ | 16 | $\sqrt{4/3}$ | $<0.9400$ |
 
-Each point set has full-rank periods and a transitive group of Euclidean symmetries. Its contact graph is connected, bipartite and regular. The two examples in six dimensions use separate point sets. The dimension lower bounds four and six require the specified induced blocks at their optimal global nonedge gap.
+Each point set has full-rank periods and a transitive group of Euclidean symmetries. The counts use the exhibited lattices of translations. Its contact graph is connected, bipartite and regular. The two examples in six dimensions use separate point sets. The dimension lower bounds four and six require the specified induced blocks at their optimal global nonedge gap.
+
+**Lean entry points.** [The two simplex constructions](lean/Virial/Sheared.lean) give each graph at both zero and fifteen degrees. [The tilted lift](lean/Virial/Tilted.lean) and [its untilted version](lean/Virial/Twisted.lean) give degree four in six dimensions. Each [realization](lean/Virial/Periodic.lean) identifies unit distance with adjacency, excludes shorter distances and proves both nonedge minima are attained. See the [theorem map](lean/README.md#infinite-periodic-graphs) for the precise statements.
 
 The target statements are I.4 and II.3 in [Federbush, *Four Amazing Positivities with Dimers/i-Matchings*](https://arxiv.org/abs/2105.10772). We use the [periodic graph definition of a lattice](https://arxiv.org/abs/1712.00613). Positivity on the standard hypercubic grids remains a separate question.
 
@@ -49,7 +51,7 @@ This gives exponential subsequences. The relative sign frequencies and the first
 
 | Claim | Mathematical argument and evidence |
 |---|---|
-| Unit contacts, separation and minimal dimensions under the gap hypothesis | Audit pp. 2–5 and [coordinate verification](audit/dim26_hexref/proof.md) |
+| Unit contacts, symmetry, separation and minimal dimensions under the gap hypothesis | Audit pp. 2–5, [coordinate verification](audit/dim26_hexref/proof.md) and [Lean geometry](lean/README.md#infinite-periodic-graphs) |
 | Spectral comparison and analytic obstruction | Audit pp. 6–10, [four-dimensional proof](audit/dim26_analytic/certificate.md), [second calculation](audit/dim26_secondopinion/report.md) and [six-dimensional proof](audit/lead/proof.md) |
 | New implementation of all three contours | [Method](docs/analysis.md) and [checkers](checks/) |
 | Exact initial coefficients on separate large graphs | [Finite quotients](audit/dim26_base/sharp.md), [independent search](audit/dim26_congreview/review.md) and [rational values](audit/previous/verify.log) |

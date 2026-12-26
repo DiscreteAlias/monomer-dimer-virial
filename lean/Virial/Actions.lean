@@ -37,7 +37,10 @@ theorem discrete_vectors (h : Cell p L m) : DiscreteTopology (vectors L) := by
   · intro hx
     obtain ⟨t, ht⟩ := x.property
     by_cases hz : t = 0
-    · exact Subtype.ext (ht.symm.trans (by rw [hz, map_zero]))
+    · subst t
+      apply Subtype.ext
+      change (x : E) = 0
+      exact ht.symm.trans (map_zero L)
     · rw [← ht] at hx
       nlinarith only [hx, h.discrete t hz, norm_nonneg (L t)]
   · rintro rfl

@@ -16,6 +16,19 @@ The workflow in [verify.yml](../.github/workflows/verify.yml) runs the first com
 
 A successful full run reports `Checks passed: 20` followed by `All three additional contour certificates passed.` A Python exception, a failed hash, a log mismatch or an incomplete run warrants investigation. A missing compiler alone can be bypassed with the Python subsets above, which cover fewer claims.
 
+## Check the geometric theorems
+
+With Elan installed, run the same Lean build and axiom audit as [the workflow](../.github/workflows/lean.yml) from a clean checkout.
+
+```sh
+cd lean
+lake exe cache get
+lake build
+lake env lean Audit.lean
+```
+
+[The geometry index](../lean/README.md#infinite-periodic-graphs) lists the six placements of the three graphs. Read [the common statement](../lean/Virial/Periodic.lean) alongside the theorem for each placement. The distance parameters in Lean are squared. Period cell sizes count translation orbits for the given lattice. The archived checks and contour computations above are separate from this kernel check.
+
 ## What the numbers mean
 
 The new checker prints a bound for the largest density modulus over the boundary and access path, and a lower bound for the distance from the boundary image to the target. Divide the printed integers by the displayed scale $10^{18}$. A successful result requires strict inequalities at every accepted piece and a winding number of two.
@@ -32,7 +45,7 @@ The additional checker uses the same estimates and target densities as the archi
 
 ## How to audit the evidence
 
-1. **Geometry.** Start with pp. 2–5 of the [report](Lunars-Dimension-Audit.pdf). Check that the block centers are connected under the proposed edges and that all undesired translates satisfy the distance bounds. The [triangle lift proof](../audit/dim26_hexref/proof.md) supplies the phase and period calculations.
+1. **Geometry.** Start with pp. 2–5 of the [report](Lunars-Dimension-Audit.pdf). Compare the proposed edge rules with the [Lean network](../lean/Virial/Network.lean) and the [phase-dependent jumps](../lean/Virial/HexNetwork.lean). The [triangle lift proof](../audit/dim26_hexref/proof.md) supplies the phase and period calculations.
 2. **Return weights.** Compare the grouped bound in the [analytic certificate](../audit/dim26_analytic/certificate.md) with [error.py](../checks/error.py). The exceptional immediate root departure must remain in the estimate. The two turn weights count the internal paths of a whole group before taking a modulus.
 3. **Contours.** Review [the enclosure method](analysis.md), including the residual inequality, the tail sum, the access path and the homotopy. The [negative controls](../checks/selftest.py) check rejection of disconnected disks, a disk containing the target and a divergent geometric tail.
 4. **Passage to coefficients.** Read pp. 6 and 10 of the report and [the entropy argument](../audit/previous/entropy.md). This is where pressure injectivity, perfect matchings and Pringsheim's theorem enter. Computer arithmetic alone does not establish these steps.
