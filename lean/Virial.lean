@@ -85,6 +85,7 @@ import Virial.ShearSymmetry
 import Virial.Sheared
 import Virial.SignRadii
 import Virial.Signs
+import Virial.Slots
 import Virial.SpectralActivity
 import Virial.SpectralConsequences
 import Virial.SpectralGerm
