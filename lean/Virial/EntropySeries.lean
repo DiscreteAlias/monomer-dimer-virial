@@ -44,7 +44,7 @@ theorem euler_series (hf : HasFPowerSeriesAt f (ofScalars ℝ a) 0) :
 private lemma log_sum {x : ℝ} (hx : |x| < 1) :
     HasSum (fun k : ℕ => x ^ k * (1 / (k : ℝ))) (-Real.log (1-x)) := by
   apply (hasSum_nat_add_iff' 1).mp
-  simpa only [Finset.sum_range_one, Nat.cast_zero, div_zero, mul_zero, sub_zero,
+  simpa only [Finset.sum_range_one, Nat.cast_zero, inv_zero, mul_zero, sub_zero,
     Nat.cast_add, Nat.cast_one, div_eq_mul_inv, one_mul] using
       Real.hasSum_pow_div_log_of_abs_lt_one hx
 
