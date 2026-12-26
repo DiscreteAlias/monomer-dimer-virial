@@ -36,7 +36,7 @@ theorem certified {X : Type*} [DecidableEq X] {n : ℕ} {w : Wiring X n}
 theorem degree_eq (n : ℕ) : degree n = 2 * n := by
   simp [degree, Color, Fintype.card_prod]
 
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [DecidableEq E]
   {M : Model} {a : Disk → ℝ} {o s : ℝ}
 
 open scoped Classical in

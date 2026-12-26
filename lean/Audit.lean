@@ -127,6 +127,11 @@ open Lean
 #check Virial.Certificate.four_density
 #check Virial.Certificate.lift_density
 #check Virial.Certificate.five_density
+#check Virial.Certificate.Fixed.up_least
+#check Virial.Certificate.Fixed.row_bound
+#check Virial.Certificate.Fixed.tail_bound
+#check Virial.Certificate.Fixed.total_bound
+#print Virial.Certificate.Fixed.total
 #print Virial.Certificate.fourRows
 #print Virial.Certificate.liftRows
 #print Virial.Certificate.fiveRows

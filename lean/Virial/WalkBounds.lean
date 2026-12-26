@@ -29,6 +29,7 @@ theorem square_value (b : ℕ) (h : c.letters.length^(2*(b+1)-1) < radix) :
   intro i _
   simpa [source] using g.uniform (square (b+1)) rfl d _ (source c) i h
 
+omit [NeZero c.slots] in
 include p in
 theorem divide_degree (r : ℕ) :
     degree n * paths (cross w) z flat a 1 1 r z a ≤

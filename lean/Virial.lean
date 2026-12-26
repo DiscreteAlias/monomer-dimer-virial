@@ -25,6 +25,7 @@ import Virial.EntropySeries
 import Virial.Estimate
 import Virial.Examples
 import Virial.FirstHit
+import Virial.FixedReturn
 import Virial.Frames
 import Virial.GraphReturns
 import Virial.Green
@@ -83,6 +84,7 @@ import Virial.ReturnOrigins
 import Virial.ReturnPorts
 import Virial.ReturnPrefix
 import Virial.ReturnResidual
+import Virial.ReturnRounding
 import Virial.ReturnTail
 import Virial.ReturnWords
 import Virial.RootLaw
