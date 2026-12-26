@@ -24,13 +24,13 @@ theorem Solution.frontier (hu : Solution (children w.graph r) M.z U)
   have hv' : a.2 + a.2 = (1:ℝ) / M.z.im := by
     have ht := hu.upper
     simp [a, atom]
-    <;> field_simp
-    <;> ring
+    field_simp
+    ring
   have ha : Cover (external w r U l) (U l) (f*0) f (scale f a) := by
     simp only [a, scale_atom, mul_zero, mul_neg, mul_one, external]
     by_cases hx : x ∈ seen r l
     · rw [if_pos hx]
-      simp only [Cover, flow, sub_zero, sub_self, mul_zero, zero_mul, zero_add,
+      simp only [Cover, flow, sub_self, mul_zero, zero_mul, zero_add,
         map_zero, Complex.zero_im, add_zero]
       exact (atom_zero hu.upper _).le
     · have hc : x ∈ children w.graph r l :=
@@ -46,7 +46,7 @@ theorem Solution.frontier (hu : Solution (children w.graph r) M.z U)
     linarith only [he, hv', le_abs_self d.2, le_abs_self (1/M.z.im)]
   · rw [sub_zero]
     change rad M.trunc = d + a + _
-    apply Prod.ext <;> simp [rad] <;> ring
+    apply Prod.ext <;> simp [rad]; ring
 
 theorem free_entry (hy : ∀ i, site (ctr y) i ∉ seen r l) (b : Bool) :
     free r (y::l) (ctr y) b = (half n b).erase (label y) := by

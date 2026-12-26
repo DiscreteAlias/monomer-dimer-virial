@@ -58,7 +58,7 @@ theorem Bridge.discard {d e : Disk} {s b : ℝ}
     exact he
   have hi := hb.weaken hs
   rwa [show d + e + rad s + (-e.1,b-e.2) = d + rad (s+b) by
-    apply Prod.ext <;> simp [rad] <;> ring] at hi
+    apply Prod.ext <;> simp [rad]; ring] at hi
 
 theorem Allowance.bound {ex : Bool} (ha : Allowance M w ex B)
     (hp : Passage r l (ctr (tip r l)) ex) (S : Finset (Center X)) (k : ℕ) :
@@ -88,7 +88,7 @@ theorem Solution.follow (hu : Solution (children w.graph r) M.z U) (ref : Refere
       simp only [hit, if_pos (show ctr (w.mate (tip r l)) ∈ S from hy)]
       exact hh.weaken (safe_rad (tail_nn _ _ hb _))
     · have hf (i : Color n) : site (ctr y) i ∉ seen r l :=
-        fun h => hy (H.all _ h)
+        fun h => hy (H.all (site (ctr y) i) h)
       let d (i : Color n) := hit w (M.turns n) k (insert (ctr y) S) D (site (ctr y) i)
       have hex : Exits M w r U S D (ctr y)
           (fun i => d i + rad (M.tail n B k + B)) := by
