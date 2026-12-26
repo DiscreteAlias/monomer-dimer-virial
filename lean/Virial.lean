@@ -30,8 +30,12 @@ import Virial.Shear
 import Virial.ShearBonds
 import Virial.ShearFar
 import Virial.ShearSymmetry
+import Virial.Sheared
 import Virial.SignRadii
 import Virial.Signs
 import Virial.Symmetry
 import Virial.Tilt
+import Virial.TiltBonds
+import Virial.TiltMetric
+import Virial.TiltSymmetry
 import Virial.Twisted
