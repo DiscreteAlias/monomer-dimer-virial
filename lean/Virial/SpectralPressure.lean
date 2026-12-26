@@ -42,7 +42,7 @@ variable [IsProbabilityMeasure μ]
 
 /-- A continuous parameter derivative has a uniform bound on a compact
 neighborhood times the whole interval of integration. -/
-private theorem deriv_integral {𝕜 : Type*} [RCLike 𝕜] [LocallyCompactSpace 𝕜]
+theorem deriv_integral {𝕜 : Type*} [RCLike 𝕜] [LocallyCompactSpace 𝕜]
     (F D : 𝕜 → ℝ → 𝕜) {U : Set 𝕜} {t : 𝕜} (hU : IsOpen U) (ht : t ∈ U)
     (hF : ∀ x ∈ U, ContinuousOn (F x) (Icc 0 B))
     (hD : ∀ x ∈ U, ∀ y ∈ Icc 0 B, ContinuousAt (fun p : 𝕜 × ℝ => D p.1 p.2) (x, y))
@@ -156,11 +156,11 @@ private lemma log_derivative {z : ℂ} {y : ℝ} (hz : 0 < z.im) (hy : 0 ≤ y) 
   have h := ((hasDerivAt_const z (y : ℂ)).fun_div (hasDerivAt_pow 2 z)
     (pow_ne_zero _ hz0)).const_sub 1
   have hd := (h.clog (argument_mem hz hy)).div_const 2
-  have heq : 1 - (y : ℂ) / z ^ 2 = -((y : ℂ) - z ^ 2) / z ^ 2 := by
+  have heq : 1 - (y : ℂ) / z ^ 2 = -(((y : ℂ) - z ^ 2) / z ^ 2) := by
     field_simp
     ring
   convert hd using 1
-  rw [Pressure.kernel, heq]
+  rw [Pressure.kernel, heq, div_neg]
   norm_num
   field_simp
   ring
@@ -181,8 +181,9 @@ theorem V_deriv {z : ℂ} (hz : 0 < z.im) :
       Complex.continuous_ofReal.comp continuous_snd
     have hd : Continuous (fun p : ℂ × ℝ => (p.2 : ℂ) - p.1 ^ 2) :=
       hc.sub (continuous_fst.pow 2)
-    exact ((hc.continuousAt.div₀ hd.continuousAt (kernel_den_ne hu hy.1)).neg).div₀
-      continuous_fst.continuousAt (upper_ne hu)
+    have hn : (y : ℂ) - u ^ 2 ≠ 0 := kernel_den_ne hu hy.1
+    have hc₀ : ContinuousAt (fun p : ℂ × ℝ => (p.2 : ℂ)) (u, y) := hc.continuousAt
+    exact (hc₀.div₀ hd.continuousAt hn).neg.div₀ continuous_fst.continuousAt (upper_ne (z := u) hu)
   · exact fun _ hu _ hy => log_derivative hu hy.1
 
 theorem V_analytic : AnalyticOnNhd ℂ (V μ B) {z : ℂ | 0 < z.im} := by

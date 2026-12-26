@@ -99,8 +99,8 @@ private lemma quotient_labels [FiniteDimensional ℝ E]
       exact ⟨⟨t, hy⟩, hj.symm⟩
 
 private lemma short_period_eq (h : Realization G p apart L degree sites gap outer)
-    {m : ℕ} {x y : V} (hd : dist (p x) (p y) ≤ (m : ℝ) + 2)
-    (he : ∃ t, p y = (m * 2 + 6) • L t + p x) : x = y := by
+    {m k : ℕ} (hk : m * 2 + 6 ≤ k) {x y : V} (hd : dist (p x) (p y) ≤ (m : ℝ) + 2)
+    (he : ∃ t, p y = k • L t + p x) : x = y := by
   obtain ⟨t, ht⟩ := he
   by_cases hz : t = 0
   · apply h.oneToOne
@@ -109,15 +109,15 @@ private lemma short_period_eq (h : Realization G p apart L degree sites gap oute
     nlinarith only [h.periods.discrete t hz, norm_nonneg (L t)]
   rw [dist_comm, dist_eq_norm, ht, add_sub_cancel_right, ← Nat.cast_smul_eq_nsmul ℝ,
     norm_smul, Real.norm_natCast] at hd
-  have hlow := mul_le_mul_of_nonneg_left hlen (Nat.cast_nonneg (m * 2 + 6))
-  push_cast at hd hlow
-  linarith only [hd, hlow]
+  have hlow := mul_le_mul_of_nonneg_left hlen (Nat.cast_nonneg k)
+  have hk' : (m : ℝ) * 2 + 6 ≤ k := by exact_mod_cast hk
+  linarith only [hd, hlow, hk']
 
 /-- A finite period quotient exists at every scale in the exhaustion. -/
 theorem volume [FiniteDimensional ℝ E] (h : Realization G p apart L degree sites gap outer)
-    (m : ℕ) : Nonempty (Volume G p L (m * 2 + 6)) := by
+    {k : ℕ} (hk : 6 ≤ k) : Nonempty (Volume G p L k) := by
   classical
-  obtain ⟨W, hW, q, hq, hf⟩ := h.quotient_labels (k := m * 2 + 6) (by omega)
+  obtain ⟨W, hW, q, hq, hf⟩ := h.quotient_labels (k := k) (by omega)
   letI : Finite W := hW
   let H : SimpleGraph W :=
     { Adj := fun a b => ∃ x y, q x = a ∧ q y = b ∧ G.Adj x y
@@ -127,10 +127,9 @@ theorem volume [FiniteDimensional ℝ E] (h : Realization G p apart L degree sit
       loopless := by
         constructor
         rintro _ ⟨x, y, hx, hy, hxy⟩
-        have hd : dist (p x) (p y) ≤ (m : ℝ) + 2 := by
-          rw [(h.contact _ _).mp hxy]
-          linarith [Nat.cast_nonneg (α := ℝ) m]
-        exact hxy.ne (h.short_period_eq hd ((hf x y).mp (hx.trans hy.symm))) }
+        have hd : dist (p x) (p y) ≤ ((0 : ℕ) : ℝ) + 2 := by
+          norm_num [(h.contact _ _).mp hxy]
+        exact hxy.ne (h.short_period_eq (m := 0) hk hd ((hf x y).mp (hx.trans hy.symm))) }
   exact ⟨⟨W, H, Fintype.ofFinite _, Classical.decEq _, fun _ => Fintype.ofFinite _,
     q, hq, hf, fun _ _ => Iff.rfl⟩⟩
 
@@ -152,13 +151,13 @@ private lemma lift_edge (h : Realization G p apart L degree sites gap outer)
 /-- Center the projection at a prescribed pair of roots. Edges lift at
 every vertex and no two vertices at distance at most `m + 2` coalesce. -/
 theorem volume_map (h : Realization G p apart L degree sites gap outer)
-    {m : ℕ} (Q : Volume G p L (m * 2 + 6)) (r : V) (w : Q.W) :
+    {m k : ℕ} (hk : m * 2 + 6 ≤ k) (Q : Volume G p L k) (r : V) (w : Q.W) :
     ∃ φ : V → Q.W, φ r = w ∧
       (∀ x y, Q.graph.Adj (φ x) y ↔ ∃ u, φ u = y ∧ G.Adj x u) ∧
       ∀ x y, dist (p x) (p y) ≤ (m : ℝ) + 2 → φ x = φ y → x = y := by
   obtain ⟨v, hv⟩ := Q.surj w
   obtain ⟨g, f, hg, hf⟩ := h.automorphism r v
-  refine ⟨fun x => Q.π (g x), by rw [hg, hv], ?_, ?_⟩
+  refine ⟨fun x => Q.π (g x), (congrArg Q.π hg).trans hv, ?_, ?_⟩
   · intro x y
     rw [h.lift_edge]
     constructor
@@ -169,8 +168,23 @@ theorem volume_map (h : Realization G p apart L degree sites gap outer)
       exact ⟨g u, hu, g.map_adj_iff.mpr hadj⟩
   · intro x y hd he
     apply g.injective
-    refine h.short_period_eq (m := m) ?_ ((Q.fibers _ _).mp he)
+    refine h.short_period_eq hk ?_ ((Q.fibers _ _).mp he)
     rwa [hf, hf, f.dist_eq]
+
+/-- Every neighbor in the quotient is the image of a neighbor at the chosen root. -/
+theorem volume_degree (h : Realization G p apart L degree sites gap outer)
+    {k : ℕ} (hk : 6 ≤ k) (Q : Volume G p L k) (r : V) (w : Q.W) :
+    (Q.graph.neighborFinset w).card ≤ degree := by
+  obtain ⟨φ, hφ, he, _⟩ := h.volume_map (m := 0) hk Q r w
+  have hs : Q.graph.neighborFinset w ⊆ (G.neighborFinset r).image φ := by
+    intro y hy
+    rw [Q.graph.mem_neighborFinset, ← hφ, he] at hy
+    obtain ⟨u, hu, hadj⟩ := hy
+    exact Finset.mem_image.mpr ⟨u, (G.mem_neighborFinset _ _).mpr hadj, hu⟩
+  calc
+    _ ≤ ((G.neighborFinset r).image φ).card := Finset.card_le_card hs
+    _ ≤ (G.neighborFinset r).card := Finset.card_image_le
+    _ = degree := h.regular r
 
 end Realization
 

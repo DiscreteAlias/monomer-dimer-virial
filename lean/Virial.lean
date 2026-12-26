@@ -13,6 +13,7 @@ import Virial.Contacts
 import Virial.Crystal
 import Virial.CrystalPrimitive
 import Virial.Crystals
+import Virial.DensityLimit
 import Virial.Dimension
 import Virial.Disks
 import Virial.Examples
@@ -66,4 +67,6 @@ import Virial.TiltPrimitive
 import Virial.TiltSymmetry
 import Virial.TiltVertical
 import Virial.Tilted
+import Virial.Transform
 import Virial.Twisted
+import Virial.VolumeLimit

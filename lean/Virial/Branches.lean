@@ -45,7 +45,9 @@ lemma Valid.distance {E : Type*} [MetricSpace E] {p : V → E}
   | cons x l ih =>
     rw [Valid] at h
     by_cases hx : u = x
-    · simp [tip, hx]
+    · change dist (p x) (p u) ≤ _
+      rw [hx, dist_self]
+      exact Nat.cast_nonneg _
     have hu' : u ∈ seen r l := by simpa [seen, hx] using hs
     change dist (p x) (p u) ≤ _
     refine (dist_triangle _ (p (tip r l)) _).trans ?_
@@ -57,7 +59,7 @@ lemma children_root (G : SimpleGraph V) [G.LocallyFinite] (r : V) :
   ext x
   rw [mem_children, SimpleGraph.mem_neighborFinset]
   simp only [Valid, tip, List.headD_nil, true_and, seen, List.toFinset_nil,
-    Finset.insert_empty_eq, Finset.mem_singleton]
+    Finset.mem_insert, Finset.notMem_empty, or_false]
   exact ⟨And.left, fun h => ⟨h, h.ne.symm⟩⟩
 
 lemma children_le {n : ℕ} (hr : G.IsRegularOfDegree (n + 1)) (r x : V) (l : List V) :
