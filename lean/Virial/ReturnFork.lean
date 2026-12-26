@@ -59,7 +59,7 @@ theorem Pays.fork {ι : Type*} [DecidableEq ι] (s : Finset ι)
   let U : Option ι → ℂ := fun i => i.elim x children
   let B : Option ι → ℂ := fun i => i.elim (f*a) (fun _ => f*b)
   let E : Option ι → Disk := fun i => i.elim (scale f q) fees
-  have hsum {R : Type*} [AddCommMonoid R] (v : R) (w : ι → R) :
+  have hsum {R : Type} [AddCommMonoid R] (v : R) (w : ι → R) :
       ∑ i ∈ S, i.elim v w = v + ∑ i ∈ s, w i := by
     unfold S
     rw [Finset.sum_insert (by simp), Finset.sum_image (fun _ _ _ _ he => Option.some.inj he)]

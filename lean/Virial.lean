@@ -57,6 +57,7 @@ import Virial.RealActivity
 import Virial.RealExpansion
 import Virial.RealValues
 import Virial.ResolventColumn
+import Virial.ReturnBlock
 import Virial.ReturnCases
 import Virial.ReturnDisk
 import Virial.ReturnFlux
@@ -64,6 +65,7 @@ import Virial.ReturnFork
 import Virial.ReturnPorts
 import Virial.ReturnResidual
 import Virial.ReturnTail
+import Virial.ReturnWords
 import Virial.RootLaw
 import Virial.Shear
 import Virial.ShearBonds
