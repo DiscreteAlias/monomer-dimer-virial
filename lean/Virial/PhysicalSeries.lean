@@ -91,6 +91,6 @@ theorem RootLaw.physicalSeries (law : RootLaw G r n A μ)
   obtain ⟨a, ha⟩ := entropy_expansion law.moment_pos law.moment h
   obtain ⟨hi, hnorm⟩ := ex.coefficient_identity law.moment_pos ha
   exact ⟨m, a, ex, h, h.equation_analytic law.moment_pos, ex.real_germ law.moment_pos,
-    ha, hnorm, hi, fun _ hR h1 hr => ex.continues law.moment_pos h hR h1 hr⟩
+    ha, hnorm, hi, fun hR h1 hr => ex.continues law.moment_pos h hR h1 hr⟩
 
 end Virial.Spectral

@@ -165,7 +165,7 @@ theorem entropy_deriv {t : ℝ} (ht : 0 < t) :
   convert hs using 1
   rw [he]
   field_simp
-  <;> ring
+  ring
 
 /-- Identify the analytic correction with the physical residual. -/
 theorem entropy_split {t : ℝ} (ht : 0 < t) (D : ℝ) :

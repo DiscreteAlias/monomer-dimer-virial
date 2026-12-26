@@ -44,6 +44,7 @@ import Virial.PeriodGap
 import Virial.PeriodQuotient
 import Virial.Periodic
 import Virial.PhysicalSeries
+import Virial.PhysicalSigns
 import Virial.PositiveAxis
 import Virial.Pressure
 import Virial.PressureError

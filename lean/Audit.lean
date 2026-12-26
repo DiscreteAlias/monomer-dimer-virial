@@ -61,6 +61,9 @@ open Lean
 #check Virial.Spectral.RootLaw.height_bound
 #check Virial.Spectral.height_cutoffs
 #check Virial.Spectral.VirialExpansion.extend_access
+#check Virial.Spectral.PhysicalSeries.four_signs_of_radius_bound
+#check Virial.Spectral.PhysicalSeries.four_signs_of_contour
+#check Virial.Spectral.PhysicalSeries.four_signs_of_circle
 #check Virial.Signs.euler_series
 #check Virial.Signs.coefficient_identity_of_euler
 #check Virial.Signs.pringsheim
