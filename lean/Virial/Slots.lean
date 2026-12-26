@@ -110,6 +110,7 @@ theorem Good.field_spin [NeZero c.slots] (m : Mode) (x : Vertex c) (i : Color n)
     have hn : c.offset x.1 i ≤ x.2.val := le_of_not_gt fun h' => h (lt _ _ h')
     rw [if_neg (not_lt.mpr hn), Nat.mul_sub]
     have := Nat.mul_le_mul_left (width m.split) hn
+    congr 1
     omega
 
 omit g in

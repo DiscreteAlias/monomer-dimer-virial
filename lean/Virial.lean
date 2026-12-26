@@ -25,6 +25,7 @@ import Virial.FirstHit
 import Virial.Frames
 import Virial.GraphReturns
 import Virial.Green
+import Virial.HalfJoin
 import Virial.HalfKernel
 import Virial.Hex
 import Virial.HexContacts
@@ -58,6 +59,7 @@ import Virial.PressureError
 import Virial.PressureGerm
 import Virial.Primitive
 import Virial.Pringsheim
+import Virial.Projection
 import Virial.Radial
 import Virial.RealActivity
 import Virial.RealExpansion

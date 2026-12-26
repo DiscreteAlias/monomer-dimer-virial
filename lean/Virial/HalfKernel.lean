@@ -42,10 +42,10 @@ theorem D_split {f : V → ℝ} (h : ∀ x, 0 ≤ f x) (r t : ℕ) (x : V) :
   intro i _
   induction r generalizing x i with
   | zero =>
-    rw [zero_add, walk, step, walk, D]
+    simp only [zero_add, walk, step, D]
     exact Finset.sum_le_sum fun j _ => by split <;> first | exact le_rfl | apply walk_nn J h
   | succ r ih =>
-    rw [Nat.succ_add, walk, walk J (D J t f), step, step]
+    simp only [Nat.succ_add, walk, step]
     exact Finset.sum_le_sum fun j hj => by split <;> first | exact le_rfl | exact ih _ _ hj
 
 variable [Fintype V] (back : ∀ x i, J (J x i) i = x)
@@ -99,6 +99,7 @@ theorem dual (f g : V → ℝ) (r : ℕ) :
 
 variable [DecidableEq V]
 def point (z x : V) : ℝ := if x = z then 1 else 0
+omit [Fintype V] in
 theorem point_nn (z x : V) : 0 ≤ point z x := by unfold point; split <;> norm_num
 
 def K (r : ℕ) (x y : V) := D J r (point y) x

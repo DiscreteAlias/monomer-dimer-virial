@@ -36,7 +36,8 @@ theorem paths_max (hj : m.joint = 0) (r : ℕ) (x : V) (i : Color n) :
   induction r generalizing x i with
   | zero =>
     simp only [paths, flat, pow_zero, mul_one, true_or, and_true]
-    split_ifs <;> norm_num <;> tauto
+    split_ifs <;> norm_num
+    tauto
   | succ r ih =>
     rw [paths, paths, pow_succ, Finset.sum_mul]
     apply Finset.sum_le_sum
