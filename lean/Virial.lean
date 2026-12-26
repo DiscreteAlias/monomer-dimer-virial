@@ -5,6 +5,7 @@ import Virial.Circle
 import Virial.Consequences
 import Virial.Contacts
 import Virial.Crystal
+import Virial.Crystals
 import Virial.Dimension
 import Virial.Disks
 import Virial.Examples
@@ -20,6 +21,7 @@ import Virial.HexSymmetry
 import Virial.Multiplicity
 import Virial.Network
 import Virial.PeriodGap
+import Virial.Periodic
 import Virial.Pressure
 import Virial.Pringsheim
 import Virial.Radial
@@ -27,3 +29,4 @@ import Virial.ReturnTail
 import Virial.SignRadii
 import Virial.Signs
 import Virial.Symmetry
+import Virial.Twisted

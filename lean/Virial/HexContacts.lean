@@ -48,12 +48,11 @@ private theorem quad (a t : Plane) :
     9 * sq a ≤ 2 * sq (3 • a + t) + 2 * sq t := by
   have h := sq_nonneg_hex (3 • a + 2 • t)
   simp [Hex.sq, nsmul_eq_mul] at h ⊢
-  <;> linarith only [h]
+  linarith only [h]
 
 private theorem far_horizontal (z t : Triple) :
     9 * hor z ≤ 2 * hor (stretch z + t) + 2 * hor t := by
-  change 9 * (sq z.1 + sq z.2.1) ≤
-    2 * (sq (3 • z.1 + t.1) + sq (3 • z.2.1 + t.2)) + 2 * (sq t.1 + sq t.2.1)
+  simp only [hor, stretch, AddMonoidHom.coe_mk, ZeroHom.coe_mk, Prod.fst_add, Prod.snd_add]
   linarith only [quad z.1 t.1, quad z.2.1 t.2.1]
 
 set_option maxHeartbeats 1600000 in

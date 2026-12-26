@@ -9,6 +9,11 @@ open Lean
 #check Virial.BlockGeometry.k33_example
 #check Virial.BlockGeometry.k44_example
 #check Virial.BlockGeometry.optimal_interblock_rigidity
+#check Virial.Crystal.four
+#check Virial.Crystal.six
+#check Virial.Hex.six
+#check Virial.Cell.translated
+#check Virial.Cell.unique
 #check Virial.ReturnTail.return_tail
 #check Virial.Signs.pringsheim
 #check Virial.Signs.sign_conclusion
