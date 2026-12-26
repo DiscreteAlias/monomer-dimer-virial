@@ -13,6 +13,7 @@ import Virial.Dimension
 import Virial.Disks
 import Virial.Examples
 import Virial.Frames
+import Virial.Green
 import Virial.Hex
 import Virial.HexContacts
 import Virial.HexFiber
@@ -38,6 +39,7 @@ import Virial.ShearSymmetry
 import Virial.Sheared
 import Virial.SignRadii
 import Virial.Signs
+import Virial.SpectralMeasureUnit
 import Virial.Symmetry
 import Virial.Tilt
 import Virial.TiltBonds
