@@ -149,6 +149,8 @@ a_0=a_1=m_0=0,\qquad m_1=\tfrac12,\qquad
 m_k=\frac1k-(k-1)a_k\quad(k\ge 2).
 $$
 
+For a small arithmetic cross-check run `python3 -B -m checks.entropy` from the repository root. The [standalone check](../checks/entropy.py) shares the replay's center translations and enumerates the simple site paths to depth ten. It reverts the density series, integrates the pressure and subtracts the elementary entropy before testing the identity. It gives $(m_2,a_2)=(7/16,1/16)$ in degree four and $(9/20,1/20)$ in degree five. The Lean identity holds for every $k\ge2$.
+
 The entropy is defined from the thermodynamic pressure. The [argument for counts of matchings of fixed size](../audit/previous/entropy.md) remains outside Lean.
 
 ### From a contour to signs

@@ -66,7 +66,6 @@ theorem FullRange.entropy_minimum (h : FullRange μ B)
       HasDerivAt F ((rho μ B u - p) / (2 * u)) u := by
     convert (pressure_deriv μ B hu).sub ((Real.hasDerivAt_log hu.ne').const_mul (p / 2)) using 1
     field_simp
-    ring
   have hmvt (a b : ℝ) (ha : 0 < a) (hab : a < b) :
       ∃ c ∈ Ioo a b, (rho μ B c - p) / (2 * c) = (F b - F a) / (b - a) :=
     exists_hasDerivAt_eq_slope F (fun c => (rho μ B c - p) / (2 * c)) hab
