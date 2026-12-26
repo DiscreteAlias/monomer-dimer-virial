@@ -60,6 +60,8 @@ open Lean
 #check Virial.Spectral.EntropyExpansion.unique
 #check Virial.Spectral.VirialExpansion.coefficient_identity
 #check Virial.Spectral.RootLaw.physicalSeries
+#check Virial.Spectral.PhysicalSeries.identity
+#check Virial.Spectral.PhysicalSeries.continues
 #check Virial.Spectral.RootLaw.rho_lt_one
 #check Virial.Spectral.RootLaw.saturation
 #check Virial.Spectral.FullRange.entropy_minimum
@@ -75,6 +77,14 @@ open Lean
 #check Virial.Signs.sign_conclusion
 #check Virial.Pressure.four_signs_of_contour
 #check Virial.Pressure.four_signs_of_circle
+
+-- Expose the definitions behind the graph-level statements in the CI log.
+#print Virial.Signs.CoefficientIdentity
+#print Virial.Signs.Continues
+#print Virial.Spectral.EntropyExpansion
+#print Virial.Spectral.PhysicalSeries
+#print Virial.Spectral.FourSigns
+#print Virial.Thermodynamics
 
 /- Fail on an unapproved transitive axiom, including a placeholder or native reduction. -/
 run_cmd do

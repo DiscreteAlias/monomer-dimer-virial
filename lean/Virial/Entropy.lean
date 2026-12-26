@@ -166,7 +166,7 @@ theorem FullRange.correction_analyticOn (h : FullRange μ B) (D : ℝ) :
   obtain ⟨t, ht, rfl⟩ := h p hp hp1
   have hu := mem_activityInterval B ht.le
   have hz := fugacity_rho hm hu
-  apply correction_at D hp1 (equation_analytic hm hu)
+  apply correction_at D hp1 (Spectral.equation_analytic hm hu)
   · exact (show AnalyticAt ℝ (fun _ : ℝ => (2 : ℝ)) (rho μ B t) from analyticAt_const).mul
       ((pressure_analytic μ hu).deriv.comp_of_eq (fugacity_analytic hm hu) hz)
   · have he : rho μ B (fugacity μ B (rho μ B t)) = rho μ B t := by rw [hz]

@@ -1,8 +1,8 @@
 # Lean verification of monomer–dimer sign arguments
 
-[Research audit](../docs/Lunars-Dimension-Audit.pdf) · [Main implications](Virial/Consequences.lean) · [Axiom check](Audit.lean) · [Computational replay](../docs/verification.md)
+[Research audit](../docs/Lunars-Dimension-Audit.pdf) · [Main implications](Virial/PhysicalSigns.lean) · [Axiom check](Audit.lean) · [Computational replay](../docs/verification.md)
 
-**Lean proves the infinite periodic geometry, path-tree spectral representation and thermodynamic pressure for all three graphs.** Both Euclidean placements of each graph give the same pressure. The sign conclusions still depend on the [remaining hypotheses](#what-remains-to-connect).
+**Lean proves the infinite periodic geometry, path-tree spectral representation and thermodynamic pressure for all three graphs.** Both Euclidean placements of each graph give the same pressure and entropy coefficients. Lean proves their [normalization and continuation](#positive-axis-continuation-and-entropy). The sign conclusions still depend on the [remaining hypotheses](#what-remains-to-connect).
 
 ## Check this revision
 
@@ -69,7 +69,7 @@ The finite checks on labels and phases use kernel reduction. The arguments about
 
 ### Path trees and thermodynamic pressure
 
-The three unconditional results in [Thermodynamics](Virial/Thermodynamics.lean) use the same graph and period maps as the geometry proofs. Each result covers both placements. For any root, **the same operator, probability measure and real virial series work for both placements**.
+The three unconditional results in [Thermodynamics](Virial/Thermodynamics.lean) use the same graph and period maps as the geometry proofs. Each result covers both placements. For any root, **the same operator, probability measure, virial series and entropy correction work for both placements**.
 
 | Theorem in Virial | Sites per cell | Degree $D$ | Support contained in | First moment |
 |---|---:|---:|---|---:|
@@ -113,16 +113,54 @@ The logarithm is principal. At $\lambda=i/\sqrt t$ for $t>0$ these functions rec
 
 **Real virial coefficients.** [RealValues](Virial/RealValues.lean) exhibits real densities accumulating at zero where the pressure is real. [RealExpansion](Virial/RealExpansion.lean) uses the identity theorem to get a real coefficient sequence. [VirialExpansion](Virial/VirialExpansion.lean) proves that its radius is positive and that its series gives the thermodynamic pressure at small positive activities. For every sufficiently large $\lambda$ in the upper half-plane, the series composed with $g$ agrees with $V$ on a neighborhood of $\lambda$.
 
-[SpectralConsequences](Virial/SpectralConsequences.lean) specializes the two sign implications below. The root law supplies the analytic functions, moment, spectral formula and derivative. The starting-point identity holds sufficiently far out, with no numerical threshold asserted here.
+### Positive-axis continuation and entropy
+
+[PhysicalSeries](Virial/PhysicalSeries.lean) records one pair of real sequences $m,a$ for each root of each graph. The graph theorems give the two pressure limits and this pair for the same measure. The field `identity` is proved from Taylor expansions before any contour hypothesis is introduced.
+
+**Range of density.** [Vacancy](Virial/Vacancy.lean) truncates the simple-path recursion with terminal value one. Prohibiting a vertex increases the vacancy on the opposite color and decreases it on the same color. Let $v_j$ be the value at a root at depth $j$. Transitivity makes the unmodified value the same at every neighbor. Comparing the modified neighbor terms to that value gives
+
+$$
+v_{j+1}(1+tD v_j)\le 1
+\quad\Longrightarrow\quad tD(1-p(t))^2\le p(t).
+$$
+
+The implication uses the resolvent column estimate at both depths. [RealActivity](Virial/RealActivity.lean) gives $p'(t)=\int y/(1+ty)^2\,d\nu(y)>0$. For $0<p<1$, the trial activity $1/[D(1-p)^2]$ reaches density at least $p$. [Legendre](Virial/Legendre.lean) proves $p(t)<1$ at finite nonnegative activity and $p(t)\to1$ as $t\to\infty$. This path-tree argument avoids choosing matchings in the period quotients. For a stronger bound in the finite vertex-transitive bipartite setting see [Csikvári, Propositions 2.9 and 2.10](https://arxiv.org/abs/1407.5409).
+
+**A single physical inverse.** The pressure $P$ and density are analytic on an open activity interval containing $[0,\infty)$. The inverse $z(p)$ and $M(p)=P(z(p))$ are analytic at each point of $[0,1)$. [PositiveAxis](Virial/PositiveAxis.lean) identifies the real Taylor series with the earlier complex pressure germ using positive densities tending to zero. The identity theorem then gives agreement on the whole interval $0<p<R$ whenever $0<R<1$ and the radius is at least $R$. This proves `Continues m R` even at the radius itself. Convergence of the Taylor series at the endpoint is unnecessary.
+
+**Entropy.** For $0<p<1$, the unique minimizer of $P(t)-(p/2)\log t$ over $t>0$ is $z(p)$. [Entropy](Virial/Entropy.lean) proves that the value $S(p)$ has derivative $-\tfrac12\log z(p)$. Subtract the elementary part of [Federbush, equation (1)](https://arxiv.org/abs/2105.10772) and write the correction as $A$.
+
+$$
+S(p)=\tfrac12[p\log D-p\log p-2(1-p)\log(1-p)-p]+A(p).
+$$
+
+Since $U(p)=2P'(z(p))$ satisfies $z(p)U(p)=p$ and $U(0)=D$, the formula
+
+$$
+A(p)=M(p)+\tfrac p2(\log U(p)-\log D)+(1-p)\log(1-p)+\tfrac p2
+$$
+
+is analytic at zero. Its Taylor coefficients $a_k$ give the physical correction at small positive densities. The same continuation argument works for this correction throughout the positive interval below one.
+
+**Coefficient extraction.** [EntropySeries](Virial/EntropySeries.lean) differentiates a convergent power series and multiplies by the variable. The resulting coefficient in degree $k$ is $k a_k$. The values and derivatives at zero, together with uniqueness applied to $M=A-pA'-\log(1-p)-p/2$, give
+
+$$
+a_0=a_1=m_0=0,\qquad m_1=\tfrac12,\qquad
+m_k=\frac1k-(k-1)a_k\quad(k\ge 2).
+$$
+
+The entropy is defined from the thermodynamic pressure. The [argument for counts of matchings of fixed size](../audit/previous/entropy.md) remains outside Lean.
 
 ### From a contour to signs
 
-The two main statements are in [Consequences](Virial/Consequences.lean).
+The two graph-level tests are in [PhysicalSigns](Virial/PhysicalSigns.lean), in the namespace `Virial.Spectral.PhysicalSeries`. Each takes the physical series and the matching root law from [Thermodynamics](Virial/Thermodynamics.lean).
 
-- `Virial.Pressure.four_signs_of_contour` uses a finite sum of analytic zero orders at least two inside a bounded, convex, open set. The proof handles both two distinct preimages and a critical preimage.
-- `Virial.Pressure.four_signs_of_circle` replaces that count with the reference density, scalar-product margin and error hypotheses used for the two circles in [the audit](../audit/lead/proof.md). A holomorphic quotient and the maximum modulus principle force a repeated fiber. This argument does not need a winding number as a hypothesis.
+- `four_signs_of_contour` uses a finite sum of analytic zero orders at least two inside a bounded, convex, open set. The proof handles both two distinct preimages and a critical preimage.
+- `four_signs_of_circle` uses the reference density, scalar-product margin and error hypotheses for the two circles in [the audit](../audit/lead/proof.md). A holomorphic quotient and the maximum modulus principle force a repeated fiber.
 
-Both imply $R<\rho\le1$, where $R$ is the positive virial radius and $\rho$ the proposed cutoff. For each of $c=m,-m,a,-a$, they give
+[Access](Virial/Access.lean) extends any connected access set meeting height $H>0$ by the whole half-plane above that height, provided $D/H^2<\rho$. Factoring $y-\lambda^2$ shows both factors have modulus at least $\operatorname{Im}\lambda$. Hence $|g(\lambda)|\le D/(\operatorname{Im}\lambda)^2$. At $H=8$ the bounds are $1/16$ for degree four and $5/64$ for degree five, which suffice for all three cutoffs. The extended set contains a starting point where the pressure germ is valid. The check on the finite part of the access set remains a hypothesis.
+
+Both tests produce $0<R<\rho\le1$, where $R$ is the actual virial radius and $\rho$ the proposed cutoff. The positive-radius proof and the strict upper bound justify passing from the extended real radius to a finite real number before applying continuation and Pringsheim. For each of $c=m,-m,a,-a$, they give
 
 $$
 \limsup_{k\to\infty}(\max(0,c_k))^{1/k}=1/R.
@@ -137,7 +175,7 @@ For every $1<q<1/R$ they also give a strictly increasing sequence of indices $k_
 | [Circle](Virial/Circle.lean) | From the positive scalar product with the quadratic comparison to a repeated fiber |
 | [Pringsheim](Virial/Pringsheim.lean) | A nonnegative real scalar series of finite positive radius cannot continue analytically through its positive endpoint. The proof shifts the center and regroups nonnegative terms. |
 | [SignRadii](Virial/SignRadii.lean) and [Signs](Virial/Signs.lean) | Radius equality for the sign parts, rate estimates and the coefficient transfer $m_k=1/k-(k-1)a_k$ |
-| [Consequences](Virial/Consequences.lean) | Equality of complex and real scalar radii, and assembly of the two implications |
+| [Consequences](Virial/Consequences.lean) | Equality of complex and real scalar radii, and the abstract implications before specialization to physical coefficients |
 
 ### Estimates used by the replay
 
@@ -147,8 +185,7 @@ For every $1<q<1/R$ they also give a strictly increasing sequence of indices $k_
 
 The following are proof obligations for an end-to-end result.
 
-1. Connect the certified access paths to the proven neighborhood of infinity. Establish the positive-axis continuation and the entropy coefficient identity for the resulting real virial series.
-2. Derive the first-return residual bound and turn weights for the actual graphs. Connect the finite return tables to the kernel hypotheses.
-3. Check the finite enclosures in Lean. For the circles these must imply the scalar-product, error, peak and access bounds. The four-dimensional rectangle also requires a formal passage from its winding certificate to the analytic zero count.
+1. Derive the first-return residual bound and turn weights for the actual graphs. Connect the finite return tables to the kernel hypotheses.
+2. Check the finite enclosures in Lean. For the circles these must imply the scalar-product, error, peak and access bounds through height eight. The four-dimensional rectangle also requires a formal passage from its winding certificate to the analytic zero count.
 
 The larger prescribed-neighborhood constructions and earlier first-negative indices are separate results in [the archive](../audit/README.md). They are outside this formalization.
