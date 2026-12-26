@@ -80,5 +80,6 @@ import Virial.TiltVertical
 import Virial.Tilted
 import Virial.Transform
 import Virial.Twisted
+import Virial.Vacancy
 import Virial.VirialExpansion
 import Virial.VolumeLimit
