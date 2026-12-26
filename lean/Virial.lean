@@ -41,10 +41,13 @@ import Virial.PeriodGap
 import Virial.PeriodQuotient
 import Virial.Periodic
 import Virial.Pressure
+import Virial.PressureError
 import Virial.PressureGerm
 import Virial.Primitive
 import Virial.Pringsheim
 import Virial.Radial
+import Virial.RealExpansion
+import Virial.RealValues
 import Virial.ResolventColumn
 import Virial.ReturnTail
 import Virial.RootLaw

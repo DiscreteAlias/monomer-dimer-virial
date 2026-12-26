@@ -2,7 +2,7 @@
 
 [Research audit](../docs/Lunars-Dimension-Audit.pdf) · [Main implications](Virial/Consequences.lean) · [Axiom check](Audit.lean) · [Computational replay](../docs/verification.md)
 
-**Lean proves the infinite periodic geometry of all three graphs, with two Euclidean placements each.** The analytic theorems imply exponential subsequences of both signs under explicit hypotheses. Verifying those hypotheses for the three graphs remains open.
+**Lean proves the infinite periodic geometry, path-tree spectral representation and thermodynamic pressure for all three graphs.** Both Euclidean placements of each graph give the same pressure. The sign conclusions still depend on the [remaining hypotheses](#what-remains-to-connect).
 
 ## Check this revision
 
@@ -67,6 +67,52 @@ The [translation criterion](Virial/Primitive.lean) uses one directed unit bond. 
 
 The finite checks on labels and phases use kernel reduction. The arguments about translations range over infinite groups. The [archived report](../docs/Lunars-Dimension-Audit.pdf) predates these Lean results.
 
+### Path trees and thermodynamic pressure
+
+The three unconditional results in [Thermodynamics](Virial/Thermodynamics.lean) use the same graph and period maps as the geometry proofs. Each result covers both placements. For every choice of root, **one operator and one probability measure give both limits** for both period systems.
+
+| Theorem in Virial | Sites per cell | Degree $D$ | Support bound for the squared measure | First moment |
+|---|---:|---:|---|---:|
+| `Crystal.thermodynamics_four` | 12 | 4 | $[0,12]$ | 4 |
+| `Crystal.thermodynamics_six` | 16 | 5 | $[0,16]$ | 5 |
+| `Hex.thermodynamics_six` | 36 | 4 | $[0,12]$ | 4 |
+
+**What tends to what.** For a period lattice $L$, [Volume](Virial/PeriodQuotient.lean) identifies precisely those sites differing by an element of $kL$ and takes the images of the original edges. Lean constructs these finite quotients for every integer $k\ge6$. The [limit theorem](Virial/VolumeLimit.lean) allows any sequence of these multipliers tending to infinity. If a quotient has $v$ vertices, [Matching](Virial/Matching.lean) defines $Z(t)$ by summing $t^{|M|}$ over sets of disjoint edges. For every real activity $t\ge0$, the fraction of covered sites and the pressure per vertex satisfy
+
+$$
+p_k(t)\longrightarrow\int\frac{ty}{1+ty}\,d\nu(y),
+\qquad
+\frac{\log Z_k(t)}{v}\longrightarrow\frac12\int\log(1+ty)\,d\nu(y).
+$$
+
+**Where the measure comes from.** [Branches](Virial/Branches.lean) builds the tree of simple paths. Words outside that tree are isolated in the ambient Hilbert space. With $n=D-1$, [PathOperator](Virial/PathOperator.lean) proves self-adjointness, the bound $\lVert A\rVert\le2\sqrt n$ and oddness of the root Green function. [SpectralMeasure](Virial/SpectralMeasure.lean) constructs the vector measure using continuous functional calculus and the Riesz representation theorem, then squares the spectral parameter. [RootLaw](Virial/RootLaw.lean) gives the support bound above and $\int y^j\,d\nu=\lVert A^j e_{\varnothing}\rVert^2$ for every $j\ge0$.
+
+**Why the limits hold.** [BranchMessage](Virial/BranchMessage.lean) lifts the exact vacancy recurrence to the tree. A quotient with $k\ge2m+6$ satisfies that recurrence through depth $m$ at every root. [CavityBound](Virial/CavityBound.lean) bounds the squared error against the infinite resolvent column by a constant times $(1-1/(1+tD))^m$ for every $t>0$. This gives [density convergence](Virial/DensityLimit.lean). The finite pressure derivative $p_k(t)/(2t)$ lies between zero and $D/2$, so [dominated convergence](Virial/MatchingLimit.lean) recovers the pressure starting at zero.
+
+**Finite-size error.** For $m\ge0$, $k\ge2m+6$ and $t\ge0$, [MatchingTaylor](Virial/MatchingTaylor.lean) and [PressureError](Virial/PressureError.lean) also give
+
+$$
+|p_k(t)-p(t)|\le(tD)^{m+1},
+\qquad
+\left|\frac{\log Z_k(t)}v-P(t)\right|\le\frac{(tD)^{m+1}}{2(m+1)}.
+$$
+
+Here $p$ and $P$ are the density and pressure limits above. This estimate controls the order of the error at zero. The contraction argument gives convergence even when $tD\ge1$.
+
+**Analytic functions.** For $\operatorname{Im}\lambda>0$, write $G(\lambda)$ for the diagonal entry at the root of $(\lambda I-A)^{-1}$. In [Transform](Virial/Transform.lean) and [SpectralPressure](Virial/SpectralPressure.lean), Lean proves holomorphy and the identities
+
+$$
+g(\lambda)=1-\lambda G(\lambda)=\int\frac{y}{y-\lambda^2}\,d\nu(y),
+\qquad
+V(\lambda)=\frac12\int\log(1-y/\lambda^2)\,d\nu(y),
+\qquad
+V'(\lambda)=-\frac{g(\lambda)}{\lambda}.
+$$
+
+The logarithm is principal. At $\lambda=i/\sqrt t$ these functions recover the two physical limits. [SpectralActivity](Virial/SpectralActivity.lean) fixes the additive constant by $V(\lambda)\to0$ at infinity and proves analyticity of the activity pressure near zero. The derivative of density with respect to activity there is $D$. [PressureGerm](Virial/PressureGerm.lean) uses the analytic inverse to give a local analytic pressure $M$ in density with $M(0)=0$ and $M(g(\lambda))=V(\lambda)$ for all sufficiently large $\lvert\lambda\rvert$ in the upper half-plane.
+
+[SpectralConsequences](Virial/SpectralConsequences.lean) applies these results to the two conditional sign theorems below. The root law supplies the analytic functions, moment, spectral formula and derivative. The access path, identification with the specified series at its starting point, boundary estimates and coefficient hypotheses remain explicit.
+
 ### From a contour to signs
 
 The two main statements are in [Consequences](Virial/Consequences.lean).
@@ -99,7 +145,7 @@ For every $1<q<1/R$ they also give a strictly increasing sequence of indices $k_
 
 The following are proof obligations for an end-to-end result.
 
-1. Construct the thermodynamic pressure, path-tree measure and density. Prove analyticity, the spectral and derivative identities, the germ identity, positive radius, continuation on the positive axis and the entropy normalization for these graphs.
+1. Identify the real virial coefficients with the Taylor series of the local analytic pressure in density. Prove the required agreement at the access point, continuation on the positive axis and the entropy coefficient identity.
 2. Derive the first-return residual bound and turn weights for the actual graphs. Connect the finite return tables to the kernel hypotheses.
 3. Check the finite enclosures in Lean. For the circles these must imply the scalar-product, error, peak and access bounds. The four-dimensional rectangle also requires a formal passage from its winding certificate to the analytic zero count.
 

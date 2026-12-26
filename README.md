@@ -4,7 +4,7 @@ Can the virial coefficients and the entropy corrections of a regular bipartite l
 
 [Read the 14-page audit](docs/Lunars-Dimension-Audit.pdf) · [Follow the proof](audit/Dimensions.tex) · [Reproduce the checks](docs/verification.md) · [Lean proofs and scope](lean/README.md) · [Review the additional calculation](docs/analysis.md)
 
-**Status — research release for review.** The proof combines mathematical arguments with finite integer checks. The project is AI-assisted. Lean verifies all three infinite periodic graphs, their Euclidean symmetries, the sharp block bounds and a real Pringsheim theorem. The sign implications in Lean remain conditional on analytic and numerical inputs for the graphs. External peer review and an end-to-end formal proof remain open.
+**Status — research release for review.** The proof combines mathematical arguments with finite integer checks. The project is AI-assisted. Lean verifies all three infinite periodic graphs, their Euclidean symmetries, sharp block bounds and a real Pringsheim theorem. For each graph Lean also constructs the [path-tree spectral measure and thermodynamic pressure](lean/README.md#path-trees-and-thermodynamic-pressure) from the actual matching partition functions. The sign implications in Lean remain conditional on analytic and numerical inputs for the graphs. External peer review and an end-to-end formal proof remain open.
 
 ## Main examples
 
@@ -52,6 +52,7 @@ This gives exponential subsequences. The relative sign frequencies and the first
 | Claim | Mathematical argument and evidence |
 |---|---|
 | Unit contacts, symmetry, separation and minimal dimensions under the gap hypothesis | Audit pp. 2–5, [coordinate verification](audit/dim26_hexref/proof.md) and [Lean geometry](lean/README.md#infinite-periodic-graphs) |
+| Path-tree spectral representation, density and pressure limits | Audit p. 6, [graph theorems](lean/Virial/Thermodynamics.lean) and [Lean proof guide](lean/README.md#path-trees-and-thermodynamic-pressure) |
 | Spectral comparison and analytic obstruction | Audit pp. 6–10, [four-dimensional proof](audit/dim26_analytic/certificate.md), [second calculation](audit/dim26_secondopinion/report.md) and [six-dimensional proof](audit/lead/proof.md) |
 | New implementation of all three contours | [Method](docs/analysis.md) and [checkers](checks/) |
 | Exact initial coefficients on separate large graphs | [Finite quotients](audit/dim26_base/sharp.md), [independent search](audit/dim26_congreview/review.md) and [rational values](audit/previous/verify.log) |
