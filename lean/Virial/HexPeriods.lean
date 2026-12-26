@@ -16,7 +16,7 @@ namespace Virial.Hex
 theorem decode_shift (z : Triple) : decode (shift z) = z := by
   ext <;>
     simp [decode, unLattice, unPi, third, shift, stretch, lattice, piMul] <;>
-    (try simp only [nsmul_eq_mul, Nat.cast_ofNat]) <;> omega
+    omega
 
 theorem shift_injective : Function.Injective shift :=
   Function.LeftInverse.injective decode_shift
@@ -24,7 +24,7 @@ theorem shift_injective : Function.Injective shift :=
 private theorem shift_nine (z : Triple) : shift (decode ((9 : ℕ) • z)) = (9 : ℕ) • z := by
   ext <;>
     simp [decode, unLattice, unPi, third, shift, stretch, lattice, piMul] <;>
-    (try simp only [nsmul_eq_mul, Nat.cast_ofNat]) <;> omega
+    omega
 
 /-- The physical translation vectors span all six real dimensions. -/
 theorem full_rank :

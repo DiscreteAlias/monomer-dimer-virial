@@ -131,7 +131,7 @@ private theorem exchange_halves (b : Bool) (k : Phase) (c : Bool) (i : Phase) :
     ext <;> simp [exchange, bar, turn, shift, stretch, lattice, piMul, nsmul_eq_mul] <;> ring
   · intro z
     left
-    ext <;> simp [exchange, bar] <;> ring
+    ext <;> simp [exchange, bar]
   · decide +kernel
 
 private theorem switch_side (b : Bool) (k : Phase) (c : Bool) (i : Phase) :

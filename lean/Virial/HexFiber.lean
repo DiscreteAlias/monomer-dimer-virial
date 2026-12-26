@@ -48,6 +48,8 @@ theorem fiber (x y : Index) (b c : Bool)
   rw [h, first_sum] at hp
   have hk : x.1 = y.1 := by
     apply Fin.ext
+    have hx : x.1.val < 3 := x.1.isLt
+    have hy : y.1.val < 3 := y.1.isLt
     omega
   change piMul y.2.1 + (rep b y.1).1 = piMul x.2.1 + (rep b x.1).1 at h
   change piMul y.2.2.1 + (rep b y.1).2.1 = piMul x.2.2.1 + (rep b x.1).2.1 at g

@@ -79,7 +79,6 @@ private def moves : AddSubgroup Triple where
   zero_mem' := by
     intro z
     rw [add_zero]
-    exact wiring.inside _ _ _ _
   add_mem' := by
     intro d e hd he z
     rw [← add_assoc]
@@ -111,8 +110,8 @@ private theorem all_moves (z : Triple) : z ∈ moves := by
 
 private theorem to_phase (k : Phase) (c : Bool) :
     ∃ w, follow w 0 false = (k, c, 0) := by
-  have hk : k = 0 ∨ k = 1 ∨ k = 2 := by omega
-  rcases hk with rfl | rfl | rfl <;> cases c
+  have hk : ∀ l : Phase, l = 0 ∨ l = 1 ∨ l = 2 := by decide
+  rcases hk k with rfl | rfl | rfl <;> cases c
   · exact ⟨[], by decide⟩
   · exact ⟨[b 0], by decide⟩
   · exact ⟨[a 0, b 0], by decide⟩

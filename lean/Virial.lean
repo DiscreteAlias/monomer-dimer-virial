@@ -1,3 +1,4 @@
+import Virial.Attainment
 import Virial.BlockGeometry
 import Virial.Bounds
 import Virial.Circle
@@ -9,8 +10,10 @@ import Virial.Disks
 import Virial.Examples
 import Virial.Frames
 import Virial.Hex
+import Virial.HexContacts
 import Virial.HexFiber
 import Virial.HexNetwork
+import Virial.HexNorm
 import Virial.HexPeriods
 import Virial.HexSpace
 import Virial.HexSymmetry
