@@ -50,13 +50,15 @@ set_option maxHeartbeats 1600000 in
 theorem represents_four : Represents f4 := by
   rintro ⟨b,j⟩
   cases b <;> fin_cases j <;>
-    norm_num [Fintype.sum_prod_type, Fintype.sum_bool, Fin.sum_univ_succ, coeff, f4, tri]
+    norm_num [Fintype.sum_prod_type, Fintype.sum_bool, Fin.sum_univ_succ, coeff, f4, tri] <;>
+    simp +decide <;> norm_num
 
 set_option maxHeartbeats 1600000 in
 theorem represents_five : Represents f5 := by
   rintro ⟨b,j⟩
   cases b <;> fin_cases j <;>
-    norm_num [Fintype.sum_prod_type, Fintype.sum_bool, Fin.sum_univ_succ, coeff, f5, tet]
+    norm_num [Fintype.sum_prod_type, Fintype.sum_bool, Fin.sum_univ_succ, coeff, f5, tet] <;>
+    simp +decide <;> norm_num
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NeZero n]
   {q : Color n → E}
@@ -71,7 +73,7 @@ theorem simplex_map [NeZero c.slots] (u : Color n → ℤ) (hu : Represents u)
     have h (j : Color n) : ⟪q i, q (σ.symm j)⟫_ℝ = coeff (σ i) j := by
       have he : i = σ.symm j ↔ σ i = j := by rw [← σ.injective.eq_iff, σ.apply_symm_apply]
       have hb : i.1 = (σ.symm j).1 ↔ (σ i).1 = j.1 := by rw [← hp, σ.apply_symm_apply]
-      rw [hq, he, hb, coeff]
+      simp only [hq, he, hb, coeff]
     unfold F
     simp_rw [h]
     exact hu (σ i)

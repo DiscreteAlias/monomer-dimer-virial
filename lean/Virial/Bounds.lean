@@ -1,48 +1,88 @@
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+import Virial.Decode
+import Virial.Projection
+import Virial.HalfJoin
 
-/-! Real scalar bounds used by the outward-rounded density checker. -/
-namespace Virial.Bounds
+/-! A fixed first color can be sent to each color separately. Summing
+these inequalities over destination colors pays for the degree factor
+in the middle row sum, even if the quotient loses edge transitivity. -/
+noncomputable section
+namespace Virial.Certificate
+open Crystal FirstReturn Half
 
-/-- Absorb the proposal error into the disk radius. This is the last inequality
-in the Green function enclosure in section 2 of the additional calculation. -/
-theorem flux_bound {h d e v : ℝ} (hd : 0 ≤ d) (he : 0 ≤ e)
-    (hv : 0 ≤ v) (hh : 0 < h - d - 2*e) :
-    (d+e) * (1 + (d+e)/(h-d)) * (v/(h-e)) ≤ (d+e)*v/(h-d-2*e) := by
-  have h₁ : 0 < h-d := by linarith
-  have h₂ : 0 < h-e := by linarith
-  have hm : 1 + (d+e)/(h-d) = (h+e)/(h-d) := by
-    rw [← div_self h₁.ne', ← add_div]
-    congr 1
-    ring
-  rw [hm, ← mul_div_assoc (d+e) (h+e) (h-d), div_mul_div_comm]
-  apply (div_le_div_iff₀ (mul_pos h₁ h₂) hh).mpr
-  have aux : (h+e) * (h-d-2*e) ≤ (h-d)*(h-e) := by
-    nlinarith [mul_nonneg he (add_nonneg hd he)]
-  linarith only [mul_le_mul_of_nonneg_left aux (mul_nonneg (add_nonneg hd he) hv)]
+variable {X : Type*} [DecidableEq X] {n : ℕ} {w : Wiring X n}
+  {c : Code n} [NeZero c.slots] (g : Good c) (p : Covers w c)
+  (z : Center X) (a d : Color n) {o s : ℝ}
 
-/-- A bounding rectangle suffices for the spectral numerator throughout a contour. -/
-theorem sector {x y a b t : ℝ} (ha : 0 ≤ a) (hx : a ≤ x)
-    (hy : 0 ≤ y) (hb : y ≤ b) (h : t < 3*a^2-b^2) :
-    t < 3*x^2-y^2 := by
-  nlinarith [mul_nonneg (sub_nonneg.mpr hx) (add_nonneg (ha.trans hx) ha),
-    mul_nonneg (sub_nonneg.mpr hb) (add_nonneg (hy.trans hb) hy)]
+include p in
+theorem project_paths (m : Mode) (ho : 0 ≤ o) (hs : 0 ≤ s) (r : ℕ) :
+    paths (cross w) z m a o s r z a ≤ paths (jump c) (source c) m d o s r (source c) d := by
+  obtain ⟨f,σ,hz,hd,hf,hp⟩ := p z a d
+  have h := paths_map (cross w) z m a ho hs (jump c) f σ hf hp r z a
+  rwa [hz, hd] at h
 
-/-- Four-dimensional rectangle and enclosing boxes of the two six-dimensional
-circles. All coordinates are exact rationals, with the radius included. -/
-theorem sector_cutoffs :
-    (12 : ℝ) < 3*(2218/1000)^2-(210/1000)^2 ∧
-    (12 : ℝ) < 3*((2304846-60000)/1000000)^2-((159094+60000)/1000000)^2 ∧
-    (16 : ℝ) < 3*((2881293-60000)/1000000)^2-((211385+60000)/1000000)^2 := by
-  norm_num
+include g in
+theorem square_value (b : ℕ) (h : c.letters.length^(2*(b+1)-1) < radix) :
+    (∑ x, (K (jump c) b (source c) x)^2) = (collision c d (b+1) : ℝ) := by
+  rw [← squares (jump c) (source c) d g.back, collision, g.sum, Nat.cast_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  simpa [source] using g.uniform (square (b+1)) rfl d _ (source c) i h
 
-/-- The spectral estimate beyond height eight is strictly below every cutoff. -/
-theorem access_cutoffs :
-    (12 : ℝ) < 8^2*(9932/10000)^2 ∧
-    (12 : ℝ) < 8^2*(97/100)^2 ∧
-    (16 : ℝ) < 8^2*(94/100)^2 := by
-  norm_num
+include p in
+theorem divide_degree (r : ℕ) :
+    degree n * paths (cross w) z flat a 1 1 r z a ≤
+      D (jump c) r (point (source c)) (source c) := by
+  have h (i : Color n) := project_paths p z a i flat zero_le_one zero_le_one r
+  have ht := Finset.sum_le_sum (s:=Finset.univ) (fun i _ => (h i).trans_eq
+    (closed (jump c) (source c) i r (source c) i))
+  simpa [degree, D] using ht
 
-end Virial.Bounds
+def remainder (n h C : ℕ) (b : ℝ) : ℝ :=
+  C * b^(2*h-1) * (degree n-1) * b^2 / (1 - ((degree n-1)*b)^2)
+
+def count (w : Wiring X n) (z : Center X) (a : Color n) (h j : ℕ) :=
+  paths (cross w) z flat a 1 1 (2*h+(2*j+1)) z a
+
+include p g in
+theorem all_later (l : ℕ) (h : c.letters.length^(2*(l+1)-1) < radix)
+    (hk : 1 < degree n) {b : ℝ} (hb : 0 ≤ b) (hsub : (degree n-1)*b < 1) :
+    Summable (fun j => count w z a (l+1) j * b^(2*(l+1)-1) * b^(2*j+2)) ∧
+    (∑' j, count w z a (l+1) j * b^(2*(l+1)-1) * b^(2*j+2)) ≤
+      remainder n (l+1) (collision c d (l+1)) b := by
+  have ht := ReturnTail.return_tail (K (jump c) l (source c))
+    (fun j => K (jump c) (2*j+1)) (count w z a (l+1))
+    hk hb (pow_nonneg hb (2*(l+1)-1)) hsub
+    (fun j x y => D_nn (jump c) (point_nn y) _ x)
+    (fun j => K_symm (jump c) g.back _)
+    (fun j x => (K_row (jump c) g.back _ x).le)
+    (fun j => paths_nn (cross w) z flat a zero_le_one zero_le_one _ z a)
+    (fun j => (divide_degree p z a _).trans (middle (jump c) (source c) g.back l (2*j+1)))
+  rw [square_value g d l h] at ht
+  exact ht
+
+def score (m : Mode) (xs : List ℕ) (r : ℕ) (o s : ℝ) : ℝ :=
+  if m.split then evaluate (fun j => xs[j]?.getD 0) r o s
+  else (xs[0]?.getD 0 : ℕ) * (max o s)^r
+
+include p g in
+theorem short_bound (m : Mode) (hm : m = sharp ∨ m = flat) (ho : 0 ≤ o) (hs : 0 ≤ s)
+    (j : ℕ) (h : c.letters.length^(2*j+1) < radix) (hr : 2*j+1 < 16) :
+    paths (cross w) z m a o s (2*j+1) z a ≤
+      score m (row c m d (j+1)) (2*j+1) o s := by
+  have he : 2*(j+1)-1 = 2*j+1 := by omega
+  rcases hm with rfl | rfl
+  · refine (project_paths p z a d sharp ho hs _).trans
+      ((g.weighted ho hs d _ (source c) d h hr).trans_eq ?_)
+    change _ = evaluate _ _ _ _
+    unfold evaluate
+    apply Finset.sum_congr rfl
+    intro t ht
+    have ht' : t < 2*(j+1) := by have := Finset.mem_range.mp ht; omega
+    simp [row, he, sharp, segment, source, List.getElem?_map, List.getElem?_eq_getElem ht']
+  · refine (paths_max (cross w) z flat a ho hs rfl _ _ _).trans ?_
+    have hu := (project_paths p z a d flat zero_le_one zero_le_one _).trans_eq
+      (g.uniform flat rfl d _ (source c) d h)
+    apply (mul_le_mul_of_nonneg_right hu (pow_nonneg (le_max_of_le_left ho) _)).trans_eq
+    simp [score, row, flat, source, he]
+
+end Virial.Certificate

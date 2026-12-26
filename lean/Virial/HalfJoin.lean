@@ -15,7 +15,7 @@ theorem closed (r : ℕ) (x : V) (i : Color n) :
   | succ r ih =>
     rw [paths, walk, step]
     have h : flat.joint ≠ r+1 := by change 0 ≠ _; omega
-    simp only [h, and_true, price, ite_self, one_mul, ih]
+    simp only [ne_eq, h, not_false_eq_true, and_true, price, ite_self, one_mul, ih]
 
 theorem below_joint (h r : ℕ) (hr : r < h) (x : V) (i : Color n) :
     paths J z (square h) a 1 1 r x i = walk J (point z) r x i := by
@@ -24,7 +24,7 @@ theorem below_joint (h r : ℕ) (hr : r < h) (x : V) (i : Color n) :
   | succ r ih =>
     rw [paths, walk, step]
     have hh : (square h).joint ≠ r+1 := ne_of_gt hr
-    simp only [hh, and_true, price, ite_self, one_mul, ih (by omega)]
+    simp only [ne_eq, hh, not_false_eq_true, and_true, price, ite_self, one_mul, ih (by omega)]
 
 theorem open_joint (d r : ℕ) (x : V) (i : Color n) :
     paths J z (square (d+1)) a 1 1 (d+1+r) x i =
@@ -38,7 +38,7 @@ theorem open_joint (d r : ℕ) (x : V) (i : Color n) :
   | succ r ih =>
     rw [← Nat.add_assoc, paths, walk, step]
     have hh : (square (d+1)).joint ≠ d+1+r+1 := by change d+1 ≠ _; omega
-    simp only [hh, and_true, price, ite_self, one_mul, ih]
+    simp only [ne_eq, hh, not_false_eq_true, and_true, price, ite_self, one_mul, ih]
 
 variable [Fintype V] (back : ∀ x i, J (J x i) i = x)
 

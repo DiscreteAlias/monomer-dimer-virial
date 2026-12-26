@@ -21,7 +21,7 @@ theorem Good.last (m : Mode) (a : Color n) (o s : ℝ) (x : Vertex c) (i : Color
     rintro rfl
     exact ZMod.val_zero
   simp only [source, Prod.ext_iff, jump, add_zero]
-  split_ifs <;> simp [field_one, hzero, hw.ne'] at * <;> split_ifs <;> simp_all <;> tauto
+  split_ifs <;> simp [field_one, hzero, hw.ne'] <;> tauto
 
 include g in
 theorem Good.uniform (m : Mode) (hm : m.split = false) (a : Color n)
@@ -84,11 +84,6 @@ theorem Good.weighted {o s : ℝ} (ho : 0 ≤ o) (hs : 0 ≤ s) (a : Color n)
     simp [evaluate, segment, sharp]
   | succ r ih =>
     rw [paths, evaluate]
-    conv =>
-      rhs
-      arg 2
-      ext t
-      unfold segment
     have hsum : (∑ t ∈ Finset.range (r+1+1),
         (field (value c sharp a (r+1) x.1 i) (width true * x.2.val + t) : ℝ) *
           o^t * s^(r+1-t)) =
@@ -101,8 +96,8 @@ theorem Good.weighted {o s : ℝ} (ho : 0 ≤ o) (hs : 0 ≤ s) (a : Color n)
         change t < 16
         have := Finset.mem_range.mp ht
         omega
-      rw [g.transfer sharp a r x i t hw h, Nat.cast_sum, Finset.sum_mul, Finset.sum_mul]
-    rw [hsum]
+      erw [g.transfer sharp a r x i t hw h, Nat.cast_sum, Finset.sum_mul, Finset.sum_mul]
+    erw [hsum]
     apply Finset.sum_le_sum
     intro j _
     unfold item

@@ -20,6 +20,7 @@ import Virial.Dimension
 import Virial.Disks
 import Virial.Entropy
 import Virial.EntropySeries
+import Virial.Estimate
 import Virial.Examples
 import Virial.FirstHit
 import Virial.Frames
@@ -37,6 +38,7 @@ import Virial.HexPrimitive
 import Virial.HexSpace
 import Virial.HexSymmetry
 import Virial.Legendre
+import Virial.LiftMap
 import Virial.Matching
 import Virial.MatchingLimit
 import Virial.MatchingTaylor
