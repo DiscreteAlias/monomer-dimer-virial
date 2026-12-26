@@ -59,6 +59,7 @@ import Virial.RealValues
 import Virial.ResolventColumn
 import Virial.ReturnDisk
 import Virial.ReturnFlux
+import Virial.ReturnPorts
 import Virial.ReturnResidual
 import Virial.ReturnTail
 import Virial.RootLaw
@@ -90,6 +91,7 @@ import Virial.TiltSymmetry
 import Virial.TiltVertical
 import Virial.Tilted
 import Virial.Transform
+import Virial.TurnWeights
 import Virial.Twisted
 import Virial.Vacancy
 import Virial.VirialExpansion
