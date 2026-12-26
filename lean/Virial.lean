@@ -60,6 +60,7 @@ import Virial.ResolventColumn
 import Virial.ReturnCases
 import Virial.ReturnDisk
 import Virial.ReturnFlux
+import Virial.ReturnFork
 import Virial.ReturnPorts
 import Virial.ReturnResidual
 import Virial.ReturnTail
