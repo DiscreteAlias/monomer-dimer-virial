@@ -110,4 +110,5 @@ import Virial.Twisted
 import Virial.Vacancy
 import Virial.VirialExpansion
 import Virial.VolumeLimit
+import Virial.WordMajorant
 import Virial.WordTruncation

@@ -74,6 +74,8 @@ open Lean
 #check Virial.FirstReturn.sharp
 #check Virial.FirstReturn.row_mass
 #check Virial.FirstReturn.phase_le_mass
+#check Virial.FirstReturn.polynomial_test
+#check Virial.FirstReturn.uniform_test
 #check Virial.FirstReturn.Row.truncate
 #check Virial.FirstReturn.simplex_test
 #check Virial.FirstReturn.lift_test

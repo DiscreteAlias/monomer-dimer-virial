@@ -238,6 +238,8 @@ $
 - Both six-dimensional examples use $|z||G|^2 P\,\max(|c|+s) W$.
 - The four-dimensional example uses $|z||G|^2[(V_1+(P-1)V_0)W+PC_0 W']$, with $V_0$ the ordinary radius maximum, $V_1$ the full radius maximum and $C_0$ the full $|c|$ maximum.
 
+[WordMajorant](Virial/WordMajorant.lean) lets the replay round both turn weights upward. In the two coarse cases it can also replace both by their maximum and count a reversed seam. The resulting scalar polynomial recurrence still needs a numerical upper bound.
+
 **A finite alternative for the word sums.** [WordTruncation](Virial/WordTruncation.lean) proves that the mass row sum is $A$ and the phase row sum is at most $A$. Hence the depth-$k$ sum plus $A^k/(1-A)$ suffices. [ReturnOrigins](Virial/ReturnOrigins.lean) reduces this test to 12, 36 and 16 oriented departures respectively. This direct tail can be much looser than the half-walk bound. The accepted contour calculations still use the tighter return tables.
 
 The [independent Python controls](../checks/first_return.py) check all block passages, both exceptional caps, and length-six first returns for all 64 oriented departures. They use direct simplex coordinates. They run in the verification workflow separately from the kernel proofs.

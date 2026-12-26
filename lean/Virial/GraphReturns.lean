@@ -60,17 +60,22 @@ theorem four {q : Color 3 → EuclideanSpace ℝ (Fin 4)} {r : Site q}
 private def portEq (Y : Type*) [DecidableEq Y] (m : ℕ) :
     DecidableEq (Port Y m) := inferInstance
 
+private theorem coarse_transport (e : DecidableEq (Port X n))
+    (law : @RootLaw (Port X n) e w.graph w.finiteNeighbors r n A μ)
+    (ref : Reference M n) (hz : 0 < M.z.im) (hr : M.ratio n < 1) (hs : M.split = false) :
+    ‖@g (Port X n) e A M.z - (1 - M.z*M.G)‖ ≤ M.coarseError w := by
+  have hd : e = portEq X n := Subsingleton.elim _ _
+  rw [hd] at law ⊢
+  exact coarse_exact (w:=w) law ref hz hr hs
+
 open scoped Classical in
 theorem lift {r : Port Hex.Index 3}
     {A : TreeSpace (Port Hex.Index 3) →L[ℂ] TreeSpace (Port Hex.Index 3)}
     (law : RootLaw Hex.wiring.graph r 3 A μ) {z G h : ℂ} {v : ℕ → ℂ}
     (ref : Reference (liftTrial z G h v) 3) (hz : 0 < z.im)
     (hr : (liftTrial z G h v).ratio 3 < 1) :
-    ‖g A z - (1 - z*G)‖ ≤ (liftTrial z G h v).coarseError Hex.wiring := by
-  have hd : (inferInstance : DecidableEq (Port Hex.Index 3)) = portEq Hex.Index 3 :=
-    Subsingleton.elim _ _
-  rw [hd] at law ⊢
-  exact coarse_exact (w:=Hex.wiring) law ref hz hr rfl
+    ‖g A z - (1 - z*G)‖ ≤ (liftTrial z G h v).coarseError Hex.wiring :=
+  coarse_transport (w:=Hex.wiring) _ law ref hz hr rfl
 
 open scoped Classical in
 theorem five {q : Color 4 → EuclideanSpace ℝ (Fin 6)} {r : Site q}
