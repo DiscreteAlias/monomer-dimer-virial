@@ -63,15 +63,28 @@ theorem sharp_max (hs : M.split = true) :
     Sharp M (M.allMax phase) (M.ordinary mass) (M.allMax mass) := by
   intro ex d hd
   have hh (a : Disk → ℝ) : a d ≤ if ex then M.allMax a else M.ordinary a := by
+    have ho : M.ordinary a ≤ if ex then M.allMax a else M.ordinary a := by
+      split
+      · exact le_max_left _ _
+      exact le_rfl
     rcases hd with rfl|⟨k,T,hk,rfl⟩
-    · cases ex <;> simp [Model.allMax, Model.ordinary, le_max_iff]
+    · exact (le_max_of_le_right (le_max_left _ _)).trans ho
     · simp only [Model.allowed, hs, if_true] at hk
-      rcases hk with ⟨hk,rfl⟩|⟨rfl,⟨rfl,rfl⟩|⟨rfl,rfl⟩⟩
-      · have : k = 0 ∨ k = 1 ∨ k = 2 := by omega
-        rcases this with rfl|rfl|rfl <;> cases ex <;>
-          norm_num [Model.allMax, Model.ordinary, le_max_iff]
-      · norm_num [Model.allMax, Model.ordinary, le_max_iff]
-      · norm_num [Model.allMax, Model.ordinary, le_max_iff]
+      rcases hk with ⟨hk,rfl⟩|⟨he,hk⟩
+      · apply le_trans _ ho
+        unfold Model.ordinary
+        apply le_max_of_le_right
+        apply le_max_of_le_right
+        have : k = 0 ∨ k = 1 ∨ k = 2 := by omega
+        rcases this with rfl|rfl|rfl
+        · exact le_max_left _ _
+        · exact le_max_of_le_right (le_max_left _ _)
+        · exact le_max_of_le_right (le_max_right _ _)
+      · rw [if_pos he, Model.allMax]
+        apply le_max_of_le_right
+        rcases hk with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
+        · exact le_max_left _ _
+        · exact le_max_right _ _
   refine ⟨(hh phase).trans ?_,hh mass⟩
   split
   · exact le_rfl

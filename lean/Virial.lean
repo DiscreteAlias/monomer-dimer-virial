@@ -22,6 +22,7 @@ import Virial.EntropySeries
 import Virial.Examples
 import Virial.FirstHit
 import Virial.Frames
+import Virial.GraphReturns
 import Virial.Green
 import Virial.Hex
 import Virial.HexContacts
@@ -102,6 +103,7 @@ import Virial.TiltSymmetry
 import Virial.TiltVertical
 import Virial.Tilted
 import Virial.Transform
+import Virial.TrialResidual
 import Virial.TurnWeights
 import Virial.Twisted
 import Virial.Vacancy
