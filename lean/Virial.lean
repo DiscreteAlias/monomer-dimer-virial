@@ -58,6 +58,7 @@ import Virial.RealExpansion
 import Virial.RealValues
 import Virial.ResolventColumn
 import Virial.ReturnDisk
+import Virial.ReturnFlux
 import Virial.ReturnTail
 import Virial.RootLaw
 import Virial.Shear
