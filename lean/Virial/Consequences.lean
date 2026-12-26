@@ -79,17 +79,17 @@ theorem four_signs_of_circle {m a : ℕ → ℝ} {R ρ L r : ℝ} {A : Set ℂ}
     (hcontinue : Continues m R) (hid : CoefficientIdentity m a)
     (hr : 0 < r) (hx : 0 ≤ c.re - r) (hy : r < c.im)
     (hL : L < 3 * (c.re - r) ^ 2 - (c.im + r) ^ 2)
-    (hA : IsPreconnected A) (hjoin : (closedBall c r ∩ A).Nonempty) (hw : w ∈ A)
-    (hg : AnalyticOnNhd ℂ g (closedBall c r ∪ A))
-    (hV : AnalyticOnNhd ℂ V (closedBall c r ∪ A))
+    (hA : IsPreconnected A) (hjoin : (Metric.closedBall c r ∩ A).Nonempty) (hw : w ∈ A)
+    (hg : AnalyticOnNhd ℂ g (Metric.closedBall c r ∪ A))
+    (hV : AnalyticOnNhd ℂ V (Metric.closedBall c r ∪ A))
     (herr : ∀ u : ℂ, ‖u‖ = 1 → ‖g (c + (r : ℂ) * u) - T u‖ ≤ E u)
     (hmargin : ∀ u : ℂ, ‖u‖ = 1 →
       0 < ((T u - p) * conj (γ * u ^ 2)).re - E u * ‖γ * u ^ 2‖)
     (hpeak : ∀ u : ℂ, ‖u‖ = 1 → ‖T u‖ + E u < ρ)
     (haccess : ∀ z ∈ A, ‖g z‖ < ρ) (hstart : (pressureSeries m).sum ∘ g =ᶠ[𝓝 w] V)
     (μ : Measure ℝ) [IsFiniteMeasure μ] (hmoment : 0 < ∫ y in Icc 0 L, y ∂μ)
-    (hspec : ∀ z ∈ ball c r, g z = ∫ y in Icc 0 L, kernel z y ∂μ)
-    (hder : ∀ z ∈ ball c r, HasDerivAt V (-(g z / z)) z) :
+    (hspec : ∀ z ∈ Metric.ball c r, g z = ∫ y in Icc 0 L, kernel z y ∂μ)
+    (hder : ∀ z ∈ Metric.ball c r, HasDerivAt V (-(g z / z)) z) :
     R < ρ ∧ Growth m (1/R) ∧ Growth (-m) (1/R) ∧ Growth a (1/R) ∧ Growth (-a) (1/R) := by
   have h := radius_lt_of_circle (pressureSeries m) hr hx hy hL hA hjoin hw
     hg hV herr hmargin hpeak haccess hstart μ hmoment hspec hder
