@@ -64,7 +64,7 @@ theorem centered (hη : 0 < η) (x r : ℂ) :
       Complex.sub_re, Complex.sub_im, Complex.mul_im, Complex.mul_re, Complex.I_re,
       Complex.I_im, Complex.conj_re, Complex.conj_im, Complex.div_ofReal_re, Complex.div_ofReal_im]
     field_simp
-    <;> ring
+    ring
   rw [show -x*r + Complex.I*r^2 / (2*(η : ℂ)) = -(x-b)*r by unfold b; ring,
     norm_mul, norm_neg]
   have ht : 0 ≤ (2*η*‖x-b‖ - ‖r‖)^2 / (4*η) := by positivity

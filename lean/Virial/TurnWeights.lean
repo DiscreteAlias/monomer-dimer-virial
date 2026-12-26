@@ -70,7 +70,7 @@ theorem block_three (v : ℕ → ℂ) :
        3*gain (partialPath v 2) + 6*gain (partialPath v 4)) := by
   change turns v 5 0 3 2 = _
   norm_num [turns, partialPath, gain_mul, nsmul_eq_mul]
-  <;> first | (constructor <;> ring) | ring
+  constructor <;> ring
 
 theorem block_four (v : ℕ → ℂ) :
     block 4 v =
@@ -79,7 +79,7 @@ theorem block_four (v : ℕ → ℂ) :
        4*gain (partialPath v 2) + 24*gain (partialPath v 4) + 48*gain (partialPath v 6)) := by
   change turns v 7 0 4 3 = _
   norm_num [turns, partialPath, gain_mul, nsmul_eq_mul]
-  <;> first | (constructor <;> ring) | ring
+  constructor <;> ring
 
 /-- The final bridge is cut. Each intermediate block contributes one
 arrival factor and the internal paths to its departure port. -/

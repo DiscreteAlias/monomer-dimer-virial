@@ -11,7 +11,7 @@ noncomputable section
 namespace Virial.FirstReturn
 open Crystal Spectral
 
-variable {X : Type*} [DecidableEq X] {n : ℕ}
+variable {X : Type*} {n : ℕ}
 
 abbrev Center (X : Type*) := X × Bool
 def ctr (x : Port X n) : Center X := (x.1,x.2.1)
@@ -35,6 +35,8 @@ def half (n : ℕ) (b : Bool) : Finset (Color n) := Finset.univ.image (Prod.mk b
   unfold half
   rw [Finset.card_image_of_injective _ (fun _ _ h => (Prod.mk.inj h).2)]
   simp
+
+variable [DecidableEq X]
 
 def free (r : Port X n) (l : List (Port X n)) (c : Center X) (b : Bool) :=
   (half n b).filter (fun i => site c i ∉ seen r l)
@@ -105,11 +107,12 @@ theorem children_eq (hv : Valid w.graph r l) (ht : tip r l = site c i) :
   rw [hi]
   change (((c.1 = y.1 ∧ c.2 = y.2.1 ∧ i.1 ≠ y.2.2.1) ∨ y = _) ∧ _) ↔ _
   have hc : ctr y = c ↔ c.1 = y.1 ∧ c.2 = y.2.1 := by
-    rw [← Prod.ext_iff]; exact eq_comm
+    rw [eq_comm]; exact Prod.ext_iff
   rw [hc]
   unfold label
   split <;> simp only [Finset.notMem_empty, Finset.mem_singleton] <;> grind
 
+omit [DecidableEq X] in
 theorem mate_ne (w : Wiring X n) (x : Port X n) : ctr (w.mate x) ≠ ctr x := by
   intro he
   have := congrArg Prod.snd he

@@ -57,6 +57,7 @@ import Virial.RealActivity
 import Virial.RealExpansion
 import Virial.RealValues
 import Virial.ResolventColumn
+import Virial.ReturnCases
 import Virial.ReturnDisk
 import Virial.ReturnFlux
 import Virial.ReturnPorts

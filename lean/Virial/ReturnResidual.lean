@@ -37,7 +37,7 @@ theorem scale_sum {ι : Type*} (s : Finset ι) (x : ℂ) (d : ι → Disk) :
 
 theorem atom_zero {η : ℝ} (hη : 0 < η) (b : ℂ) :
     ‖(atom η 0 b).1‖ = (atom η 0 b).2 := by
-  simp [atom, norm_mul, norm_div, norm_pow, Real.norm_of_nonneg hη.le]
+  simp [atom, norm_pow, Real.norm_of_nonneg hη.le]
 
 theorem Cover.pad {u v f p : ℂ} {d e : Disk} {k T : ℕ}
     (hc : Cover u v f p (d + k • e)) (hk : k ≤ T) (he : ‖e.1‖ ≤ e.2) :
