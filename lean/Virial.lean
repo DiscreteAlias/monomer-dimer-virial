@@ -27,7 +27,11 @@ import Virial.Pringsheim
 import Virial.Radial
 import Virial.ReturnTail
 import Virial.Shear
+import Virial.ShearBonds
+import Virial.ShearFar
+import Virial.ShearSymmetry
 import Virial.SignRadii
 import Virial.Signs
 import Virial.Symmetry
+import Virial.Tilt
 import Virial.Twisted

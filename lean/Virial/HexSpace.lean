@@ -52,7 +52,7 @@ private theorem plane_norm (u : Plane) :
   simp only [Hex.sq, Int.cast_add, Int.cast_sub, Int.cast_mul, Int.cast_pow]
   ring
 
-private theorem norm_embed (z : Triple) : ‖embed z‖ ^ 2 = (energy z : ℝ) / 2 := by
+theorem norm_embed (z : Triple) : ‖embed z‖ ^ 2 = (energy z : ℝ) / 2 := by
   rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_six]
   change ‖horizontal z.1‖ ^ 2 + ‖vertical z.1‖ ^ 2 + ‖horizontal z.2.1‖ ^ 2 +
     ‖vertical z.2.1‖ ^ 2 + ‖horizontal z.2.2‖ ^ 2 + ‖vertical z.2.2‖ ^ 2 = _
@@ -92,7 +92,7 @@ theorem injective_embed : Function.Injective embed := by
   have he : (energy (z - w) : ℝ) = 0 := by linarith only [hd]
   exact sub_eq_zero.mp (energy_zero_imp _ (by exact_mod_cast he))
 
-private def Matches (u : Triple → Space) : Prop :=
+def Matches (u : Triple → Space) : Prop :=
   ∀ z w, ⟪u z, u w⟫_ℝ =
     ((energy z : ℝ) + (energy w : ℝ) - (energy (z - w) : ℝ)) / 4
 
@@ -105,7 +105,7 @@ private theorem matches_of_norm (u : Triple → Space) (hu : u 0 = 0)
   rw [norm_sub_sq_real, h, h] at e
   linarith only [e]
 
-private theorem matches_embed : Matches embed :=
+theorem matches_embed : Matches embed :=
   matches_of_norm embed (map_zero _) fun z w => by
     rw [← dist_eq_norm, dist_sq]
 
@@ -162,6 +162,15 @@ private theorem linear_extension (u : Triple → Space) (hu : Matches u) :
   intro y
   obtain ⟨x, rfl⟩ := L.surjective y
   exact (hi x (embed z)).trans (hp x z).symm
+
+theorem extend_linear (f : Triple → Triple)
+    (hf : ∀ z w, energy (f z - f w) = energy (z - w)) (hz : f 0 = 0) :
+    ∃ L : Space ≃ₗᵢ[ℝ] Space, ∀ z, L (embed z) = embed (f z) := by
+  apply linear_extension (fun z => embed (f z))
+  apply matches_of_norm
+  · rw [hz, map_zero]
+  · intro z w
+    rw [← dist_eq_norm, dist_sq, hf]
 
 /-- Center a symmetry at the origin, extend it linearly, then restore the translation. -/
 theorem extend (f : Triple → Triple)
