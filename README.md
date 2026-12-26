@@ -4,7 +4,7 @@ Can the virial coefficients and the entropy corrections of a regular bipartite l
 
 [Read the 14-page audit](docs/Lunars-Dimension-Audit.pdf) · [Follow the proof](audit/Dimensions.tex) · [Reproduce the checks](docs/verification.md) · [Lean proofs and scope](lean/README.md) · [Review the additional calculation](docs/analysis.md)
 
-**Status — research release for review.** The proof combines mathematical arguments with finite integer checks. The project is AI-assisted. Lean verifies all three infinite periodic graphs, their Euclidean symmetries, sharp block bounds and a real Pringsheim theorem. For each graph Lean also constructs the [path-tree spectral measure and thermodynamic pressure](lean/README.md#path-trees-and-thermodynamic-pressure) from the actual matching partition functions. The sign implications in Lean remain conditional on analytic and numerical inputs for the graphs. External peer review and an end-to-end formal proof remain open.
+**Status — research release for review.** The proof combines mathematical arguments with finite integer checks. The project is AI-assisted. Lean verifies all three infinite periodic graphs, their Euclidean symmetries, sharp block bounds and a real Pringsheim theorem. For each graph Lean also proves that the [path-tree spectral measure gives the thermodynamic pressure](lean/README.md#path-trees-and-thermodynamic-pressure) obtained from the matching partition functions on finite period quotients. The sign implications in Lean remain conditional on analytic and numerical inputs for the graphs. External peer review and an end-to-end formal proof remain open.
 
 ## Main examples
 

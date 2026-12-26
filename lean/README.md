@@ -69,15 +69,15 @@ The finite checks on labels and phases use kernel reduction. The arguments about
 
 ### Path trees and thermodynamic pressure
 
-The three unconditional results in [Thermodynamics](Virial/Thermodynamics.lean) use the same graph and period maps as the geometry proofs. Each result covers both placements. For every choice of root, **one operator and one probability measure give both limits** for both period systems.
+The three unconditional results in [Thermodynamics](Virial/Thermodynamics.lean) use the same graph and period maps as the geometry proofs. Each result covers both placements. For any root, **the same operator, probability measure and real virial series work for both placements**.
 
-| Theorem in Virial | Sites per cell | Degree $D$ | Support bound for the squared measure | First moment |
+| Theorem in Virial | Sites per cell | Degree $D$ | Support contained in | First moment |
 |---|---:|---:|---|---:|
 | `Crystal.thermodynamics_four` | 12 | 4 | $[0,12]$ | 4 |
 | `Crystal.thermodynamics_six` | 16 | 5 | $[0,16]$ | 5 |
 | `Hex.thermodynamics_six` | 36 | 4 | $[0,12]$ | 4 |
 
-**What tends to what.** For a period lattice $L$, [Volume](Virial/PeriodQuotient.lean) identifies precisely those sites differing by an element of $kL$ and takes the images of the original edges. Lean constructs these finite quotients for every integer $k\ge6$. The [limit theorem](Virial/VolumeLimit.lean) allows any sequence of these multipliers tending to infinity. If a quotient has $v$ vertices, [Matching](Virial/Matching.lean) defines $Z(t)$ by summing $t^{|M|}$ over sets of disjoint edges. For every real activity $t\ge0$, the fraction of covered sites and the pressure per vertex satisfy
+**Finite quotients and their limits.** For a period lattice $L$, [Volume](Virial/PeriodQuotient.lean) identifies precisely those sites differing by an element of $kL$ and takes the images of the original edges. Lean constructs these finite quotients for every integer $k\ge6$. The [limit theorem](Virial/VolumeLimit.lean) allows any sequence of these multipliers tending to infinity. For a quotient with $v$ vertices, [Matching](Virial/Matching.lean) defines $Z_k(t)$ by summing $t^{|M|}$ over matchings $M$. For every real activity $t\ge0$, the fraction of covered sites and the pressure per vertex satisfy
 
 $$
 p_k(t)\longrightarrow\int\frac{ty}{1+ty}\,d\nu(y),
@@ -109,9 +109,11 @@ V(\lambda)=\frac12\int\log(1-y/\lambda^2)\,d\nu(y),
 V'(\lambda)=-\frac{g(\lambda)}{\lambda}.
 $$
 
-The logarithm is principal. At $\lambda=i/\sqrt t$ these functions recover the two physical limits. [SpectralActivity](Virial/SpectralActivity.lean) fixes the additive constant by $V(\lambda)\to0$ at infinity and proves analyticity of the activity pressure near zero. The derivative of density with respect to activity there is $D$. [PressureGerm](Virial/PressureGerm.lean) uses the analytic inverse to give a local analytic pressure $M$ in density with $M(0)=0$ and $M(g(\lambda))=V(\lambda)$ for all sufficiently large $\lvert\lambda\rvert$ in the upper half-plane.
+The logarithm is principal. At $\lambda=i/\sqrt t$ for $t>0$ these functions recover the two physical limits. [SpectralActivity](Virial/SpectralActivity.lean) fixes the additive constant by $V(\lambda)\to0$ at infinity and proves analyticity of the activity pressure near zero. The derivative of density with respect to activity there is $D$. [PressureGerm](Virial/PressureGerm.lean) uses the analytic inverse to give a local analytic pressure $M$ in density with $M(0)=0$ and $M(g(\lambda))=V(\lambda)$ for all sufficiently large $\lvert\lambda\rvert$ in the upper half-plane.
 
-[SpectralConsequences](Virial/SpectralConsequences.lean) applies these results to the two conditional sign theorems below. The root law supplies the analytic functions, moment, spectral formula and derivative. The access path, identification with the specified series at its starting point, boundary estimates and coefficient hypotheses remain explicit.
+**Real virial coefficients.** [RealValues](Virial/RealValues.lean) exhibits real densities accumulating at zero where the pressure is real. [RealExpansion](Virial/RealExpansion.lean) uses the identity theorem to get a real coefficient sequence. [VirialExpansion](Virial/VirialExpansion.lean) proves that its radius is positive and that its series gives the thermodynamic pressure at small positive activities. For every sufficiently large $\lambda$ in the upper half-plane, the series composed with $g$ agrees with $V$ on a neighborhood of $\lambda$.
+
+[SpectralConsequences](Virial/SpectralConsequences.lean) specializes the two sign implications below. The root law supplies the analytic functions, moment, spectral formula and derivative. The starting-point identity holds sufficiently far out, with no numerical threshold asserted here.
 
 ### From a contour to signs
 
@@ -145,7 +147,7 @@ For every $1<q<1/R$ they also give a strictly increasing sequence of indices $k_
 
 The following are proof obligations for an end-to-end result.
 
-1. Identify the real virial coefficients with the Taylor series of the local analytic pressure in density. Prove the required agreement at the access point, continuation on the positive axis and the entropy coefficient identity.
+1. Connect the certified access paths to the proven neighborhood of infinity. Establish the positive-axis continuation and the entropy coefficient identity for the resulting real virial series.
 2. Derive the first-return residual bound and turn weights for the actual graphs. Connect the finite return tables to the kernel hypotheses.
 3. Check the finite enclosures in Lean. For the circles these must imply the scalar-product, error, peak and access bounds. The four-dimensional rectangle also requires a formal passage from its winding certificate to the analytic zero count.
 
