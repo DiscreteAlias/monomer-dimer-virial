@@ -8,6 +8,7 @@ import Virial.Branches
 import Virial.Cavity
 import Virial.CavityBound
 import Virial.Cells
+import Virial.CertifiedReturns
 import Virial.Circle
 import Virial.Consequences
 import Virial.Contacts

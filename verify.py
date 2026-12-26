@@ -1,6 +1,7 @@
 """One entry point for the archived replay and the additional contour checks."""
 import argparse
 import ast
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -20,6 +21,22 @@ def compare_polynomials(table):
                 assert len(coefficients) == length
                 rows[length // 2] = {j: v for j, v in enumerate(coefficients) if v}
     assert table == rows, "A bivariate return polynomial differs from the audit"
+
+
+def compare_projection(graph, table):
+    """Cross-check the Lean targets with integer-coordinate half walks."""
+    from checks.walks import FOUR, LIFT, FIVE
+    name = {FOUR: "four", LIFT: "lift", FIVE: "five"}[graph]
+    source = (ROOT / "lean" / "Virial" / f"Table{name.title()}.lean").read_text()
+    rows = re.search(rf"def {name}Rows\b[^=]*=\s*(\[.*?\]\])", source, re.S)
+    assert rows, f"Missing {name} rows"
+    direct = [[table.get(m, {}).get(t, 0)
+               for t in range(2*m if graph.split_turns else 1)]
+              for m in range(1, graph.depth+1)]
+    assert ast.literal_eval(rows[1]) == direct, f"{name} return coefficient mismatch"
+    norm = re.search(rf"collision {name} \(base {graph.block}\) {graph.depth} = (\d+)", source)
+    assert norm and int(norm[1]) == 2*graph.block*graph.squares, f"{name} half-walk norm mismatch"
+    print(f"{name} projected coefficients and half-walk norm agree with direct counts.", flush=True)
 
 
 def main():
@@ -46,6 +63,7 @@ def main():
     print("Internal paths, grandchild caps and all oriented six-step returns passed.", flush=True)
     for graph in EXAMPLES:
         table = count(graph)
+        compare_projection(graph, table)
         if graph == FOUR:
             compare_polynomials(table)
             print("All four-dimensional return polynomial coefficients agree.", flush=True)

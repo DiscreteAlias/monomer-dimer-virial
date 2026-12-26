@@ -73,7 +73,8 @@ theorem simplex_map [NeZero c.slots] (u : Color n → ℤ) (hu : Represents u)
     have h (j : Color n) : ⟪q i, q (σ.symm j)⟫_ℝ = coeff (σ i) j := by
       have he : i = σ.symm j ↔ σ i = j := by rw [← σ.injective.eq_iff, σ.apply_symm_apply]
       have hb : i.1 = (σ.symm j).1 ↔ (σ i).1 = j.1 := by rw [← hp, σ.apply_symm_apply]
-      simp only [hq, he, hb, coeff]
+      rw [hq i (σ.symm j)]
+      simp only [he, hb, coeff]
     unfold F
     simp_rw [h]
     exact hu (σ i)

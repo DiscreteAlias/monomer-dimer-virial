@@ -97,6 +97,7 @@ theorem Good.weighted {o s : ℝ} (ho : 0 ≤ o) (hs : 0 ≤ s) (a : Color n)
         have := Finset.mem_range.mp ht
         omega
       erw [g.transfer sharp a r x i t hw h, Nat.cast_sum, Finset.sum_mul, Finset.sum_mul]
+      rfl
     erw [hsum]
     apply Finset.sum_le_sum
     intro j _
