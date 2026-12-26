@@ -1,8 +1,11 @@
 import Virial.BlockGeometry
 import Virial.Bounds
+import Virial.Consequences
 import Virial.Dimension
 import Virial.Multiplicity
 import Virial.Pressure
+import Virial.Pringsheim
+import Virial.Radial
 import Virial.ReturnTail
 import Virial.SignRadii
 import Virial.Signs

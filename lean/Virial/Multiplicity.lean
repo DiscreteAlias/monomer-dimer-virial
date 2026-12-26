@@ -27,7 +27,9 @@ theorem repeatedFiber_of_order_sum (hg : AnalyticOnNhd ℂ g S)
   by_contra hnone
   obtain ⟨x, hx, hxn⟩ := Finset.exists_ne_zero_of_sum_ne_zero
     ((lt_of_lt_of_le (by decide : (0 : ℕ) < 2) hcount).ne')
-  have hxp : g x = p := sub_eq_zero.mp (apply_eq_zero_of_analyticOrderNatAt_ne_zero hxn)
+  have hxp : g x = p := by
+      have heq := apply_eq_zero_of_analyticOrderNatAt_ne_zero hxn
+      exact sub_eq_zero.mp heq
   have ha := hg x (hs x hx)
   have hd : deriv g x ≠ 0 := by
     intro hzero
@@ -41,7 +43,9 @@ theorem repeatedFiber_of_order_sum (hg : AnalyticOnNhd ℂ g S)
   have hrest : ∀ y ∈ s, y ≠ x → analyticOrderNatAt (fun z => g z - p) y = 0 := by
     intro y hy hne
     by_contra hyn
-    have hyp : g y = p := sub_eq_zero.mp (apply_eq_zero_of_analyticOrderNatAt_ne_zero hyn)
+    have hyp : g y = p := by
+      have heq := apply_eq_zero_of_analyticOrderNatAt_ne_zero hyn
+      exact sub_eq_zero.mp heq
     exact hnone (Or.inl ⟨x, hs x hx, y, hs y hy, Ne.symm hne, hxp, hyp⟩)
   rw [Finset.sum_eq_single_of_mem x hx hrest, hxone] at hcount
   exact (by decide : ¬ (2 : ℕ) ≤ 1) hcount

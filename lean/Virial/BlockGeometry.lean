@@ -78,11 +78,13 @@ private theorem base_le {d : ℝ} (hx : SqGap x d) (i j : Fin n) :
   · simp [base, h]
   · simpa [base, h] using hx i j (Ne.symm h)
 
+omit [InnerProductSpace ℝ E] in
 private theorem row_lower {d : ℝ} (hx : SqGap x d) (i : Fin n) :
     ((n : ℝ) - 1) * d ≤ ∑ j, ‖x i - x j‖ ^ 2 := by
   rw [← base_sum d i]
   exact Finset.sum_le_sum fun j _ => base_le hx i j
 
+omit [InnerProductSpace ℝ E] in
 theorem energy_lower {d : ℝ} (hx : SqGap x d) :
     (n : ℝ) * (((n : ℝ) - 1) * d) ≤ energy x x := by
   have h := Finset.sum_le_sum (s := Finset.univ) fun i _ => row_lower hx i
