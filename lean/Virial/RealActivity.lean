@@ -44,7 +44,7 @@ def equationOfState (μ : Measure ℝ) (B : ℝ) : ℝ → ℝ :=
 
 variable [IsProbabilityMeasure μ]
 
-theorem pressure_analytic (μ : Measure ℝ) (ht : t ∈ activityInterval B) :
+theorem pressure_analytic (μ : Measure ℝ) [IsProbabilityMeasure μ] (ht : t ∈ activityInterval B) :
     AnalyticAt ℝ (pressure μ B) t := by
   let U := {z : ℂ | z.re ∈ activityInterval B}
   have ho : IsOpen U := (open_activityInterval B).preimage Complex.continuous_re
@@ -59,35 +59,35 @@ theorem pressure_analytic (μ : Measure ℝ) (ht : t ∈ activityInterval B) :
     exact fun _ hz => (activityPressure_deriv_on μ B ho hz hs).differentiableAt.differentiableWithinAt
   have hu : AnalyticAt ℝ (activityPressure μ B) (t : ℂ) :=
     (ha _ (show (t : ℂ) ∈ U from ht)).restrictScalars
-  have hr := Complex.reCLM.comp_analyticAt (hu.comp (Complex.ofRealCLM.analyticAt t))
+  have hr := (Complex.reCLM.analyticAt _).comp (hu.comp (Complex.ofRealCLM.analyticAt t))
   apply hr.congr
   filter_upwards [(open_activityInterval B).mem_nhds ht] with s hs'
   change (activityPressure μ B (s : ℂ)).re = pressure μ B s
   suffices activityPressure μ B (s : ℂ) = (pressure μ B s : ℂ) by rw [this, Complex.ofReal_re]
   rw [activityPressure, pressure, ← integral_complex_ofReal]
   apply integral_congr_ae
-  filter_upwards [ae_restrict_mem (μ := μ) (measurableSet_Icc (a := (0 : ℝ)) (b := B))]
-    with y hy
+  have hmem : ∀ᵐ y ∂μ.restrict (Icc 0 B), y ∈ Icc 0 B := ae_restrict_mem measurableSet_Icc
+  filter_upwards [hmem] with y hy
   change Complex.log (1 + (s : ℂ) * y) / 2 = ((Real.log (1 + s * y) / 2 : ℝ) : ℂ)
   rw [Complex.ofReal_div, Complex.ofReal_log (arg_pos hs' hy).le, Complex.ofReal_ofNat,
     Complex.ofReal_add, Complex.ofReal_one, Complex.ofReal_mul]
 
-theorem rho_eq_deriv (μ : Measure ℝ) (ht : t ∈ activityInterval B) :
+theorem rho_eq_deriv (μ : Measure ℝ) [IsProbabilityMeasure μ] (ht : t ∈ activityInterval B) :
     rho μ B t = 2 * t * deriv (pressure μ B) t := by
-  rw [(pressure_hasDerivAt_of_pos μ B ht).deriv, rho, ← integral_const_mul]
+  rw [(pressure_hasDerivAt_of_pos μ B (t := t) ht).deriv, rho, ← integral_const_mul]
   apply integral_congr_ae
   filter_upwards with y
   change t * y / (1 + t * y) = 2 * t * (y / (1 + t * y) / 2)
   ring
 
-theorem rho_analytic (μ : Measure ℝ) (ht : t ∈ activityInterval B) :
+theorem rho_analytic (μ : Measure ℝ) [IsProbabilityMeasure μ] (ht : t ∈ activityInterval B) :
     AnalyticAt ℝ (rho μ B) t := by
   have hc : AnalyticAt ℝ (fun _ : ℝ => (2 : ℝ)) t := analyticAt_const
   apply ((hc.mul analyticAt_id).mul (pressure_analytic μ ht).deriv).congr
   filter_upwards [(open_activityInterval B).mem_nhds ht] with u hu
   exact (rho_eq_deriv μ hu).symm
 
-theorem rho_deriv (μ : Measure ℝ) (ht : t ∈ activityInterval B) :
+theorem rho_deriv (μ : Measure ℝ) [IsProbabilityMeasure μ] (ht : t ∈ activityInterval B) :
     HasDerivAt (rho μ B) (∫ y in Icc 0 B, y / (1 + t * y) ^ 2 ∂μ) t := by
   refine deriv_integral μ B (fun u y => u * y / (1 + u * y))
     (fun u y => y / (1 + u * y) ^ 2) (open_activityInterval B) ht ?_ ?_ ?_

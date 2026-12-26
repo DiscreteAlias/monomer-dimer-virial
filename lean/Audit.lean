@@ -39,6 +39,9 @@ open Lean
 #check Virial.Spectral.RootLaw.vacancy_bound
 #check Virial.Spectral.rho_deriv_pos
 #check Virial.Spectral.fugacity_analytic
+#check Virial.Spectral.RootLaw.fullRange
+#check Virial.Spectral.VirialExpansion.real_germ
+#check Virial.Spectral.VirialExpansion.continues
 #check Virial.Realization.volume_density_error
 #check Virial.Realization.volume_pressure_error_sharp
 #check Virial.Realization.thermodynamics

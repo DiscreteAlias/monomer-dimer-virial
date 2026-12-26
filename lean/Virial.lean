@@ -40,6 +40,7 @@ import Virial.PathOperatorSymmetry
 import Virial.PeriodGap
 import Virial.PeriodQuotient
 import Virial.Periodic
+import Virial.PositiveAxis
 import Virial.Pressure
 import Virial.PressureError
 import Virial.PressureGerm
