@@ -1,4 +1,4 @@
-import Virial.Bounds
+import Virial.WalkBounds
 
 /-! A short table plus a geometric remainder bounds every truncation
 of the return polynomial, hence the full word majorant. -/
