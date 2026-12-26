@@ -17,11 +17,11 @@ theorem flux_bound {h d e v : ℝ} (hd : 0 ≤ d) (he : 0 ≤ e)
     rw [← div_self h₁.ne', ← add_div]
     congr 1
     ring
-  rw [hm, ← mul_div_assoc, div_mul_div_comm]
+  rw [hm, ← mul_div_assoc (d+e) (h+e) (h-d), div_mul_div_comm]
   apply (div_le_div_iff₀ (mul_pos h₁ h₂) hh).mpr
   have aux : (h+e) * (h-d-2*e) ≤ (h-d)*(h-e) := by
     nlinarith [mul_nonneg he (add_nonneg hd he)]
-  convert mul_le_mul_of_nonneg_left aux (mul_nonneg (add_nonneg hd he) hv) using 1 <;> ring
+  linarith only [mul_le_mul_of_nonneg_left aux (mul_nonneg (add_nonneg hd he) hv)]
 
 /-- A bounding rectangle suffices for the spectral numerator throughout a contour. -/
 theorem sector {x y a b t : ℝ} (ha : 0 ≤ a) (hx : a ≤ x)
