@@ -51,10 +51,10 @@ theorem bipartite : w.graph.IsBipartite := by
   rintro ⟨x, b, a, i⟩ ⟨y, c, d, j⟩ h
   change (x = y ∧ b = c ∧ a ≠ d) ∨ (_, c, d, j) = w.mate (x, b, a, i) at h
   rcases h with ⟨rfl, rfl, h⟩ | h
-  · cases b <;> cases a <;> cases d <;> first | contradiction | decide
+  · cases b <;> cases a <;> cases d <;> first | contradiction | simp
   · simp only [mate, Prod.mk.injEq] at h
     rcases h with ⟨rfl, rfl, rfl, rfl⟩
-    cases b <;> cases a <;> decide
+    cases b <;> cases d <;> simp
 
 private def neighbor (u : Port X n) : Option (Fin n) → w.graph.neighborSet u
   | none => ⟨w.mate u, Or.inr rfl⟩
@@ -141,7 +141,6 @@ theorem black_reachable (t : E) (ht : t ∈ period q) :
     intro x
     change (graph q).Reachable _ (x + 0, false, base n)
     rw [add_zero]
-    exact .rfl
   | add t u ht hu p r =>
     intro x
     change (graph q).Reachable _ (x + (⟨t, ht⟩ + ⟨u, hu⟩ : period q), false, base n)

@@ -6,11 +6,14 @@ import Virial.Crystal
 import Virial.Dimension
 import Virial.Disks
 import Virial.Examples
+import Virial.Frames
 import Virial.Multiplicity
 import Virial.Network
+import Virial.PeriodGap
 import Virial.Pressure
 import Virial.Pringsheim
 import Virial.Radial
 import Virial.ReturnTail
 import Virial.SignRadii
 import Virial.Signs
+import Virial.Symmetry
