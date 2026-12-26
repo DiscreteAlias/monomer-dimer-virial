@@ -56,7 +56,8 @@ theorem conservation (l : List V) :
   congr 1
   calc
     _ = ∑ x ∈ C l, -flow (u l) (u (x::l)) := by
-      simp [flow, Finset.sum_mul, Complex.im_sum]
+      simp only [flow, neg_mul, Complex.neg_im, Finset.sum_mul, Complex.im_sum,
+        Finset.sum_neg_distrib]
     _ = _ := Finset.sum_congr rfl fun x hx => by rw [prior_child hx, flow_swap, neg_neg]
 
 private theorem summed (s : Finset (List V)) :
@@ -82,7 +83,7 @@ private theorem lower {D : ℕ} (hd : ∀ l, (C l).card ≤ D) (s : Finset (List
     nlinarith [sq_nonneg (‖u l‖ - ‖u (x::l)‖)]
   rw [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul] at hx
   rw [h.conservation]
-  have he := mul_le_mul_of_nonneg_right (Nat.cast_le (α := ℝ) |>.mpr (hd l)) (sq_nonneg ‖u l‖)
+  have he := mul_le_mul_of_nonneg_right ((Nat.cast_le (α := ℝ)).mpr (hd l)) (sq_nonneg ‖u l‖)
   have hp := Finset.sum_nonneg (s := C l) (fun x _ => sq_nonneg ‖u (x::l)‖)
   linarith only [hx, he, mul_nonneg h.upper.le (sq_nonneg ‖u l‖),
     mul_nonneg (Nat.cast_nonneg (α := ℝ) D) hp, sq_nonneg ‖u l‖]

@@ -40,7 +40,7 @@ theorem scale_add (x : ℂ) (a b : Disk) :
 
 theorem scale_scale (x y : ℂ) (a : Disk) :
     scale x (scale y a) = scale (x*y) a := by
-  apply Prod.ext <;> simp [scale, norm_mul, mul_pow, mul_assoc]
+  apply Prod.ext <;> simp [scale, mul_pow, mul_assoc]
 
 theorem flow_swap (a b : ℂ) : flow a b = -flow b a := by
   simp [flow, Complex.mul_im]
@@ -71,7 +71,8 @@ theorem centered (hη : 0 < η) (x r : ℂ) :
   have he : (2*η*‖x-b‖ - ‖r‖)^2 / (4*η) =
       η*‖x-b‖^2 - ‖x-b‖*‖r‖ + ‖r‖^2/(4*η) := by field_simp; ring
   rw [he] at ht
-  linarith only [hs, ht]
+  have hd : ‖r‖^2 / (2*η) = 2 * (‖r‖^2/(4*η)) := by field_simp; ring
+  linarith only [hs, ht, hd]
 
 theorem Cover.enlarge (h : Cover u v f p d) (he : ‖e.1‖ ≤ e.2) :
     Cover u v f p (d+e) := by
@@ -82,7 +83,7 @@ theorem Cover.enlarge (h : Cover u v f p d) (he : ‖e.1‖ ≤ e.2) :
 theorem Cover.terminal (hz : 0 < z.im) (h : z.im * ‖u‖^2 ≤ flow u v) (p : ℂ) :
     Cover u v 0 p (atom z.im 0 (-p)) := by
   have ht := centered hz u (-p)
-  simp only [neg_sq, norm_neg, neg_mul_neg, flow, neg_mul, Complex.neg_im] at ht
+  simp only [neg_sq, norm_neg, mul_neg, neg_neg, flow, neg_mul, Complex.neg_im] at ht
   simp only [Cover, atom, neg_sq, norm_neg, zero_mul, mul_zero, zero_add, sub_zero,
     flow, sub_mul, Complex.sub_im]
   unfold flow at h
@@ -103,7 +104,8 @@ theorem Cover.node {ι : Type*} (s : Finset ι) (a b : ι → ℂ) (D : ι → D
         flow (u-f) (v-p) - ∑ i ∈ s, flow (a i-b i) (u-f) := by
       simp_rw [show ∀ i, flow (a i-b i) (u-f) = -flow (u-f) (a i-b i)
         from fun _ => flow_swap _ _]
-      simp [flow, add_mul, Finset.sum_mul, Complex.im_sum]
+      simp only [flow, add_mul, Finset.sum_mul, Complex.im_sum, Complex.add_im,
+        Finset.sum_neg_distrib, sub_neg_eq_add]
     linarith only [h, he]
   rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.sum_mul, ← Finset.mul_sum,
     Finset.sum_add_distrib] at hsum
