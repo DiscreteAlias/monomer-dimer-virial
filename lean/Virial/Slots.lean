@@ -58,7 +58,7 @@ include g
 theorem Good.back (x : Vertex c) (i : Color n) : jump c (jump c x i) i = x := by
   obtain ⟨_, ha, hb⟩ := g.valid x.1 i
   simp only [jump, ha, sub_sub, ← Nat.cast_add]
-  rcases hb with h | h <;> simp [h, ZMod.natCast_self]
+  rcases hb with h | h <;> simp [h]
 
 theorem Good.sum {A : Type*} [AddCommMonoid A] (f : Color n → A) :
     (c.letters.map f).sum = ∑ i, f i := by
@@ -108,8 +108,9 @@ theorem Good.field_spin [NeZero c.slots] (m : Mode) (x : Vertex c) (i : Color n)
       Nat.mul_add, Nat.mul_sub, add_assoc]
   next h =>
     have hn : c.offset x.1 i ≤ x.2.val := le_of_not_gt fun h' => h (lt _ _ h')
-    rw [if_neg (not_lt.mpr hn), Nat.mul_sub,
-      Nat.add_sub_right_comm (Nat.mul_le_mul_left _ hn)]
+    rw [if_neg (not_lt.mpr hn), Nat.mul_sub]
+    have := Nat.mul_le_mul_left (width m.split) hn
+    omega
 
 omit g in
 theorem select_eq (f : State → ℕ) (s : State) : select f s = f s := by
@@ -146,7 +147,8 @@ theorem Good.slim (m : Mode) (a : Color n) (r : ℕ) (s : State) (i : Color n)
     rw [value, pow_zero]
     apply g.slim_spin
     intro k
-    split <;> simp [field_one] <;> split <;> simp
+    split <;> simp [field_one]
+    split <;> simp
   | succ r ih =>
     simp only [value, select_eq]
     apply g.slim_spin

@@ -14,6 +14,7 @@ import Virial.Contacts
 import Virial.Crystal
 import Virial.CrystalPrimitive
 import Virial.Crystals
+import Virial.Decode
 import Virial.DensityLimit
 import Virial.Dimension
 import Virial.Disks
@@ -24,6 +25,7 @@ import Virial.FirstHit
 import Virial.Frames
 import Virial.GraphReturns
 import Virial.Green
+import Virial.HalfKernel
 import Virial.Hex
 import Virial.HexContacts
 import Virial.HexFiber

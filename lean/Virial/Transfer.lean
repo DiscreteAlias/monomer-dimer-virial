@@ -46,9 +46,9 @@ theorem paths_max (hj : m.joint = 0) (r : ℕ) (x : V) (i : Color n) :
     all_goals
       first
       | exact (mul_le_mul (le_max_right o s) (ih _ _) (paths_nn J z m a ho hs _ _ _)
-          (le_max_of_le_left ho)).trans_eq (by ring)
+          (le_max_of_le_left ho)).trans_eq (by unfold flat; ring)
       | exact (mul_le_mul (le_max_left o s) (ih _ _) (paths_nn J z m a ho hs _ _ _)
-          (le_max_of_le_left ho)).trans_eq (by ring)
+          (le_max_of_le_left ho)).trans_eq (by unfold flat; ring)
 
 include ho hs in
 theorem paths_map (L : U → Color n → U) (f : V → U) (σ : Equiv.Perm (Color n))
@@ -111,16 +111,15 @@ theorem polynomial_eq (hj : m.joint = 0) (z : Center X) (k : ℕ) (x : Center X)
     rw [add_comm]
     conv => rhs; rhs; rw [paths]
     congr 1
-    · simp only [ih, Finset.mul_sum, paths, hj, Nat.zero_ne_add_one, not_false_eq_true,
-        and_true]
+    · simp only [ih, Finset.mul_sum, paths, hj]
       rw [Finset.sum_comm]
       apply Finset.sum_congr rfl
       intro r _
       symm
-      rw [← Finset.sum_erase_add _ _ (Finset.mem_univ i), if_pos rfl, add_zero]
+      rw [← Finset.sum_erase_add _ _ (Finset.mem_univ i), if_pos ⟨rfl, by omega⟩, add_zero]
       apply Finset.sum_congr rfl
       intro j hj'
-      rw [if_neg (Ne.symm (Finset.mem_erase.mp hj').1)]
+      rw [if_neg (fun he => (Finset.mem_erase.mp hj').1 he.1.symm)]
     · by_cases h : cross w x i = z
       · simp [h, (site_inj z).eq_iff]
       simp [h]
