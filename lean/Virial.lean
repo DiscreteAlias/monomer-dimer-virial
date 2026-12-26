@@ -30,6 +30,7 @@ import Virial.HexSpace
 import Virial.HexSymmetry
 import Virial.Matching
 import Virial.MatchingLimit
+import Virial.MatchingTaylor
 import Virial.Multiplicity
 import Virial.Network
 import Virial.PathOperator
@@ -40,6 +41,7 @@ import Virial.PeriodGap
 import Virial.PeriodQuotient
 import Virial.Periodic
 import Virial.Pressure
+import Virial.PressureGerm
 import Virial.Primitive
 import Virial.Pringsheim
 import Virial.Radial
@@ -54,6 +56,8 @@ import Virial.Sheared
 import Virial.SignRadii
 import Virial.Signs
 import Virial.SpectralActivity
+import Virial.SpectralConsequences
+import Virial.SpectralGerm
 import Virial.SpectralMeasure
 import Virial.SpectralMeasureCFC
 import Virial.SpectralMeasureUnit

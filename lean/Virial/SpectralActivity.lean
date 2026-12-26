@@ -88,7 +88,8 @@ theorem activityPressure_analytic_zero : AnalyticAt ℂ (activityPressure μ B) 
 
 theorem activityPressure_deriv_zero :
     HasDerivAt (activityPressure μ B) (((∫ y in Icc 0 B, y ∂μ : ℝ) : ℂ) / 2) 0 := by
-  simpa only [zero_mul, add_zero, div_one, integral_div, integral_complex_ofReal] using
+  rw [← integral_complex_ofReal]
+  simpa only [zero_mul, add_zero, div_one, integral_div] using
     activityPressure_deriv μ B (z := 0) (by simp)
 
 /-- Normalization at infinity in the square-root coordinate. -/
@@ -97,6 +98,6 @@ theorem V_tendsto_cobounded : Tendsto (V μ B) (Bornology.cobounded ℂ) (𝓝 0
     simpa [neg_div, one_div, inv_pow] using ((tendsto_inv₀_cobounded (α := ℂ)).pow 2).neg
   have hV := (activityPressure_analytic_zero μ B).continuousAt.tendsto.comp h
   rw [activityPressure_zero] at hV
-  exact hV.congr (Eventually.of_forall fun z => (V_eq_activityPressure μ B z).symm)
+  exact hV.congr' (Eventually.of_forall fun z => (V_eq_activityPressure μ B z).symm)
 
 end Virial.Spectral
