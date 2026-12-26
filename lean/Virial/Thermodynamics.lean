@@ -1,4 +1,4 @@
-import Virial.VirialExpansion
+import Virial.PhysicalSeries
 import Virial.VolumeLimit
 import Virial.Cells
 
@@ -23,11 +23,11 @@ variable {X T E : Type} [AddCommGroup T] [NormedAddCommGroup E] [InnerProductSpa
   {apart : X → X → Prop} {sites n : ℕ} {gap outer outer' : ℝ}
 
 /-- The two period systems have finite quotients at every multiplier ≥ 6.
-For each root the same operator and measure witness both thermodynamic limits. -/
+For each root the same operator, measure and pair of coefficient sequences serve both placements. -/
 def Thermodynamics (G : SimpleGraph X) [G.LocallyFinite] (n : ℕ)
     (p : X → E) (L : T →+ E) (q : X → E) (J : T →+ E) : Prop :=
   (∀ k : ℕ, 6 ≤ k → Nonempty (Volume G p L k) ∧ Nonempty (Volume G q J k)) ∧
-  ∀ r : X, ∃ A μ m, RootLaw G r n A μ ∧ VirialExpansion A μ (4 * n) m ∧
+  ∀ r : X, ∃ A μ m a, RootLaw G r n A μ ∧ PhysicalSeries A μ (4 * n) (n + 1) m a ∧
     Limits G p L μ (4 * n) ∧ Limits G q J μ (4 * n)
 
 theorem Realization.thermodynamics (h : Realization G p apart L (n+1) sites gap outer)
@@ -36,8 +36,11 @@ theorem Realization.thermodynamics (h : Realization G p apart L (n+1) sites gap 
   refine ⟨fun _ hk => ⟨h.volume hk, h'.volume hk⟩, fun r => ?_⟩
   obtain ⟨A, μ, law⟩ := root_law hn h.regular r
   letI := law.probability
-  obtain ⟨m, hm⟩ := law.expansion
-  exact ⟨A, μ, m, law, hm, volume_limits h r law.selfAdjoint law.adjacency law.transform,
+  have hs (y : X) : ∃ e : G ≃g G, e r = y := by
+    obtain ⟨e, _, he, _⟩ := h.automorphism r y
+    exact ⟨e, he⟩
+  obtain ⟨m, a, hma⟩ := law.physicalSeries h.regular h.bipartite hs
+  exact ⟨A, μ, m, a, law, hma, volume_limits h r law.selfAdjoint law.adjacency law.transform,
     volume_limits h' r law.selfAdjoint law.adjacency law.transform⟩
 
 namespace Crystal

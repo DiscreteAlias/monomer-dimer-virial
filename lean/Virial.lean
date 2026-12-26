@@ -1,3 +1,4 @@
+import Virial.Access
 import Virial.Actions
 import Virial.Attainment
 import Virial.BlockGeometry
@@ -42,6 +43,7 @@ import Virial.PathOperatorSymmetry
 import Virial.PeriodGap
 import Virial.PeriodQuotient
 import Virial.Periodic
+import Virial.PhysicalSeries
 import Virial.PositiveAxis
 import Virial.Pressure
 import Virial.PressureError

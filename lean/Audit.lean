@@ -54,6 +54,13 @@ open Lean
 #check Virial.Spectral.entropy_deriv
 #check Virial.Spectral.entropy_split
 #check Virial.Spectral.entropy_euler
+#check Virial.Spectral.entropy_expansion
+#check Virial.Spectral.EntropyExpansion.unique
+#check Virial.Spectral.VirialExpansion.coefficient_identity
+#check Virial.Spectral.RootLaw.physicalSeries
+#check Virial.Spectral.RootLaw.height_bound
+#check Virial.Spectral.height_cutoffs
+#check Virial.Spectral.VirialExpansion.extend_access
 #check Virial.Signs.euler_series
 #check Virial.Signs.coefficient_identity_of_euler
 #check Virial.Signs.pringsheim
