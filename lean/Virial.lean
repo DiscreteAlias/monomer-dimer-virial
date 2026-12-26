@@ -2,10 +2,12 @@ import Virial.BlockGeometry
 import Virial.Bounds
 import Virial.Circle
 import Virial.Consequences
+import Virial.Crystal
 import Virial.Dimension
 import Virial.Disks
 import Virial.Examples
 import Virial.Multiplicity
+import Virial.Network
 import Virial.Pressure
 import Virial.Pringsheim
 import Virial.Radial
