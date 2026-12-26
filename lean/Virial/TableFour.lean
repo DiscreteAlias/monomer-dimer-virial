@@ -23,4 +23,12 @@ theorem four_table :
 theorem four_collision : collision four (base 3) 8 = 319256382 := by
   decide +kernel
 
+/-- The length totals and the endpoint norm in units of the center degree. -/
+theorem four_summary :
+    ((List.range 8).map (fun j => row four sharp (base 3) (j+1))).map List.sum =
+      [0,0,32,216,4660,86080,1646820,32567432] ∧
+    collision four (base 3) 8 = 6 * 53209397 := by
+  rw [four_table, four_collision]
+  decide +kernel
+
 end Virial.Certificate

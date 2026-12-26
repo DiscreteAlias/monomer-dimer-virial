@@ -118,6 +118,9 @@ open Lean
 #check Virial.Certificate.four_collision
 #check Virial.Certificate.lift_collision
 #check Virial.Certificate.five_collision
+#check Virial.Certificate.four_summary
+#check Virial.Certificate.lift_summary
+#check Virial.Certificate.five_summary
 #check Virial.Certificate.Half.middle
 #check Virial.Certificate.divide_degree
 #check Virial.Certificate.all_later

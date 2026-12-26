@@ -99,6 +99,5 @@ theorem tail_bound (n h C Q b : ℕ) (hn : 0 < n) (hh : 0 < h)
     pow_succ _ (2*h-2), div_pow]
   apply le_of_eq
   field_simp
-  <;> ring
 
 end Virial.Certificate.Fixed
