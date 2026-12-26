@@ -56,6 +56,7 @@ theorem four {q : Color 3 → EuclideanSpace ℝ (Fin 4)} {r : Site q}
     ‖g A z - (1 - z*G)‖ ≤ (fourTrial z G h v).sharpError (wiring q) :=
   sharp_exact (w:=wiring q) law ref hz hr rfl
 
+open scoped Classical in
 theorem lift {r : Port Hex.Index 3}
     {A : TreeSpace (Port Hex.Index 3) →L[ℂ] TreeSpace (Port Hex.Index 3)}
     (law : RootLaw Hex.wiring.graph r 3 A μ) {z G h : ℂ} {v : ℕ → ℂ}

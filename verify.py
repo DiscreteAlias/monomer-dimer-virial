@@ -39,8 +39,11 @@ def main():
     from checks.contours import verify
     from checks.walks import EXAMPLES, FOUR, count
     from checks.selftest import test
+    from checks.first_return import test as first_return_test
     test()
     print("Arithmetic, graph and winding controls passed.", flush=True)
+    first_return_test()
+    print("Internal paths, grandchild caps and all oriented six-step returns passed.", flush=True)
     for graph in EXAMPLES:
         table = count(graph)
         if graph == FOUR:
