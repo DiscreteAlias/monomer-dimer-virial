@@ -23,8 +23,13 @@ import Virial.HexPeriods
 import Virial.HexPrimitive
 import Virial.HexSpace
 import Virial.HexSymmetry
+import Virial.Matching
 import Virial.Multiplicity
 import Virial.Network
+import Virial.PathOperator
+import Virial.PathOperatorBound
+import Virial.PathOperatorParity
+import Virial.PathOperatorSymmetry
 import Virial.PeriodGap
 import Virial.Periodic
 import Virial.Pressure
@@ -39,7 +44,10 @@ import Virial.ShearSymmetry
 import Virial.Sheared
 import Virial.SignRadii
 import Virial.Signs
+import Virial.SpectralMeasure
+import Virial.SpectralMeasureCFC
 import Virial.SpectralMeasureUnit
+import Virial.SpectralMeasureVector
 import Virial.Symmetry
 import Virial.Tilt
 import Virial.TiltBonds
