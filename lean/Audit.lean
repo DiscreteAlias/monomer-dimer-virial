@@ -55,9 +55,14 @@ open Lean
 #check Virial.Spectral.entropy_split
 #check Virial.Spectral.entropy_euler
 #check Virial.Spectral.entropy_expansion
+#check Virial.Spectral.FullRange.correction_analyticOn
+#check Virial.Spectral.EntropyExpansion.continues
 #check Virial.Spectral.EntropyExpansion.unique
 #check Virial.Spectral.VirialExpansion.coefficient_identity
 #check Virial.Spectral.RootLaw.physicalSeries
+#check Virial.Spectral.RootLaw.rho_lt_one
+#check Virial.Spectral.RootLaw.saturation
+#check Virial.Spectral.FullRange.entropy_minimum
 #check Virial.Spectral.RootLaw.height_bound
 #check Virial.Spectral.height_cutoffs
 #check Virial.Spectral.VirialExpansion.extend_access

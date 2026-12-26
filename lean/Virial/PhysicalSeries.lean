@@ -31,6 +31,12 @@ variable {X : Type*} [DecidableEq X] {G : SimpleGraph X} [G.LocallyFinite]
 theorem EntropyExpansion.radius_pos (h : EntropyExpansion μ B D a) : 0 < radiusOf a :=
   h.series.radius_pos
 
+theorem EntropyExpansion.continues [IsProbabilityMeasure μ] (ex : EntropyExpansion μ B D a)
+    (hm : 0 < ∫ y in Icc 0 B, y ∂μ) (h : FullRange μ B)
+    {R : ℝ} (hR : 0 < R) (h1 : R < 1) (hr : ENNReal.ofReal R ≤ radiusOf a) :
+    Continues a R :=
+  continues_of_analytic ex.series (h.correction_analyticOn hm D) hR h1 hr
+
 theorem EntropyExpansion.unique {b : ℕ → ℝ} (h : EntropyExpansion μ B D a)
     (h' : EntropyExpansion μ B D b) : a = b := by
   funext k

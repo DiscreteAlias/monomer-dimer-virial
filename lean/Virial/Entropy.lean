@@ -57,16 +57,22 @@ theorem slopeFactor_analytic : AnalyticAt ℝ (slopeFactor μ B) 0 := by
   exact (show AnalyticAt ℝ (fun _ : ℝ => (2 : ℝ)) 0 from analyticAt_const).mul
     (hp.deriv.comp_of_eq hz (fugacity_zero hm))
 
+omit hm [IsProbabilityMeasure μ] in
+private lemma correction_at (D : ℝ) {p : ℝ} (hp : p < 1)
+    (hM : AnalyticAt ℝ (equationOfState μ B) p)
+    (hs : AnalyticAt ℝ (slopeFactor μ B) p) (hU : 0 < slopeFactor μ B p) :
+    AnalyticAt ℝ (correction μ B D) p := by
+  have hlog := (log_analytic hU).comp hs
+  have hi : AnalyticAt ℝ (fun x : ℝ => x / 2) p := analyticAt_id.div_const
+  have hj : AnalyticAt ℝ (fun x : ℝ => 1 - x) p := analyticAt_const.sub analyticAt_id
+  have hl : AnalyticAt ℝ (fun x : ℝ => Real.log (1 - x)) p :=
+    (log_analytic (sub_pos.mpr hp)).comp hj
+  exact ((hM.add (hi.mul (hlog.sub analyticAt_const))).add (hj.mul hl)).add hi
+
 theorem correction_analytic (D : ℝ) : AnalyticAt ℝ (correction μ B D) 0 := by
   have hM := equation_analytic hm (mem_activityInterval B (le_refl (0 : ℝ)))
   rw [rho_zero] at hM
-  have hU : 0 < slopeFactor μ B 0 := by rw [slopeFactor_zero hm]; exact hm
-  have hlog := (log_analytic hU).comp (slopeFactor_analytic hm)
-  have hi : AnalyticAt ℝ (fun x : ℝ => x / 2) 0 := analyticAt_id.div_const
-  have hj : AnalyticAt ℝ (fun x : ℝ => 1 - x) 0 := analyticAt_const.sub analyticAt_id
-  have hl : AnalyticAt ℝ (fun x : ℝ => Real.log (1 - x)) 0 :=
-    (log_analytic (show (0 : ℝ) < 1 - 0 by simp)).comp hj
-  exact ((hM.add (hi.mul (hlog.sub analyticAt_const))).add (hj.mul hl)).add hi
+  exact correction_at D one_pos hM (slopeFactor_analytic hm) (by rw [slopeFactor_zero hm]; exact hm)
 
 /-- The selected global inverse and the analytic local inverse coincide on
 a neighborhood, including negative arguments when centered at zero. -/
@@ -150,6 +156,23 @@ theorem entropy_euler (D : ℝ) :
   filter_upwards [correction_deriv hm D] with p hp
   rw [hp, correction]
   ring
+
+theorem FullRange.correction_analyticOn (h : FullRange μ B) (D : ℝ) :
+    AnalyticOnNhd ℝ (correction μ B D) (Ico 0 1) := by
+  rintro p ⟨hp, hp1⟩
+  rcases hp.eq_or_lt with h0 | hp
+  · subst p
+    exact correction_analytic hm D
+  obtain ⟨t, ht, rfl⟩ := h p hp hp1
+  have hu := mem_activityInterval B ht.le
+  have hz := fugacity_rho hm hu
+  apply correction_at D hp1 (equation_analytic hm hu)
+  · exact (show AnalyticAt ℝ (fun _ : ℝ => (2 : ℝ)) (rho μ B t) from analyticAt_const).mul
+      ((pressure_analytic μ hu).deriv.comp_of_eq (fugacity_analytic hm hu) hz)
+  · have he : rho μ B (fugacity μ B (rho μ B t)) = rho μ B t := by rw [hz]
+    have heq := slopeFactor_identity he (by rw [hz]; exact hu)
+    rw [hz] at heq
+    exact pos_of_mul_pos_right (hp.trans_eq heq.symm) ht.le
 
 /-- The ordinary Legendre derivative on the entire physical interval. -/
 theorem entropy_deriv {t : ℝ} (ht : 0 < t) :

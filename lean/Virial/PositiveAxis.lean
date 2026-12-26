@@ -97,14 +97,12 @@ theorem VirialExpansion.real_germ [IsProbabilityMeasure μ] (ex : VirialExpansio
       Complex.ofReal_mul, Complex.ofReal_pow] using hsum.mapL Complex.ofRealCLM
   exact Complex.ofReal_injective (hs.tsum_eq.symm.trans heq)
 
-/-- On physical densities below both one and the radius, the whole series
-sums to the Legendre pressure. In particular its continuation is analytic
-at a positive radius strictly below one. -/
-theorem VirialExpansion.continues [IsProbabilityMeasure μ] (ex : VirialExpansion A μ B m)
-    (hm : 0 < ∫ y in Icc 0 B, y ∂μ) (h : FullRange μ B)
+/-- Agreement of a real Taylor series with its analytic continuation holds
+on the whole interval to the left of a possible positive singularity. -/
+theorem continues_of_analytic {f : ℝ → ℝ} (hf : HasFPowerSeriesAt f (ofScalars ℝ m) 0)
+    (ha : AnalyticOnNhd ℝ f (Ico 0 1))
     {R : ℝ} (hR : 0 < R) (h1 : R < 1) (hr : ENNReal.ofReal R ≤ radiusOf m) :
     Continues m R := by
-  have ha := h.equation_analytic hm
   have hx (x : ℝ) (hx : x ∈ Ico 0 R) :
       x ∈ Metric.eball (0 : ℝ) (ofScalars ℝ m).radius := by
     apply mem_eball_zero_iff.mpr
@@ -112,16 +110,25 @@ theorem VirialExpansion.continues [IsProbabilityMeasure μ] (ex : VirialExpansio
     exact (ENNReal.ofReal_lt_ofReal_iff hR |>.mpr hx.2).trans_le hr
   have hs : AnalyticOnNhd ℝ (ofScalars ℝ m).sum (Ico 0 R) :=
     fun x hmem => (ofScalars ℝ m).analyticOnNhd x (hx x hmem)
-  have he : (ofScalars ℝ m).sum =ᶠ[𝓝 0] equationOfState μ B := by
-    filter_upwards [(ex.real_germ hm).eventually_hasSum] with x heq
+  have he : (ofScalars ℝ m).sum =ᶠ[𝓝 0] f := by
+    filter_upwards [hf.eventually_hasSum] with x heq
     rw [zero_add] at heq
     exact heq.tsum_eq
   have heq := hs.eqOn_of_preconnected_of_eventuallyEq
     (ha.mono (show Ico 0 R ⊆ Ico (0 : ℝ) 1 from fun _ hx => ⟨hx.1, hx.2.trans h1⟩))
     isPreconnected_Ico (show (0 : ℝ) ∈ Ico 0 R from ⟨le_rfl, hR⟩) he
-  refine ⟨equationOfState μ B, ha R ⟨hR.le, h1⟩, fun x h0 hlt => ?_⟩
+  refine ⟨f, ha R ⟨hR.le, h1⟩, fun x h0 hlt => ?_⟩
   rw [← heq (show x ∈ Ico 0 R from ⟨h0.le, hlt⟩)]
   simpa only [ofScalars_apply_eq, smul_eq_mul] using
     (ofScalars ℝ m).hasSum (hx x ⟨h0.le, hlt⟩)
+
+/-- On physical densities below both one and the radius, the whole series
+sums to the Legendre pressure. In particular its continuation is analytic
+at a positive radius strictly below one. -/
+theorem VirialExpansion.continues [IsProbabilityMeasure μ] (ex : VirialExpansion A μ B m)
+    (hm : 0 < ∫ y in Icc 0 B, y ∂μ) (h : FullRange μ B)
+    {R : ℝ} (hR : 0 < R) (h1 : R < 1) (hr : ENNReal.ofReal R ≤ radiusOf m) :
+    Continues m R :=
+  continues_of_analytic (ex.real_germ hm) (h.equation_analytic hm) hR h1 hr
 
 end Virial.Spectral

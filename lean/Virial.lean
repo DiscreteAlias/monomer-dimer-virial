@@ -31,6 +31,7 @@ import Virial.HexPeriods
 import Virial.HexPrimitive
 import Virial.HexSpace
 import Virial.HexSymmetry
+import Virial.Legendre
 import Virial.Matching
 import Virial.MatchingLimit
 import Virial.MatchingTaylor
