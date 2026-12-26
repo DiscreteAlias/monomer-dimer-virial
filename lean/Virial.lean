@@ -39,6 +39,7 @@ import Virial.MatchingLimit
 import Virial.MatchingTaylor
 import Virial.Multiplicity
 import Virial.Network
+import Virial.PackedWalk
 import Virial.PathOperator
 import Virial.PathOperatorBound
 import Virial.PathOperatorParity
@@ -93,6 +94,10 @@ import Virial.SpectralMeasureVector
 import Virial.SpectralMoments
 import Virial.SpectralPressure
 import Virial.Symmetry
+import Virial.TableData
+import Virial.TableFive
+import Virial.TableFour
+import Virial.TableLift
 import Virial.Thermodynamics
 import Virial.Tilt
 import Virial.TiltBonds
