@@ -1,4 +1,4 @@
-import Virial.RootLaw
+import Virial.VirialExpansion
 import Virial.VolumeLimit
 import Virial.Cells
 
@@ -27,7 +27,8 @@ For each root the same operator and measure witness both thermodynamic limits. -
 def Thermodynamics (G : SimpleGraph X) [G.LocallyFinite] (n : ℕ)
     (p : X → E) (L : T →+ E) (q : X → E) (J : T →+ E) : Prop :=
   (∀ k : ℕ, 6 ≤ k → Nonempty (Volume G p L k) ∧ Nonempty (Volume G q J k)) ∧
-  ∀ r : X, ∃ A μ, RootLaw G r n A μ ∧ Limits G p L μ (4 * n) ∧ Limits G q J μ (4 * n)
+  ∀ r : X, ∃ A μ m, RootLaw G r n A μ ∧ VirialExpansion A μ (4 * n) m ∧
+    Limits G p L μ (4 * n) ∧ Limits G q J μ (4 * n)
 
 theorem Realization.thermodynamics (h : Realization G p apart L (n+1) sites gap outer)
     (h' : Realization G q apart J (n+1) sites gap outer') (hn : 1 ≤ n) :
@@ -35,7 +36,8 @@ theorem Realization.thermodynamics (h : Realization G p apart L (n+1) sites gap 
   refine ⟨fun _ hk => ⟨h.volume hk, h'.volume hk⟩, fun r => ?_⟩
   obtain ⟨A, μ, law⟩ := root_law hn h.regular r
   letI := law.probability
-  exact ⟨A, μ, law, volume_limits h r law.selfAdjoint law.adjacency law.transform,
+  obtain ⟨m, hm⟩ := law.expansion
+  exact ⟨A, μ, m, law, hm, volume_limits h r law.selfAdjoint law.adjacency law.transform,
     volume_limits h' r law.selfAdjoint law.adjacency law.transform⟩
 
 namespace Crystal

@@ -17,8 +17,8 @@ namespace Virial.Pressure
 private lemma real_coeff_hasSum {f : ℕ → ℂ} {x w : ℂ}
     (hx : x.im = 0) (hw : w.im = 0) (hs : HasSum (fun n => x ^ n • f n) w) :
     HasSum (fun n => x ^ n • ((f n).re : ℂ)) w := by
-  have hx' : (x.re : ℂ) = x := by ext <;> simp [hx]
-  have hw' : (w.re : ℂ) = w := by ext <;> simp [hw]
+  have hx' : (x.re : ℂ) = x := Complex.ext rfl hx.symm
+  have hw' : (w.re : ℂ) = w := Complex.ext rfl hw.symm
   have hterm (n : ℕ) : ((x ^ n * f n).re : ℂ) = x ^ n * ((f n).re : ℂ) := by
     have hn : ((x.re ^ n : ℝ) : ℂ) = x ^ n := by rw [Complex.ofReal_pow, hx']
     rw [← hn, Complex.re_ofReal_mul, Complex.ofReal_mul]

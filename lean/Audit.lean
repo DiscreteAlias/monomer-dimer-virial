@@ -34,6 +34,8 @@ open Lean
 #check Virial.Spectral.RootLaw.derivative
 #check Virial.Spectral.V_tendsto_cobounded
 #check Virial.Spectral.RootLaw.germ
+#check Virial.Pressure.real_expansion
+#check Virial.Spectral.RootLaw.expansion
 #check Virial.Realization.volume_density_error
 #check Virial.Realization.volume_pressure_error_sharp
 #check Virial.Realization.thermodynamics
