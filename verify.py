@@ -4,6 +4,8 @@ import ast
 import re
 import subprocess
 import sys
+from fractions import Fraction
+from math import ceil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -39,6 +41,25 @@ def compare_projection(graph, table):
     print(f"{name} projected coefficients and half-walk norm agree with direct counts.", flush=True)
 
 
+def compare_return_rounding(graph, table):
+    """Check ceiling divisions at zero, unequal weights and the convergence boundary."""
+    from checks.error import Q, Subdivide, returns
+    k, h = 2*graph.block, graph.depth
+    limit = (Q-1)//(k-1)
+    for opposite, same in [(0, 0), (0, Q//16), (Q//12, Q//15), (Q//23, limit), (limit, Q//11)]:
+        b = Fraction(max(opposite, same), Q)
+        o, s = (Fraction(opposite, Q), Fraction(same, Q)) if graph.split_turns else (b, b)
+        short = sum(ceil(Q * sum(c * o**i * s**(2*m-1-i) for i, c in row.items()))
+                    for m, row in table.items())
+        tail = k*graph.squares * b**(2*h-1) * (k-1) * b**2 / (1 - ((k-1)*b)**2)
+        assert returns(graph, opposite, same) == short + ceil(Q*tail)
+    try:
+        returns(graph, 0, limit+1)
+    except Subdivide:
+        return
+    raise AssertionError("Accepted a nonconvergent half-walk tail")
+
+
 def main():
     if not __debug__ or sys.version_info < (3, 10):
         raise SystemExit("Use Python 3.10+ with assertions enabled")
@@ -64,6 +85,7 @@ def main():
     for graph in EXAMPLES:
         table = count(graph)
         compare_projection(graph, table)
+        compare_return_rounding(graph, table)
         if graph == FOUR:
             compare_polynomials(table)
             print("All four-dimensional return polynomial coefficients agree.", flush=True)

@@ -2,7 +2,7 @@
 
 [Research audit](../docs/Lunars-Dimension-Audit.pdf) · [Main implications](Virial/PhysicalSigns.lean) · [Axiom check](Audit.lean) · [Computational replay](../docs/verification.md)
 
-**Lean proves the infinite periodic geometry, path-tree spectral representation and thermodynamic pressure for all three graphs.** Both Euclidean placements of each graph give the same pressure and entropy coefficients. Lean proves their [normalization and continuation](#positive-axis-continuation-and-entropy). Lean also proves the [first-return estimates and per-exit weights](#first-returns-and-turn-weights) on the actual path trees. The sign conclusions still depend on the [remaining hypotheses](#what-remains-to-connect).
+**Lean proves the infinite periodic geometry, path-tree spectral representation and thermodynamic pressure for all three graphs.** Both Euclidean placements of each graph give the same pressure and entropy coefficients. Lean proves their [normalization and continuation](#positive-axis-continuation-and-entropy). Lean also proves the [first-return estimates and per-exit weights](#first-returns-and-turn-weights) on the actual path trees. The [return tables and infinite remainder](#certified-return-tables-and-half-walk-tail) give explicit bounds for the three graphs. The sign conclusions still depend on the [remaining hypotheses](#what-remains-to-connect).
 
 ## Check this revision
 
@@ -238,21 +238,53 @@ $
 - Both six-dimensional examples use $|z||G|^2 P\,\max(|c|+s) W$.
 - The four-dimensional example uses $|z||G|^2[(V_1+(P-1)V_0)W+PC_0 W']$, with $V_0$ the ordinary radius maximum, $V_1$ the full radius maximum and $C_0$ the full $|c|$ maximum.
 
-[WordMajorant](Virial/WordMajorant.lean) lets the replay round both turn weights upward. In the two coarse cases it can also replace both by their maximum and count a reversed seam. The resulting scalar polynomial recurrence still needs a numerical upper bound.
+[WordMajorant](Virial/WordMajorant.lean) lets the replay round both turn weights upward. In the two coarse cases it can also replace both by their maximum and count a reversed seam. The next section evaluates the resulting bound.
 
 **A finite alternative for the word sums.** [WordTruncation](Virial/WordTruncation.lean) proves that the mass row sum is $A$ and the phase row sum is at most $A$. Hence the depth-$k$ sum plus $A^k/(1-A)$ suffices. [ReturnOrigins](Virial/ReturnOrigins.lean) reduces this test to 12, 36 and 16 oriented departures respectively. This direct tail can be much looser than the half-walk bound. The accepted contour calculations still use the tighter return tables.
 
 The [independent Python controls](../checks/first_return.py) check all block passages, both exceptional caps, and length-six first returns for all 64 oriented departures. They use direct simplex coordinates. They run in the verification workflow separately from the kernel proofs.
 
+### Certified return tables and half-walk tail
+
+[CertifiedReturns](Virial/CertifiedReturns.lean) proves a bound for every starting port and every truncation of the word sums. The theorems `four_words`, `lift_words` and `five_words` allow upper bounds $o,s$ for the two turn weights. [CertifiedDensity](Virial/CertifiedDensity.lean) substitutes them directly into the three density estimates. For the four-dimensional graph this is done twice, for mass and phase. The hypotheses include the simplex Gram equations where applicable, the reference equations, the upper half-plane condition, $A<1$ and $(k-1)\max(o,s)<1$ for each pair used. Here $k=2n$ counts center edges.
+
+| Length | Degree 4, dimension 4 | Degree 4, dimension 6 | Degree 5, dimension 6 |
+|---|---:|---:|---:|
+| 2, 4 | 0 | 0 | 0 |
+| 6 | 32 | 5 | 42 |
+| 8 | 216 | 68 | 816 |
+| 10 | 4,660 | 952 | 23,748 |
+| 12 | 86,080 | 15,165 | 716,322 |
+| 14 | 1,646,820 | 245,430 | 23,245,902 |
+| 16 | 32,567,432 | 4,212,192 | Tail |
+| Half length $h$ | 8 | 8 | 7 |
+| $C_h$ | 319,256,382 | 34,302,222 | 231,881,912 |
+| $C_h/k$ | 53,209,397 | 5,717,037 | 28,985,239 |
+| Kernel checks | [TableFour](Virial/TableFour.lean) | [TableLift](Virial/TableLift.lean) | [TableFive](Virial/TableFive.lean) |
+
+Each length row counts projected returns with one prescribed first color. The first column totals a vector of coefficients. Entry $t$ starting from zero multiplies $o^t s^{L-1-t}$ at length $L$. The last color must differ from the first. Both six-dimensional graphs allow a reversal at the seam and use $b=\max(o,s)$ at every turn. The [independent replay](../verify.py) compares each coefficient and $C_h$ with [integer-coordinate enumeration](../checks/walks.py).
+
+**The finite comparison.** [Projection](Virial/Projection.lean) and [LiftMap](Virial/LiftMap.lean) send a chosen oriented edge to any specified label at the origin of a finite graph. The maps preserve half equality, all transitions and the equality of the two endpoints of a closed walk. The lift calculation retains its three phases. Reducing displacement modulo 3,563, 42,450 or 52,539 can create extra returns. [Transfer](Virial/Transfer.lean) proves the upper bound without requiring injectivity on vertices. The replay checks agreement with direct counts on the original graphs. The Lean guarantee there is an upper bound.
+
+**Integer evaluation.** [PackedWalk](Virial/PackedWalk.lean) encodes each displacement in a cyclic array of base-$2^{40}$ digits, with 16 digits per displacement for the two-variable computation. [PackedDigits](Virial/PackedDigits.lean) and [Slots](Virial/Slots.lean) prove that every transfer adds the correct digits. The worst bounds $6^{15}$ and $8^{13}$ lie below the radix. [Decode](Virial/Decode.lean) connects the digits to the real weights. Integer targets are verified by `decide +kernel`.
+
+**Infinite remainder.** [HalfKernel](Virial/HalfKernel.lean) proves symmetry by reversing oriented edges and proves the row sums by counting permitted continuations. The kernel argument counts turns, one less than the number of edges. [HalfJoin](Virial/HalfJoin.lean) identifies the count with a free middle junction at length $2h$ with the sum $C_h$ of squared endpoint multiplicities. At lengths $2h+2+2j$ it drops both junction restrictions. The middle kernel has row sum $k(k-1)^{2j+1}$. [WalkBounds](Virial/WalkBounds.lean) sums the comparison over all $k$ possible images of the fixed first color. This justifies division by $k$ even though the finite graph need not be edge transitive. [Estimate](Virial/Estimate.lean) combines the rows through $2h$ with a remaining contribution of at most
+
+$$
+C_h b^{2h-1}\frac{(k-1)b^2}{1-((k-1)b)^2}.
+$$
+
+**Rounded evaluation.** [ReturnRounding](Virial/ReturnRounding.lean) proves the least-integer property of ceiling division and bounds each row and the remainder after scaling. [FixedReturn](Virial/FixedReturn.lean) gives `four_scaled`, `lift_scaled` and `five_scaled`. For natural inputs $O,S,Q$ satisfying $(k-1)\max(O,S)<Q$, they require the applicable turn weights to be at most $O/Q,S/Q$. They return a word bound of `Fixed.total` divided by $Q$, including a separate upward rounding for each row and one for the tail. This matches the arithmetic of [returns](../checks/error.py), which uses $Q=10^{18}$. The Lean proof covers the mathematical evaluator. Certification of the turn inputs on the actual contour disks is still needed.
+
 ### Estimates used by the replay
 
-[ReturnTail](Virial/ReturnTail.lean) proves a quadratic kernel bound and the summable geometric majorant for all omitted return lengths. Its hypotheses include symmetry, the row count bound and the comparison obtained by dropping both joins. [Bounds](Virial/Bounds.lean) proves the scalar flux inequality and exact sector and height cutoffs. [Disks](Virial/Disks.lean) proves the product error bound given center-rounding inequalities and the modulus and clearance consequences of disk acceptance.
+[ReturnTail](Virial/ReturnTail.lean) proves a quadratic kernel bound and the summable geometric majorant for all omitted return lengths. The preceding construction discharges its hypotheses. [Bounds](Virial/Bounds.lean) proves the scalar flux inequality and exact sector and height cutoffs. [Disks](Virial/Disks.lean) proves the product error bound given center-rounding inequalities and the modulus and clearance consequences of disk acceptance.
 
 ## What remains to connect
 
 The following are proof obligations for an end-to-end result.
 
-1. Certify numerical bounds for the scalar word sums. To use the replay's efficient method, connect the finite return tables and the half-walk kernel hypotheses to the actual wiring, including the first-edge symmetry and the two discarded joins. The finite-depth alternative above gives another route if its error is small enough.
-2. Certify the reference equations on parameter disks and the outward-rounded inequalities for the finite enclosures in Lean. For the circles these must imply the scalar-product, error, peak and access bounds through height eight. The four-dimensional rectangle also requires a formal passage from its winding certificate to the analytic zero count.
+1. Certify the reference equations on parameter disks and the outward-rounded inequalities for the finite enclosures in Lean. This includes the rounded turn inputs needed to instantiate the explicit return bounds. For the circles the enclosures must imply the scalar-product, error, peak and access bounds through height eight.
+2. For the four-dimensional rectangle, deduce the analytic zero count from the winding certificate.
 
 The larger prescribed-neighborhood constructions and earlier first-negative indices are separate results in [the archive](../audit/README.md). They are outside this formalization.

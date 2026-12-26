@@ -131,6 +131,9 @@ open Lean
 #check Virial.Certificate.Fixed.row_bound
 #check Virial.Certificate.Fixed.tail_bound
 #check Virial.Certificate.Fixed.total_bound
+#check Virial.Certificate.Fixed.four_scaled
+#check Virial.Certificate.Fixed.lift_scaled
+#check Virial.Certificate.Fixed.five_scaled
 #print Virial.Certificate.Fixed.total
 #print Virial.Certificate.fourRows
 #print Virial.Certificate.liftRows

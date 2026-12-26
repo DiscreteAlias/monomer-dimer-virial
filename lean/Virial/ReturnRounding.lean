@@ -59,7 +59,7 @@ theorem row_scale (m : Mode) (xs : List ℕ) (r O S Q : ℕ) (hq : 0 < Q) :
     apply Finset.sum_congr rfl
     intro t ht
     have ht' := Finset.mem_range.mp ht
-    rw [div_pow, div_pow, ← mul_div_assoc, div_mul_div_comm,
+    rw [div_pow, div_pow, ← mul_div_assoc _ ((O:ℝ)^t), div_mul_div_comm,
       ← pow_add, show t+(r-t) = r by omega]
     simp only [Nat.cast_mul, Nat.cast_pow]
   rw [max_scale _ _ _ hq, div_pow, ← mul_div_assoc]
@@ -92,11 +92,11 @@ theorem tail_bound (n h C Q b : ℕ) (hn : 0 < n) (hh : 0 < h)
   have hf : 1 - (k * ((b:ℝ)/Q))^2 =
       ((Q:ℝ)^2 - ((k:ℝ)*b)^2) / (Q:ℝ)^2 := by
     field_simp
-    ring
   refine le_trans ?_ (div_le_div_of_nonneg_right
-    (round_up (C * b^(2*h-1) * (k*b)^2) _ hd) hQ.le)
-  rw [remainder, he, hf, Nat.cast_sub hsq.le]
-  simp only [Nat.cast_mul, Nat.cast_pow, show 2*h-1 = 2*h-2+1 by omega]
+    (round_up (C * b^(2*h-1) * (k*b)^2) (Q^(2*h-2)*k*(Q^2 - (k*b)^2)) hd) hQ.le)
+  rw [remainder, he, hf]
+  simp only [Nat.cast_mul, Nat.cast_sub hsq.le, Nat.cast_pow, show 2*h-1 = 2*h-2+1 by omega,
+    pow_succ _ (2*h-2), div_pow]
   apply le_of_eq
   field_simp
   <;> ring
