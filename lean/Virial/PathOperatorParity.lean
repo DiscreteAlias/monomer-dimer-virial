@@ -21,6 +21,7 @@ private def changeParity (f : TreeSpace V) : TreeSpace V :=
     apply memℓp_gen
     simpa [norm_mul] using (lp.memℓp f).summable (by norm_num)⟩
 
+omit [DecidableEq V] in
 private lemma changeParity_apply (f : TreeSpace V) (l : List V) :
     changeParity f l = (-1 : ℂ) ^ l.length * f l := rfl
 
@@ -76,10 +77,10 @@ theorem path_green_neg (C : List V → Finset V) (hs : IsSelfAdjoint A)
       _ = (-1 : ℂ) ^ l.length * (z * w l - A w l) := by ring
       _ = root V l := by
         rw [hw]
-        cases l <;> simp [root, Pi.single_apply]
+        cases l <;> simp [root]
   unfold green
   rw [heq]
   change ⟪root V, -changeParity w⟫_ℂ = -⟪root V, w⟫_ℂ
-  simp [root, lp.inner_single_left, lp.coeFn_neg, changeParity_apply]
+  simp [root, lp.inner_single_left, changeParity_apply]
 
 end Virial.Spectral

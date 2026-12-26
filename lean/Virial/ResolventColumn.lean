@@ -38,12 +38,12 @@ theorem column_exists {V : Type*} [DecidableEq V] {C : List V → Finset V}
     exact hu l
   refine ⟨a, f, ⟨?_, ?_, ?_, ?_⟩, ?_⟩
   · simp [a, mul_pow, I_sq, ← ofReal_pow, Real.sq_sqrt ht.le]
-  · simp [a, norm_mul, Real.sq_sqrt ht.le]
+  · simp [a, Real.sq_sqrt ht.le]
   · simpa [ha, parentTerm, root, input] using eq []
   · intro l x hx
     have hh := eq (x :: l)
     rw [ha, parentTerm, if_pos hx, mul_add] at hh
-    rw [show root V (x :: l) = 0 by simp [root, Pi.single_apply]] at hh
+    rw [show root V (x :: l) = 0 by simp [root]] at hh
     unfold input
     linear_combination hh
   · change z * u [] = z * green A (root V) z

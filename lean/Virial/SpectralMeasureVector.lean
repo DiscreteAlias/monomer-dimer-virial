@@ -116,7 +116,8 @@ theorem vector_measure (Φ : C(X, ℂ) →⋆ₐ[ℂ] (H →L[ℂ] H)) {e : H} (
     { toFun := fun f => ⟪e, Φ f e⟫_ℂ
       map_add' := fun f g => by rw [map_add, ContinuousLinearMap.add_apply, inner_add_right]
       map_smul' := fun c f => by
-        rw [map_smul, ContinuousLinearMap.smul_apply, inner_smul_right] <;> rfl }
+        rw [map_smul, ContinuousLinearMap.smul_apply, inner_smul_right]
+        rfl }
   refine probability_of_state L ?_ ?_ ?_
   · change ⟪e, Φ 1 e⟫_ℂ = 1
     rw [map_one, ContinuousLinearMap.one_apply, inner_self_eq_norm_sq_to_K, he]

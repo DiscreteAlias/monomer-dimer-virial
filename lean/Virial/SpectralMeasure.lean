@@ -41,8 +41,9 @@ theorem represent {A : H →L[ℂ] H} {e : H} {B : ℝ} (ha : IsSelfAdjoint A)
   have hr : (ν.map q).restrict (Icc 0 (B ^ 2)) = ν.map q :=
     Measure.restrict_eq_self_of_ae_mem hs
   refine ⟨ν.map q, Measure.isProbabilityMeasure_map hq.aemeasurable, hs, ?_, ?_⟩
-  · rw [hr, integral_map hq.aemeasurable measurable_id.aestronglyMeasurable]
-    exact spectrum_moment ha ν hν
+  · rw [hr]
+    exact (integral_map (μ := ν) (f := fun y : ℝ => y) hq.aemeasurable
+      measurable_id.aestronglyMeasurable).trans (spectrum_moment ha ν hν)
   · intro z hz
     have hk : Measurable (Pressure.kernel z) :=
       Complex.continuous_ofReal.measurable.div

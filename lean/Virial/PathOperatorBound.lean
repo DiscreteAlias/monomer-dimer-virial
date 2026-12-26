@@ -30,6 +30,7 @@ lemma sum_nextSet (C : List V → Finset V) (s : Finset (List V))
   obtain ⟨rfl, rfl⟩ := List.cons.inj h
   rfl
 
+omit [DecidableEq V] in
 lemma tree_sum_sq (f : TreeSpace V) (s : Finset (List V)) :
     ∑ l ∈ s, ‖f l‖ ^ 2 ≤ ‖f‖ ^ 2 := by
   simpa [Real.rpow_two] using lp.sum_rpow_le_norm_rpow (by norm_num) f s
@@ -86,6 +87,7 @@ private lemma parent_energy (C : List V → Finset V)
     _ ≤ _ := add_le_add_left (mul_le_mul_of_nonneg_left (tree_sum_sq f t)
       (Nat.cast_nonneg n)) _
 
+omit [DecidableEq V] in
 lemma children_cauchy (s : Finset V) (b : V → ℂ) :
     ‖∑ x ∈ s, b x‖ ^ 2 ≤ (s.card : ℝ) * ∑ x ∈ s, ‖b x‖ ^ 2 := by
   refine (pow_le_pow_left₀ (norm_nonneg _) (norm_sum_le s b) 2).trans ?_
@@ -146,7 +148,7 @@ theorem bounded_path_map (hn : 1 ≤ n) (C : List V → Finset V)
         have hp : parentTerm C (f + g) l = parentTerm C f l + parentTerm C g l := by
           cases l with
           | nil => simp [parentTerm]
-          | cons x k => by_cases hx : x ∈ C k <;> simp [parentTerm, hx, lp.coeFn_add]
+          | cons x k => by_cases hx : x ∈ C k <;> simp [parentTerm, hx]
         simp only [T, hp, lp.coeFn_add, Pi.add_apply, Finset.sum_add_distrib]
         ring
       map_smul' := by

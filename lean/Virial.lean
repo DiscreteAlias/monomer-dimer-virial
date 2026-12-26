@@ -2,7 +2,10 @@ import Virial.Actions
 import Virial.Attainment
 import Virial.BlockGeometry
 import Virial.Bounds
+import Virial.BranchMessage
+import Virial.Branches
 import Virial.Cavity
+import Virial.CavityBound
 import Virial.Cells
 import Virial.Circle
 import Virial.Consequences
@@ -33,6 +36,7 @@ import Virial.PathOperatorBound
 import Virial.PathOperatorParity
 import Virial.PathOperatorSymmetry
 import Virial.PeriodGap
+import Virial.PeriodQuotient
 import Virial.Periodic
 import Virial.Pressure
 import Virial.Primitive
@@ -51,6 +55,7 @@ import Virial.SpectralMeasure
 import Virial.SpectralMeasureCFC
 import Virial.SpectralMeasureUnit
 import Virial.SpectralMeasureVector
+import Virial.SpectralPressure
 import Virial.Symmetry
 import Virial.Tilt
 import Virial.TiltBonds

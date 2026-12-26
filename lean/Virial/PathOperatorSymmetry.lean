@@ -20,12 +20,12 @@ private lemma word_inner (i : List V) (f : TreeSpace V) :
 private lemma children_wordVector (C : List V → Finset V) (i j : List V) :
     ∑ x ∈ C i, wordVector j (x :: i) = parentTerm C (wordVector i) j := by
   cases j with
-  | nil => simp [parentTerm, wordVector, Pi.single_apply]
+  | nil => simp [parentTerm, wordVector]
   | cons y k =>
     by_cases h : i = k
     · subst k
       simp [parentTerm, wordVector, Pi.single_apply]
-    · simp [parentTerm, wordVector, Pi.single_apply, h, Ne.symm h]
+    · simp [parentTerm, wordVector, h, Ne.symm h]
 
 private lemma conj_parent_wordVector (C : List V → Finset V) (i j : List V) :
     conj (parentTerm C (wordVector i) j) = parentTerm C (wordVector i) j := by
@@ -74,7 +74,7 @@ theorem path_map_root_norm {n : ℕ} (C : List V → Finset V) (hr : (C []).card
       _ = ∑ _x ∈ C [], (1 : ℂ) := by
         refine Finset.sum_congr rfl fun x hx => ?_
         rw [ha]
-        simp [parentTerm, hx, root, Pi.single_apply]
+        simp [parentTerm, hx, root]
       _ = _ := by simp [hr]
   rw [A.apply_norm_sq_eq_inner_adjoint_right, hs.adjoint_eq, ContinuousLinearMap.comp_apply]
   change (⟪wordVector ([] : List V), A (A (root V))⟫_ℂ).re = _
