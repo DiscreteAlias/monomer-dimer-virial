@@ -13,6 +13,7 @@ variable {X : Type*} [DecidableEq X] {n : ℕ} {w : Wiring X n}
   {c : Code n} [NeZero c.slots] (g : Good c) (p : Covers w c)
   (z : Center X) (a d : Color n) {o s : ℝ}
 
+omit [NeZero c.slots] in
 include p in
 theorem project_paths (m : Mode) (ho : 0 ≤ o) (hs : 0 ≤ s) (r : ℕ) :
     paths (cross w) z m a o s r z a ≤ paths (jump c) (source c) m d o s r (source c) d := by
@@ -78,7 +79,9 @@ theorem short_bound (m : Mode) (hm : m = sharp ∨ m = flat) (ho : 0 ≤ o) (hs 
     apply Finset.sum_congr rfl
     intro t ht
     have ht' : t < 2*(j+1) := by have := Finset.mem_range.mp ht; omega
-    simp [row, he, sharp, segment, source, List.getElem?_map, List.getElem?_eq_getElem ht']
+    have get : (List.range (2*(j+1)))[t]? = some t := by
+      rw [List.getElem?_eq_getElem (by simpa using ht'), List.getElem_range]
+    simp [row, he, sharp, segment, source, List.getElem?_map, get]
   · refine (paths_max (cross w) z flat a ho hs rfl _ _ _).trans ?_
     have hu := (project_paths p z a d flat zero_le_one zero_le_one _).trans_eq
       (g.uniform flat rfl d _ (source c) d h)

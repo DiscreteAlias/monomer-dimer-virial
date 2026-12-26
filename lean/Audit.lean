@@ -111,6 +111,33 @@ open Lean
 #check Virial.Pressure.four_signs_of_contour
 #check Virial.Pressure.four_signs_of_circle
 
+-- Certified walk tables, the infinite tail and the graph-level estimates.
+#check Virial.Certificate.four_table
+#check Virial.Certificate.lift_table
+#check Virial.Certificate.five_table
+#check Virial.Certificate.four_collision
+#check Virial.Certificate.lift_collision
+#check Virial.Certificate.five_collision
+#check Virial.Certificate.Half.middle
+#check Virial.Certificate.divide_degree
+#check Virial.Certificate.all_later
+#check Virial.Certificate.four_words
+#check Virial.Certificate.lift_words
+#check Virial.Certificate.five_words
+#check Virial.Certificate.four_density
+#check Virial.Certificate.lift_density
+#check Virial.Certificate.five_density
+#print Virial.Certificate.fourRows
+#print Virial.Certificate.liftRows
+#print Virial.Certificate.fiveRows
+#print Virial.Certificate.estimate
+#print Virial.Certificate.score
+#print Virial.Certificate.evaluate
+#print Virial.Certificate.remainder
+#print Virial.Certificate.fourBound
+#print Virial.Certificate.liftBound
+#print Virial.Certificate.fiveBound
+
 -- Expose the definitions behind the graph-level statements in the CI log.
 #print Virial.Signs.CoefficientIdentity
 #print Virial.Signs.Continues

@@ -77,7 +77,7 @@ theorem scalar_step (z : State) (e : Bool) (t : Fin 3) (x : Hex.Index) (b : Bool
   rw [linear_add] at h
   change _ = _ + -linear z e t (Hex.jump (Hex.wiring.step true i x).1 i)
   rw [h, add_neg_cancel_right]
-  <;> rfl
+  rfl
 
 end Frame
 
@@ -88,7 +88,7 @@ theorem lift_map : Covers Hex.wiring lift := by
   let e := a.1 != d.1
   let t := d.2 - (recolor y e 0 a).2
   have hi : Function.Injective (recolor y e t) := fun i j => (colors_ok y e t i j).1
-  let σ := Equiv.ofBijective (recolor y e t) (Fintype.bijective_iff_injective_and_card.mpr ⟨hi,rfl⟩)
+  let σ := Equiv.ofBijective (recolor y e t) (Finite.injective_iff_bijective.mp hi)
   refine project Hex.wiring lift cost (fun _ _ => rfl) z a d σ (target_ok y a d)
     (fun i j => (colors_ok y e t i j).2)
     (fun x => phase y e (x.2, x.1.1)) (fun x => linear y e t (Hex.center x.1 x.2))

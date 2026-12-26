@@ -49,7 +49,9 @@ theorem estimate_bound (m : Mode) (hm : m = sharp ∨ m = flat) (l : ℕ)
     have hp : 0 < c.letters.length := List.length_pos_of_mem (g.full d)
     have hc := (Nat.pow_le_pow_right hp (show 2*j+1 ≤ 2*(l+1)-1 by omega)).trans_lt h
     apply (short_bound g p z a d m hm ho hs j hc (by omega)).trans_eq
-    simp [List.getElem?_map, List.getElem?_eq_getElem hjl]
+    have get : (List.range (l+1))[j]? = some j := by
+      rw [List.getElem?_eq_getElem (by simpa using hjl), List.getElem_range]
+    simp [List.getElem?_map, get]
   · obtain ⟨hsm, hle⟩ := all_later g p z a d l h hk hb hsub
     refine le_trans ?_ ((hsm.sum_le_tsum (Finset.range k) ?_).trans hle)
     · apply Finset.sum_le_sum
