@@ -1,0 +1,32 @@
+n=2 k=1 orbits=1 uniform>=3
+n=2 k=2 orbits=2 uniform>=333/64
+n=2 k=3 orbits=4 uniform>=391/128
+n=2 k=4 orbits=10 uniform>=109/32
+n=2 k=5 orbits=15 uniform>=239981/79984
+n=2 k=6 orbits=24 uniform>=15000/4999
+n=3 k=1 orbits=1 uniform>=3 simple>=3
+n=3 k=2 orbits=2 uniform>=2227/432 simple>=5
+n=3 k=3 orbits=5 uniform>=7547/864 simple>=159978/19997
+n=3 k=4 orbits=14 uniform>=179969/29994 simple>=119986/19997
+n=3 k=5 orbits=26 uniform>=719947/239952 simple>=59999/19997
+n=3 k=6 orbits=48 uniform>=15000/4999 simple>=60003/19997
+n=4 k=1 orbits=1 uniform>=3 simple>=3
+n=4 k=2 orbits=2 uniform>=7865/1536 simple>=5
+n=4 k=3 orbits=5 uniform>=9445/1024 simple>=779876/89985
+n=4 k=4 orbits=15 uniform>=239959/39992 simple>=179976/29995
+n=4 k=5 orbits=30 uniform>=1439897/479904 simple>=89997/29995
+n=4 k=6 orbits=61 uniform>=15000/4999 simple>=90003/29995
+n=5 k=1 orbits=1 uniform>=3 simple>=3
+n=5 k=2 orbits=2 uniform>=20391/4000 simple>=5
+n=5 k=3 orbits=5 uniform>=75579/8000 simple>=359939/39993
+n=5 k=4 orbits=15 uniform>=299949/49990 simple>=239966/39993
+n=5 k=5 orbits=31 uniform>=2399831/799840 simple>=119995/39993
+n=5 k=6 orbits=65 uniform>=15000/4999 simple>=40001/13331
+n=8 k=1 orbits=1 uniform>=3 simple>=3
+n=8 k=2 orbits=2 uniform>=145137/28672 simple>=5
+n=8 k=3 orbits=5 uniform>=556767/57344 simple>=4619156/489909
+n=8 k=4 orbits=15 uniform>=479919/79984 simple>=419936/69987
+n=8 k=5 orbits=31 uniform>=6719537/2239552 simple>=209989/69987
+n=8 k=6 orbits=66 uniform>=15000/4999 simple>=70001/23329
+Explicit girth-six graph effective resistances {0: ['0'], 1: ['25/52'], 2: ['8/13'], 3: ['33/52']}
+Exact explicit chain tests 99 including disconnected signed circulations

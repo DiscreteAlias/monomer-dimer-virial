@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.pdf binary
+# Preserve the archived inputs byte for byte, including checked reference logs.
+audit/** -text -filter -ident

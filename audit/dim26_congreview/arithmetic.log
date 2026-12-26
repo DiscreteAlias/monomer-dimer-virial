@@ -1,0 +1,20 @@
+prime 937 N0 822656016 C 4333598878269024 bits 52
+p 5 g_X >= 36 radius >= 108 multiplier 3
+p 7 g_X >= 30 radius >= 90 multiplier 2
+2-adic C 3458764513820540928 gcd with conic C 96
+prime 1339567 N0 2403772269223257696 C 25880547022836258397057295552064 bits 105
+p 5 g_X >= 60 radius >= 180 multiplier 3
+p 7 g_X >= 60 radius >= 180 multiplier 2
+2-adic C 15950735949418990474845684723364134912 gcd with conic C 192
+k 6 colors [(2, 1, 0, 0), (2, 0, 1, 0), (2, 0, 0, 1), (2, -1, 0, 0), (2, 0, -1, 0), (2, 0, 0, -1)]
+shape (4, 8, 8) max bad h 0
+shape (5, 7, 7) max bad h 2
+shape (6, 6, 6) max bad h 4
+shape (6, 6, 8) max bad h 0
+cyclic voltages [1, 1, 1]
+reduced balanced witness ('6242361', '5353143', '14535') external steps 38 decorated length 84
+k 8 colors [(2, -1, -1, 1), (2, -1, 1, -1), (2, 1, -1, -1), (2, 1, 1, 1), (2, -1, -1, -1), (2, -1, 1, 1), (2, 1, -1, 1), (2, 1, 1, -1)]
+shape (2, 4, 4) max bad h 1
+shape (3, 3, 3) max bad h 3
+cyclic voltages [-1, -1, -1]
+reduced balanced witness ('8518', '4514', '15') external steps 20 decorated length 46

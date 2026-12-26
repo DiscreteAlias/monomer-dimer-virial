@@ -1,0 +1,9 @@
+Cyclically nonbacktracking return counts [32, 216, 4660, 86080, 1646820, 32567432]
+Sum of squares at length 8 319256382
+Contour segments 989 max depth 10
+  max density <= 0.994910117404827
+  min margin >= 0.000500025420263
+  winding 2
+Access segments 28 max depth 8
+  max density <= 0.984076584563415
+Verified.

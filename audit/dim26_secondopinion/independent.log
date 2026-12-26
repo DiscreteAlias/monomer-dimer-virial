@@ -1,0 +1,8 @@
+required radius < 995000000000000000000 and margin > 500000000000000000 with denominator 1000000000000000000000
+edge 682 boxes.  Upper density numerator 994938065107080220740 lower margin numerator 506684696540615793
+edge 211 boxes.  Upper density numerator 990580459996567468565 lower margin numerator 536616257108208620
+edge 41 boxes.  Upper density numerator 979040214143693163620 lower margin numerator 628273940841810738
+edge 177 boxes.  Upper density numerator 994967522067920495552 lower margin numerator 523046080908767531
+winding 2 boxes 1111
+access boxes 19 upper density numerator 990425851548362292587
+All upper and lower bounds above have denominator 1000000000000000000000

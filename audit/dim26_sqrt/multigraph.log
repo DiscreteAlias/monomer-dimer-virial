@@ -1,0 +1,26 @@
+n=3 m=3 N=6 d=13
+  k=1: admissible=36 distinct (a,R)=6 min D^2=3
+  k=2: admissible=162 distinct (a,R)=30 min D^2=47/9
+  k=3: admissible=1152 distinct (a,R)=96 min D^2=3
+  k=4: admissible=3600 distinct (a,R)=265 min D^2=4
+n=3 m=2 N=4 d=9
+  k=1: admissible=24 distinct (a,R)=6 min D^2=3
+  k=2: admissible=96 distinct (a,R)=30 min D^2=26/5
+  k=3: admissible=672 distinct (a,R)=96 min D^2=17/5
+  k=4: admissible=1386 distinct (a,R)=271 min D^2=24/5
+n=4 m=2 N=4 d=13
+  k=1: admissible=32 distinct (a,R)=8 min D^2=3
+  k=2: admissible=176 distinct (a,R)=56 min D^2=36/7
+  k=3: admissible=1760 distinct (a,R)=232 min D^2=23/7
+  k=4: admissible=5240 distinct (a,R)=869 min D^2=32/7
+n=3 m=1 N=2 d=5
+  k=1: admissible=12 distinct (a,R)=6 min D^2=3
+  k=2: admissible=30 distinct (a,R)=30 min D^2=6
+  k=3: admissible=120 distinct (a,R)=60 min D^2=11
+  k=4: admissible=90 distinct (a,R)=90 min D^2=12
+n=4 m=1 N=2 d=7
+  k=1: admissible=16 distinct (a,R)=8 min D^2=3
+  k=2: admissible=56 distinct (a,R)=56 min D^2=16/3
+  k=3: admissible=336 distinct (a,R)=168 min D^2=11
+  k=4: admissible=420 distinct (a,R)=420 min D^2=49/3
+Control, C8 with triple interfaces: k=3 gives D^2= 37/13

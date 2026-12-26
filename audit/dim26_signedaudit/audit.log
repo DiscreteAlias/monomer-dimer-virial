@@ -1,0 +1,15 @@
+a 9 q 4789 D 11472050 C 577407232770048
+ p 5 kappa False (length/2, factor b+-x, residue) []
+ p 5 kappa True (length/2, factor b+-x, residue) [(17, 'plus', 1), (17, 'minus', 5), (17, 'plus', 6), (17, 'minus', 2)]
+  g 14 phi 0.197109982790744 minimum Q bounds at N 1000 [6.633779275905143, 6.205596288870068, 14.124859392575928, 7.877303437279108]
+ p 7 kappa False (length/2, factor b+-x, residue) []
+ p 7 kappa True (length/2, factor b+-x, residue) [(13, 'plus', 1), (14, 'plus', 1), (14, 'minus', 1), (14, 'plus', 2)]
+  g 12 phi 0.3931456111383819 minimum Q bounds at N 20000 [6.000074999687501, 7.860577720413114, 11.999950000208333, 6.002480208872477]
+a 16 q 63233689 D 1999249775508050 C 211027043999967334310709559296
+ p 5 kappa False (length/2, factor b+-x, residue) []
+ p 5 kappa True (length/2, factor b+-x, residue) []
+  g 26 phi 0.21821991533438737 minimum Q bounds at N 1000 [12.88919896890853, 12.76426910965512, 26.124859392575928, 14.623172565999123]
+ p 7 kappa False (length/2, factor b+-x, residue) []
+ p 7 kappa True (length/2, factor b+-x, residue) [(29, 'plus', 7), (29, 'minus', 7), (29, 'plus', 6), (29, 'minus', 6), (29, 'plus', 5)]
+  g 22 phi 0.4160541198567579 minimum Q bounds at N 20000 [11.000137499427085, 14.819270483426575, 21.999908333715275, 10.999954514771991]
+OK

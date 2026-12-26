@@ -1,0 +1,17 @@
+k=6, raw graph order=262144, central quotient order=2
+quotient graph order=131072
+unique ball size=4687, all nonempty paths=585936, reference candidate count=85950
+short witness labels (1-based) 43525163 26261462 1426
+equal-voltage witness 6242361 5353143 14535 displacement=1
+all triples=1399252, reference triples=3370, minimum cost=84, minimum within length cutoff=84
+(4,8,8) -> 84
+(5,7,7) -> 84
+(6,6,6) -> 84
+(6,6,8) -> 86
+k=8, raw graph order=4096, central quotient order=4
+quotient graph order=1024
+unique ball size=65, all nonempty paths=3200, reference candidate count=2112
+short witness labels (1-based) 8518 4514 15
+equal-voltage witness 8518 4514 15 displacement=-1
+all triples=6912, reference triples=1608, minimum cost=46, minimum within length cutoff=46
+(2,4,4) -> 46

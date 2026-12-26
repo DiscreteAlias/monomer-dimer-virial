@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+build/
+.env
+.env.*
+.DS_Store
+*.aux
+*.out
+*.synctex.gz
+!audit/**/*.log
+/audit/Dimensions.log
+/audit/Dimensions.pdf
+/audit/dim26_congreview/independent

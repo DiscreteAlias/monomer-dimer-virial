@@ -1,0 +1,24 @@
+Cyclically nonbacktracking return counts [32, 216, 4660, 86080, 1646820, 32567432]
+Sum of squares at length 8 319256382
+Contour segments 989 max depth 10
+  max density <= 0.994910117404827
+  min margin >= 0.000500025420263
+  winding 2
+Access segments 28 max depth 8
+  max density <= 0.984076584563415
+Verified.
+Exact polynomial coefficient comparison passed
+Exact contour max 994910117404827 min margin 500025420263
+Exact access max 984076584563415 scale 1000000000000000
+Stricter settings in the original checker
+Cyclically nonbacktracking return counts [32, 216, 4660, 86080, 1646820, 32567432]
+Sum of squares at length 8 319256382
+Contour segments 1805 max depth 16
+  max density <= 0.993198609613985
+  min margin >= 0.001500451577886
+  winding 2
+Access segments 28 max depth 8
+  max density <= 0.984076584563415
+Verified.
+Exact contour max 993198609613985 min margin 1500451577886
+Exact access max 984076584563415 scale 1000000000000000

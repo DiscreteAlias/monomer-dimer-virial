@@ -1,0 +1,6 @@
+n 3 base hex units 1000000000000 counts ([0, 0, 5, 68, 952, 15165, 245430, 4212192], 5717037)
+circle pieces 8192 margin floor 2515768959 density ceiling 965492997009 error ceiling 14310852559
+access pieces 470 density ceiling 949456654793
+n 4 base min units 1000000000000 counts ([0, 0, 42, 816, 23748, 716322, 23245902], 28985239)
+circle pieces 8192 margin floor 6607896163 density ceiling 922701342442 error ceiling 1616880874
+access pieces 442 density ceiling 911168996007

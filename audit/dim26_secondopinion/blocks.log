@@ -1,0 +1,9 @@
+All internal paths and reentry cases checked.
+('exceptional', 3, 6) 12
+('exceptional', 2, 6) 18
+('ordinary', 'missing') 954
+('ordinary', 2, 4) 72
+('ordinary', 2, 2) 36
+('ordinary', 1, 2) 72
+('ordinary', 1, 1) 144
+('ordinary', 0, 0) 72

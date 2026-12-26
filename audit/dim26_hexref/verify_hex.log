@@ -1,0 +1,9 @@
+Residues, edge symmetries and period-generating words verified.
+Orthonormal columns, port distances and symmetries verified for e = 16/129
+Explicit exact square-root-three parameters verified.
+Orthonormal columns, port distances and symmetries verified for e = 8/33
+All infinite distance bounds and 36 adjacent pairs verified.
+Closest nonmatching pairs around a directed A0 edge: [((0, 0), (1, 1)), ((1, 1), (0, 0))]
+Exact interblock nonedge minimum squared = (22247/5445 + 65/33 sqrt(44624/27225))/2
+Approximate minimum distance: 1.8176225342726202
+Path coefficients and algebraic threshold verified.

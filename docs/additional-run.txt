@@ -1,0 +1,9 @@
+Arithmetic, graph and winding controls passed.
+All four-dimensional return polynomial coefficients agree.
+degree 4 dimension 4 boundary/access pieces 1355 16 winding 2
+  density upper 993197369239475043 boundary clearance lower 1500390954476653 scale 1000000000000000000
+degree 4 dimension 6 boundary/access pieces 711 19 winding 2
+  density upper 967531412283793381 boundary clearance lower 104286817933357 scale 1000000000000000000
+degree 5 dimension 6 boundary/access pieces 256 16 winding 2
+  density upper 936346321538787395 boundary clearance lower 2440887183634762 scale 1000000000000000000
+All three additional contour certificates passed.

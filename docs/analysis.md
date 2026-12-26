@@ -1,0 +1,67 @@
+# Additional enclosure of the three density contours
+
+This calculation reuses the graph constructions, contours and first-return estimate of the [audit](Lunars-Dimension-Audit.pdf), pp. 3–10. It combines explicit half-walk counts, a residual test for the reference Green functions and an adaptive disk cover of the **actual** density image. This is a second implementation of a shared mathematical argument. It cannot detect every possible error in the common argument.
+
+Run `python3 -B verify.py --new` to reproduce it. The Python modules under [checks](../checks/) use the standard library. Only the regression comparison reads the older return polynomials. The enclosures themselves come from newly enumerated counts.
+
+## 1. Counting suffixes of a first return
+
+Each center has one incident edge of each of $2n$ colors. Record an integer per color, adding one on a step from black and subtracting one from white. The half sums of the simplex vertices vanish. On a fixed side two color records describe the same unlifted center precisely when their difference is an integral multiple of $(1,\ldots,1,-1,\ldots,-1)$. Set the first component to zero by using this relation. In the six-dimensional triangle lift retain the two integer coordinates of the third complex coordinate as well. The extra increment uses the phase at the black endpoint even on a backward step.
+
+[walks.py](../checks/walks.py) counts walks with no immediate reversal up to depth $h$. For each endpoint it retains the last color, whether the first color was zero, and, in the four-dimensional case, the number of turns switching halves. The total at depth $m$ must equal $2n(2n-1)^{m-1}$.
+
+A closed walk of length $2m$ starting with color zero is uniquely a left half and a reversed right half with the same endpoint. The left half starts with zero. The two last colors must differ at the join. Only for the sharper four-dimensional count do we also require different first colors, since a true first return cannot reverse at the seam. When recording switches between halves, add the two half counts plus the switch at the join. This counts exactly $2m-1$ turns. The first specified edge costs no turn.
+
+The code checks the length-six count by enumerating words and testing the unnormalized relations directly. It compares every four-dimensional polynomial coefficient with the [archived polynomial log](../audit/dim26_secondopinion/walks.log). For the two six-dimensional cases, summing the joined halves gives the same counts as the [archived endpoint recurrence](../audit/lead/returns.py).
+
+For lengths beyond $2h$ the proof uses the sum $C_h$ of squared endpoint multiplicities at depth $h$. It drops the two join constraints on either side of a middle walk of even length $2j>0$. The middle counting operator has norm at most its common row sum $k(k-1)^{2j-1}$, where $k=2n$. Divide the total by $k$ by symmetry of the first edge. With $b$ the larger nonnegative turn weight the upper bound is
+
+$$
+\frac{C_h}{k-1} b^{2h-1}
+\frac{((k-1)b)^2}{1-((k-1)b)^2}.
+$$
+
+Convergence is checked separately on every accepted disk.
+
+## 2. Reference tree on a parameter disk
+
+[disks.py](../checks/disks.py) uses integer units of $10^{-18}$. After a complex multiplication the two center components are floored and the disk radius includes two units for rounding. All nonnegative upper bounds round outwards. Real lengths use the integer square root. The inputs to every acceptance comparison are integers.
+
+The approximation loop proposes values $v$ for each forward resolvent type, including the root. The proof starts only after rounding these proposals to rational points. For a parameter disk centered at $\lambda_0$ of radius $d$, with $\eta_0=\Im\lambda_0$, put $\epsilon=10^{-11}$. The program checks $\Im v<0$ and
+
+$$
+|D_v|<\epsilon,\qquad D_v=1/v+\sum_{\rm children}v_{\rm child}-\lambda_0
+$$
+
+by clearing denominators. Give the forward tree a vector $f$ beginning at $v$ and multiplying by the child proposals along the path. The identity
+
+$$
+-\Im v=|v|^2\left(\eta_0+\Im D_v+\sum_{\rm children}(-\Im v_{\rm child})\right)
+$$
+
+summed through finite depths, with the nonnegative boundary term discarded, gives $\|f\|^2\le(-\Im v)/(\eta_0-\epsilon)$. Also $(\lambda_0 I-A+\operatorname{diag}D)f=e_0$. For $\lambda$ in the disk, $r=(\lambda I-A)f-e_0$ has norm at most $(d+\epsilon)\|f\|$. The symmetric bilinear resolvent identity and $\|(\lambda I-A)^{-1}\|\le1/(\eta_0-d)$ yield
+
+$$
+|G_{\rm true}-v|\le
+(d+\epsilon)\left(1+\frac{d+\epsilon}{\eta_0-d}\right)
+\frac{-\Im v}{\eta_0-\epsilon}
+\le\frac{(d+\epsilon)(-\Im v)}{\eta_0-d-2\epsilon}.
+$$
+
+Thus a false floating-point proposal cannot pass on the strength of convergence of its numerical iteration. The integer residual test supplies the inclusion.
+
+## 3. Transferring to the actual graph
+
+[error.py](../checks/error.py) applies the first-return formula from the audit, pp. 7–9. The boundary parent is the path just before an external edge would first revisit a center. Every possible omitted child contributes a residual. If the child is present, let $k'$ and $t$ be its child and grandchild counts. Replacing $t$ by an upper bound in both the complex term and the nonnegative term is valid by the triangle inequality. For the six-dimensional graphs we use $t\le nk'$.
+
+For degree four in four dimensions use the [sharper grouped estimate](../audit/dim26_analytic/certificate.md). An ordinary earlier passage used sites of both halves, so $k'\le 2$ and $t\le 2k'$. An immediate first departure from the root also allows $(k',t_{\max})=(2,6),(3,6)$. Missing children are included. Given the prefix and the return colors, all intermediate centers are fresh. The replacement for $t$ makes the complex residual coefficient independent of the internal paths in those intermediate blocks. Sum those paths **before** taking the modulus of each grouped term. The two turn weights for this sum can therefore be smaller than the weights used for the nonnegative part. This grouping is confined to complete first-return groups. Discarding the prefix constraints only happens after taking absolute values.
+
+The resulting number $E$ is an upper bound on the density difference, including the factor $|\lambda|$. Add it to the radius of the disk enclosing $1-\lambda G_T$ to enclose the image under $g_X$.
+
+## 4. Direct winding and access
+
+[contours.py](../checks/contours.py) covers the same counterclockwise rectangle and circles as page 10. For a circular quadrant the parametrization $(1-t^2+2it)/(1+t^2)$ on $[0,1]$ has speed at most two. The covering disk includes the maximum displacement from the parameter midpoint and two rounding units. Every accepted image disk is strictly inside the required modulus bound. Boundary disks also avoid the target with positive clearance.
+
+To justify the polygon winding, deform each image subarc inside its disk into the two segments joining its endpoints through the disk center. Successive disks contain the common image endpoint. Their center-to-center segment lies in their union, which is star-shaped about that endpoint. Hence the two segments through the endpoint can be replaced by the direct segment without crossing the target. The checker tests consecutive disk intersection, including the closing pair, and counts signed positive-ray crossings with half-open endpoint conventions. It verifies winding two for the actual density in all three cases.
+
+The vertical access path from the top of each contour is checked up to imaginary part eight. Beyond it, the root spectral support gives $|g_X|\le 2\sqrt n/8$. The lower bound on $3(\Re\lambda)^2-(\Im\lambda)^2$ throughout each convex contour interior ensures pressure injectivity as in the audit. The analytic contradiction and the positive-axis argument are mathematical steps. Their validity does not follow from a successful program exit alone.

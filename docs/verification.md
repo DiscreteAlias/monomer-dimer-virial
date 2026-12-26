@@ -1,0 +1,55 @@
+# Verification guide
+
+## Run locally
+
+Start at the repository root with Python 3.10 or newer. The complete run also needs `g++` with C++17 support. Linux with CPython 3.12 is the tested environment. Assertions are part of the proof checks. Do not use Python optimization flags.
+
+| Command | What runs |
+|---|---|
+| `python3 -B verify.py` | All 20 archived checks, extra controls, returned polynomial comparison and three new contour runs |
+| `python3 -B verify.py --core` | The ten low-dimensional archive checks and all additional runs, using Python only |
+| `python3 -B verify.py --new` | Additional implementation and regression checks only |
+| `python3 -B audit/replay.py --python` | The 19 original Python checks, omitting the independent C++ enumeration |
+| `python3 -B -m checks.walks` | Print the new return tables and the sum of squared endpoint counts |
+
+The workflow in [verify.yml](../.github/workflows/verify.yml) runs the first command on an Ubuntu runner. All mathematical tests run locally without downloading data. The C++ executable is built in a temporary subdirectory, so the checkout must be writable.
+
+A successful full run reports `Checks passed: 20` followed by `All three additional contour certificates passed.` A Python exception, a failed hash, a log mismatch or an incomplete run warrants investigation. A missing compiler alone can be bypassed with the Python subsets above, which cover fewer claims.
+
+## What the numbers mean
+
+The new checker prints a bound for the largest density modulus over the boundary and access path, and a lower bound for the distance from the boundary image to the target. Divide the printed integers by the displayed scale $10^{18}$. A successful result requires strict inequalities at every accepted piece and a winding number of two.
+
+The following values are rounded outwards from the [reference run](additional-run.txt). Different valid proposals for disk centers may change subdivisions and last digits.
+
+| Degree | Space | Boundary and access pieces | Density modulus at most | Clearance at least |
+|---:|---|---:|---:|---:|
+| 4 | $\mathbb R^4$ | 1,355 and 16 | 0.993198 | 0.001500 |
+| 4 | $\mathbb R^6$ | 711 and 19 | 0.967532 | 0.000104 |
+| 5 | $\mathbb R^6$ | 256 and 16 | 0.936347 | 0.002440 |
+
+The additional checker uses the same estimates and target densities as the archived work. It verifies the image of the actual density directly on an adaptive partition. The original circle tests instead compare with a prescribed rotating direction. For the four-dimensional rectangle the archive also contains two separate strict calculations, using 1,805 and 1,988 boundary pieces. See the [comparison log](../audit/dim26_secondopinion/compare.log) and the [second strict log](../audit/dim26_secondopinion/strict.log).
+
+## How to audit the evidence
+
+1. **Geometry.** Start with pp. 2–5 of the [report](Lunars-Dimension-Audit.pdf). Check that the block centers are connected under the proposed edges and that all undesired translates satisfy the distance bounds. The [triangle lift proof](../audit/dim26_hexref/proof.md) supplies the phase and period calculations.
+2. **Return weights.** Compare the grouped bound in the [analytic certificate](../audit/dim26_analytic/certificate.md) with [error.py](../checks/error.py). The exceptional immediate root departure must remain in the estimate. The two turn weights count the internal paths of a whole group before taking a modulus.
+3. **Contours.** Review [the enclosure method](analysis.md), including the residual inequality, the tail sum, the access path and the homotopy. The [negative controls](../checks/selftest.py) check rejection of disconnected disks, a disk containing the target and a divergent geometric tail.
+4. **Passage to coefficients.** Read pp. 6 and 10 of the report and [the entropy argument](../audit/previous/entropy.md). This is where pressure injectivity, perfect matchings and Pringsheim's theorem enter. Computer arithmetic alone does not establish these steps.
+5. **Separate large examples.** Read pp. 11–13 and the [guide to the archived proof notes](../audit/README.md). The larger common dimensions are sufficient bounds. The construction with step 786,432 preserves the specified coefficient orders. The two signed-matrix progressions preserve the larger exact graph balls.
+
+## Evidence and provenance
+
+The [audit directory](../audit/) reproduces the contents of the 26 December 2026 research supplement, including earlier work cited in the notes. The archive driver checks the original [SHA-256 manifest](../audit/SHA256SUMS) and compares standard output against saved logs. Some auxiliary decimal formatting in the older logs may be runtime-dependent. Inspect any difference before accepting it. Run modified scripts separately in a working copy.
+
+The supplied [PDF](Lunars-Dimension-Audit.pdf) and the [source](../audit/Dimensions.tex) have the same 14 rendered pages. To rebuild in a standard TeX Live installation with pdfLaTeX, Latin Modern, TikZ, microtype and hyperref, use
+
+```sh
+mkdir -p build
+pdflatex -no-shell-escape -halt-on-error -output-directory=build audit/Dimensions.tex
+pdflatex -no-shell-escape -halt-on-error -output-directory=build audit/Dimensions.tex
+```
+
+The PDF records the original audit. The additional implementation was written afterwards. The archived report's reference to a separate supplement corresponds to `audit/` in this repository. A rebuilt PDF can differ in metadata and byte content.
+
+The three results are presented for mathematical scrutiny. The public package makes no priority claim, and the mathematical exposition has not been certified in Lean. Reproduction of integer inequalities and human review of their interpretation serve different purposes.

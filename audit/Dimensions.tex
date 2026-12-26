@@ -1,0 +1,391 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,geometry,fancyhdr,xcolor,tikz,microtype}
+\geometry{top=0.93in,bottom=0.89in,left=0.91in,right=0.91in,headheight=17pt,headsep=17pt,footskip=32pt}
+\definecolor{ink}{HTML}{142D3C}
+\definecolor{teal}{HTML}{006B63}
+\definecolor{pale}{HTML}{EDF6F3}
+\definecolor{muted}{HTML}{485D6A}
+\definecolor{clay}{HTML}{9C4021}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Monomer--dimer signs in dimensions four and six},pdfauthor={Lunars Research}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}LUNARS\ \ / \ \ MONOMER--DIMER PROJECT}
+\fancyhead[R]{\sffamily\small\color{muted}EVIDENCE REVIEW\ \ \textbar\ \ 26 DEC 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}SMALL DIMENSIONS / EUCLIDEAN CONTACTS}
+\fancyfoot[R]{\sffamily\footnotesize\bfseries\color{teal}INDEPENDENT AUDIT\qquad \thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.4pt}
+\setlength{\abovedisplayskip}{6.4pt}\setlength{\belowdisplayskip}{6.4pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\sect}[1]{\par\medskip{\large\sffamily\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\topsec}[2]{\clearpage{\small\sffamily\bfseries\color{teal}#1\par}\vspace{2pt}{\LARGE\bfseries #2\par}\smallskip}
+\newcommand{\tagg}[1]{{\bfseries\color{teal}#1}}
+\newcommand{\boxit}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\setlength{\parskip}{4pt}#1\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\vv}{\mathcal V}\newcommand{\PP}{\mathcal P}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\src}[2]{\href{#1}{\textsf{\textbf{#2}}}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\begin{document}
+\color{ink}\raggedbottom
+{\small\sffamily\bfseries\color{teal}01\quad DECISION RECORD\par}
+{\fontsize{25}{28}\selectfont\bfseries Monomer--dimer signs in\\four and six dimensions\par}
+\smallskip
+The original $\sqrt3$ separation and common-dimension proofs survived reconstruction. To study signs directly we bounded the effect of all paths that return to a previously visited block. This permits the short cycles that occur in low dimensions.
+
+\boxit{\tagg{Result supported by this audit.} There are connected, regular, bipartite nearest-neighbor graphs of periodic point sets in $\R^4$ of degree four and in $\R^6$ of degree five. Each has a full-rank period lattice, finitely many sites per cell and a transitive Euclidean symmetry group. In each example both the pressure virial coefficients $m_k$ and the ordinary entropy corrections $a_k$ have exponentially large subsequences of each sign. The two degrees can also be realized separately in the same ambient dimension six. All three examples can have unit bonds and closest interblock nonedges exactly $\sqrt3$ apart.}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.28}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllll@{}}
+\toprule
+\textbf{Degree} & \textbf{Block} & \textbf{Dimension} & \textbf{Closest nonedge} & \textbf{Virial radius}\\
+\midrule
+4 & $K_{3,3}$ & 4 & $\sqrt{3/2}$ & $<0.9932$\\
+4 & $K_{3,3}$ & 6 & $\sqrt{3/2}$ & $<0.9700$\\
+5 & $K_{4,4}$ & 6 & $\sqrt{4/3}$ & $<0.9400$\\
+\bottomrule\end{tabular*}
+\end{center}
+
+\tagg{What is minimal.} For these induced blocks with their optimal global nonedge gap, the dimension must be at least four and six, respectively. Hence six is the least common dimension under those requirements. This gives no universal lower bound for monomer--dimer counterexamples without the block and gap hypotheses.
+
+\sect{Three questions with different answers}
+Pages 2--5 construct the small examples. Pages 6--10 prove the sign conclusions by a spectral calculation with certified inequalities. Pages 11--13 revisit the original separation proof, exact initial coefficients and much larger prescribed neighborhoods. The small examples do not inherit the earlier first-negative indices by this argument. Page 14 gives the review record and caveats.
+
+{\small\color{muted}Research audit, 26 December 2026. Eight fresh AI reviewers worked in stages. The accompanying archive supplies proof details, independent integer checks and the corrections made during review. External peer review and Lean formalization remain outstanding.}
+
+\topsec{02\quad TWO SHARP BOUNDS}{How far can nonbonded sites be?}
+Write $n=3$ or 4. Each center carries a block $K_{n,n}$. Every site, also called a port, has $n$ internal neighbors and one external match. Different ports in a block reach different neighboring blocks. The graphs studied here are unweighted. Adjacency must be equivalent to Euclidean distance one, with no shorter distances.
+
+\sect{The global minimum over nonedges}
+For a unit-distance induced block with parts $\{x_i\}$ and $\{y_i\}$ write $\bar x,\bar y$ for their means. If $g$ is a lower bound on all nonedge distances, expansion of squares gives
+\[
+ n(n-1)g^2\le
+ \sum_{i<j}\big(\norm{x_i-x_j}^2+\norm{y_i-y_j}^2\big)
+ =n^2(1-\norm{\bar x-\bar y}^2)\le n^2.
+\]
+At the optimum $g=\sqrt{n/(n-1)}$, the centroids agree and all same-part distances equal $g$. Each part is a regular simplex of radius $1/\sqrt2$. Subtracting the equations for four cross distances gives $\langle x_i-x_j,y_a-y_b\rangle=0$. Their affine span therefore has dimension $2n-2$. This finite obstruction is classical.
+
+\sect{The interblock minimum under global equality}
+Suppose $x$ has external match $y$, and $z_1,\dots,z_n$ are the neighbors of $x$ in its block. Each pair $y,z_i$ is a nonedge in different blocks. Let $o$ denote the block centroid. Since $\sum z_i=no$ and $\norm{x-o}=1/\sqrt2$,
+\[
+ \min_i\norm{y-z_i}^2
+ \le n^{-1}\sum_i\norm{y-z_i}^2
+ =2+2\langle y-x,x-o\rangle
+ \le 2+\sqrt2 .
+\]
+Equality requires the matching bond to point radially out of the block. The next page attains this bound at both ends of every bond, along with global equality.
+
+\boxit{\tagg{Two distinct optimization problems.} The global minimum is forced by pairs within one block. For optimal blocks and the external matching considered here, the largest achievable interblock minimum without a large-radius requirement is $\sqrt{2+\sqrt2}\simeq1.84776$. The earlier $\sqrt3$ construction is exact for its chosen placement. We have no optimality theorem for interblock distances with arbitrary large prescribed graph balls.}
+
+The periodic examples use several sites per primitive cell. The graph is bipartite by multiplying the center's black/white sign by the port's half sign. Internal bonds change the half, and matching bonds change the center side. Internal perfect matchings survive in every period quotient that preserves the blocks.
+
+\topsec{03\quad MINIMUM DIMENSIONS}{Two periodic placements of the same graph}
+Take unit-radius regular simplex vertices $q_i$ in two orthogonal copies of $\R^{n-1}$ with common mean zero. There are $2n$ colors, divided into halves according to the two factors. Let $J$ exchange corresponding vertices of the factors. Define
+\[
+ L=\sum_i\Z q_i,\qquad
+ \Gamma=\left\{\sum_i w_i q_i:\ \sum_i w_i=0\bmod n\right\}.
+\]
+The only integer relations are the two half sums. Thus $L$ is a lattice, and $\Gamma$ is generated by differences $q_i-q_j$, since a coefficient sum divisible by $n$ can be made zero. In raw coordinates the black centers are $\Gamma$ and the white centers $q_1+\Gamma$. From each black center $v$, a step of color $i$ goes to $v+q_i$.
+
+\sect{The placement and its symmetry}
+For $\theta=0$ or $\pi/12$ write $c=\cos\theta$, $s=\sin\theta$, $P=\sqrt2+c$. Put the centers at $(P I+sJ)v$, and attach the offsets $q_i/\sqrt2$ on black and $-q_i/\sqrt2$ on white. The linear map is invertible, preserving full rank. Differences of colors connect the black centers. Simultaneous permutations of the two simplices, the exchange $J$, lattice translations and inversion about a black--white midpoint give transitivity.
+
+The matching vector is $c q_i+sJq_i$, of length one. With one wrong label in the opposite half, the least squared distance is $2+\sqrt2(c-s)$, attained by the corresponding label. Another label in the same half costs $1+(1+\sqrt2 c)n/(n-1)$ in squared distance. Two wrong labels leave axial gap at least $P$.
+
+\boxit{\tagg{A cell with only two blocks.} The translation lattice $(PI+sJ)\Gamma$ has one black and one white center per cell. Thus the contact graphs have descriptions with 12 sites per cell at degree four and 16 at degree five. Changing $\theta$ between the two stated choices preserves every matching and every internal bond.}
+
+\sect{All other translates}
+For a single half with integer weights of sum $b$ its squared norm equals
+\[
+ \frac{n\sum_i w_i^2-b^2}{n-1}
+ =\frac{\sum_{i<j}(w_i-w_j)^2}{n-1}.
+\]
+Every nonzero component has length at least one. For like centers the raw difference has norm at least $\sqrt2$ by normalizing the sum to zero in the single-half case. The minimum stretch is at least $3/\sqrt2$. Their offsets cost at most $\sqrt{3/2}$. For opposite centers a single nonzero half has sum normalizable to one and, except for a generator, squared norm at least $(3n-1)/(n-1)$. With two nonzero halves, a nonunit half contributes at least $4/3$ for $n=3,4$ by the displayed formula.
+
+\topsec{04\quad COMMON DIMENSION}{Completing the distance test and adding a plane}
+Two unit halves must each be a signed simplex vertex, by the integer difference formula. Their coefficient sum is one modulo $n$ only for two minus signs at $n=3$. For this difference the squared center distance is at least $2(P^2+s^2-Ps)$, since distinct vertices of a triangle have inner product $-1/2$.
+
+At $\theta=0$, all centers outside the intended generator pairs are separated by at least $(1+\sqrt2)\sqrt2$. Subtracting $\sqrt2$ for offsets gives at least 2. At $\theta=\pi/12$, like centers give at least $3-\sqrt{3/2}>\sqrt3$. Opposite centers outside the generator pairs give at least
+\[
+ \min\!\left\{\frac3{\sqrt2}\sqrt{7/3},\ \sqrt{2(P^2+s^2-Ps)}\right\}-\sqrt2>\sqrt3 .
+\]
+This proves the interblock minima $\sqrt{2+\sqrt2}$ at zero shear and $\sqrt3$ at $\theta=\pi/12$.
+
+\sect{Degree four in six dimensions}
+A different realization makes both degrees possible in the same dimension. Take $E=\Z[\omega]$ with $\omega^3=1$, $\omega\ne1$, and use the usual real metric on $\C^3$. Start with the origin as a black center. A center records two triples of signed color counts $w$ and a third coordinate $y\in E$. The sum of the six counts is $\tau=0$ on black and 1 on white. Write
+\[
+ z_A=\sum_{i=0}^2 w_{Ai}\omega^i,\quad z_B=\sum_{i=0}^2 w_{Bi}\omega^i,\qquad
+ x=\sum_i w_{Ai}\pmod3.
+\]
+From black, an $A_i$ step adds $(\omega^i,0,\omega^{x+i})$ to $(z_A,z_B,y)$ and a $B_i$ step adds $(0,\omega^i,-\omega^{x+i})$. Reverse each step at white. Restrict to the reachable triples. The only ambiguity in $w$ at fixed $\tau$ is addition of a multiple of $(1,1,1,-1,-1,-1)$, preserving $x$.
+
+Writing $\pi=1-\omega$, the reachable triples satisfy
+\[
+ y\equiv z_A-z_B-\pi(x^2-\tau x)\pmod{3E}.
+\]
+This follows by substitution using $\omega^x\equiv1-x\pi$ and $\pi^2=-3\omega$. The word $A_i B_k A_j A_i B_k A_j$ at black fixes $z_A,z_B$ and shifts $y$ by $\omega^x\pi(\omega^i-\omega^j)$. These shifts generate $3E$. Every allowed fiber is full, since every projected path lifts. The triples have a full-rank lattice of periods containing $(3E)^3$.
+
+In raw coordinates $z_A+z_B\equiv\tau$ and $z_A\equiv x$ modulo $\pi E$. Conversely these congruences suffice for the first two coordinates, since one may adjust the total by three using a half sum, then realize the counts by alternating additions and subtractions. The last coordinate is determined up to $3E$ as above.
+
+\topsec{05\quad EXACT CONTACTS}{Tilting the six sites in each block}
+On this page only, multiply all physical distances by $\sqrt2$. We require squared lengths 2 for bonds and 6 for the closest interblock nonedges. Put
+\[
+ c=128/129,\qquad d=1/129,\qquad e=16/129,\qquad
+ r=2\sqrt{e^2+1/3}-4e,
+\]
+\[
+ P=2c+\sqrt{2-d^2-r^2},\qquad Y=2e+r .
+\]
+Place the centers at $(Pz_A,Pz_B,Yy)$. Multiply each table entry by $\omega^i$ for its port $i$.
+\begin{center}\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lll@{}}\toprule
+& $A_i$ & $B_i$\\\midrule
+Black & $(c,d,e\omega^x)$ & $(d,c,-e\omega^x)$\\
+White & $-(c,d\omega^{-1},e\omega^{x-1})$ & $-(d\omega,c,-e\omega^x)$\\
+\bottomrule\end{tabular}
+\end{center}
+Since $c+d=1$ and $2cd=e^2$, each row gives two orthogonal triangles of radius one. To reach a black triple, translate the first two coordinates and rotate the third by $\omega^{x_0}$ before translating it, with $x_0$ the destination phase. Simultaneous color rotation acts on all three coordinates by $\omega$. Conjugating and swapping the first two coordinates while negating the conjugate of the third exchanges the halves. To reach a white triple $t_0$ of phase $x_0$, use
+\[
+ t\longmapsto t_0-\operatorname{diag}(\omega^{1-x_0},\omega^{-x_0},1)\,\bar t .
+\]
+These maps preserve the step rules and offsets. They act transitively on sites.
+
+\sect{Checking every difference}
+Here $.68<r<.69$ and $P>3.2$. A raw first-two-coordinate difference of norm at least $\sqrt2$ gives separation at least $P\sqrt2-2>\sqrt6$. If zero, different centers give at least $3Y-2e>\sqrt6$. If one, use symmetry to take the black origin and the white center over $(1,0)$ with $y=1+3u$, $u\in E$.
+
+Two wrong labels have axial separation at least $P-2d$. One correct and one wrong $A$ gives at least $P-c/2$. One correct and a $B$ gives squared distance at least $(P-1)^2+(c-d)^2+r^2>6$, using $|y|\ge1$. For two correct labels the square is $2-r^2+|r+3Yu|^2$. It is 2 at $u=0$ and otherwise at least $2-r^2+(3Y-r)^2=6$, with equality at $u=-1$. Dividing lengths by $\sqrt2$ completes the proof.
+
+\boxit{\tagg{Period check.} In raw units take $(\pi,0,\pi)$, $(0,\pi,-\pi)$, $(0,0,3)$ and their multiples by $\omega$. These independent translations preserve the phase $x$ and the placement. There are six center classes labeled by $(\tau,x\bmod3)$ and 36 sites per cell. The proof of primitivity and a second parameter check are in \texttt{dim26\_hexref/proof.md}.}
+
+\topsec{06\quad DIMER PROOF}{A comparison that allows short cycles}
+Let $D=n+1$ and use the fraction of covered vertices for density. For $v$ sites, matching counts $M_j$ and activity $z$, write $Z=\sum_j M_j z^j$, $\PP=v^{-1}\log Z$ and $p=2z\PP'(z)$. Use the corresponding limits along growing period quotients. Translation by multiples of a period basis gives local convergence, as any fixed ball has only finitely many pair displacements.
+
+\sect{The rooted spectral representation}
+At a root the vacancy ratio is $1/(1+z\sum R_j)$, with the neighbors' ratios taken after deleting the root. This follows by partitioning matchings according to the root's status. Recursion gives the tree of simple paths with one-step extensions as edges. Each step costs an order of $z$, so local limits give the Taylor coefficients.
+
+Put $z=-1/\lambda^2$ with $\lambda=x+i\eta$ in the upper half-plane. Let $X$ be this path tree and $G_X$ the root diagonal of $R_X=(\lambda I-A_X)^{-1}$ for its adjacency $A_X$. Schur complementation realizes the vacancy ratio as $\lambda G_X$. The path tree has at most $n$ children off the root, and $D$ at the root. Bounding each oriented edge by $2|ab|\le |a|^2/\sqrt n+\sqrt n|b|^2$ gives $\norm{A_X}\le2\sqrt n$. Its symmetric root spectral measure, pushed forward by squaring, gives
+\[
+ g_X(\lambda)=1-\lambda G_X=\int_{[0,4n]}\frac{y}{y-\lambda^2}\,d\nu(y),\qquad
+ V_X'(\lambda)=-g_X(\lambda)/\lambda .
+\]
+Here $\int y\,d\nu=D$, $g_X=p(z)$ and $V_X=\PP(z)$. Compact support gives convergence by moments. Root transitivity permits using a single site. The pressure primitive is taken from infinity.
+
+\sect{The exact reference tree}
+Replace the centers by their universal covering tree, keep every block, then form the site path tree $T$. Each bridge now enters a fresh block. Denote the forward Green functions after a bridge and after $j$ internal steps by $h$ and $b_j$, respectively. Then
+\[
+ b_{2n}=0,\quad b_j=\big[\lambda-h-(n-\lceil j/2\rceil)b_{j+1}\big]^{-1},\qquad
+ h=(\lambda-nb_1)^{-1},\quad G_T=h/(1-h^2).
+\]
+The vector $f=R_T e_0$ starts at $G_T$ and multiplies by the corresponding forward function at each step. The model and actual graphs may disagree well before the orders used in the earlier power-series proof.
+
+\sect{Coefficient convention}
+Let $S$ be the entropy per site and $M(p)=\PP(z(p))$. At interior densities
+\[
+ S(p)=M(p)-\tfrac p2\log z(p)=
+ \tfrac12[p\log D-p\log p-2(1-p)\log(1-p)-p]+\sum_{k\ge2}a_kp^k
+\]
+as a local expansion at zero. The fixed-size matching interpretation follows by log-concavity as detailed in \texttt{previous/entropy.md}. Since $S'=-\tfrac12\log z(p)$, the identity $M=S-pS'$ gives the coefficient relation on page 10.
+
+\topsec{07\quad FIRST RETURN}{An error bound for the actual path tree}
+Retain the subtree up to, but excluding, the first bridge that would repeat any projected center. The two path trees agree on this subtree. At each such bridge the retained parent $u$ has model child value $h f_u$. The corresponding child in $X$ may already be forbidden by a previous site visit.
+
+\sect{A two-level test vector}
+Set $F=f$ on the retained subtree. In $X$ assign $\alpha f_u$ to an available cut child, $\beta f_u$ to each of its children, and zero farther down. The omitted subtrees have disjoint supports. The vector is square summable because the parent set is distinct and the degree bounded. Write $r=(\lambda I-A_X)F-e_0$. Since $R_X$ is symmetric for the complex bilinear pairing,
+\[
+ G_X-G_T=-F^\top r+r^\top R_Xr,\qquad
+ \norm{R_X+iI/(2\eta)}\le1/(2\eta).
+\]
+The first formula follows from $R_Xr=F-R_X e_0$. The second follows by evaluating the multiplier on the real spectrum. Thus
+\[
+ |G_X-G_T|\le\left|\sum_u c_u f_u^2\right|+\sum_u v_u |f_u|^2.
+\]
+If the child is absent, $c_u=h+ih^2/(2\eta)$ and $v_u=|h|^2/(2\eta)$. Otherwise let $k$ be the child's number of children and $t$ its number of grandchildren. Put $a=h-\alpha$, $b=\lambda\alpha-1-k\beta$, $w=\lambda\beta-\alpha$. The nonzero residual entries divided by $f_u$ are $a,b$, then $k$ copies of $w$ and $t$ copies of $-\beta$. Hence
+\[
+ c_u=a+\alpha b+k\beta w+\frac{i}{2\eta}(a^2+b^2+kw^2+t\beta^2),
+ \quad
+ v_u=\frac{|a|^2+|b|^2+k|w|^2+t|\beta|^2}{2\eta}.
+\]
+
+\boxit{We may increase $t$ to a bound fixed by the first passage through the returning block. The change in the first sum costs at most the increase in the second. This removes a dependence on the intermediate blocks and allows the complex products to be summed before taking their absolute value.}
+
+The coarse calculation takes $0\le k\le n$ and $t\le nk$. In the sharper degree-four calculation, if the incoming half and opposite half already used $r_0,r_1$ sites, then $k=3-r_1$ and $t\le k(3-r_0)$. Both $r_j\ge1$ unless the path took the root bridge immediately and returns to that root block. The missing-child case is always included.
+
+Indeed an available child has no further bridge, since it just crossed its matching edge. Each of its $k$ possible internal continuations has at most $3-r_0-1$ unused internal neighbors and at most one available bridge. A path through a noninitial block uses sites of both halves before departing. This proves the stated count even if a later bridge is obstructed.
+
+\topsec{08\quad RETURN COUNTS}{Turning the infinite sum into a finite test}
+Let $p_j=\prod_{\ell=1}^{j} b_\ell$. Starting at an arrival port, there are $m_j=\prod_{\ell=1}^j(n-\lfloor \ell/2\rfloor)$ possible internal paths of length $j$, for $1\le j<2n$. Let $Z=\sum_j m_j|p_j|^2$, $A=|h|^2 Z$ and $P=(1+Z)/(1-A)$. The per-exit weights for the opposite and same halves are
+\[
+ o=\frac{|h|^2}{n}\sum_{j\ {\rm odd}}m_j|p_j|^2,\qquad
+ s=\frac{|h|^2}{n-1}\sum_{j\ {\rm even}}m_j|p_j|^2 .
+\]
+Define $o',s'$ by using $p_j^2$ instead of $|p_j|^2$ and taking the modulus after each sum.
+
+\sect{Splitting a first repeat}
+Split the center walk at the initial departure from the center eventually revisited. For a prefix of length $j$ bridges, the total weight at this departure is at most $|G_T|^2(1+Z)A^j$, by multiplication of forward functions. The root alone allows immediate departure. Summing gives $|G_T|^2P$.
+
+The return suffix of length $L$ has $L-1$ intermediate fresh blocks. Its first and last colors differ, since the center graph is simple and a first repeat cannot immediately backtrack. Fix the prefix, first departure and suffix colors. All choices of internal paths in the intermediate blocks are independent. The factors multiplying squared moduli are $o,s$. In the complex sum on page 7 the same grouping gives $o',s'$ after taking the modulus. The fixed upper bound on $t$ is essential here.
+
+\sect{The count condition}
+For every closed center walk in our examples the vector of alternating color counts is a multiple of $(1,\ldots,1,-1,\ldots,-1)$. This follows from the two simplex relations and total count zero. Thus all possible suffix words are among those closing on page 3. The same holds for the larger constructions, which retain the color sums.
+
+Write $W(o,s)$ for an upper bound on the weighted sum over returns with a specified first color. For the coarse check we use the actual example's nonbacktracking counts and $\max(o,s)$ for every turn. For the finer check, degree four in dimension four, count cyclically nonbacktracking returns and separate the two turn weights. The table on the next page gives the exact short counts. No assumption about cancellation between different suffixes is made.
+
+\boxit{\tagg{Transfer to the large examples.} A closed center walk in an integral-chain lift has zero signed total of every color. The compressed lifts retain these totals in $F$. Accordingly the dimension-four count bound for degree four and the dimension-six count bound for degree five also apply to those examples. This supplies infinite sign oscillation independently of how many initial coefficients are preserved.}
+
+\topsec{09\quad FINITE CERTIFICATES}{Counting every possible return}
+For $k=2n$ write $D_j$ for the counting kernel of nonbacktracking center walks of length $j$. Let $C_h=\norm{D_h e_o}^2$. The counts below fix the first edge. In the first column the seam must also avoid reversal. The other two columns allow a reversed seam. This only enlarges the bound.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+Length & Degree 4 in $\R^4$ & Degree 4 in $\R^6$ & Degree 5 in $\R^6$\\
+\midrule
+6 & 32 & 5 & 42\\
+8 & 216 & 68 & 816\\
+10 & 4,660 & 952 & 23,748\\
+12 & 86,080 & 15,165 & 716,322\\
+14 & 1,646,820 & 245,430 & 23,245,902\\
+16 & 32,567,432 & 4,212,192 & covered by tail\\
+\midrule
+$h$ & 8 & 8 & 7\\
+$C_h/k$ & 53,209,397 & 5,717,037 & 28,985,239\\
+\bottomrule\end{tabular*}
+\end{center}
+
+In the first case two independent programs counted the returns by opposite-half turn count. One joins pairs of paths at their midpoint, the other propagates a polynomial at each endpoint. For the other columns the recurrence is $D_1=A_{\rm ctr}$, $D_2=A_{\rm ctr}^2-kI$, $D_j=A_{\rm ctr}D_{j-1}-(k-1)D_{j-2}$. Pairing two paths and removing their common final segment gives the counts from their endpoint tables.
+
+More explicitly, if $N_{2j}$ counts closed nonbacktracking walks per first edge, then
+\[
+ C_h/k=(k-1)^{h-1}+N_{2h}+
+ \sum_{i=1}^{h-1}(k-2)(k-1)^{i-1}N_{2h-2i}.
+\]
+Equal paths give the first term. A shared final segment of length $i$ has $k-2$ choices for its first edge because the two incoming edges differ. This formula uses unrestricted seams.
+
+For length $2h+2j$ with $j\ge1$, split at $h$ steps from each end and drop both join constraints. The middle kernel has norm at most $k(k-1)^{2j-1}$ by its row sums and symmetry. Divide by $k$ by edge symmetry. Thus for $b=\max(o,s)$ the remaining contribution to $W$ is bounded by
+\[
+ \frac{C_h}{k-1} b^{2h-1}
+ \frac{((k-1)b)^2}{1-((k-1)b)^2}.
+\]
+
+For the coarse computation use $E=|\lambda|\,|G_T|^2P\max_u(|c_u|+v_u)W(o,s)$. For the sharper computation let $V_0,V_1$ bound $v_u$ for ordinary and all departures, respectively, and $C_0$ bound $|c_u|$. The exceptional immediate root departure has unit weight after factoring out $|G_T|^2$. Thus a valid bound for $|g_X-g_T|$ is
+\[
+ E=|\lambda|\,|G_T|^2\big[(V_1+(P-1)V_0)W(o,s)+PC_0 W(o',s')\big].
+\]
+
+\topsec{10\quad ANALYTIC OBSTRUCTION}{Why the two power series change sign}
+The tests enclose the image of each boundary and the access path from infinity. Every domain is in the first quadrant of the $\lambda$ plane. Centers and decimal bounds below are exact rationals.
+
+\begin{center}\footnotesize\renewcommand{\arraystretch}{1.28}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}\toprule
+Degree, dimension & Contour & Target $p_*$ & Radius bound $\rho$\\\midrule
+$4,4$ & $[2.218,2.392]+i[.116,.210]$ & $.3495+.900i$ & $.9932$\\
+$4,6$ & circle at $2.304846+.159094i$ & $.3463+.8914i$ & $.97$\\
+$5,6$ & circle at $2.881293+.211385i$ & $.1685+.8977i$ & $.94$\\
+\bottomrule\end{tabular*}
+\end{center}
+
+Both circles have radius $.06$. The rectangle calculation uses $(\alpha,\beta)=(.42-.10i,.10-.05i)$. Two independent enclosures certify $|g_T|+E<.9932$ and $|g_T-p_*|-E>.0015$ on the boundary with winding two. The circles use $(.38-.11i,.074-.107i)$ and $(.35-.14i,.064-.058i)$ respectively. On each circle, with $u$ the unit radial vector, the real scalar product of $g_X-p_*$ with $\gamma u^2$ stays positive, for $\gamma=.42+.91i$ and $.25+.97i$. Thus these curves also wind twice. See the archive for the vertical access tests and integer enclosures.
+
+\sect{A contradiction inside the density disk}
+The argument principle gives two preimages of $p_*$ counted with multiplicity. The maximum modulus principle gives $|g_X|<\rho$ inside. The pressure $V_X$ is injective there. Indeed,
+\[
+ \Im\frac{g_X}{\lambda}
+ =\int \frac{y\eta(3x^2-\eta^2-y)}{|\lambda(y-\lambda^2)|^2}\,d\nu(y)>0
+\]
+since $3x^2-\eta^2>4n$ throughout. The derivative $V_X'$ has strictly negative imaginary part, as does its average along each straight segment. If the density expansion $M(p)=p/2+\sum_{k\ge2}m_k p^k$ had radius at least $\rho$, the identity $M(g_X)=V_X$ would extend from infinity along the access path. Two distinct preimages contradict injectivity. A double preimage contradicts the derivative identity. Thus the true radius $R$ is below $\rho$.
+
+Perfect matchings give $\PP(z)\ge(\log z)/2$ for real $z>0$. Monotonicity and integration imply $p(z)\uparrow1$, with $p'(z)>0$ at each finite $z$. Thus $M$ continues through $R$ on the positive axis. By Pringsheim, the positive and negative parts of its series must both have radius $R$. Otherwise the smaller-radius part would continue through $R$. The identity $m_k=1/k-(k-1)a_k$ transfers both exponential rates $1/R>1$ to the entropy corrections.
+
+\boxit{For either $c_k=m_k$ or $c_k=a_k$, put $c_k^\pm=\max(0,\pm c_k)$. The exact conclusion is $\limsup_{k\to\infty}(c_k^\pm)^{1/k}=1/R$ for each sign. This says nothing about relative frequencies or exact first negative indices.}
+
+\topsec{11\quad REPRODUCTION}{Why the original $\sqrt3$ placement works}
+Take a finite connected simple bipartite $2n$-regular graph with $N$ vertices and a proper global edge coloring. Require a group transitive on directed edges and permuting the colors with their unordered halves. Orient edges black to white. A lifted center is a walk's integral edge chain $z$ from a fixed root. Let $P$ project orthogonally to the cycle space of dimension $1+(n-1)N$. The integral cycle lattice acts by translations.
+
+\sect{A short independent reconstruction for $n\ge3$}
+For a difference $c$ of two chains, set $k=\norm c^2$ and $R$ equal to the effective resistance between the endpoints, zero when they coincide. Then $\norm{Pc}^2=\norm c^2-R$. The common resistance of each edge is $(N-1)/(nN)$ by trace. The resistance triangle inequality bounds $R$ by $\norm c_1$ times this number, where $\norm c_1\le k$ by integrality. This estimate works for disconnected support.
+
+Let $u_i$ denote the two simplex halves of radius $1/\sqrt2$ in their own space. Write $a$ for the signed color totals of a chain, $u(a)=\sum_i a_i u_i$ and $q=\norm{u(a)}^2$. Let $W$ be the complement in the cycle space of the color vectors centered within halves. Its dimension is $f=(n-1)(N-2)+1$. With $\sigma$ the sign of the endpoint, put
+\[
+ X(z,i)=\left(3u(a(z))+\sigma u_i,\ \sqrt{\frac{nN}{2f}}\,P_W z\right).
+\]
+This is the earlier rescaled placement in different coordinates. Its linear center map is invertible on the cycle space. The lifted symmetries preserve the two summands, and the lattice and base symmetries give transitivity. The second squared component of any difference is at least
+\[
+ \frac k2+\frac{n-1}{f}(k-2q).
+\]
+On an edge it is exactly $1/2$. A correct pair therefore has length one, and the closest mismatches have squared length three. For $k\ge2$, $q\ge1$, the color term contributes at least $(3-\sqrt2)^2q$. The sum exceeds three. The remaining possibilities are $q=0$ with even $k$ and $q=1/2$ with odd $k$. For $n\ge3$, a two-, three- or four-step reduced trail cannot produce the corresponding totals. Thus $k\ge6$ or $k\ge5$, respectively, which suffices. The detailed derivation and square case are in \texttt{dim26\_sqrt/independent.md}.
+
+For the last exclusions, zero color vector requires totals constant on each half, so a nonempty realization with $k\le4$ must have zero totals. A reduced trail that short cannot cancel every color. At $q=1/2$ and $k=3$, orient the walk so the count sum is one. The only possible totals are one unit vector, again impossible without immediate repetition. A separate scaling in the archive treats $n=2$ at girth at least six.
+
+
+\topsec{12\quad COEFFICIENT ORDERS}{How much local agreement is needed?}
+An exact ball of radius $R$ in the tree of blocks suffices for agreement of the vacancy expansion through order $R$. A weaker test suffices too. Only simple paths through depth $R$ must project to simple paths. A failure produces a closed walk of length at most $R$ whose lift does not close. Agreement of the rooted path trees gives agreement of the density expansion through order $R$ by the recursion on page 6. Integration and series reversion preserve this order, since $p'(0)=n+1$.
+
+\sect{A shorter proof of the original progressions}
+Use the quaternion colors $1\pm2i,1\pm2j,1\pm2k$ for $n=3$ and $2\pm i\pm j\pm k$ for $n=4$. Alternate multiplication by a color and a conjugate color. The rooted component of the graph of projective products modulo $2^a$, with sides distinguished and the central involution $1+2^{a-1}(i+j+k)$ factored out, has order dividing $2^{3a-4}$ for the selected parameters. The proof in \texttt{dim26\_base/sharp.md} establishes transitivity, arbitrarily large cyclic multipliers and girth $g\ge 2H+2$ if
+\[
+ (2n-1)^H\le3\cdot 2^{2a-4}.
+\]
+A shortest obstructing site walk is balanced on the base edges and has no immediate external reversal. Its support contains two distinct cycles. Summing the lengths of these and their symmetric difference shows at least $3g/2$ edges are used. This costs at least $3g$ external steps and as many internal steps. Equality for external steps forces three paths between two branch vertices, each traversed once each way. Each branch permutes three arrivals to departures without fixed points. At least one pair lies in the same half, forcing an extra internal step there. The length is at least $6g+2$, so even the induced ball of radius $3g$ agrees.
+
+Taking $a=21,21$ or $35,42$ gives common dimensions $1+3\cdot2^{60}t$ or $1+3\cdot2^{122}t$. These contain every earlier dimension with exponents 372 or 820, respectively.
+
+\sect{Smaller bases for the first negative coefficients}
+Separate finite quotients of orders $131072$ and $1024$ suffice in dimensions $1+786432t$. Independent Python and C++ searches exclude obstructions shorter than 84 and 46, and explicit walks attain those lengths for all cyclic multipliers. The largest exact induced-ball radii are 41 and 22. The first disagreements in the vacancy expansions are at orders 84 and 46. The initial negative pairs $(a_{55},m_{83})$ and $(a_{25},m_{45})$ therefore persist. Here and below $t$ is any positive integer.
+
+The two searches use different pruning rules. The more exhaustive one checks 1,399,252 and 6,912 triples of paths. The shortest lost paths all give the same sign in the recursion at the first discrepancy. See \texttt{dim26\_congreview/review.md} for the explicit walks and \texttt{previous/verify.log} for the rational coefficient values.
+
+
+\topsec{13\quad LARGER NEIGHBORHOODS}{Reducing the dimension of the periodic lift}
+For each row, the two point sets have separate period lattices in the same $\R^{1+Ct}$. Each has its optimal global gap and interblock minimum $\sqrt3$. The radii specify exact induced balls in the tree of blocks. The constants are sufficient. Their optimality is open.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.28}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrl@{}}
+\toprule
+Radii & $a$ & Prime $q$ & Common step $C$\\\midrule
+108 and 90 & 9 & 4,789 & $577\,407\,232\,770\,048 < 2^{50}$\\
+180 and 180 & 16 & 63,233,689 & $211\,027\,043\,999\,967\,334\,310\,709\,559\,296 < 2^{98}$\\
+\bottomrule\end{tabular*}
+\end{center}
+
+\sect{Why a smaller record is enough}
+Attach a projective group coordinate in $\mathrm{PSL}_2(\mathbb F_q)$ to the $N$-vertex base on page 12, using the quaternion colors modulo $q$. The simultaneous congruences force the required girth in the expanded graph. For each base edge keep its signed total $F_e$ and the sum $M_e$ of the signed permutation matrices of the sheets, weighted by edge counts. These matrices act on $J=q+1$ projective lines, using the quadratic character of the change of representative.
+
+The matrices determine endpoint changes. In a short closed record walk, an occupied sheet with nonzero count can be isolated in a matrix row. Every other occupied sheet can spoil at most two lines, since two distinct projective transformations agree on at most two points. There are enough rows for all walks of interest. This recovers balance and the page 12 length proof on the expanded graph.
+
+The real matrix span has dimension $J^2/2$. The cycle records form a full lattice in dimension $1+(n-1)N(1+J^2/2)$. Taking common multiples gives
+\[
+ C=3\cdot2^{3a-3}(1+J^2/2).
+\]
+The detailed proof in \texttt{dim26\_low/signed.md} uses supporting lemmas from \texttt{congruence.md}. These progressions give smaller first dimensions. They need not contain the original progressions.
+
+\boxit{\tagg{A substantive correction.} The scalar record has metric weight $\tau=1/4$. A unit color vector pairs with a record as $\sqrt{2\tau/N}$ times its color total. Thus the reconstruction scale uses $N/\tau$ in place of the preliminary $\tau N$. With $r_0$ the simplex scaling and $U$ the centered color span, use $A=r_0\sqrt{N/(2\tau)}P_U$ and $\eta^2=4\tau/(N+\tau/(n-1))$. The independent review checks the unit bonds and all noncanonical cases with this correction.}
+
+
+\topsec{14\quad REVIEW RECORD}{What to claim and what to keep separate}
+\boxit{\tagg{Suggested lead result.} For regular bipartite periodic point sets with transitive Euclidean symmetries, the two conjectured positivities can both fail infinitely often in four dimensions at degree four and six dimensions at degree five. The same contact graphs attain the optimal global gap and the sharp interblock gap on page 2. A separate six-dimensional graph supplies the common dimension. These examples do not settle positivity for ordinary hypercubic grids.}
+
+\sect{What the reviewers tested}
+Three fresh reviewers began with reconstruction and dimension reduction. Five further reviewers checked the new analytic, geometric and arithmetic arguments. The four-dimensional contour was checked with two different implementations. The six-dimensional circles share one enclosure program, with independently reviewed comparison logic. These are computer-assisted mathematical arguments. The archive includes finite checks and the arguments connecting them to infinite graphs.
+
+\tagg{One failed generalization.} With parallel edges the page 11 placement for $n\ge3$ requires $(n-2)N\le4n-6$ if a parallel pair exists. A disconnected two-edge circulation plus another edge can reduce the squared nonedge distance to $37/13$ at $n=3$, $N=8$. This defect concerns a proposed extension. The simple-base arguments stand, and the small placements on pages 3--5 have separate proofs.
+
+\tagg{What still deserves review.} A human referee should recheck the return grouping, access to the pressure germ and the compressed projection proof. No Lean verification, priority claim, manuscript submission or public repository change is part of this audit. The first-negative orders in the small examples remain undetermined here.
+
+\sect{Sources and scope}
+\small
+\src{https://arxiv.org/pdf/2105.10772}{Federbush, Four Amazing Positivities with Dimers/i-Matchings}, I.4 and II.3, gives the target statements. See also the
+\src{https://arxiv.org/pdf/1712.00613}{periodic graph definition}. A full-rank free translation action with a finite quotient is the sense used here.
+
+For finite complete bipartite geometry, compare
+\src{https://doi.org/10.1007/BF02574674}{Maehara (1991)} and
+\src{https://arxiv.org/pdf/math/0406358}{Bartal, Linial, Mendel and Naor}. For the period construction and balanced walks see
+\src{https://arxiv.org/pdf/1607.07748}{Baez, Topological Crystals} and
+\src{https://arxiv.org/pdf/1511.03678}{Friedman, Izsak and Silberman, Abelian Girth and Girth}.
+The quaternion approach draws on
+\src{https://doi.org/10.1007/BF02126799}{Lubotzky, Phillips and Sarnak, Ramanujan Graphs}.
+
+The archive's \texttt{README.md} maps each proof to its checks. Its \texttt{previous} folder gives earlier arguments for comparison, including the entropy normalization and the original high-dimensional constructions.
+\end{document}

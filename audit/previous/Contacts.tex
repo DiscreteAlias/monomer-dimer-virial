@@ -1,0 +1,318 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,geometry,fancyhdr,xcolor,tikz,microtype}
+\geometry{top=0.93in,bottom=0.89in,left=0.91in,right=0.91in,headheight=17pt,headsep=17pt,footskip=32pt}
+\definecolor{ink}{HTML}{142D3C}
+\definecolor{teal}{HTML}{006B63}
+\definecolor{pale}{HTML}{EDF6F3}
+\definecolor{muted}{HTML}{485D6A}
+\definecolor{clay}{HTML}{9C4021}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Exact Euclidean contacts and separation},pdfauthor={Lunars Research}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}LUNARS\ \ / \ \ MONOMER--DIMER PROJECT}
+\fancyhead[R]{\sffamily\small\color{muted}EVIDENCE REVIEW\ \ \textbar\ \ 26 DEC 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}INTERNAL REVIEW\ \ / \ \ EUCLIDEAN CONTACTS}
+\fancyfoot[R]{\sffamily\footnotesize\bfseries\color{teal}INDEPENDENT AUDIT\qquad \thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.4pt}
+\setlength{\abovedisplayskip}{6.4pt}\setlength{\belowdisplayskip}{6.4pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\sect}[1]{\par\medskip{\large\sffamily\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\topsec}[2]{\clearpage{\small\sffamily\bfseries\color{teal}#1\par}\vspace{2pt}{\LARGE\bfseries #2\par}\smallskip}
+\newcommand{\tagg}[1]{{\bfseries\color{teal}#1}}
+\newcommand{\boxit}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\setlength{\parskip}{4pt}#1\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\vv}{\mathcal V}\newcommand{\PP}{\mathcal P}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\src}[2]{\href{#1}{\textsf{\textbf{#2}}}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\begin{document}
+\color{ink}\raggedbottom
+{\small\sffamily\bfseries\color{teal}01\quad VERDICT\par}
+{\fontsize{25}{28}\selectfont\bfseries Exact Euclidean contacts\\and the sharp separation bound\par}
+\smallskip
+The independent reconstructions and attempts to invalidate the proofs support both results. The literature changes how to frame them. The optimum on a single complete bipartite graph is classical. The contribution to investigate for publication is its attainment \emph{throughout a periodic point set} with prescribed neighborhoods and no extra contacts.
+
+\boxit{\tagg{Theorem supported by this audit.} Fix a positive integer $R$ and a finite list of integers $n\ge2$. There is an integer $C>0$ such that, in every dimension $d=1+Ct$ for $t=1,2,\ldots$, each listed $n$ has its own discrete point set in $\R^d$ with a full-rank period lattice, finitely many sites per cell and transitive Euclidean symmetries. Its unit contacts form a connected simple bipartite graph of degree $n+1$. Every induced graph ball through radius $R$ agrees with the tree of $K_{n,n}$ blocks. The minimum distance is one and the minimum nonedge distance is exactly $\sqrt{n/(n-1)}$.}
+
+The model replaces each node of a $2n$-regular tree by $K_{n,n}$. Each incident tree edge uses a different site. Every site has $n$ internal neighbors and one external neighbor. The choices of assignment give isomorphic graphs by recursively matching blocks away from a root.
+
+\begin{center}\renewcommand{\arraystretch}{1.22}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+\textbf{Block} & \textbf{Degree} & \textbf{Closest nonedges} & \textbf{First placement, interblock}\\
+\midrule
+$K_{2,2}$ & 3 & $\sqrt2\approx1.4142$ & $>29/20=1.45$\\
+$K_{3,3}$ & 4 & $\sqrt{3/2}\approx1.2247$ & $>\sqrt{5/2}\approx1.5811$\\
+$K_{4,4}$ & 5 & $\sqrt{4/3}\approx1.1547$ & $>\sqrt{5/2}\approx1.5811$\\
+\bottomrule\end{tabular*}
+\end{center}
+The last column gives lower bounds on interblock nonedges for the first placement. A different placement on pages 10--11 makes the closest interblock nonedges exactly $\sqrt3$ apart, with a girth condition for squares. \textbf{The sharp global bound is the third column.} Only distinct sites in the same part of one block attain it. Each site has $n-1$ such partners.
+
+\sect{What this establishes for dimers}
+At $R=180$, the degree-four and degree-five point sets inherit the earlier counterexamples, with exponentially large coefficients of each sign on subsequences. Page 7 lists sufficient dimensions. A smaller example in dimension 49 certifies the geometry through $R=11$. It carries no asserted dimer sign conclusion here. The degree-three extension concerns geometry alone.
+
+\smallskip
+{\small\color{muted}Prepublication audit, 26 December 2026. Seven fresh AI agents in staged reviews. The archive separates the independent constructions, adversarial reviews, earlier arguments, exact computations and priority searches. External human review and a Lean proof remain outstanding.}
+
+\topsec{02\quad WHAT IS SHARP}{A finite upper bound and its equality conditions}
+\sect{A bound on any graph containing an induced block}
+Consider $n$ sites $x_i$ in one part and $n$ sites $y_i$ in the other, with every cross distance one. Write $\bar x,\bar y$ for their centroids and $g$ for a lower bound on all nonedge distances. Expanding the squared lengths gives
+\[
+ n(n-1)g^2
+ \le\sum_{i<j}\big(\norm{x_i-x_j}^2+\norm{y_i-y_j}^2\big)
+ = n^2-n^2\norm{\bar x-\bar y}^2\le n^2 .
+\]
+The first inequality uses the absence of same-part bonds. Thus $g\le\sqrt{n/(n-1)}$ even if the rest of the graph is unconstrained. Every radius-two model ball contains a full induced block.
+
+Equality makes the centroids coincide and forces all $n(n-1)$ same-part distances to coincide. Each part is a regular simplex of radius $1/\sqrt2$. Subtracting four cross-distance equations gives $\langle x_i-x_j,y_a-y_b\rangle=0$. Thus their direction spaces are orthogonal and their union has affine dimension $2n-2$. This describes each optimal block up to congruence. It leaves the relative placement of different blocks open.
+
+\begin{center}
+\begin{minipage}{0.35\linewidth}\centering
+\begin{tikzpicture}[scale=.88]
+\foreach \a in {1,2,3}{
+ \foreach \b in {1,2,3}{\draw[ink!52,line width=.6pt] (0,\a)--(2,\b);}
+ \draw[clay,line width=1.2pt] (0,\a)--(-.65,\a);
+ \draw[clay,line width=1.2pt] (2,\a)--(2.65,\a);
+ \filldraw[teal] (0,\a) circle(3.2pt);
+ \filldraw[draw=teal,fill=white,line width=1pt] (2,\a) circle(3.2pt);
+}
+\draw[teal,dashed,thick] (0,1) to[bend left=34] (0,3);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.62\linewidth}\small
+\tagg{Degree four, drawn as a graph.} The nine internal contacts join opposite parts. The six outward segments lead to different blocks. The dashed pair is one of six closest nonedges in this block. In the true four-dimensional local geometry the two triangles lie in orthogonal planes about the same center.
+\end{minipage}
+\end{center}
+
+\sect{A necessary qualification at radius one}
+The star alone allows a larger gap. For $D=n+1$ unit vectors to the neighbors, the sum of squared pair distances is at most $D^2$. Their minimum is at most $\sqrt{2D/(D-1)}$. This is attained by a periodic point set. Take
+\[
+ A=\{x\in\Z^D:\textstyle\sum_i x_i=0\},\qquad
+ A\cup (A+e_1-\mathbf 1/D)
+\]
+in the zero-sum hyperplane. The shortest cross vectors are $e_i-\mathbf 1/D$ of squared norm $1-1/D$. Other cross vectors have squared norm at least $3-1/D$. Within a coset the minimum squared norm is 2. The shortest vectors' differences generate $A$, and reflection about the midpoint of one cross pair swaps the cosets. Scaling proves the claim. Our constructed sets contain the full blocks for every $R$, so their optimality always holds within that class.
+
+
+\topsec{03\quad RECONSTRUCTION}{The center graph and its Euclidean realization}
+Start from a finite connected simple bipartite graph $Q$ on $N$ vertices of degree $k=2n$. Edges have two types, with $n$ of each incident at every vertex. Require a group transitive on directed edges, preserving the types up to a global interchange. At each vertex the stabilizer must realize all permutations within each half independently and a half swap. Page 6 supplies such graphs.
+
+\sect{Lift a finite graph to a full-dimensional periodic one}
+Choose one orientation for each edge. Let $\partial$ be the incidence matrix, head minus tail. In $\R^{nN}$ project orthogonally by $P$ onto the cycle space $Z=\ker\partial$. A spanning tree gives a basis of integral fundamental cycles. Hence
+\[
+ d=\dim Z=1+(n-1)N,\qquad \Lambda=Z\cap\Z^{nN}\ \text{is a lattice of rank }d.
+\] Fix a base vertex $o$. A lifted center is an integral chain $c$ with $\partial c=\delta_v-\delta_o$ for some $v$. Its position is $(L/\ell)Pc$, for $L$ chosen on page 4. A step adds the signed unit edge $e$ pointing out of $v$. Every chain occurs, since subtracting a fixed path leaves an integral cycle and one can walk every fundamental cycle from the root with a return path canceling the approach. This proves connectedness even for chains of disconnected support.
+
+By edge symmetry $\ell^2=\norm{Pe}^2=d/(nN)>1-2/k$, using the trace. Every chosen base symmetry $g$ acts on edges by a signed permutation $U_g$ commuting with $P$. It lifts by $c\mapsto U_gc+c_g$ for any path chain $c_g$ from $o$ to $go$. The position map turns this into an isometry. Translations by $(L/\ell)\Lambda$ act transitively on each fiber. There are finitely many fibers.
+
+\sect{Test every pair, including distant translates}
+Let $z=c'-c$. Then $\partial z$ is zero or a difference of unit masses. For a signed edge $e$ put $(I-P)e=\partial^*\phi_e$. The potential satisfies $\partial\partial^*\phi_e=\partial e$ and is harmonic off the two endpoints. The maximum principle locates its extrema there. The difference between them equals $\langle e,(I-P)e\rangle=1-\ell^2$. Hence
+\[
+ |\langle e,(I-P)z\rangle|=|\langle\phi_e,\partial z\rangle|\le1-\ell^2,
+ \quad
+ \norm{Pz}^2\ge\norm z^2-(1-\ell^2)\norm z_1\ge\ell^2\norm z^2 .
+\]
+The last inequality uses integrality. It proves injectivity and a center separation of at least $L\norm z$. Squared norm one means adjacent centers, by the boundary equation. Squared norm two forces a directed path of two distinct edges, because a simple graph has no two-edge circulation. This leaves all longer differences under a single uniform bound.
+
+\topsec{04\quad PLACEMENT}{How to keep precisely one contact across each edge}
+Write $u_i=Pe_i/\ell$ for the outgoing unit vectors at one center. They sum to zero since a full star is a cut. With $\sigma_i=\pm1$ indexing the two halves, define
+\[
+ a=k^{-1}\sum_i\sigma_i e_i,\quad W=Pa/\ell,\quad b=\norm W^2,\quad
+ q_i=u_i-\sigma_iW,\quad s=\sqrt{2(1-b)}.
+\]
+The half means are $\pm W$. The $q_i$ sum to zero in each half. Independent permutations within halves force $q_i$ orthogonal to $W$ and to every $q_j$ of the other half. In the same half $\norm{q_i}^2=1-b$ and $\langle q_i,q_j\rangle=-(1-b)/(n-1)$ for $i\ne j$.
+
+\sect{Control the means under the reduced symmetry}
+Let $f=\partial a$. Its support consists of $k$ independent neighbors by bipartiteness, so $\norm f^2=1/k$ and $\norm{\partial^*f}^2=k\norm f^2=1$. Pairing $(I-P)a$ with this unit vector gives $1/k$. Thus
+\[
+ b\le \frac{1/k-1/k^2}{\ell^2}<\frac{k-1}{k(k-2)}.
+\]
+Place site $i$ at the center plus $t_i=q_i/s$. This gives radius $1/\sqrt2$, unit cross distances, and the optimal same-part distances of page 2. The offsets transform equivariantly, including when both halves are interchanged. The lifted symmetries act transitively on sites because the base group is transitive on directed edges.
+
+\sect{Choose one center spacing for all matching contacts}
+The inward projection of an offset along a given edge is $\alpha=s/2$ for its own label, $-\alpha/(n-1)$ for another label of the same half, and zero for the other half. At the two ends of the edge subtract the correct axial components. The remaining transverse vectors each have squared norm $b/2$. Let $\gamma$ be the length of their difference. It is constant by symmetry. Since $\gamma^2\le2b<1$, set
+\[
+ \delta=\sqrt{1-\gamma^2},\qquad L=2\alpha+\delta .
+\]
+The intended pair has squared distance $\delta^2+\gamma^2=1$. Color each site by the product of the base bipartition sign and its edge type. Both internal and external edges switch this sign. Internal blocks are connected and the external edges connect the blocks.
+
+\boxit{\tagg{A failed alternative.} Giving each edge color one fixed offset at every center creates unintended contacts. When one color mates across an edge of length one, every other equal-color pair across that edge is also at distance one. The exact negative control gave at least six and eight unit pairs, respectively. The offsets above depend on the center.}
+
+
+\topsec{05\quad ALL-PAIRS TEST}{Why there are no unwanted contacts}
+\sect{The two dimer cases and all $n\ge3$}
+Here $b<5/24$, so $\alpha>5/8$, $\delta>3/4$ and $L>2$. We prove the stronger assertion that every interblock nonedge has squared distance above $5/2$.
+
+\tagg{Adjacent centers.} Two wrong labels leave axial distance at least $L$. If one is correct and the other is in the opposite half, the offsets are orthogonal. Indeed the permutations of that opposite half fix the directed bond and correct offset, and the wrong offsets average to zero. The squared distance is $1+L^2-2L\alpha=1+L\delta>5/2$. With one wrong label in the same half, put $x=1/(n-1)$. Since $b\le x/2$, the axial distance alone is at least
+\[
+ (1+x)\sqrt{(1-x/2)/2}+\sqrt{1-x}.
+\]
+This function is concave on $[0,1/2]$ by differentiation. At both endpoints it exceeds $8/5$.
+
+\tagg{Other centers.} A center distance above 3 suffices since the two offsets cost at most $\sqrt2$. This settles $\norm z^2\ge3$. At $\norm z^2=2$ and $b\le3/20$, we have $L\ge\sqrt{17/10}+\sqrt{7/10}>2.13$. The site distance is at least $\sqrt2(L-1)>\sqrt{5/2}$. This includes every $n\ge4$. For $n=3$ and $b>3/20$, the two outgoing unit vectors at the middle of the path have inner product $-b$ or $(3b-1)/2$, both below $-3/20$. Their difference gives center distance greater than $2\sqrt{23/10}>3$.
+
+\sect{Why the square case also survives}
+Here $k=4$ and $b<3/8$. Write $y=s^2$ and $x=s\delta$. At adjacent centers $v,w$, the two vectors $\partial a_v,\partial a_w$ have disjoint support. Since $\norm{\partial}^2\le2k$ by the edge sum of squared differences, $\norm{(I-P)(a_v-a_w)}^2\ge1/k^2$. The raw signed stars satisfy $\norm{a_v-a_w}^2=2/k+2/k^2$. Removing the axial component of $W_v-W_w$ gives
+\[
+ s^2\gamma^2=\norm{W_v-W_w}^2-4b^2<9/8-4b^2,
+ \quad x^2>(y-3/2)^2+5/8 .
+\]
+Thus $x>0.79$, $sL>2.04$ and $L^2>3.16$. Across a bond the only case with axial gap below $L$ is one correct label and one opposite-half label. It gives $1+L\delta=1+x+x^2/y>(29/20)^2$. A two-step center distance squared is $2(sL)^2$ or $2(1+b)L^2$. Both exceed $8.216>(\sqrt2+29/20)^2$. For the latter use $b\ge0.30$ or, if smaller, $\sqrt{1+b}L\ge\sqrt{2(1-b^2)}+\sqrt{(1+b)(1-2b)}>2.04$. Longer chains give center distance above 3. This completes the separation test.
+
+\topsec{06\quad DIMENSIONS}{How one arithmetic progression works for all examples}
+\sect{A finite graph with large girth}
+Let $m=\lceil R/2\rceil$ and $h=\max(1,\lfloor(2m+1)/6\rfloor)$. Take the free product $W$ of $k$ involutions. Generator $i$ changes only coordinate $x_i$ by adding $T\sum_{j\ne i}x_j$ over $\mathbb F_2[T]$. Reduce the matrix group modulo $T^{h+1}$ and call the kernel $K$. Permuting coordinates permutes the generators. Modulo $T^2$, the first-order terms record the parity of each letter, so the Cayley graph is bipartite.
+
+Starting with all ones, the first step makes a unique coordinate of degree one since $k$ is even. Each reduced step changes a different coordinate, making it the unique one of highest degree and increasing that degree by one. Reading that coordinate and undoing the step distinguishes all reduced words through length $h$. The finite graph is simple and has girth at least $2h+2$.
+
+\sect{An explicit multiple of the order}
+The order $N_0=[W:K]$ divides $2^E$, where $E=k+(h-1)k(k-1)/2$. The first layer has order $2^k$. To see the bound for later layers, each generator preserves
+\[
+ F(x)=\sum_i x_i^2+T\sum_{i<j}x_i x_j .
+\]
+Lift a kernel element at level $r\ge2$ to its actual polynomial word $I+T^r X(T)$. Preservation of $F$ in the full polynomial ring at degree $r+1$ gives $x^\top H X(0)x=0$, where $H$ has zeros on the diagonal and ones elsewhere. Indeed the quadratic term in the change starts at $2r>r+1$. Since $H^2=I$, the matrix $HX(0)$ being symmetric with zero diagonal leaves at most $k(k-1)/2$ binary parameters. The kernel embeds additively into this space. Multiplying the layer orders proves the divisibility.
+
+\sect{Increase the order by any positive integer factor}
+Send the generators in the two halves to $x\mapsto-x$ and $x\mapsto1-x$ on the line. Even words induce all integer translations. On $K$ their displacements form $u\Z$ with $u>0$ by finite index. Requiring displacement divisible by $ju$ defines a subgroup $K(j)$ of index $j$ in $K$. Conjugation changes at most the sign, as does a global interchange of the halves. Thus $K(j)$ is normal, retains the required symmetries and still protects girth. The new order is $jN_0$.
+
+\boxit{Take $C$ to be the least common multiple of $(n-1)2^E$ over the finite list. For any positive $t$, choose $j=Ct/((n-1)N_0)$ for each example. The common dimension is $1+Ct$. The period lattices can differ.}
+
+
+\topsec{07\quad LOCALITY}{Which examples support the sign theorem?}
+\sect{Why the cover increases the usable radius}
+Write $g$ for the girth of the finite center graph. A simple cycle in its integral-chain cover projects to a cyclically nonbacktracking walk of signed chain zero. Its support has minimum degree two and cannot be a single cycle. Take two distinct simple cycles in the support. Each has length at least $g$, and their nonempty symmetric difference is even and contains a cycle. Twice their union size therefore exceeds or equals $3g$. Each used edge occurs at least twice, so the lifted girth is at least $3g$.
+
+Page 6 gives $3g\ge3(2h+2)>2m+1$. The induced center ball through $m$ is a tree. A shortest site path uses at most one external edge per two steps, rounding up, since two consecutive external steps retrace each other. Thus the full blocks over this center ball determine the induced site ball through $R$. This argument uses \emph{graph distance}. The Euclidean ball of the same numerical radius can contain more points.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllll@{}}
+\toprule
+\textbf{Degree} & \textbf{Radius} & $h$ & $E$ & \textbf{Common dimension for the pair}\\
+\midrule
+4 & 180 & 30 & 441 & $1+3\cdot 2^{820}t$\\
+5 & 180 & 30 & 820 & $1+3\cdot 2^{820}t$\\
+\midrule
+4 & 108 & 18 & 261 & $1+3\cdot 2^{372}t$\\
+5 & 88 & 14 & 372 & $1+3\cdot 2^{372}t$\\
+\bottomrule\end{tabular*}
+\end{center}
+These dimensions are sufficient. Their size reflects the construction. Even the smaller progression is enormous. It gives one fixed graph of each degree for each $t\ge1$.
+
+\sect{Transfer to the monomer--dimer problem}
+The earlier local certificate applies directly to the translation quotients and their limit. The quotients converge locally as the sublattice index grows along $q\Lambda$, since any fixed finite ball has only finitely many displacement differences. With density equal to the covered fraction, the first negative corrections and virial coefficients occur at $a_{55},m_{83}$ in degree four and $a_{25},m_{45}$ in degree five. Even the shorter radii force the respective virial radii below $0.952$ and $0.914$. Both signs recur with exponential limsup greater than one in each series. The supporting analysis and exact tests are included in the archive.
+
+\sect{Are there additional periods?}
+Internal edges lie in four-cycles. A four-cycle using external edges would have to repeat an edge between two centers. Translations therefore preserve blocks and centroids. Distinct directed base edges have distinct projected vectors, since $\sqrt2-2\sqrt{1-\ell^2}>0$. Preserving the directed centroid differences forces a translation to keep the base vertex of each center. Its displacement is a scaled integral cycle. The period lattice on page 3 is the full group of translations.
+
+\topsec{08\quad REPRODUCTION}{A smaller explicit construction and stress tests}
+\sect{Three examples in the same 49-dimensional space}
+For $n=2,3,4$ take a ring of respectively 24, 8 or 4 layers with $n$ vertices per layer. Join each consecutive pair of layers by all $n^2$ edges. Give the successive interfaces alternating types. Permutations inside individual layers and dihedral symmetries of the ring provide all the symmetries used on pages 3--5. All three ranks $1+(n-1)N$ equal 49. Multiplying the numbers of layers by $t$ gives the whole progression $1+48t$.
+
+The base girth is four and the lifted center girth is at least twelve. This suffices for the site ball of radius eleven. Indeed, a collision or an extra induced edge inside the decorated covering ball gives a closed site walk of length at most 23 whose lift to the decorated tree is open. After cyclic cancellation the center projection remains nontrivial up to conjugation. There can be at most eleven external edges because they cannot be consecutive, including across the seam. This contradicts the lifted center girth. A closed center lift would also return to the original site because a lifted block retains every port.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllll@{}}
+\toprule
+\textbf{Block} & \textbf{Base vertices} & \textbf{Directed edges} & $b$ & $\gamma^2$\\
+\midrule
+$K_{2,2}$ & 48 & 192 & $13/49$ & $29/147$\\
+$K_{3,3}$ & 24 & 144 & $9/49$ & $41/245$\\
+$K_{4,4}$ & 16 & 128 & $1/7$ & $1/7$\\
+\bottomrule\end{tabular*}
+\end{center}
+The direct computation inverts the graph Laplacian plus the all-ones matrix with rational arithmetic. It checks the Gram matrices about all 464 directed edges, verifies their agreement within each example and compares squared distances exactly. Only the intended pair is a bond across a center edge.
+
+\sect{Which failures were tested?}
+\tagg{Lost symmetry.} The hypercube covers with an added cyclic coordinate have $b\ne1/(k-1)$ once the tested covering factors exceed one. A calculation assuming a full regular simplex of outgoing directions would fail. The centered halves suffice.
+
+\tagg{Square boundary case.} The checker on even grid tori tests $b=1/3$ and $b>1/3$. The cyclic covers also give examples below $1/3$. The proof handles the whole interval.
+
+\tagg{Independent exact comparison.} A second family with 486 and 4,374 base vertices gives exactly one unit pair out of 36 and 64 across an adjacent pair of centers. The negative control on page 4 fails as expected. The all-pairs arguments, including arbitrarily large translates and arbitrary graph radii, remain mathematical proofs outside the finite scripts.
+
+
+\topsec{09\quad ALTERNATIVE PROOF}{A second placement using the edge colors}
+The finite Cayley graphs on page 6 have a consistent proper coloring by $2n$ labels. In this setting a second proof avoids choosing a center spacing. It attains the same sharp global gap. The uniform estimates on page 5 refer to the first placement. Page 10 strengthens this second method.
+
+Orient the finite edges from black to white and write $\epsilon_v=1$ on black and $-1$ on white. Let $b_i$ be the indicator vector of color $i$ divided by $\sqrt{N/2}$. These vectors are orthonormal. For the color half $H(i)$ put
+\[
+ r=\sqrt{\frac{n}{2(n-1)}},\qquad
+ a_i=r\left(b_i-\frac1n\sum_{j\in H(i)}b_j\right),\qquad
+ Az=\sum_e z_e a_{\mathrm{color}(e)} .
+\]
+Every $a_i$ is a circulation, since each vertex sees every color once. These are the two simplices of page 2. For their combined span $U$, testing edge basis vectors gives $A=r\sqrt{N/2}\,\mathrm{proj}_U$. Thus $AP=A$ and $M=I/\ell+2A$ is invertible on the cycle space.
+
+\boxit{Place site $i$ above chain $z$ ending at $v$ at $MPz+\epsilon_v a_i$. Across a black-to-white edge $e$ of color $i$ the two offset contributions cancel $2Ae$, leaving precisely $Pe/\ell$. The period lattice is $M\Lambda$. The signed base permutations commute with $A$ and send $a_i$ to the permuted vector with an extra minus sign exactly when black and white are exchanged. Thus the lifts are again transitive isometries.}
+
+\sect{The cross term can only help}
+For a center difference $c=z'-z$ let $B=2Ac+\epsilon_{v'}a_l-\epsilon_v a_p$. If $Ac\ne0$ then $\norm{Ac}^2\ge1/2$. Indeed in each half with integer color sums $w_i$ the contribution is $r^2\sum_{i<j}(w_i-w_j)^2/n$, and at least $n-1$ pairs differ in a nonconstant half. Hence $\langle Ac,B\rangle\ge0$ by Cauchy--Schwarz. Since $B\in U$, the cross term with $Pc$ has the same sign. The squared site distance is at least $\norm c^2+\norm B^2$.
+
+For $\norm c^2=2$, $Ac=\pm(a_i-a_j)$ with distinct colors. The largest and smallest dot products with $a_i-a_j$ occur at $i,j$. The endpoint signs agree, so $\langle Ac,B\rangle\ge\norm{Ac}^2$ and $\norm B\ge1$. All nonadjacent blocks thus give squared distances at least 3. At adjacent blocks, two wrong labels give $\norm B^2\ge2$ by projection on the correct offset. With just one wrong label, expansion gives the smallest squared interblock nonedge distance
+\[
+ 2+1/(\ell r\sqrt{N/2})=2+2/\sqrt{N+1/(n-1)}<3 ,
+\]
+attained when that label belongs to the opposite half. This proves strict separation even for squares.
+
+\topsec{10\quad STRONGER SEPARATION}{A uniform interblock distance of $\sqrt3$}
+Here is a choice that increases the smallest interblock nonedge distance to exactly $\sqrt3$ for $n\ge3$. The global minimum for nonedges stays at $\sqrt{n/(n-1)}$. We make no claim that the interblock distance is optimal among placements.
+
+\sect{Stretch only the color directions relative to the rest}
+Use the notation of page 9. Write $P_U$ for projection onto $U$, put $\chi=1/(\ell r\sqrt{N/2})$, and let $s^2=1/(2-\chi^2)$. Since $N\ge4n$, we have $\chi\le 2/3$ and $1/2<s^2<1$. Set
+\[
+ X(z,i)=\frac{s}{\ell}(P-P_U)z+3Az+\epsilon_v a_i.
+\]
+This is another invertible positive linear transformation of the center space with the same two simplices attached. It commutes with the signed base action. The full period and transitivity arguments therefore continue to apply.
+
+Put $t=\norm c^2$ and $q=\norm{Pc}^2/\ell^2\ge t$. Since $P_U c/\ell=\chi Ac$, orthogonal decomposition gives the squared distance
+\[
+ D^2=s^2q+2(1-s^2)\norm{Ac}^2+2\langle Ac,B\rangle+\norm B^2 .
+\]
+These terms are nonnegative. On an edge the first two terms sum to one. For the matching pair $B=0$. With one wrong label the remaining terms sum to twice the squared distance between the correct and wrong offsets, at least two with equality across halves. Two wrong labels cost still more. Thus the desired minimum is attained.
+
+\sect{Excluding all closer interblock pairs}
+For $t=2$ the page 9 bounds give $D^2\ge5$. For $t\ge6$ use $s^2t>3$. At $t=5$, the sum of the signed color totals is odd, so the endpoints are different. The sum is therefore $\pm1$ by the boundary equation. Both halves cannot be constant, giving $\norm{Ac}^2\ge1/2$ and $D^2\ge1+4s^2>3$.
+
+At $t=3,4$ the chain is a directed trail, possibly a four-cycle. A single coefficient of magnitude two violates the boundary equation. A disconnected circulation would take at least four edges by bipartiteness. For three steps the color sum up to sign is $a_i-a_j+a_k$ with $i,k\ne j$, of squared norm at least $3/2-1/(n-1)\ge1$. For four steps the signed color counts cannot all vanish, since the third color differs from both the second and the fourth. If both halves are nonconstant, each contributes at least $1/2$. Otherwise the constant half vanishes since its total has magnitude at most two. The other half then has zero sum and contributes at least $n/(n-1)$. Thus $\norm{Ac}\ge1$ in both cases. Now $2\langle Ac,B\rangle\ge2(2-\sqrt2)>1$, so $D^2>3s^2+2(1-s^2)+1>3$.
+
+
+\topsec{11\quad BOUNDARY CASES}{Square blocks and small dimensions}
+\sect{A separate correction for square blocks}
+For $n=2$ the three-step estimate on page 10 fails. For example take antipodal outer colors and put the middle color in the opposite half. The squared norm of the signed color sum is only $1/2$. We can still obtain an exact interblock minimum of $\sqrt3$ if the base girth is at least ten. For this extra assertion only, raise $h$ on page 6 to at least four.
+
+Write $\tau_i=\pm1$ according to the color half, $Cz=\sum_e\tau_{\mathrm{color}(e)}z_e$, $w=(\tau_{\mathrm{color}(e)})_e/\sqrt{2N}$ and $P_w$ for projection onto its line. The unit circulation $w$ is orthogonal to $U$ and its line is invariant. Use
+\[
+ X(z,i)=\frac{s}{\ell}(P-P_U-P_w)z+3Az+(Cz)w/\sqrt{10}+\epsilon_v a_i,
+ \qquad s^2=\frac{2/5}{1-3/(N+1)}.
+\]
+Put $\eta=s^2/(N+1)\le 1/15$. Then $s^2=2/5+3\eta$. Orthogonality gives
+\[
+ D^2=s^2q+(1-4\eta)\norm{Ac}^2+(1/10-\eta)(Cc)^2+
+ 2\langle Ac,B\rangle+\norm B^2 .
+\]
+Across an edge the first three terms sum to one. This gives the same matching and minimum as on page 10. For $t=2$ the last two terms give at least three.
+
+For $t<10$ every nonzero difference is a simple path. Here $q\ge t+\lfloor t/3\rfloor$. The proof in \texttt{contact\_referee\_flows/square.md} bounds projection energy on each three-edge subpath using the two depth-four trees about an edge, then proves superadditivity by the maximum principle. With this bound the first three terms suffice for $t=3,4,5$. The short cases are also enumerated by exact arithmetic in \texttt{lead/color\_rescale.py}. For $t=6,7$ use $q\ge8$. For $t\ge8$ use $q\ge t$.
+
+\sect{Sharp dimensions when only small balls are needed}
+The lower bound $2n-2$ from page 2 is attained through radius five for $n\ge3$. Take the two orthogonal simplices of unit radius with vertices $q_i$. In their integer span let $\Gamma$ consist of combinations with coefficient sum zero modulo $n$. Put centers at $(1+\sqrt2)\Gamma$ and $(1+\sqrt2)(q_1+\Gamma)$, with offsets $q_i/\sqrt2$ on the first coset and $-q_i/\sqrt2$ on the second. The only shortest center differences from the first coset to the second are $(1+\sqrt2)q_i$. The center graph has no four-cycles. The proof and the planar $n=2$ case appear in \texttt{contact\_referee\_prior/minimal-example.md}.
+
+These small examples do not reach the certified dimer radii. Determining the smallest dimensions for those radii remains open.
+
+\topsec{12\quad LITERATURE REVIEW}{Where the priority claim belongs}
+\boxit{\tagg{Assessment.} We found direct precedence for the local optimum and substantial precedent for the construction ingredients. The searches did not uncover an earlier statement or a ready-made theorem giving the combined periodic realization at the optimal gap for arbitrary prescribed graph radii. This is a bounded originality assessment.}
+
+\sect{The finite result has a clear history}
+\src{https://doi.org/10.1007/BF02582952}{Maehara (1985), pp.~273--277}, gives enclosing-radius inequalities and the centered orthogonal simplex construction for multipartite contacts. \src{https://doi.org/10.1007/BF02574674}{Maehara (1991), Theorem 5}, rules out even a strict threshold improvement. Rescaling a hypothetical gap $g>\sqrt{n/(n-1)}$ would give within-part distances above 1 and cross distances below some $\delta<\sqrt{(n-1)/n}$. That is precisely the excluded range.
+
+\src{https://arxiv.org/pdf/math/0406358}{Bartal, Linial, Mendel and Naor}, in the \src{https://web.math.princeton.edu/~naor/homepage\%20files/lowdistfin.pdf}{2002 author version, Proposition 5}, give the equivalent Euclidean distortion $2\sqrt{(n-1)/n}$. A unit cross-distance realization with same-part minimum $g$ has distortion $2/g$ for the graph metric. The simple centroid calculation on page 2 makes the equality conditions explicit.
+
+\sect{Precedents for assembling the infinite system}
+\src{https://arxiv.org/pdf/2002.10639}{Carter, Tornier and Willis, \S3.2}, discuss free products of graphs. The local model is $K_{n,n}*K_2$. \src{https://arxiv.org/pdf/1704.07165}{Eiben, Jajcay and \v Sparl, Theorem 5.1}, give transitive generalized graph truncations. The \src{https://arxiv.org/pdf/1607.07748}{Baez account, Theorems 8, 11 and 12}, following Kotani and Sunada, gives the cycle-space realization and isometric lift action. The center estimate follows from \src{https://arxiv.org/pdf/0905.1679}{Baker and Faber, Theorem 6.1}, or the resistance identity and triangle inequality in \src{https://par.nsf.gov/servlets/purl/10425770}{de Jong and Shokrieh, Proposition 7.11 and Remark 4.6}. The factor-three girth bound on page 7 is precisely \src{https://arxiv.org/pdf/1511.03678}{Friedman, Izsak and Silberman, Theorem 2.7}.
+
+\src{https://doi.org/10.1107/S0108767391006633}{O'Keeffe (1991)} describes high-dimensional sphere packings by replacing vertices with regular simplices, according to the abstract. We could not check the full article. \src{https://yaghi.berkeley.edu/pdfPublications/actacrystA03-pg515.pdf}{Delgado Friedrichs, O'Keeffe and Yaghi (2003), \S7}, describe linked squares. The \src{https://yaghi.berkeley.edu/pdfPublications/08resource.pdf}{RCSR account} distinguishes exact contacts from embeddings with extra ties. Cite this literature when describing the metric condition.
+
+\sect{Recommendation}
+Emphasize how all local optima coexist on a connected periodic point set, with explicit control of every unintended pair. Give the application to \src{https://arxiv.org/pdf/2105.10772}{Federbush's I.4 and II.3} using his \src{https://arxiv.org/pdf/1712.00613}{periodic graph convention}. The square and cubic grid problems remain separate. The evidence archive contains the historical comparison, proof details and exact scripts. Worldwide priority, minimal dimension at large radii and a formalized proof remain open.
+\end{document}
