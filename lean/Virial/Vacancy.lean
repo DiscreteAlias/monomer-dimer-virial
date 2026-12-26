@@ -101,14 +101,19 @@ theorem symmetry (e : G ≃g G) (k : ℕ) (s : Finset X) (x : X) :
     refine Finset.sum_bij (fun y _ => e y) ?_ ?_ ?_ ?_
     · exact fun y hy => (G.mem_neighborFinset _ _).mpr
         (e.map_adj_iff.mpr ((G.mem_neighborFinset _ _).mp hy))
-    · exact fun _ _ _ _ => e.injective
+    · exact fun _ _ _ _ he => e.injective he
     · intro y hy
       obtain ⟨u, rfl⟩ := e.surjective y
       exact ⟨u, (G.mem_neighborFinset _ _).mpr
         (e.map_adj_iff.mp ((G.mem_neighborFinset _ _).mp hy)), rfl⟩
     · intro y _
-      have hm : e y ∈ s.image e ↔ y ∈ s := Finset.mem_image_of_injective _ e.injective
-      rw [hm, ← Finset.image_insert, ih]
+      have hm : e y ∈ s.image e ↔ y ∈ s := by
+        constructor
+        · intro h
+          obtain ⟨z, hz, he⟩ := Finset.mem_image.mp h
+          exact e.injective he ▸ hz
+        · exact Finset.mem_image_of_mem e
+      simp only [hm, ← Finset.image_insert, ih]
 
 theorem message (ht : 0 < t) (r : X) (m : ℕ) :
     ∃ R, Message (children G r) t R m ∧ R [] = step G t (m+1) {r} r := by
@@ -191,7 +196,7 @@ theorem RootLaw.vacancy_bound (law : RootLaw G r n A μ) (hd : G.IsRegularOfDegr
           have hv := symmetry (t := t) e (k+1) {r} r
           rw [Finset.image_singleton, he] at hv
           dsimp only [F, v]
-          rw [if_neg (by simpa using ha.ne'), Finset.insert_comm, ← hv]
+          rw [if_neg (by simpa using ha.ne'), Finset.pair_comm y r, ← hv]
           exact (delete ht c r (k+1) {y} y).2 (c.valid ha.symm)
     have hp := (bounds (G := G) ht (k+1+1) {r} r).1
     apply (mul_le_mul_of_nonneg_left (add_le_add le_rfl

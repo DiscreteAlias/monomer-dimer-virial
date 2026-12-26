@@ -57,26 +57,32 @@ private lemma activity_arg {z : ℂ} (hz : ‖z‖ * B < 1) {y : ℝ} (hy : y �
 
 variable [IsProbabilityMeasure μ]
 
-theorem activityPressure_deriv {z : ℂ} (hz : ‖z‖ * B < 1) :
+theorem activityPressure_deriv_on {U : Set ℂ} (ho : IsOpen U) {z : ℂ} (hz : z ∈ U)
+    (harg : ∀ u ∈ U, ∀ y ∈ Icc 0 B, 1 + u * (y : ℂ) ∈ Complex.slitPlane) :
     HasDerivAt (activityPressure μ B)
       (∫ y in Icc 0 B, (y : ℂ) / (1 + z * (y : ℂ)) / 2 ∂μ) z := by
   refine deriv_integral μ B (fun u y => Complex.log (1 + u * (y : ℂ)) / 2)
-    (fun u y => (y : ℂ) / (1 + u * (y : ℂ)) / 2) (activity_open B) hz ?_ ?_ ?_
+    (fun u y => (y : ℂ) / (1 + u * (y : ℂ)) / 2) ho hz ?_ ?_ ?_
   · intro u hu
     have hc : Continuous (fun y : ℝ => 1 + u * (y : ℂ)) :=
       continuous_const.add (continuous_const.mul Complex.continuous_ofReal)
-    exact (hc.continuousOn.clog (fun _ hy => activity_arg B hu hy)).div_const 2
+    exact (hc.continuousOn.clog (fun _ hy => harg u hu _ hy)).div_const 2
   · intro u hu y hy
     have hc : ContinuousAt (fun p : ℂ × ℝ => (p.2 : ℂ)) (u, y) :=
       (Complex.continuous_ofReal.comp continuous_snd).continuousAt
     have hd : ContinuousAt (fun p : ℂ × ℝ => 1 + p.1 * (p.2 : ℂ)) (u, y) :=
       continuousAt_const.add (continuous_fst.continuousAt.mul hc)
-    have hn : 1 + u * (y : ℂ) ≠ 0 := Complex.slitPlane_ne_zero (activity_arg B hu hy)
+    have hn : 1 + u * (y : ℂ) ≠ 0 := Complex.slitPlane_ne_zero (harg u hu _ hy)
     exact (hc.div₀ hd hn).div_const 2
   · intro u hu y hy
     have h : HasDerivAt (fun x : ℂ => 1 + x * (y : ℂ)) (y : ℂ) u := by
       simpa only [one_mul] using ((hasDerivAt_id' u).mul_const (y : ℂ)).const_add 1
-    exact (h.clog (activity_arg B hu hy)).div_const 2
+    exact (h.clog (harg u hu _ hy)).div_const 2
+
+theorem activityPressure_deriv {z : ℂ} (hz : ‖z‖ * B < 1) :
+    HasDerivAt (activityPressure μ B)
+      (∫ y in Icc 0 B, (y : ℂ) / (1 + z * (y : ℂ)) / 2 ∂μ) z :=
+  activityPressure_deriv_on μ B (activity_open B) hz (fun _ hu _ hy => activity_arg B hu hy)
 
 theorem activityPressure_analytic :
     AnalyticOnNhd ℂ (activityPressure μ B) {z : ℂ | ‖z‖ * B < 1} := by

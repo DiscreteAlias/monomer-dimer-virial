@@ -46,6 +46,7 @@ import Virial.PressureGerm
 import Virial.Primitive
 import Virial.Pringsheim
 import Virial.Radial
+import Virial.RealActivity
 import Virial.RealExpansion
 import Virial.RealValues
 import Virial.ResolventColumn

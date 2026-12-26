@@ -67,12 +67,12 @@ theorem deriv_integral {𝕜 : Type*} [RCLike 𝕜] [LocallyCompactSpace 𝕜]
     (hmem.mono fun y hy x hx => hC (x, y) ⟨hx, hy⟩) (integrable_const C)
     (hmem.mono fun y hy x hx => hd x (hKU hx) y hy)).2
 
-private theorem pressure_hasDerivAt {t : ℝ} (ht : 0 ≤ t) :
+theorem pressure_hasDerivAt_of_pos {t : ℝ} (ht : 0 < 1 + t * max B 0) :
     HasDerivAt (pressure μ B) (∫ y in Icc 0 B, y / (1 + t * y) / 2 ∂μ) t := by
   let U := {u : ℝ | 0 < 1 + u * max B 0}
   have hU : IsOpen U :=
     isOpen_lt continuous_const (continuous_const.add (continuous_id.mul continuous_const))
-  have hmem : t ∈ U := add_pos_of_pos_of_nonneg one_pos (mul_nonneg ht (le_max_right _ _))
+  have hmem : t ∈ U := ht
   have hne (u : ℝ) (hu : u ∈ U) (y : ℝ) (hy : y ∈ Icc 0 B) : 1 + u * y ≠ 0 := by
     apply ne_of_gt
     rcases le_total 0 u with h | h
@@ -93,6 +93,11 @@ private theorem pressure_hasDerivAt {t : ℝ} (ht : 0 ≤ t) :
     have h : HasDerivAt (fun x : ℝ => 1 + x * y) y u := by
       simpa only [one_mul] using ((hasDerivAt_id' u).mul_const y).const_add 1
     exact (h.log (hne u hu y hy)).div_const 2
+
+theorem pressure_hasDerivAt {t : ℝ} (ht : 0 ≤ t) :
+    HasDerivAt (pressure μ B) (∫ y in Icc 0 B, y / (1 + t * y) / 2 ∂μ) t :=
+  pressure_hasDerivAt_of_pos μ B (add_pos_of_pos_of_nonneg one_pos
+    (mul_nonneg ht (le_max_right _ _)))
 
 theorem pressure_cont : ContinuousWithinAt (pressure μ B) (Ici 0) 0 :=
   (pressure_hasDerivAt μ B le_rfl).continuousAt.continuousWithinAt
