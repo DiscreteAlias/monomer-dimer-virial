@@ -23,11 +23,12 @@ structure History (M : Model) (r : Port X n) (l : List (Port X n))
     (S : Finset (Center X)) (D : Port X n → Disk) (c : Center X) : Prop where
   fresh : c ∉ S
   all : ∀ y ∈ seen r l, ctr y ∈ S ∨ ctr y = c
+  clean : ∀ y, ctr y ∉ S → D y = 0
   fixed : ∀ y, ctr y ∈ S → ticket M r l y = D y
 
 theorem History.take (H : History M r l S D c) (i : Color n) :
     History M r (site c i::l) S D c := by
-  refine ⟨H.fresh, ?_, ?_⟩
+  refine ⟨H.fresh, ?_, H.clean, ?_⟩
   · intro y hy
     rw [seen_step] at hy
     rcases Finset.mem_insert.mp hy with rfl|ht
@@ -35,7 +36,7 @@ theorem History.take (H : History M r l S D c) (i : Color n) :
     exact H.all y ht
   · intro y hy
     exact (ticket_away M (show ctr (site c i) ≠ ctr y from
-      fun he => H.fresh (he.symm ▸ hy)) _ _).trans (H.fixed y hy)
+      fun he => H.fresh (by rw [← he] at hy; exact hy)) _ _).trans (H.fixed y hy)
 
 /-- At an internal endpoint the bridge charge must be common to all
 paths ending at that label. Its proof may use the full path history. -/
