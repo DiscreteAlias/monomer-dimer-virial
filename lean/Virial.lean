@@ -62,6 +62,7 @@ import Virial.ReturnBlock
 import Virial.ReturnBounds
 import Virial.ReturnCases
 import Virial.ReturnComparison
+import Virial.ReturnCosts
 import Virial.ReturnDisk
 import Virial.ReturnEntry
 import Virial.ReturnFlux
@@ -106,3 +107,4 @@ import Virial.Twisted
 import Virial.Vacancy
 import Virial.VirialExpansion
 import Virial.VolumeLimit
+import Virial.WordTruncation
