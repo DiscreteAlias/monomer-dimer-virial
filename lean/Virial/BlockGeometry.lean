@@ -71,6 +71,7 @@ private theorem base_sum (d : ℝ) (i : Fin n) :
     (∑ j, base d i j) = ((n : ℝ) - 1) * d := by
   simp [base, Finset.sum_sub_distrib, nsmul_eq_mul, sub_mul]
 
+omit [InnerProductSpace ℝ E] in
 private theorem base_le {d : ℝ} (hx : SqGap x d) (i j : Fin n) :
     base d i j ≤ ‖x i - x j‖ ^ 2 := by
   by_cases h : j = i
