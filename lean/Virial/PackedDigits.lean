@@ -80,7 +80,7 @@ theorem field_join (x y k j : ℕ) (hy : y < radix^k) :
   next h =>
     rw [← show field ((x*radix^k+y) % radix^k) j = field (x*radix^k+y) j by
       rw [field_mod, if_pos h]]
-    rw [Nat.mul_add_mod, Nat.mod_eq_of_lt hy]
+    rw [Nat.mul_comm x, Nat.mul_add_mod, Nat.mod_eq_of_lt hy]
   next h =>
     have he : (x * radix^k + y) / radix^k = x := by
       rw [Nat.add_comm, Nat.add_mul_div_right _ _ (pow_pos radix_pos _), Nat.div_eq_of_lt hy,
