@@ -33,8 +33,8 @@ theorem phase_of_fiber (x y : Index) (b : Bool) (h : (center y b).1 = (center x 
 private theorem corrected (z u : Triple) :
     cost Y (z + (3 : ℕ) • u) (-((32 : ℕ) • z)) =
       2 * ‖(3 * Y) • embed u + r • embed z‖ ^ 2 := by
-  have h3 (x : Space) : (3 : ℕ) • x = (3 : ℝ) • x := by rw [ofNat_smul_eq_nsmul]
-  have h32 (x : Space) : (32 : ℕ) • x = (32 : ℝ) • x := by rw [ofNat_smul_eq_nsmul]
+  have h3 (x : Space) : (3 : ℕ) • x = (3 : ℝ) • x := by rw [← Nat.cast_smul_eq_nsmul ℝ, Nat.cast_ofNat]
+  have h32 (x : Space) : (32 : ℕ) • x = (32 : ℝ) • x := by rw [← Nat.cast_smul_eq_nsmul ℝ, Nat.cast_ofNat]
   rw [cost_norm, map_add, map_nsmul, map_neg, map_nsmul, h3, h32]
   have e : Y • (embed z + (3 : ℝ) • embed u) +
       (1 / 129 : ℝ) • -((32 : ℝ) • embed z) =

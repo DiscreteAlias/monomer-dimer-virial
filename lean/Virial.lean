@@ -1,3 +1,4 @@
+import Virial.Actions
 import Virial.Attainment
 import Virial.BlockGeometry
 import Virial.Bounds

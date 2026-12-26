@@ -17,6 +17,8 @@ open Lean
 #check Virial.Hex.Tilt.six
 #check Virial.Cell.translated
 #check Virial.Cell.unique
+#check Virial.Cell.rank
+#check Virial.Realization.automorphism
 #check Virial.ReturnTail.return_tail
 #check Virial.Signs.pringsheim
 #check Virial.Signs.sign_conclusion
