@@ -2,9 +2,9 @@
 
 Can the virial coefficients and the entropy corrections of a regular bipartite lattice be negative infinitely often? This repository presents three periodic nearest-neighbor graphs for which a computer-assisted argument gives **both signs infinitely often in both series**.
 
-[Read the 14-page audit](docs/Lunars-Dimension-Audit.pdf) · [Follow the proof](audit/Dimensions.tex) · [Reproduce the checks](docs/verification.md) · [Review the additional calculation](docs/analysis.md)
+[Read the 14-page audit](docs/Lunars-Dimension-Audit.pdf) · [Follow the proof](audit/Dimensions.tex) · [Reproduce the checks](docs/verification.md) · [Lean proofs and scope](lean/README.md) · [Review the additional calculation](docs/analysis.md)
 
-**Status — research release for review.** The proof combines mathematical arguments with finite integer checks. The project is AI-assisted. External peer review and a full formalization in Lean remain open.
+**Status — research release for review.** The proof combines mathematical arguments with finite integer checks. The project is AI-assisted. Lean verifies the finite block bounds, a real Pringsheim theorem and conditional steps from contour estimates to signs. The graph-specific inputs still rely on the written proof and separate calculations. External peer review and an end-to-end formal proof remain open.
 
 ## Main examples
 

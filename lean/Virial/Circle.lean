@@ -84,7 +84,8 @@ private lemma dot_on_sphere (hr : 0 < r)
   change c + (r : ℂ) * u = z at hzu
   rw [hzu] at hd
   have hscale : γ * (z - c) ^ 2 = γ * u ^ 2 * (↑(r ^ 2) : ℂ) := by
-    have hdiff : z - c = (r : ℂ) * u := (mul_div_cancel₀ _ (Complex.ofReal_ne_zero.mpr hr.ne')).symm
+    have hdiff : z - c = (r : ℂ) * u :=
+      (mul_div_cancel₀ _ (Complex.ofReal_ne_zero.mpr hr.ne')).symm
     rw [hdiff, Complex.ofReal_pow]
     ring
   rw [hscale, map_mul, Complex.conj_ofReal, ← mul_assoc, Complex.mul_re,
@@ -194,7 +195,7 @@ theorem circle_enclosures {ρ : ℝ} (hr : 0 < r)
     calc
       ‖g z‖ = ‖T u + (g z - T u)‖ := by congr 1; ring
       _ ≤ ‖T u‖ + ‖g z - T u‖ := norm_add_le _ _
-      _ ≤ ‖T u‖ + E u := add_le_add_right he _
+      _ ≤ ‖T u‖ + E u := add_le_add le_rfl he
       _ < ρ := hpeak u hu
 
 /-- Radius bound for either circular test. The hypotheses use only strict

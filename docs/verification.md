@@ -52,4 +52,4 @@ pdflatex -no-shell-escape -halt-on-error -output-directory=build audit/Dimension
 
 The PDF records the original audit. The additional implementation was written afterwards. The archived report's reference to a separate supplement corresponds to `audit/` in this repository. A rebuilt PDF can differ in metadata and byte content.
 
-The three results are presented for mathematical scrutiny. The public package makes no priority claim, and the mathematical exposition has not been certified in Lean. Reproduction of integer inequalities and human review of their interpretation serve different purposes.
+The three results are presented for mathematical scrutiny. The public package makes no priority claim, and the [Lean project](../lean/README.md) records exactly which implications have been formalized. Reproduction of integer inequalities and human review of their interpretation serve different purposes.

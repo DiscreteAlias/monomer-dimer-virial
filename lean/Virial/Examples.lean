@@ -28,7 +28,7 @@ private theorem pair_dist (u v w z : Space m) :
     ‖pair u v - pair w z‖ ^ 2 = ‖u - w‖ ^ 2 + ‖v - z‖ ^ 2 := by
   unfold pair
   rw [← map_sub, LinearIsometryEquiv.norm_map]
-  simp [EuclideanSpace.norm_sq_eq, Fintype.sum_sum_type, PiLp.toLp_apply]
+  simp [EuclideanSpace.norm_sq_eq, Fintype.sum_sum_type]
 
 private theorem double_simplex (u : Fin n → Space m)
     (hr : ∀ i, ‖u i‖ ^ 2 = 1 / 2) (hg : SqGap u (optSq n)) :
@@ -65,8 +65,10 @@ private theorem triangle_data {r s : ℝ} (hr : r ^ 2 = 1 / 8) (hs : s ^ 2 = 3 /
     all_goals try exact (hij rfl).elim
     all_goals
       norm_num [triangle, EuclideanSpace.norm_sq_eq, Fin.sum_univ_two,
-        PiLp.toLp_apply, Real.norm_eq_abs, sq_abs, optSq] <;>
-        linarith only [hr, hs]
+        PiLp.toLp_apply, Real.norm_eq_abs, sq_abs, optSq]
+      linarith only [hr, hs]
+
+private theorem third_coord (x y z : ℝ) : (![x, y, z] : Fin 3 → ℝ) 2 = z := rfl
 
 set_option maxHeartbeats 600000 in
 private theorem tetrahedron_data {r : ℝ} (hr : r ^ 2 = 1 / 6) :
@@ -74,16 +76,16 @@ private theorem tetrahedron_data {r : ℝ} (hr : r ^ 2 = 1 / 6) :
   constructor
   · intro i
     fin_cases i <;>
-      norm_num [tetrahedron, EuclideanSpace.norm_sq_eq, Fin.sum_univ_three,
+      norm_num [tetrahedron, EuclideanSpace.norm_sq_eq, Fin.sum_univ_three, third_coord,
         PiLp.toLp_apply, Real.norm_eq_abs, sq_abs] <;>
       linarith only [hr]
   · intro i j hij
     fin_cases i <;> fin_cases j
     all_goals try exact (hij rfl).elim
     all_goals
-      norm_num [tetrahedron, EuclideanSpace.norm_sq_eq, Fin.sum_univ_three,
-        PiLp.toLp_apply, Real.norm_eq_abs, sq_abs, optSq] <;>
-        linarith only [hr]
+      norm_num [tetrahedron, EuclideanSpace.norm_sq_eq, Fin.sum_univ_three, third_coord,
+        PiLp.toLp_apply, Real.norm_eq_abs, sq_abs, optSq]
+      linarith only [hr]
 
 /-- An optimal unit K₃,₃ in exactly four real coordinates. -/
 theorem k33_example :

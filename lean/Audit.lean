@@ -3,6 +3,18 @@ import Lean.Util.CollectAxioms
 
 open Lean
 
+-- Require these particular public statements as well as a nonempty library.
+#check Virial.BlockGeometry.k33_dimension
+#check Virial.BlockGeometry.k44_dimension
+#check Virial.BlockGeometry.k33_example
+#check Virial.BlockGeometry.k44_example
+#check Virial.BlockGeometry.optimal_interblock_rigidity
+#check Virial.ReturnTail.return_tail
+#check Virial.Signs.pringsheim
+#check Virial.Signs.sign_conclusion
+#check Virial.Pressure.four_signs_of_contour
+#check Virial.Pressure.four_signs_of_circle
+
 /- Fail on an unapproved transitive axiom, including a placeholder or native reduction. -/
 run_cmd do
   let env ← getEnv
