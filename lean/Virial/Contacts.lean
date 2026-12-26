@@ -21,7 +21,7 @@ variable {n : ℕ} {q : Color n → E}
 
 private theorem two_sq : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
 
-private theorem two_bounds : 1 < Real.sqrt 2 ∧ Real.sqrt 2 < 2 := by
+theorem two_bounds : 1 < Real.sqrt 2 ∧ Real.sqrt 2 < 2 := by
   constructor <;> nlinarith only [two_sq, Real.sqrt_nonneg 2]
 
 theorem Gram.unit (hq : Gram q) (i : Color n) : ‖q i‖ = 1 := by
@@ -51,7 +51,7 @@ theorem inside_sq (hq : Gram q) (x : period q) (b : Bool) (i j : Color n) :
   rw [dist_eq_norm]
   cases b <;>
     simp only [place, raw, Bool.false_eq_true, if_false, if_true, add_sub_add_left_eq_sub,
-      ← neg_sub, norm_neg, ← smul_sub, norm_smul, Real.norm_eq_abs,
+      show ∀ a b : E, -a - -b = -(a - b) from fun a b => by abel, norm_neg, ← smul_sub, norm_smul, Real.norm_eq_abs,
       abs_of_nonneg (show 0 ≤ Real.sqrt 2 / 2 by positivity), mul_pow,
       norm_sub_sq_real, hq.unit, div_pow, two_sq] <;> ring
 
@@ -59,8 +59,7 @@ private theorem offset_norm (hq : Gram q) (u : Site q) :
     ‖place q u - (1 + Real.sqrt 2) • raw q u‖ = Real.sqrt 2 / 2 := by
   unfold place
   rw [add_sub_cancel_left]
-  split <;> simp [norm_smul, Real.norm_eq_abs, hq.unit,
-    abs_of_nonneg (show 0 ≤ Real.sqrt 2 / 2 by positivity)]
+  split <;> simp [norm_smul, Real.norm_eq_abs, hq.unit]
 
 theorem far (hq : Gram q) {u v : Site q}
     (h : 2 ≤ ‖raw q v - raw q u‖ ^ 2) :
@@ -79,10 +78,11 @@ theorem far (hq : Gram q) {u v : Site q}
       (show 0 ≤ 1 + Real.sqrt 2 by positivity)]
   nlinarith only [two_bounds.2, h₃]
 
-private def bridge (q : Color n → E) (k i j : Color n) : E :=
+def bridge (q : Color n → E) (k i j : Color n) : E :=
   (1 + Real.sqrt 2) • q k - (Real.sqrt 2 / 2) • q i - (Real.sqrt 2 / 2) • q j
 
-private theorem single_error (hq : Gram q) (k j : Color n) :
+omit [NeZero n] in
+theorem single_error (hq : Gram q) (k j : Color n) :
     ‖bridge q k k j‖ ^ 2 =
       2 + Real.sqrt 2 - (1 + Real.sqrt 2) * ⟪q k, q j⟫_ℝ := by
   have e : bridge q k k j =
@@ -94,12 +94,14 @@ private theorem single_error (hq : Gram q) (k j : Color n) :
     abs_of_nonneg (by positivity), hq.unit, hq.unit]
   linarith only [two_sq, congrArg (fun a : ℝ => a * ⟪q k, q j⟫_ℝ) two_sq]
 
-private theorem wrong (hn : 1 < n) (hq : Gram q) {k i j : Color n}
+omit [NeZero n] in
+theorem wrong (hn : 1 < n) (hq : Gram q) {k i j : Color n}
     (h : ¬(i = k ∧ j = k)) :
     2 + Real.sqrt 2 ≤ ‖bridge q k i j‖ ^ 2 := by
   have one (a : Color n) (ha : a ≠ k) : 2 + Real.sqrt 2 ≤ ‖bridge q k k a‖ ^ 2 := by
     rw [single_error hq]
-    exact le_sub_self_iff.mpr (mul_nonpos_of_nonneg_of_nonpos (by positivity) (hq.off hn ha.symm))
+    linarith only [mul_nonpos_of_nonneg_of_nonpos (show 0 ≤ 1 + Real.sqrt 2 by positivity)
+      (hq.off hn ha.symm)]
   by_cases hi : i = k
   · subst i
     exact one j fun e => h ⟨rfl, e⟩
@@ -114,11 +116,11 @@ private theorem wrong (hn : 1 < n) (hq : Gram q) {k i j : Color n}
     rw [inner_sub_right, inner_sub_right, real_inner_smul_right, real_inner_smul_right,
       real_inner_smul_right, real_inner_self_eq_norm_sq, hq.unit]
     have hpos : 0 ≤ Real.sqrt 2 / 2 := by positivity
-    linarith only [mul_nonpos_of_nonneg_of_nonpos hpos (hq.off hn hi.symm),
-      mul_nonpos_of_nonneg_of_nonpos hpos (hq.off hn hj.symm)]
+    linarith only [mul_nonpos_of_nonneg_of_nonpos hpos (hq.off hn (Ne.symm hi)),
+      mul_nonpos_of_nonneg_of_nonpos hpos (hq.off hn (Ne.symm hj))]
   nlinarith only [lb.trans ub, two_bounds.1, two_sq]
 
-private theorem bridge_eq (x y : period q) (i j k : Color n)
+theorem bridge_eq (x y : period q) (i j k : Color n)
     (h : raw q (y, true, j) - raw q (x, false, i) = q k) :
     place q (y, true, j) - place q (x, false, i) = bridge q k i j := by
   simp only [place, if_true, Bool.false_eq_true, if_false, bridge]

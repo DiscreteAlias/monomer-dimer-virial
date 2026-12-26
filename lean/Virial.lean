@@ -9,7 +9,11 @@ import Virial.Disks
 import Virial.Examples
 import Virial.Frames
 import Virial.Hex
+import Virial.HexFiber
+import Virial.HexNetwork
+import Virial.HexPeriods
 import Virial.HexSpace
+import Virial.HexSymmetry
 import Virial.Multiplicity
 import Virial.Network
 import Virial.PeriodGap

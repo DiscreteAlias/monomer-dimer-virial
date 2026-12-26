@@ -79,6 +79,6 @@ def e₆ : Triple := ((0,0),(0,0),(0,1))
 theorem expand (z : Triple) :
     z = z.1.1 • e₁ + z.1.2 • e₂ + z.2.1.1 • e₃ + z.2.1.2 • e₄ +
       z.2.2.1 • e₅ + z.2.2.2 • e₆ := by
-  ext <;> simp [e₁, e₂, e₃, e₄, e₅, e₆, zsmul_eq_mul]
+  ext <;> simp [e₁, e₂, e₃, e₄, e₅, e₆]
 
 end Virial.Hex
