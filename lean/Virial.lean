@@ -137,12 +137,14 @@ import Virial.RandomLog
 import Virial.RandomMoments
 import Virial.RandomNewton
 import Virial.RandomOrbit
+import Virial.RandomPairMoment
 import Virial.RandomPairing
 import Virial.RandomProduct
 import Virial.RandomProjection
 import Virial.RandomRadial
 import Virial.RandomRecurrence
 import Virial.RandomShift
+import Virial.RandomSquare
 import Virial.RandomStub
 import Virial.RandomSwitch
 import Virial.RandomTail

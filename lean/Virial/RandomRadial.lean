@@ -17,6 +17,7 @@ def hit (S B : Finset α) (p : Equiv.Perm α) := (S ∩ B.image p.symm).card
 def covar (S T B C : Finset α) (f g : ℕ → ℝ) : ℝ :=
   ∑ p : Equiv.Perm α, f (hit S B p) * g (hit T C p)
 
+omit [Fintype α] in
 theorem hit_change (S B : Finset α) (e p : Equiv.Perm α) :
     hit (S.image e) B p = hit S B (e.trans p) := by
   have he : S.image e ∩ B.image p.symm = (S ∩ B.image (e.trans p).symm).image e := by

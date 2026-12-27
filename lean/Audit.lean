@@ -26,6 +26,12 @@ open Lean
 #check Virial.RandomMatching.zonal_addition
 #check Virial.RandomMatching.overlap_covariance
 #check Virial.RandomMatching.coord_overlap
+#check Virial.RandomMatching.pairing_coord_identity
+#check Virial.RandomMatching.pairing_coord_second
+#check Virial.RandomMatching.pairing_coord_decay
+#check Virial.RandomMatching.squareBound
+#check Virial.RandomMatching.countsBound
+#check Virial.RandomMatching.federbush_of_logMoments
 
 #check Virial.RandomMatching.wt_mul_le
 #check Virial.RandomMatching.wt_high

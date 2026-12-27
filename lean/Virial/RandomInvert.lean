@@ -120,7 +120,7 @@ private lemma lower {s : ℕ} (hq : 2 ≤ q) (hjn : j ≤ n) (hs : s < j) :
       exact_mod_cast Nat.choose_mul (n := (q+1)*n-i) hsk
     rw [level_eq_choose hsn hi' hq, (eq_div_iff hk.ne').mpr hprod]
     dsimp only [c, splitBinom]
-    field_simp <;> ring
+    field_simp
   rw [he, diff_mul, diff_split (by omega) (by omega), mul_zero]
 
 /-- Extract one coordinate without applying a difference beyond the available grid. -/
@@ -187,7 +187,7 @@ private lemma diagonal {N : ℕ} (hj : 1 ≤ j) (hN : j+j ≤ N) :
     rw [choose_step (A := N) (i := k) (by omega),
       choose_step (A := N-(k+1)) (i := k) (by omega),
       Nat.cast_sub (by omega : k+1 ≤ N), Nat.cast_add, Nat.cast_one]
-    field_simp <;> ring
+    field_simp; ring
 
 private def ratio (A n : ℕ) (a : ℝ) (i : ℕ) : ℝ :=
   (A.choose i : ℝ) / n.choose i * a^i
@@ -220,7 +220,7 @@ private lemma cancel_diagonal {d w c m z t x y : ℝ}
   have hy : y = x*(c*((1/m)/(t/z))) / w :=
     (eq_div_iff hw).mpr ((mul_comm y w).trans he)
   rw [(eq_div_iff hc).mpr hd, hy]
-  field_simp <;> ring
+  field_simp
 
 private lemma coord_general (hq : 2 ≤ q) (hj : 1 ≤ j) (hjn : j ≤ n) (a : ℝ) :
     coord n q (radialMean n q a) j =
@@ -249,7 +249,7 @@ private lemma diff_ratio_step {A i : ℕ} (hA : n+1 ≤ A) (hi : i ≤ n) :
   rw [diff_one]
   simp only [ratio, one_pow, mul_one]
   rw [choose_step (A := A) (i := i) (by omega), choose_both n i, choose_left hi]
-  field_simp <;> ring
+  field_simp; ring
 
 private lemma diff_ratio_one {B : ℕ} (hjn : j ≤ n) (hjB : j ≤ B) :
     diff j (ratio (B+n-j+1) n 1) 0 = (B.choose j : ℝ) / n.choose j := by
@@ -273,7 +273,7 @@ private lemma diff_ratio_one {B : ℕ} (hjn : j ≤ n) (hjB : j ≤ B) :
       have hn : 0 < (n.choose j : ℝ) := Nat.cast_pos.mpr (Nat.choose_pos (by omega))
       rw [hstep, diff_mul, hc, ih (n := n) (by omega) (by omega),
         choose_step (A := B) (i := j) (by omega), choose_both n j]
-      field_simp <;> ring
+      field_simp
 
 private lemma diff_ratio_inv (q : ℕ) (hjn : j ≤ n) :
     (n.choose j : ℝ) * diff j (ratio ((q+1)*n-j+1) n (((q : ℝ)+1)⁻¹)) 0 =
@@ -285,7 +285,7 @@ private lemma diff_ratio_inv (q : ℕ) (hjn : j ≤ n) :
   have hc : (n.choose j : ℝ) * j.choose i = (n.choose i : ℝ) * (n-i).choose (j-i) := by
     exact_mod_cast Nat.choose_mul (n := n) hij
   rw [Nat.zero_add, ratio, ← mul_assoc, hc, inv_pow]
-  field_simp <;> ring
+  field_simp
 
 end Radial
 

@@ -35,7 +35,7 @@ theorem overlap_covariance (hq : 2 ≤ q) (hj : j ≤ n) (hN : Fintype.card α =
     zonal n q j n * (∑ p, (overlapTotal S p (zonal n q j))^2) =
       (Fintype.card (Equiv.Perm α):ℝ) * (overlapTotal S (Equiv.refl _) (zonal n q j))^2 := by
   rw [overlap_square]
-  simp only [overlapTotal, hit, Equiv.symm_refl, Equiv.coe_refl, image_id]
+  simp only [overlapTotal, hit, show ((Equiv.refl α).symm : α → α) = id from rfl, image_id]
   rw [sq, sum_mul]
   simp_rw [sum_mul]
   simp only [mul_sum]
@@ -44,6 +44,7 @@ theorem overlap_covariance (hq : 2 ≤ q) (hj : j ≤ n) (hN : Fintype.card α =
   rw [zonal_addition hq hj hN (hs x) (hs u) (hs y) (hs v)]
   ring
 
+omit [Fintype α] in
 theorem coord_overlap (hq : 2 ≤ q) (hj : j ≤ n) (S : β → Finset α)
     (p : Equiv.Perm α) (d : ℝ) :
     coord n q (fun i => overlapTotal S p (fun t => kernel ((q+1)*n) n t i) * d) j =
