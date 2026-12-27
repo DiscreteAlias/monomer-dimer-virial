@@ -11,6 +11,14 @@ open Lean
 #check Virial.RandomMatching.graphs_nonempty
 #check Virial.RandomMatching.relative_of_tight
 #check Virial.RandomMatching.simultaneous_of_tight
+#check Virial.RandomMatching.phi_le
+#check Virial.RandomMatching.exp_phi_le
+#check Virial.RandomMatching.weighted_rate_lt_one
+#check Virial.RandomMatching.wt_exp_le
+#check Virial.RandomMatching.wt_log_le
+#check Virial.RandomMatching.finite_log_bound
+#check Virial.RandomMatching.tight_of_blocks
+#check Virial.RandomMatching.simultaneous_of_blocks
 
 -- Require these particular public statements as well as a nonempty library.
 #check Virial.BlockGeometry.k33_dimension

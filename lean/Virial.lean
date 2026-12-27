@@ -116,11 +116,14 @@ import Virial.Projection
 import Virial.Radial
 import Virial.RandomAdjacency
 import Virial.RandomBaseline
+import Virial.RandomBlocks
 import Virial.RandomComparison
 import Virial.RandomCore
 import Virial.RandomCounts
 import Virial.RandomEnsemble
 import Virial.RandomExponent
+import Virial.RandomFunctions
+import Virial.RandomLog
 import Virial.RandomNewton
 import Virial.RandomProduct
 import Virial.RandomTail
