@@ -161,6 +161,7 @@ def check_cover(graph, segments):
     """Bind the stored proposals to the full ordered list of accepted disks."""
     import re
     from .error import turn_rates
+    from .images import check_image, check_modules
     name = NAMES[graph]
     n = graph.block
     codes = []
@@ -174,7 +175,10 @@ def check_cover(graph, segments):
     maxima = [0]*7
     ticks = 0
     mesh = 32768
-    for code, pair in zip(codes, actual):
+    images = [item[3] for part in segments for item in part]
+    check_modules(graph, images)
+    cost_count = 0
+    for code, pair, expected in zip(codes, actual, images):
         address, lam, proposals = decode(n, code)
         assert (address, lam) == pair
         side, i, m = address
@@ -184,11 +188,13 @@ def check_cover(graph, segments):
         boxes = rounded_boxes(n, lam, proposals)
         rates = direct_rates(n, boxes)
         assert turn_rates(n, boxes[1], boxes[2:]) == rates
+        cost_count += check_image(graph, lam, boxes, rates, side == 4, expected)
         maxima = list(map(max, maxima, rates))
         largest = max(rates[3:] if graph.split_turns else rates[3:5])
         peak = max(peak, (2*n-1)*largest)
         assert peak < Q
     assert ticks == 5*mesh
+    print(f"{name}: {cost_count} local cases, {len(images)} image disks agree exactly.", flush=True)
     print(f"{name} maxima Z A P O S U V in units of 1/{Q}", *maxima, flush=True)
     # Negative controls preserve all other data in the first certificate.
     _, lam, proposals = decode(n, codes[0])

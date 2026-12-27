@@ -53,11 +53,12 @@ def fiveTest := spec fiveImage 1685 8977 9400 1
 
 def Point.delta (p q : Point) : Point := ⟨p.x-q.x,p.y-q.y⟩
 
-def Test.accept (e : Test) (a : ℕ) : Bool :=
-  let b := e.image a
+def Test.passes (e : Test) (a : ℕ) (b : Box) : Bool :=
   decide (b.upper < e.cutoff) &&
     (decide ((tile a).side = 4) ||
      decide (((b.r+e.gap:ℕ):ℤ)^2 < (b.p.delta e.target).sq))
+
+def Test.accept (e : Test) (a : ℕ) := e.passes a (e.image a)
 
 def Test.check (e : Test) (l : List ℕ) := l.all e.accept
 

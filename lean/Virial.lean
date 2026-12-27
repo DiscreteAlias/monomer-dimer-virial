@@ -57,9 +57,14 @@ import Virial.HexSymmetry
 import Virial.ImageBound
 import Virial.ImageGrid
 import Virial.ImageLaw
+import Virial.ImagePath
 import Virial.ImageProbe
+import Virial.ImageRecords
 import Virial.ImageTests
 import Virial.ImageTrial
+import Virial.ImagesFive
+import Virial.ImagesFour
+import Virial.ImagesLift
 import Virial.Legendre
 import Virial.LiftMap
 import Virial.Matching

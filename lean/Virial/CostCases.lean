@@ -32,12 +32,12 @@ theorem Data.sharp_ok (d : Data z h rectTrial M) (hs : M.split = true) :
   have hom : M.ordinary mass ≤ val (usual z h).v := by
     simp only [Model.ordinary, Model.miss, Model.cost, Model.round, hs, if_true,
       usual, Cost.join, max_val, mass]
-    exact max_le (nn _) (max_le_max d.absent_ok.2
+    exact max_le (le_max_of_le_left (nn _)) (max_le_max d.absent_ok.2
       (max_le_max (d.local_ok 0 2).2 (max_le_max (d.local_ok 1 2).2 (d.local_ok 2 2).2)))
   have hop : M.ordinary phase ≤ val (usual z h).c := by
     simp only [Model.ordinary, Model.miss, Model.cost, Model.round, hs, if_true,
       usual, Cost.join, max_val, phase]
-    exact max_le (nn _) (max_le_max d.absent_ok.1
+    exact max_le (le_max_of_le_left (nn _)) (max_le_max d.absent_ok.1
       (max_le_max (d.local_ok 0 2).1 (max_le_max (d.local_ok 1 2).1 (d.local_ok 2 2).1)))
   have ham : M.allMax mass ≤ val (exceptional z h).v := by
     simp only [Model.allMax, Model.cost, Model.round, hs, if_true, exceptional, Cost.join, max_val]
@@ -67,7 +67,7 @@ theorem Data.coarse_ok (d : Data z h t M) (n : ℕ) (access : Bool) :
     rw [simple, add_val]
     refine add_le_add d.bridge.bound (le_trans ?_ (ratio_bound _ _ hp))
     rw [add_val, val_Q]
-    exact div_le_div₀ (by positivity) (add_le_add le_rfl d.bridge.sq) (val_pos hp) hl
+    exact div_le_div₀ (add_nonneg zero_le_one (nn _)) (add_le_add le_rfl d.bridge.sq) (val_pos hp) hl
   have he := access_cost (M:=R) hz rfl rfl n
   exact ⟨he.1.trans hc, fun k hk => (he.2 k hk).trans hc⟩
 

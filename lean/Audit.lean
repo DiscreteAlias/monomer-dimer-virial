@@ -178,6 +178,29 @@ open Lean
 #print Virial.Grid.ceiling
 #print Virial.Grid.Sample.check
 
+-- Local costs, ordered image certificates and strict contour tests.
+#check Virial.Grid.Box.has.shift
+#check Virial.Grid.Data.absent_ok
+#check Virial.Grid.Data.local_ok
+#check Virial.Grid.Data.sharp_ok
+#check Virial.Grid.Data.coarse_ok
+#check Virial.Grid.AtPoint.enclose
+#check Virial.Grid.four_image
+#check Virial.Grid.lift_image
+#check Virial.Grid.five_image
+#check Virial.Grid.Records.fourImages_ok
+#check Virial.Grid.Records.liftImages_ok
+#check Virial.Grid.Records.fiveImages_ok
+#check Virial.Grid.four_path
+#check Virial.Grid.lift_path
+#check Virial.Grid.five_path
+#print Virial.Grid.Certified
+#print Virial.Grid.Test.safe
+#print Virial.Grid.spec
+#print Virial.Grid.fourTest
+#print Virial.Grid.liftTest
+#print Virial.Grid.fiveTest
+
 -- Expose the definitions behind the graph-level statements in the CI log.
 #print Virial.Signs.CoefficientIdentity
 #print Virial.Signs.Continues

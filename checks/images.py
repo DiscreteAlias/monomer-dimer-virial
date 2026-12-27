@@ -1,0 +1,196 @@
+"""Second evaluation of the scaled image formula on the stored proposals.
+
+The inputs come from reference.py. This implementation uses integer pairs,
+reads the Lean coefficient rows and rounds each rational return term once.
+The kernel does not import these checks.
+"""
+import ast
+from fractions import Fraction
+from functools import lru_cache
+from math import ceil, isqrt
+from pathlib import Path
+
+from .disks import Q
+from .walks import FOUR, LIFT, FIVE
+
+
+def up(a, b=Q):
+    assert a >= 0 and b > 0
+    q, r = divmod(a, b)
+    return q + bool(r)
+
+
+def norm(p):
+    return isqrt(p[0]**2 + p[1]**2) + 1
+
+
+def upper(p):
+    return norm(p) + p[2]
+
+
+def add(*ps):
+    return tuple(map(sum, zip(*ps)))
+
+
+def scale(k, p):
+    return k*p[0], k*p[1], abs(k)*p[2]
+
+
+def prod(p, q):
+    x, y, r = p
+    u, v, s = q
+    radius = up(s*(norm(p)+r)) + up(r*norm(q)) + 2
+    return (x*u-y*v)//Q, (x*v+y*u)//Q, radius
+
+
+def costs(graph, z, h):
+    n = graph.block
+    alpha, beta = {FOUR: ((420, -100), (100, -50)),
+                   LIFT: ((380, -110), (74, -107)),
+                   FIVE: ((350, -140), (64, -58))}[graph]
+    a, b = [scale(Q//1000, (*point, 0)) for point in (alpha, beta)]
+    lo = Fraction(Q**2, 2*(z[1]+z[2]))
+    hi = ceil(Fraction(Q**2, 2*(z[1]-z[2])))
+    mid = (int(lo)+hi)//2
+    shift = (0, mid, hi-mid)
+    assert mid-(hi-mid) <= lo <= hi
+
+    def charge(base, terms):
+        square = add(*(scale(mult, prod(p, p)) for mult, p in terms))
+        mass = sum(mult*up(upper(p)**2) for mult, p in terms)
+        return upper(add(base, prod(shift, square))), up(hi*mass)
+
+    yield (*charge(h, [(1, h)]), True)
+    p = add(h, scale(-1, a))
+    w = add(prod(z, b), scale(-1, a))
+    sizes = ([(0, 0, True), (1, 2, True), (2, 4, True), (2, 6, False), (3, 6, False)]
+             if graph == FOUR else [(k, n*k, True) for k in range(n+1)])
+    for k, grandchildren, ordinary in sizes:
+        r = add(prod(z, a), (-Q, 0, 0), scale(-k, b))
+        base = add(p, prod(a, r), scale(k, prod(b, w)))
+        yield (*charge(base, [(1, p), (1, r), (k, w), (grandchildren, b)]), ordinary)
+
+
+@lru_cache(None)
+def rows(graph):
+    name = {FOUR: "Four", LIFT: "Lift", FIVE: "Five"}[graph]
+    path = Path(__file__).resolve().parents[1] / "lean" / "Virial" / f"Table{name}.lean"
+    source = path.read_text().split("Rows : List (List ℕ) :=", 1)[1].split("theorem", 1)[0]
+    table = ast.literal_eval(source.strip())
+    assert len(table) == graph.depth
+    return table
+
+
+def words(graph, o, s):
+    k, h = 2*graph.block, graph.depth
+    m = max(o, s)
+    total = 0
+    for j, row in enumerate(rows(graph)):
+        degree = 2*j+1
+        if graph == FOUR:
+            assert len(row) == degree+1
+            num = sum(c*o**i*s**(degree-i) for i, c in enumerate(row))
+        else:
+            num = row[0]*m**degree
+        total += ceil(Fraction(num, Q**(degree-1)))
+    t = Fraction((k-1)*m, Q)**2
+    assert t < 1
+    tail = k*graph.squares*Q*Fraction(m, Q)**(2*h-1)*t/((k-1)*(1-t))
+    return total + ceil(tail)
+
+
+def check_image(graph, lam, boxes, rates, access, expected):
+    from .error import residuals
+
+    def coords(p):
+        return p.x, p.y, p.r
+
+    z, root, h = map(coords, (lam, boxes[0], boxes[1]))
+    _, _, P, o, s, u, v = rates
+    assert P >= Q
+    W = words(graph, o, s)
+    if access and graph != FOUR:
+        # The zero trial bound is used only on the two coarse access segments.
+        fee = upper(h) + up((Q+up(upper(h)**2))*Q, z[1]-z[2])
+        bound = up(up(P*fee)*W)
+        count = 1
+    else:
+        fees = list(costs(graph, z, h))
+        assert fees == list(residuals(graph, lam, boxes[1]))
+        count = len(fees)
+        if graph == FOUR:
+            C = max(c for c, _, _ in fees)
+            V0 = max(r for _, r, ordinary in fees if ordinary)
+            V1 = max(r for _, r, _ in fees)
+            bound = up(W*(V1+up((P-Q)*V0))) + up(words(graph, u, v)*up(P*C))
+        else:
+            bound = up(up(P*max(c+r for c, r, _ in fees))*W)
+    error = up(up(upper(z)*up(upper(root)**2))*bound)
+    image = add((Q, 0, error), scale(-1, prod(z, root)))
+    assert image == coords(expected), (image, expected)
+    return count
+
+
+def pack(disk):
+    assert all(0 <= t < Q for t in (disk.x, disk.y, disk.r))
+    return (disk.x*Q+disk.y)*Q + disk.r
+
+
+def image_modules(graph, images):
+    from .reference import NAMES, PART
+    name = NAMES[graph]
+    lower = name.lower()
+    parts = []
+    imports = []
+    for start in range(0, len(images), PART):
+        j = start//PART
+        mod = f"Images{name}{j:02}"
+        imports.append(f"import Virial.{mod}")
+        inputs = f"{lower}Part{j:02}"
+        outputs = f"{lower}Images{j:02}"
+        parts.append(outputs)
+        nums = ",\n  ".join(str(pack(p)) for p in images[start:start+PART])
+        yield mod, (f"import Virial.Disks{name}{j:02}\nimport Virial.ImageRecords\n\n"
+                    "/-! Generated by checks/images.py. Fields are x, y, r at scale 10^18. -/\n"
+                    "namespace Virial.Grid.Records\n\n"
+                    "set_option maxRecDepth 16000\nset_option maxHeartbeats 24000000\n\n"
+                    f"def {outputs} : List ℕ := [\n  {nums}]\n\n"
+                    f"theorem {outputs}_ok : Certified {lower}Test {inputs} {outputs} := by\n"
+                    "  apply Test.sound\n  decide +kernel\n\n"
+                    "end Virial.Grid.Records\n")
+    data = parts[-1]
+    proof = parts[-1] + "_ok"
+    for p in reversed(parts[:-1]):
+        data = f"{p} ++ ({data})"
+        proof = f"{p}_ok.append ({proof})"
+    prefix = "\n".join([f"import Virial.Disks{name}", *imports])
+    yield f"Images{name}", (prefix + "\n\n/-! Generated by checks/images.py. -/\n"
+                              "namespace Virial.Grid.Records\n\n"
+                              "set_option maxRecDepth 16000\n\n"
+                              f"def {lower}Images : List ℕ := {data}\n\n"
+                              f"theorem {lower}Images_ok : Certified {lower}Test {lower}Rows {lower}Images :=\n"
+                              f"  {proof}\n\nend Virial.Grid.Records\n")
+
+
+def check_modules(graph, images):
+    from .reference import ROOT
+    for module, source in image_modules(graph, images):
+        assert (ROOT / f"{module}.lean").read_text() == source, module
+
+
+if __name__ == "__main__":
+    import argparse
+    from .contours import contour, cover
+    from .reference import NAMES, ROOT
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write", action="store_true", required=True,
+                        help="write the image tables and proofs")
+    parser.parse_args()
+    if not __debug__:
+        raise SystemExit("Run with assertions enabled")
+    for g in NAMES:
+        loop, entry = contour(g)
+        disks = [p for j, seg in enumerate(loop+[entry]) for _, _, _, p in cover(g, seg, j == 4)]
+        for module, source in image_modules(g, disks):
+            (ROOT / f"{module}.lean").write_text(source)

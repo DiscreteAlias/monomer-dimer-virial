@@ -25,7 +25,7 @@ def Test.safe (e : Test) (j : ℕ) (w : ℂ) : Prop :=
 
 theorem Test.accepted {e : Test} {a : ℕ} {w : ℂ} (ha : e.accept a = true)
     (hw : (e.image a).has w) : e.safe (tile a).side w := by
-  simp only [accept, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at ha
+  simp only [accept, passes, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at ha
   have hc : val (e.image a).upper < val e.cutoff :=
     div_lt_div_of_pos_right (by exact_mod_cast ha.1) scale_pos
   refine ⟨hw.bound.trans_lt hc, fun h => ?_⟩
