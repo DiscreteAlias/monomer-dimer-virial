@@ -42,6 +42,7 @@ import Virial.FirstHit
 import Virial.FixedReturn
 import Virial.ForwardDisk
 import Virial.ForwardFixed
+import Virial.FourRectangle
 import Virial.Frames
 import Virial.GraphReturns
 import Virial.Green
@@ -76,6 +77,7 @@ import Virial.Legendre
 import Virial.LiftChildren
 import Virial.LiftMap
 import Virial.LiftRefinement
+import Virial.LogChange
 import Virial.Matching
 import Virial.MatchingLimit
 import Virial.MatchingTaylor
