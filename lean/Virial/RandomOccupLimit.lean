@@ -73,7 +73,7 @@ theorem eligible_odd_limit (r a : ℕ) :
       exact_mod_cast he
     refine (div_le_div_of_nonneg_right (pow_le_pow_left₀ (by positivity) hb 2)
       (pow_nonneg hp.le (2*a+1))).trans_eq ?_
-    rw [pow_succ,mul_pow,← pow_mul,Nat.mul_comm a 2]
+    rw [pow_succ (n:ℝ) (2*a),mul_pow,← pow_mul,Nat.mul_comm a 2]
     field_simp
 
 private theorem ratio_limit (hr : 0 < r) {f : ℕ → ℝ} {x : ℝ}
@@ -84,6 +84,7 @@ private theorem ratio_limit (hr : 0 < r) {f : ℕ → ℝ} {x : ℝ}
   refine (h.div (choose_limit hr e) (by positivity)).congr' ?_
   filter_upwards [eventually_ge_atTop 1] with n hn
   have hn' : (0:ℝ) < n := Nat.cast_pos.mpr hn
+  change (f n)^2 / (n:ℝ)^e / (((n*r).choose e : ℝ) / (n:ℝ)^e) = _
   rw [div_div_eq_mul_div, div_mul_cancel₀ _ (by positivity)]
 
 private theorem ratio_even (hr : 0 < r) {f : ℕ → ℝ}

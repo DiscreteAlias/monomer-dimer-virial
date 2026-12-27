@@ -26,12 +26,12 @@ private theorem extend (t : Finset α) (p q : Equiv.Perm α) :
     refine ⟨e.trans (Equiv.swap (e (p a)) (q a)), ?_, ?_⟩
     · intro x hx
       rw [Equiv.trans_apply]
-      rcases mem_insert.mp hx with rfl|hx
+      rcases mem_insert.mp hx with rfl|hxt
       · exact Equiv.swap_apply_left _ _
-      have hxa : x ≠ a := by rintro rfl; exact ha hx
+      have hxa : x ≠ a := by intro hxa; exact ha (hxa ▸ hxt)
       rw [Equiv.swap_apply_of_ne_of_ne (e.injective.ne (p.injective.ne hxa))
-        (by rw [h x hx]; exact q.injective.ne hxa)]
-      exact h x hx
+        (by rw [h x hxt]; exact q.injective.ne hxa)]
+      exact h x hxt
     · intro z hz hz'
       rw [image_insert, mem_insert, not_or] at hz hz'
       have hne : e z ≠ e (p a) := e.injective.ne hz.1
@@ -109,8 +109,8 @@ theorem exchange {s t : Finset α} (hst : Disjoint s t)
     (F G : Equiv.Perm α → ℝ)
     (hf : ∀ p q : Equiv.Perm α, (∀ x ∈ s, p x = q x) → F p = F q)
     (hg : ∀ p q : Equiv.Perm α, (∀ x ∈ t, p x = q x) → G p = G q) :
-    (∑ p, ∑ q, if Disjoint (s.image p) (t.image q) then F p * G q else 0) =
-    (∑ p, ∑ q, if Disjoint (s.image p) (t.image q) then F p * G p else 0) := by
+    (∑ p : Equiv.Perm α, ∑ q : Equiv.Perm α, if Disjoint (s.image p) (t.image q) then F p * G q else 0) =
+    (∑ p : Equiv.Perm α, ∑ q : Equiv.Perm α, if Disjoint (s.image p) (t.image q) then F p * G p else 0) := by
   classical
   let D (v : Equiv.Perm α × Equiv.Perm α) := Disjoint (s.image v.1) (t.image v.2)
   have ok (b : Bool) (u : Equiv.Perm α × Equiv.Perm α) (hu : D u) :
@@ -129,10 +129,16 @@ theorem exchange {s t : Finset α} (hst : Disjoint s t)
       exact (changeOut t b u.1 u.2).symm_apply_eq.mpr ((change_fits t b u.1 u.2).1 x h).symm
     unfold D
     rw [hx,hy]
-    exact disjoint_image_of_injective u.1.injective hst
+    apply disjoint_left.mpr
+    intro z hz hz'
+    obtain ⟨x,hx,rfl⟩ := mem_image.mp hz
+    obtain ⟨y,hy,hxy⟩ := mem_image.mp hz'
+    exact disjoint_left.mp hst hx (u.1.injective hxy ▸ hy)
   have iffD (u : Equiv.Perm α × Equiv.Perm α) : D (shift t true u) ↔ D u :=
-    ⟨fun h => by simpa only [show false = (!true) from rfl, shift_invert] using
-      ok' false (shift t true u) h, ok' true u⟩
+    ⟨fun h => by
+        have hh := ok' false (shift t true u) h
+        rw [show shift t false (shift t true u) = u from shift_invert t true u] at hh
+        exact hh, ok' true u⟩
   let E : Equiv.Perm (Equiv.Perm α × Equiv.Perm α) :=
     ⟨shift t true, shift t false, shift_invert t true, shift_invert t false⟩
   let a (v : Equiv.Perm α × Equiv.Perm α) := if D v then F v.1 * G v.2 else 0

@@ -69,7 +69,7 @@ theorem Bdd.pow (hf : Bdd f) (m : ℕ) : Bdd (fun n p => f n p ^ m) := by
 theorem Bdd.mul (hf : Bdd f) (hg : Bdd g) : Bdd (fun n p => f n p * g n p) := by
   apply ((hf.pow 2).add (hg.pow 2)).mono
   refine Eventually.of_forall fun n p => ?_
-  rw [abs_mul, abs_of_nonneg (add_nonneg (sq_nonneg _) (sq_nonneg _))]
+  rw [abs_mul, abs_of_nonneg (add_nonneg (sq_nonneg (f n p)) (sq_nonneg (g n p)))]
   nlinarith [sq_nonneg (|f n p| - |g n p|), sq_abs (f n p), sq_abs (g n p),
     sq_nonneg (f n p), sq_nonneg (g n p)]
 

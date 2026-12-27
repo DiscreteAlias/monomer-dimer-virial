@@ -37,8 +37,10 @@ theorem recoverColumn_limit (hr : 3 ≤ r) (h : RecoverLimit (fun n => recoverMe
   | succ s ih =>
     intro k
     have hd : Tendsto (fun n : ℕ => (n : ℝ) - s) atTop atTop := by
-      simp only [sub_eq_add_neg]
-      exact tendsto_atTop_add_const_right _ tendsto_natCast_atTop_atTop
+      refine tendsto_atTop.mpr fun b => ?_
+      have hc : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
+      filter_upwards [hc.eventually (eventually_ge_atTop (b + s))] with n hn
+      exact (le_sub_iff_add_le.mpr hn)
     have ht := ((ih.euler r k).add (((ih.left (recoverP r - 1)) k).const_mul (s : ℝ))).div_atTop hd
     have ht' := (ih.left (recoverP r) k).add ht
     rw [add_zero, ← mul_assoc, ← pow_succ'] at ht'

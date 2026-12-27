@@ -19,6 +19,11 @@ open Lean
 #check Virial.RandomMatching.pairAvg_stubCount
 #check Virial.RandomMatching.Relabel.exchange
 #check Virial.RandomMatching.Tiny.mul
+#check Virial.RandomMatching.logAt_deriv
+#check Virial.RandomMatching.bdd_eligiblePairs
+#check Virial.RandomMatching.tiny_loopCoeff_sub
+#check Virial.RandomMatching.Circuit.dichotomy
+#check Virial.RandomMatching.tiny_pairRatio_logAt
 #check Virial.RandomMatching.mean_transfer
 #check Virial.RandomMatching.squareBound_of_pairing
 #check Virial.RandomMatching.simplicity_floor
