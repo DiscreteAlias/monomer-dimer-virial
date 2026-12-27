@@ -25,20 +25,22 @@ def flags (F : Finset α) (g : α → Finset β) : Finset (α × β) :=
 theorem mem_flags {F : Finset α} {g : α → Finset β} {v : α × β} :
     v ∈ flags F g ↔ v.1 ∈ F ∧ v.2 ∈ g v.1 := by simp [flags]
 
-theorem card_flags (F : Finset α) (g : α → Finset β) (m : ℕ)
+theorem card_flags [DecidableEq α] (F : Finset α) (g : α → Finset β) (m : ℕ)
     (h : ∀ x ∈ F, (g x).card = m) :
     (flags F g).card = m * F.card := by
   have he : (flags F g).filter (fun v => v.1 ∈ F) = flags F g :=
     filter_eq_self.mpr fun _ hv => (mem_flags.mp hv).1
   calc
     _ = ∑ x ∈ F, ((flags F g).filter (fun v => v.1 = x)).card := by
-      rw [sum_card_fiberwise_eq_card_filter,he]
+      conv => lhs; rw [← he]
+      rw [← sum_card_fiberwise_eq_card_filter]
     _ = ∑ _x ∈ F, m := by
       refine sum_congr rfl fun x hx => ?_
       rw [← h x hx]
       refine card_bij (fun v _ => v.2) ?_ ?_ ?_
       · intro v hv
         obtain ⟨hv,hx'⟩ := mem_filter.mp hv
+        change v.2 ∈ g x
         rw [← hx']
         exact (mem_flags.mp hv).2
       · intro u hu v hv he'
@@ -115,7 +117,7 @@ theorem total_eq (h : Clean p k) :
     obtain ⟨hs,_,hd,hk⟩ := mem_cuts.mp hv
     obtain ⟨hs',_,hd',_⟩ := mem_cuts.mp hw
     have hu : v.1.1 ∪ v.1.2 = w.1.1 ∪ w.1.2 := congrArg Prod.fst he'
-    have hxy : v.2 = w.2 := congrArg Prod.snd he'
+    have hxy : v.2 = w.2 := congrArg (fun z : EdgeSet n r × (Fin n × Fin r) => z.2) he'
     have hsub : w.1.1 ⊆ v.1.1 ∪ v.1.2 := by rw [hu]; exact subset_union_left
     have hle : (v.1.1 ∪ w.1.1).card ≤ k :=
       (card_le_card (union_subset subset_union_left hsub)).trans_eq

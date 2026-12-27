@@ -66,8 +66,8 @@ theorem cMean_limit (hr : 3 ≤ r) (d : ℕ) :
       simp only [center_zero,cMean,circuits_zero,pairAvg_const]
       exact tendsto_const_nhds
     | succ d =>
-      let x := fun n i => ((i:ℝ)+1) * (cMean n r (i+1) * occMean n r (d+1-(i+1)))
-      let y := fun i => ((i:ℝ)+1) * (center r (i+1) * occSeries r (d+1-(i+1)))
+      let x := fun (n i : ℕ) => ((i:ℝ)+1) * (cMean n r (i+1) * occMean n r (d+1-(i+1)))
+      let y := fun (i : ℕ) => ((i:ℝ)+1) * (center r (i+1) * occSeries r (d+1-(i+1)))
       have hp : Tendsto (fun n => ∑ i ∈ range d, x n i) atTop (𝓝 (∑ i ∈ range d, y i)) := by
         refine tendsto_finset_sum _ fun i hi => ?_
         have := mem_range.mp hi

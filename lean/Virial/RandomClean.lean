@@ -56,7 +56,7 @@ theorem tiny_unclean (hr : 3 ≤ r) (m : ℕ) :
   obtain ⟨d,hd,hne⟩ := h
   refine (mark_le_one _).trans (le_trans ?_ (le_abs_self _))
   have hx : (1:ℝ) ≤ (exceptionalPairs p d).card := by
-    exact_mod_cast card_pos.mpr (nonempty_iff_ne_empty.mpr hne)
+    exact_mod_cast card_pos.mpr hne
   exact hx.trans (single_le_sum (f := fun e => ((exceptionalPairs p e).card:ℝ))
     (fun _ _ => by positivity) (mem_range_succ_iff.mpr hd))
 
