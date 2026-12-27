@@ -30,7 +30,8 @@ private theorem prod_score_row (s : Finset (Fin n × Fin r)) (f : Fin n → Fin 
     intro he
     exact hne (Prod.ext hi (by change a.2 = f i; rw [← hi, he]))
   by_cases h : (i, f i) ∈ s
-  · rw [prod_eq_single_of_mem (i, f i) (mem_filter.mpr ⟨h, rfl⟩) ho]
+  · have hmem : (i, f i) ∈ s.filter (fun a => a.1 = i) := mem_filter.mpr ⟨h, rfl⟩
+    rw [prod_eq_single_of_mem (f := score f) (i, f i) hmem ho]
     simp [score, localScore, h]
   · rw [prod_eq_one (fun a ha => ho a ha (by
       intro he

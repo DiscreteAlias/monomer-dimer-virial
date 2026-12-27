@@ -49,7 +49,7 @@ theorem logPull_majorant (hr : 3 ≤ r) (L : Pairing n r → ℕ → ℝ)
         unfold a
         rw [one_pow, pow_succ, pow_succ]
         field_simp
-        <;> ring
+        ring
       _ = 3 * (1/2 + 1/(r:ℝ))^j := by
         rw [mul_div_assoc, ← div_pow, add_div, div_right_comm, div_self hr0.ne']
       _ ≤ 3 * (5/6:ℝ)^j := mul_le_mul_of_nonneg_left
@@ -77,7 +77,10 @@ theorem pairLogBound_of_recovery (hr : 3 ≤ r)
     (by norm_num : (5/6:ℝ) ≤ 10/11) j
   calc
     _ ≤ pairAvg (fun p : Pairing n r => |coeff n (pairLog p) j - logPull r (L n p) j| +
-        |logPull r (L n p) j|) := pairAvg_mono fun p => abs_le_abs_sub_add_abs _ _
+        |logPull r (L n p) j|) := by
+      refine pairAvg_mono fun p => ?_
+      refine le_trans ?_ (abs_add_le _ _)
+      rw [sub_add_cancel]
     _ ≤ _ := by
       rw [pairAvg_add]
       exact (add_le_add hε.le h2).trans (by linarith)

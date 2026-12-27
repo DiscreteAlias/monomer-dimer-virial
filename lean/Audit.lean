@@ -9,6 +9,10 @@ open Lean
 #check Virial.RandomMatching.pairAvg_exceptionalPairs
 #check Virial.RandomMatching.logPull_majorant
 #check Virial.RandomMatching.pairLogBound_of_recovery
+#check Virial.RandomMatching.loop_identity
+#check Virial.RandomMatching.recover_triangular
+#check Virial.RandomMatching.cycleLog_majorant
+#check Virial.RandomMatching.logMoments_of_cycles
 #check Virial.RandomMatching.mean_transfer
 #check Virial.RandomMatching.squareBound_of_pairing
 #check Virial.RandomMatching.simplicity_floor

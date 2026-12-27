@@ -24,14 +24,14 @@ theorem pairAvg_image (s : Finset (Fin n × Fin r)) (hs : s.card = e)
     have he := hs.trans ((hD t).mp ht).symm
     obtain ⟨g, hg, _⟩ := orbit_equiv s s t t he he (by rwa [inter_self,inter_self])
     let E : Equiv.Perm (Pairing n r) :=
-      ⟨fun p => g.trans p, fun p => g.symm.trans p, by intro p; ext; simp, by intro p; ext; simp⟩
+      ⟨fun p => g.trans p, fun p => g.symm.trans p, by intro p; apply Equiv.ext; intro x; simp, by intro p; apply Equiv.ext; intro x; simp⟩
     unfold pairAvg
     congr 1
     rw [← hg]
     simp only [image_image]
     exact Equiv.sum_comp E (fun p => f (s.image p))
   have hy (p : Pairing n r) : ∑ t ∈ D, f (t.image p) = ∑ t ∈ D, f t := by
-    apply sum_bij' (fun t _ => t.image p) (fun t _ => t.image p.symm)
+    refine sum_bij' (fun t _ => t.image p) (fun t _ => t.image p.symm) ?_ ?_ ?_ ?_ ?_
     · intro t ht
       rwa [hD, card_image_of_injective _ p.injective, ← hD]
     · intro t ht
@@ -60,14 +60,14 @@ theorem pairAvg_filter_card (P : Finset (Fin n × Fin r) → Prop) [DecidablePre
   let f (t : Finset (Fin n × Fin r)) : ℝ := if P t then 1 else 0
   have hx (p : Pairing n r) :
       ((F.filter fun s => P (s.image p)).card : ℝ) = ∑ s ∈ F, f (s.image p) := by
-    simp [f, ← sum_filter]
+    simp [f]
   simp only [hx]
   rw [pairAvg_sum F (fun s (p : Pairing n r) => f (s.image p))]
   calc
     _ = ∑ _s ∈ F, (F.card:ℝ) / ((n*r).choose e : ℝ) := by
       refine sum_congr rfl fun s hs => ?_
       rw [pairAvg_image s ((h s).mp hs).1]
-      simp [f, ← sum_filter, hf]
+      simp [f, hf]
     _ = _ := by rw [sum_const, nsmul_eq_mul, sq, mul_div_assoc]
 
 theorem pairAvg_eligiblePairs (n r e : ℕ) :
