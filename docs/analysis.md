@@ -60,6 +60,8 @@ For degree four in four dimensions use the [sharper grouped estimate](../audit/d
 
 The resulting number $E$ is an upper bound on the density difference, including the factor $|\lambda|$. Add it to the radius of the disk enclosing $1-\lambda G_T$ to enclose the image under $g_X$.
 
+The [Lean disk theorems](../lean/README.md#density-image-disks) check every term of this calculation with scale $Q=10^{18}$. The two coarse access paths use the zero trial in place of the boundary trial. [A second calculation](../checks/images.py) reads the coefficient rows from the Lean sources and recomputes the costs, rational sums and image triples. Both implementations share the proposals and the mathematical decomposition.
+
 ## 4. Direct winding and access
 
 [contours.py](../checks/contours.py) covers the same counterclockwise rectangle and circles as page 10. For a circular quadrant the parametrization $(1-t^2+2it)/(1+t^2)$ on $[0,1]$ has speed at most two. The covering disk includes the maximum displacement from the parameter midpoint and two rounding units. Every accepted image disk is strictly inside the required modulus bound. Boundary disks also avoid the target with positive clearance.
@@ -67,3 +69,38 @@ The resulting number $E$ is an upper bound on the density difference, including 
 To justify the polygon winding, deform each image subarc inside its disk into the two segments joining its endpoints through the disk center. Successive disks contain the common image endpoint. Their center-to-center segment lies in their union, which is star-shaped about that endpoint. Hence the two segments through the endpoint can be replaced by the direct segment without crossing the target. The checker tests consecutive disk intersection, including the closing pair, and counts signed positive-ray crossings with half-open endpoint conventions. It verifies winding two for the actual density in all three cases.
 
 The vertical access path from the top of each contour is checked up to imaginary part eight. Beyond it, the root spectral support gives $|g_X|\le 2\sqrt n/8$. The lower bound on $3(\Re\lambda)^2-(\Im\lambda)^2$ throughout each convex contour interior ensures pressure injectivity as in the audit. The analytic contradiction and the positive-axis argument are mathematical steps. Their validity does not follow from a successful program exit alone.
+
+
+## 5. Directional comparison on the circles
+
+The [circle theorem](../lean/Virial/Circle.lean) needs a stronger condition than avoiding the target. Write $c$ for the **image** disk center, $r$ for its radius, $p$ for the target and $u$ for the unit radial vector in the **parameter** plane. A sufficient condition at a nonzero direction $\gamma$ is
+
+$$
+\Re\big((c-p)\overline{\gamma u^2}\big)>r|\gamma|.
+$$
+
+Indeed the scalar product changes by at most $r|\gamma|$ when $c$ is replaced by any point of the image disk. The disk modulus test already supplies the other strict inequality.
+
+**An obstruction on the original lift cover.** Consider the intervals $[11/64,12/64]$ on piece zero and $[47/64,48/64]$ on piece one. Let $d_j=(c_j-p)\overline{u_j^2}$ at their parameter midpoints. The [integer check](../checks/circle_margin.py) proves
+
+$$
+|d_0+d_1| \le 0.010354881796274417 < 0.013459864193795443 = r_0+r_1.
+$$
+
+Adding the two desired strict inequalities and applying Cauchy–Schwarz would give the opposite strict inequality. Thus the original two disks cannot both certify this comparison at $p=0.3463+0.8914i$ for any common direction. This is a limitation of the enclosures. Both still pass the winding test.
+
+**A sufficient arc test.** On a parameter interval of width $1/m$, the arc speed bound gives $|u-u_*|\le 1/m$ relative to its midpoint $u_*$. Both vectors have modulus one, so $|u^2-u_*^2|\le 2/m$. The checker obtains a lower bound for
+
+$$
+\frac{\Re((c-p)\overline{\gamma u_*^2})}{|\gamma|}
+-r-\frac{2|c-p|}{m}.
+$$
+
+For interval index $k$, set $b=2m$, $a=2k+1$ and $t_*=a/b$. Before rotation, the unit direction is $(b^2-a^2+2abi)/(b^2+a^2)$. The checker squares this rational complex value and multiplies by $(-1)^j$ for quadrant $j$. For a positive projection, rounding the denominator and the norm in the last term upwards and the quotient downwards gives a lower bound. The test rejects a nonpositive projection immediately.
+
+| Graph | Direction | Original arcs | Bisected | Final arcs | Lower bound over final arcs |
+|---|---|---:|---:|---:|---:|
+| Degree 4, dimension 6 | $1+2i$ | 711 | 53 | 764 | 0.000005617868304087 |
+| Degree 5, dimension 6 | $i$ | 256 | 0 | 256 | 0.001708690650488436 |
+
+All selected parents pass after one bisection into two children. The original 19 lift access intervals stay in place. The [separate lift data](../lean/Virial/LiftChildren.lean) and [refinement proof](../lean/Virial/LiftRefinement.lean) certify the new parameter cover and the ordered image disks in Lean. The scalar-product calculation in this section is checked by Python. The transfer from these arc estimates to all unit directions in the analytic theorem still needs a Lean proof.

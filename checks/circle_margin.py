@@ -26,7 +26,7 @@ def rotate(address, disk, target):
 
 
 def slack(address, disk, target, direction):
-    """Lower bound on normalized directional clearance, in grid units."""
+    """Lower bound in grid units for positive projections. Reject the rest."""
     x, y, d = rotate(address, disk, target)
     u, v = direction
     projection = x*u+y*v
@@ -45,6 +45,8 @@ def conflict(witness):
     (x, y, d, r), (a, b, e, s) = witness
     square = (x*e+a*d)**2+(y*e+b*d)**2
     assert square < ((r+s)*d*e)**2
+    print("Lift obstruction: rotated sum norm below", isqrt(square)//(d*e)+1,
+          "versus radii sum", r+s, "in grid units.", flush=True)
 
 
 def supplement(mask, inputs, images):

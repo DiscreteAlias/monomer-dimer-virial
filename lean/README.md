@@ -2,7 +2,7 @@
 
 [Research audit](../docs/Lunars-Dimension-Audit.pdf) · [Main implications](Virial/PhysicalSigns.lean) · [Axiom check](Audit.lean) · [Computational replay](../docs/verification.md)
 
-**Lean proves the infinite periodic geometry, path-tree spectral representation and thermodynamic pressure for all three graphs.** Both Euclidean placements of each graph give the same pressure and entropy coefficients. Lean proves their [normalization and continuation](#positive-axis-continuation-and-entropy). Lean also proves the [first-return estimates and per-exit weights](#first-returns-and-turn-weights) on the actual path trees. The [return tables and infinite remainder](#certified-return-tables-and-half-walk-tail) give explicit bounds for the three graphs. Lean now verifies the [reference solutions and turn inputs](#reference-equations-on-parameter-disks) on the parameter disks. The sign conclusions still depend on the [remaining hypotheses](#what-remains-to-connect).
+**Lean proves the infinite periodic geometry, path-tree spectral representation and thermodynamic pressure for all three graphs.** Both Euclidean placements of each graph give the same pressure and entropy coefficients. Lean proves their [normalization and continuation](#positive-axis-continuation-and-entropy). Lean also proves the [first-return estimates and per-exit weights](#first-returns-and-turn-weights) on the actual path trees. The [return tables and infinite remainder](#certified-return-tables-and-half-walk-tail) give explicit bounds for the three graphs. Lean verifies the [reference solutions and turn inputs](#reference-equations-on-parameter-disks) and the [density-image disks](#density-image-disks), including the finite access segments. The sign conclusions still depend on the [remaining hypotheses](#what-remains-to-connect).
 
 ## Check this revision
 
@@ -160,7 +160,7 @@ The two graph-level tests are in [PhysicalSigns](Virial/PhysicalSigns.lean), in 
 - `four_signs_of_contour` uses a finite sum of analytic zero orders at least two inside a bounded, convex, open set. The proof handles both two distinct preimages and a critical preimage.
 - `four_signs_of_circle` uses the reference density, scalar-product margin and error hypotheses for the two circles in [the audit](../audit/lead/proof.md). A holomorphic quotient and the maximum modulus principle force a repeated fiber.
 
-[Access](Virial/Access.lean) extends any connected access set meeting height $H>0$ by the whole half-plane above that height, provided $D/H^2<\rho$. Factoring $y-\lambda^2$ shows both factors have modulus at least $\operatorname{Im}\lambda$. Hence $|g(\lambda)|\le D/(\operatorname{Im}\lambda)^2$. At $H=8$ the bounds are $1/16$ for degree four and $5/64$ for degree five, which suffice for all three cutoffs. The extended set contains a starting point where the pressure germ is valid. The check on the finite part of the access set remains a hypothesis.
+[Access](Virial/Access.lean) extends any connected access set meeting height $H>0$ by the whole half-plane above that height, provided $D/H^2<\rho$. Factoring $y-\lambda^2$ shows both factors have modulus at least $\operatorname{Im}\lambda$. Hence $|g(\lambda)|\le D/(\operatorname{Im}\lambda)^2$. At $H=8$ the bounds are $1/16$ for degree four and $5/64$ for degree five, which suffice for all three cutoffs. The extended set contains a starting point where the pressure germ is valid. [ImageAccess](Virial/ImageAccess.lean) proves the finite access bounds, connectedness, positive height and inclusion of the initial point and height-eight endpoint.
 
 Both tests produce $0<R<\rho\le1$, where $R$ is the actual virial radius and $\rho$ the proposed cutoff. The positive-radius proof and the strict upper bound justify passing from the extended real radius to a finite real number before applying continuation and Pringsheim. For each of $c=m,-m,a,-a$, they give
 
@@ -311,6 +311,30 @@ $$
 
 [The replay](../checks/reference.py) matches the ordered input disks and addresses, checks the residual by multiplication, and recomputes all seven scaled fields using per-exit counts. See the [verification guide](../docs/verification.md#reference-records) for regeneration.
 
+### Density-image disks
+
+For every stored parameter disk $D_a$ and every $z\in D_a$, [ImageLaw](Virial/ImageLaw.lean) proves that the spectral density $g_A(z)$ of the actual graph lies in a closed disk $B_a$. The three theorems in `Virial.Grid` are `four_image`, `lift_image` and `five_image`. They take the root law and, for the two simplex graphs, the Gram identities. Membership of the record and of $z$ in its disk supplies the other inputs.
+
+**Local costs.** [CostShift](Virial/CostShift.lean) bounds $1/(2\Im z)$ between the floor at the top of $D_a$ and the ceiling at its bottom, in units of $1/Q$. Rounding the midpoint down and using the distance to the upper endpoint as radius contains the full interval. [CostLocal](Virial/CostLocal.lean) propagates this disk through the [two trial levels](#first-returns-and-turn-weights), summing the squared complex residuals before bounding their modulus.
+
+[CostCases](Virial/CostCases.lean) separates the ordinary radius maximum $V_0$, the radius maximum $V_1$ allowing the two root exceptions, and the maximum center modulus $C$. With prefix bound $P$ and return bounds $W,W'$ for mass and phase, the rectangle uses
+
+$$
+\big(V_1+(P-1)V_0\big)W + PCW'.
+$$
+
+For the two circles the bound is $PBW$. On the boundary, $B$ maximizes the **sum** of center modulus and radius for each case. On the vertical segment both trial values become zero and $B$ bounds $|h|+(1+|h|^2)/\Im z$. The reference equations and all return weights stay fixed. [ImageBound](Virial/ImageBound.lean) proves that every multiplication rounds up, including the factor $|z|\,|G|^2$. The resulting error enlarges the radius of the disk for $1-zG$.
+
+**Concrete data.** [ImageRecords](Virial/ImageRecords.lean) checks equality of the computed and stored lists in order. Each check decodes the center and the radius and rejects any unmatched row. [ImageTests](Virial/ImageTests.lean) proves the consequences of strict acceptance. [ImagePath](Virial/ImagePath.lean) applies the checks to every real parameter on the five pieces, including endpoints. The piece identity survives the cover proof, so the access exemption from clearance cannot apply to a boundary point.
+
+| Graph | Original boundary + access | Modulus below on both | Boundary target | Distance above on boundary |
+|---|---:|---:|---:|---:|
+| [Degree 4, dimension 4](Virial/ImagesFour.lean) | 1,355 + 16 | 0.9932 | $0.3495+0.9000i$ | 0.0015 |
+| [Degree 4, dimension 6](Virial/ImagesLift.lean) | 711 + 19 | 0.9700 | $0.3463+0.8914i$ | 0.0001 |
+| [Degree 5, dimension 6](Virial/ImagesFive.lean) | 256 + 16 | 0.9400 | $0.1685+0.8977i$ | 0.0001 |
+
+**Lift refinement.** Two of the original lift disks obstruct the stronger comparison with a rotated square at the stated target. [LiftRefinement](Virial/LiftRefinement.lean) keeps the original tables and replaces 53 boundary rows by two children each in a separate list. Lean checks the additional 106 images, the complete partition of 764 boundary and 19 access intervals, and the ordered estimates. The [directional check](../docs/analysis.md#5-directional-comparison-on-the-circles) for the refined lift and the original degree-five cover runs in Python. Its transfer to the analytic circle theorem remains open.
+
 ### Estimates used by the replay
 
 [ReturnTail](Virial/ReturnTail.lean) proves a quadratic kernel bound and the summable geometric majorant for all omitted return lengths. The preceding construction discharges its hypotheses. [Bounds](Virial/Bounds.lean) proves the scalar flux inequality and exact sector and height cutoffs. [Disks](Virial/Disks.lean) proves the product error bound given center-rounding inequalities and the modulus and clearance consequences of disk acceptance.
@@ -319,7 +343,7 @@ $$
 
 The following are proof obligations for an end-to-end result.
 
-1. Complete the outward rounding of local residual costs and density errors. Check the resulting density disks against the required contour and access inequalities through height eight. For the circles, connect the chosen parameterization and estimates to the analytic contour criterion.
-2. For the four-dimensional rectangle, deduce the analytic zero count from the winding certificate.
+1. Connect the two circle parameterizations to all unit directions. Certify the directional comparison and the join of each access segment to the closed ball, then apply the analytic circle criterion.
+2. For the four-dimensional rectangle, identify the frontier and its access point. Transfer the winding certificate to an analytic zero count.
 
 The larger prescribed-neighborhood constructions and earlier first-negative indices are separate results in [the archive](../audit/README.md). They are outside this formalization.

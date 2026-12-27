@@ -185,6 +185,7 @@ open Lean
 #check Virial.Grid.Data.sharp_ok
 #check Virial.Grid.Data.coarse_ok
 #check Virial.Grid.AtPoint.enclose
+#check Virial.Grid.reject_changed_image
 #check Virial.Grid.four_image
 #check Virial.Grid.lift_image
 #check Virial.Grid.five_image
@@ -200,6 +201,7 @@ open Lean
 #check Virial.Grid.Records.liftChildImages_ok
 #check Virial.Grid.Records.refined_ok
 #check Virial.Grid.Records.refined_chain
+#check Virial.Grid.Records.refined_length
 #check Virial.Grid.refined_image
 #print Virial.Grid.FiniteAccess
 #print Virial.Grid.Certified

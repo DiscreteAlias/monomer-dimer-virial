@@ -11,6 +11,7 @@ Start at the repository root with Python 3.10 or newer. The complete run also ne
 | `python3 -B verify.py --new` | Additional implementation and regression checks only |
 | `python3 -B audit/replay.py --python` | The 19 original Python checks, omitting the independent C++ enumeration |
 | `python3 -B -m checks.first_return` | Enumerate block paths, check local caps and count length-six returns from all 64 oriented representatives |
+| `python3 -B -m checks.circle_margin` | Check the two-disk obstruction, the lift supplement and both directional bounds |
 | `python3 -B -m checks.walks` | Print the new return tables and the sum of squared endpoint counts |
 
 The workflow in [verify.yml](../.github/workflows/verify.yml) runs the first command on an Ubuntu runner. All mathematical tests run locally without downloading data. The C++ executable is built in a temporary subdirectory, so the checkout must be writable.
@@ -28,7 +29,7 @@ lake build
 lake env lean Audit.lean
 ```
 
-[The geometry index](../lean/README.md#infinite-periodic-graphs) lists the six placements of the three graphs. Read [the common statement](../lean/Virial/Periodic.lean) alongside the theorem for each placement. The distance parameters in Lean are squared. The [primitive cell proofs](../lean/Virial/Cells.lean) identify the full group of translations before interpreting the orbit counts. The archived checks and contour computations above are separate from this kernel check.
+[The geometry index](../lean/README.md#infinite-periodic-graphs) lists the six placements of the three graphs. Read [the common statement](../lean/Virial/Periodic.lean) alongside the theorem for each placement. The distance parameters in Lean are squared. The [primitive cell proofs](../lean/Virial/Cells.lean) identify the full group of translations before interpreting the orbit counts. Lean checks the parameter and image disks directly. The archive, ray crossings and the directional clearance calculation also run separately in Python.
 
 The [first-return proof guide](../lean/README.md#first-returns-and-turn-weights) describes how the kernel proofs relate to the computational enclosures. The [small controls](../checks/first_return.py) use direct integer simplex coordinates and a separate phase coordinate for the lift. With the first edge fixed, the number of first returns of length six depends on the number of switches between halves as follows. The seam is excluded from the turn count.
 
@@ -50,10 +51,20 @@ To propose fresh data, use a clean working copy and run
 
 ```sh
 python3 -B -m checks.reference --write
+python3 -B -m checks.images --write
+python3 -B -m checks.circle_margin --write
 python3 -B verify.py --new
 ```
 
 This rewrites the generated Lean modules. Inspect the diff before using the Lean build and audit commands above. Floating-point proposals may differ between platforms. A changed partition or changed ceilings require checking the new records and updating the corresponding proofs. Rebuilding the existing Lean files requires no Python execution.
+
+### Ordered image records
+
+[ImageRecords](../lean/Virial/ImageRecords.lean) decodes each natural number as $xQ^2+yQ+r$ with $Q=10^{18}$. These three nonnegative fields give a closed disk centered at $(x+iy)/Q$ with radius $r/Q$. The input list fixes the order. The Lean checker requires exact equality with the computed disk and rejects a missing or surplus row. For a boundary piece it requires the squared distance to the target to exceed $(r+\mathrm{clearance})^2$. [Negative controls](../lean/Virial/ImageProbe.lean) include equality at the rounded modulus limit, exact tangency and changes of one grid unit to each of the three stored fields. An inflated radius can still pass both strict inequalities, but fails the equality check.
+
+[The second evaluator](../checks/images.py) independently groups the local terms, evaluates the Lean coefficient rows and tail with rational arithmetic, and checks both signed center components and the final radius. The original covers use 8,226, 3,574 and 1,552 local cases, respectively. Each zero-trial access bound counts as one case. The script also compares the generated files with the committed modules. This comparison can expose platform-dependent variation in the proposal generator. The Lean build always reads the committed integers.
+
+[The circular comparison](analysis.md#5-directional-comparison-on-the-circles) has a separate lift supplement with 106 image records. The low bit of the mask refers to the first row. A set bit replaces one parent with the next two children in order. The original 711-arc winding computation and its output are unchanged.
 
 ## What the numbers mean
 
