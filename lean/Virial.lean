@@ -125,6 +125,7 @@ import Virial.RandomCoordinates
 import Virial.RandomCore
 import Virial.RandomCounts
 import Virial.RandomEnsemble
+import Virial.RandomExchange
 import Virial.RandomExponent
 import Virial.RandomFunctions
 import Virial.RandomLevels

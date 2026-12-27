@@ -54,7 +54,7 @@ lemma D_P (a : ℝ) (f : Seq) : D a (P a f) = f := by
 
 lemma P_P (a b : ℝ) (f : Seq) : P a (P b f) = P b (P a f) := by
   funext k
-  cases k <;> simp [P, Y] <;> ring
+  cases k <;> simp [P, Y]; ring
 
 lemma P_D_comm (a b : ℝ) (f : Seq) : P a (D b f) = D b (P a f) := by
   calc
@@ -75,7 +75,7 @@ lemma D_L (a q : ℝ) (f : Seq) : D a (L q f) = L q (D a f) := by
   rw [← P_D_comm (q-1) a, D_D a q]
 
 lemma L_add (q : ℝ) (f : Seq) (k : ℕ) : L q f k = f k + Y (D q f) k := by
-  cases k <;> simp [L, P, D, Y] <;> ring
+  cases k <;> simp [L, P, D, Y]; ring
 
 lemma P_L_add (q : ℝ) (f : Seq) (k : ℕ) : P q (L q f) k = P q f k + Y f k := by
   unfold L
@@ -98,7 +98,7 @@ lemma W_inc_n (q : ℝ) (n m b : ℕ) : W q (n+1) m b = P q (W q n m b) := by
 
 lemma W_inc_m (q : ℝ) (n m b : ℕ) : W q n (m+1) b = L q (W q n m b) := by
   change act (D (-1)) b (act (P q) n (L q (act (L q) m unitSeq))) = _
-  rw [act_swap (P_L q q), act_swap (D_L (-1) q)] <;> rfl
+  rw [act_swap (P_L q q), act_swap (D_L (-1) q)]; rfl
 
 lemma W_inc_b (q : ℝ) (n m b : ℕ) : W q n m (b+1) = D (-1) (W q n m b) := rfl
 
@@ -214,7 +214,185 @@ theorem shift_identity (q n j : ℕ) (hjn : j ≤ n) :
     rw [← pow_add, Nat.sub_add_cancel hlj]
   rw [hp, show -((q : ℝ)+1) = (-1 : ℝ) * (q+1) by ring, mul_pow]
   field_simp
-  <;> ring
+
+/-! ### Algebraic positive factors -/
+
+def U (q : ℝ) (m : ℕ) (f : Seq) : Seq := ∑ i ∈ range m, act (L q) i f
+def V (q : ℝ) (m : ℕ) (f : Seq) : Seq := ∑ i ∈ range m, U q i f
+
+lemma U_succ (q : ℝ) (m : ℕ) (f : Seq) :
+    U q (m+1) f = U q m f + act (L q) m f := sum_range_succ _ _
+lemma V_succ (q : ℝ) (m : ℕ) (f : Seq) :
+    V q (m+1) f = V q m f + U q m f := sum_range_succ _ _
+
+lemma D_zero (q : ℝ) : D q 0 = 0 := by
+  funext k
+  induction k with
+  | zero => rfl
+  | succ k ih => rw [D, ih]; simp
+
+lemma D_add (a : ℝ) (f g : Seq) : D a (f+g) = D a f + D a g := by
+  funext k
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    rw [Pi.add_apply, D, D, D, ih]
+    simp only [Pi.add_apply]
+    ring
+
+lemma D_Y (a : ℝ) (f : Seq) : D a (Y f) = Y (D a f) := by
+  funext k
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    rw [D, ih, Y, Y]
+    cases k <;> simp [D, Y]
+
+lemma act_L (q : ℝ) (m : ℕ) (f : Seq) (k : ℕ) :
+    act (L q) m f k = f k + Y (D q (U q m f)) k := by
+  induction m with
+  | zero => cases k <;> simp [U, act, Y, D_zero]
+  | succ m ih =>
+    rw [act, L_add, ih, U_succ, D_add]
+    cases k <;> simp [Y] <;> ring
+
+lemma U_expand (q : ℝ) (m : ℕ) (f : Seq) (k : ℕ) :
+    U q m f k = (m : ℝ) * f k + Y (D q (V q m f)) k := by
+  induction m with
+  | zero => cases k <;> simp [U, V, Y, D_zero]
+  | succ m ih =>
+    rw [U_succ, Pi.add_apply, ih, act_L, V_succ, D_add, Nat.cast_succ]
+    cases k <;> simp [Y] <;> ring
+
+lemma P_act_L (q : ℝ) (m : ℕ) (f : Seq) (k : ℕ) :
+    P q (act (L q) m f) k = P q f k + Y (U q m f) k := by
+  induction m with
+  | zero => cases k <;> simp [U, act, Y]
+  | succ m ih =>
+    rw [act, P_L_add, ih, U_succ]
+    cases k <;> simp [Y] <;> ring
+
+lemma factor (q : ℝ) (m : ℕ) (f : Seq) (k : ℕ) :
+    P q (act (L q) m f) k = f k + ((m : ℝ)-q) * Y f k + Y (Y (D q (V q m f))) k := by
+  rw [P_act_L]
+  cases k with
+  | zero => simp [P, Y]
+  | succ k => simp only [P, Y, U_expand]; ring
+
+lemma factor_q (q : ℕ) (f : Seq) :
+    P q (act (L q) q f) = f + Y (Y (D q (V q q f))) := by
+  funext k
+  rw [factor]
+  simp
+
+lemma factor_succ (q : ℕ) (f : Seq) :
+    D (-1) (P q (act (L q) (q+1) f)) = f + Y (Y (D (-1) (D q (V q (q+1) f)))) := by
+  have he : P q (act (L q) (q+1) f) = P (-1) f + Y (Y (D q (V q (q+1) f))) := by
+    funext k
+    rw [factor, Pi.add_apply, Nat.cast_succ]
+    unfold P
+    ring
+  rw [he, D_add, D_P, D_Y, D_Y]
+
+/-! ### Finite evaluation estimates -/
+
+def mass (y : ℝ) (m : ℕ) (f : Seq) : ℝ := ∑ k ∈ range (m+1), y^k * f k
+def Good (y : ℝ) (f : Seq) (a : ℝ) : Prop :=
+  (∀ k, 0 ≤ f k) ∧ ∀ m, mass y m f ≤ a
+
+lemma Good.add {f g : Seq} {a b y : ℝ} (hf : Good y f a) (hg : Good y g b) :
+    Good y (f+g) (a+b) := by
+  refine ⟨fun k => add_nonneg (hf.1 k) (hg.1 k), fun m => ?_⟩
+  have he : mass y m (f+g) = mass y m f + mass y m g := by
+    simp only [mass, Pi.add_apply, mul_add, sum_add_distrib]
+  rw [he]
+  exact add_le_add (hf.2 m) (hg.2 m)
+
+lemma good_zero (y : ℝ) : Good y 0 0 := by simp [Good, mass]
+
+lemma good_unit (y : ℝ) : Good y unitSeq 1 := by
+  constructor
+  · intro k
+    cases k <;> simp [unitSeq]
+  · intro m
+    unfold mass
+    rw [sum_range_succ']
+    simp [unitSeq]
+
+lemma Y_nonneg {f : Seq} (hf : ∀ k, 0 ≤ f k) (k : ℕ) : 0 ≤ Y f k := by
+  cases k with
+  | zero => exact le_rfl
+  | succ k => exact hf k
+
+lemma mass_Y_le {f : Seq} {y : ℝ} (hy : 0 ≤ y) (hf : ∀ k, 0 ≤ f k) (m : ℕ) :
+    mass y m (Y f) ≤ y * mass y m f := by
+  cases m with
+  | zero => simp [mass, Y, mul_nonneg hy (hf 0)]
+  | succ m =>
+    have he : mass y (m+1) (Y f) = y * mass y m f := by
+      unfold mass
+      rw [sum_range_succ', mul_sum]
+      simp only [Y, pow_succ', mul_assoc, mul_zero, add_zero]
+    rw [he]
+    refine mul_le_mul_of_nonneg_left ?_ hy
+    have hs : mass y (m+1) f = mass y m f + y^(m+1) * f (m+1) := sum_range_succ _ _
+    rw [hs]
+    exact le_add_of_nonneg_right (mul_nonneg (pow_nonneg hy _) (hf _))
+
+lemma Good.delay {f : Seq} {a y : ℝ} (hy : 0 ≤ y) (hf : Good y f a) :
+    Good y (Y f) (y*a) :=
+  ⟨Y_nonneg hf.1, fun m => (mass_Y_le hy hf.1 m).trans (mul_le_mul_of_nonneg_left (hf.2 m) hy)⟩
+
+lemma good_rec {y a b c : ℝ} {f g : Seq} (hy : 0 ≤ y) (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hd : 0 < 1-a*y-b*y^2) (hf : Good y f c)
+    (hr : ∀ k, g k = f k + a * Y g k + b * Y (Y g) k) :
+    Good y g (c / (1-a*y-b*y^2)) := by
+  have hg : ∀ k, 0 ≤ g k := by
+    intro k
+    induction k using Nat.strong_induction_on with
+    | h k ih =>
+      have h₁ : 0 ≤ Y g k := by
+        cases k with
+        | zero => exact le_rfl
+        | succ k => exact ih k (by omega)
+      have h₂ : 0 ≤ Y (Y g) k := by
+        cases k with
+        | zero => exact le_rfl
+        | succ k =>
+          cases k with
+          | zero => exact le_rfl
+          | succ k => exact ih k (by omega)
+      rw [hr k]
+      exact add_nonneg (add_nonneg (hf.1 k) (mul_nonneg ha h₁)) (mul_nonneg hb h₂)
+  refine ⟨hg, fun m => ?_⟩
+  have hm : mass y m g = mass y m f + a * mass y m (Y g) + b * mass y m (Y (Y g)) := by
+    unfold mass
+    rw [mul_sum, mul_sum, ← sum_add_distrib, ← sum_add_distrib]
+    refine sum_congr rfl fun k _ => ?_
+    rw [hr k]
+    ring
+  have h₁ := mass_Y_le hy hg m
+  have h₂ := (mass_Y_le hy (Y_nonneg hg) m).trans (mul_le_mul_of_nonneg_left h₁ hy)
+  rw [le_div_iff₀ hd]
+  linarith only [hm, hf.2 m, mul_le_mul_of_nonneg_left h₁ ha, mul_le_mul_of_nonneg_left h₂ hb]
+
+lemma good_D {q y a : ℝ} {f : Seq} (hq : 0 ≤ q) (hy : 0 ≤ y) (hd : 0 < 1-q*y)
+    (hf : Good y f a) : Good y (D q f) (a / (1-q*y)) := by
+  have hr (k : ℕ) : D q f k = f k + q * Y (D q f) k + 0 * Y (Y (D q f)) k := by
+    cases k <;> simp [D, Y]
+  simpa using good_rec hy hq (le_refl (0 : ℝ)) (by simpa using hd) hf hr
+
+lemma good_ED {q y a : ℝ} {f : Seq} (hq : 1 ≤ q) (hy : 0 ≤ y) (hd : 0 < 1-q*y)
+    (hf : Good y f a) : Good y (D (-1) (D q f)) (a / ((1-q*y)*(1+y))) := by
+  let g := D (-1) (D q f)
+  have he : P q (P (-1) g) = f := by unfold g; rw [P_D, P_D]
+  have hr (k : ℕ) : g k = f k + (q-1) * Y g k + q * Y (Y g) k := by
+    have h := congrFun he k
+    cases k <;> simp only [P, Y] at h ⊢ <;> linarith only [h]
+  have he' : (1-q*y)*(1+y) = 1-(q-1)*y-q*y^2 := by ring
+  rw [he']
+  exact good_rec hy (sub_nonneg.mpr hq) (by linarith : 0 ≤ q)
+    (by rw [← he']; positivity) hf hr
 
 end Shift
 end Virial.RandomMatching

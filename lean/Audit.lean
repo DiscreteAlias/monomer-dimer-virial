@@ -10,6 +10,8 @@ open Lean
 #check Virial.RandomMatching.stubCount_of_simple
 #check Virial.RandomMatching.stubCount_refl
 #check Virial.RandomMatching.Shift.shift_identity
+#check Virial.RandomMatching.walk_zonal
+#check Virial.RandomMatching.level_step
 
 #check Virial.RandomMatching.wt_mul_le
 #check Virial.RandomMatching.wt_high

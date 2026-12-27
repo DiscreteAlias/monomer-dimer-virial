@@ -71,11 +71,11 @@ private def forbidden (p : Pairing n r) (b : Stub n r) : Finset (Stub n r) :=
   univ.image (fun z : Fin r × Fin r => p.symm ((p (b.1,z.1)).1,z.2)) ∪
   univ.image (fun z : Fin r × Fin r => ((p.symm ((p b).1,z.1)).1,z.2))
 
-private def safe (p : Pairing n r) (b : Stub n r) : Finset (Stub n r) :=
+private def spares (p : Pairing n r) (b : Stub n r) : Finset (Stub n r) :=
   univ \ forbidden p b
 
-private theorem safe_card (p : Pairing n r) (b : Stub n r) :
-    n*r - 2*(r*r) ≤ (safe p b).card := by
+private theorem spares_card (p : Pairing n r) (b : Stub n r) :
+    n*r - 2*(r*r) ≤ (spares p b).card := by
   have h : (forbidden p b).card ≤ 2*(r*r) := by
     unfold forbidden
     rw [two_mul]
@@ -84,12 +84,13 @@ private theorem safe_card (p : Pairing n r) (b : Stub n r) :
     · exact card_image_le.trans (by rw [card_univ, Fintype.card_prod, Fintype.card_fin])
   have hs := card_sdiff_add_card_eq_card (subset_univ (forbidden p b))
   rw [card_univ, Fintype.card_prod, Fintype.card_fin, Fintype.card_fin] at hs
-  unfold safe
+  unfold spares
   omega
 
-private theorem safe_spec {p : Pairing n r} {b c : Stub n r} (hc : c ∈ safe p b) :
+private theorem spares_spec {p : Pairing n r} {b c : Stub n r} (hc : c ∈ spares p b) :
     (∀ i, (p (b.1,i)).1 ≠ (p c).1) ∧
     (∀ i, (p (c.1,i)).1 ≠ (p b).1) ∧ b.1 ≠ c.1 := by
+  unfold spares forbidden at hc
   have h := (mem_sdiff.mp hc).2
   have h₁ : ∀ i, (p (b.1,i)).1 ≠ (p c).1 := by
     intro i hi
@@ -112,10 +113,10 @@ private theorem safe_spec {p : Pairing n r} {b c : Stub n r} (hc : c ∈ safe p 
   rw [he]
 
 /-- Every collision remaining after the swap avoids both moved stubs. -/
-private theorem untouched {p : Pairing n r} {b c a d : Stub n r} (hc : c ∈ safe p b)
+private theorem untouched {p : Pairing n r} {b c a d : Stub n r} (hc : c ∈ spares p b)
     (hx : a.1 = d.1) (had : a ≠ d)
     (he : (turn p b c a).1 = (turn p b c d).1) : a ≠ b ∧ a ≠ c := by
-  obtain ⟨h₁,h₂,hbc⟩ := safe_spec hc
+  obtain ⟨h₁,h₂,hbc⟩ := spares_spec hc
   constructor
   · intro ha
     subst a
@@ -133,7 +134,7 @@ private theorem untouched {p : Pairing n r} {b c a d : Stub n r} (hc : c ∈ saf
     exact he.symm
 
 private theorem turn_legal {s : Finset (Test n r)} {k : Test n r} {p : Pairing n r}
-    {c : Stub n r} (hp : p ∈ legal s) (hc : c ∈ safe p (k.1,k.2.2)) :
+    {c : Stub n r} (hp : p ∈ legal s) (hc : c ∈ spares p (k.1,k.2.2)) :
     turn p (k.1,k.2.2) c ∈ legal (insert k s) := by
   apply mem_legal.mpr
   intro t ht he
@@ -141,8 +142,8 @@ private theorem turn_legal {s : Finset (Test n r)} {k : Test n r} {p : Pairing n
   let a := (t.1,t.2.1)
   let d := (t.1,t.2.2)
   have had : a ≠ d := fun e => hne (congrArg Prod.snd e)
-  have ha := untouched hc (show a.1 = d.1 from rfl) had he
-  have hd := untouched hc (show d.1 = a.1 from rfl) had.symm he.symm
+  have ha := untouched (a := a) (d := d) hc rfl had he
+  have hd := untouched (a := d) (d := a) hc rfl had.symm he.symm
   rcases mem_insert.mp ht with htk | hts
   · apply hd.1
     change (t.1,t.2.2) = (k.1,k.2.2)
@@ -165,13 +166,15 @@ private theorem count_switches (s : Finset (Test n r)) (k : Test n r) :
   let a := (k.1,k.2.1)
   let b := (k.1,k.2.2)
   apply Finset.card_mul_le_card_mul
-    (fun p q : Pairing n r => ∃ c ∈ safe p b, turn p b c = q)
+    (fun p q : Pairing n r => ∃ c ∈ spares p b, turn p b c = q)
   · intro p hp
-    refine (safe_card p b).trans ?_
+    refine (spares_card p b).trans ?_
     rw [← card_image_of_injective _ (turn_inj p b)]
     apply card_le_card
     intro q hq
     obtain ⟨c,hc,rfl⟩ := mem_image.mp hq
+    change turn p b c ∈ (legal (insert k s)).filter
+      (fun q => ∃ d ∈ spares p b, turn p b d = q)
     exact mem_filter.mpr ⟨turn_legal (k := k) (mem_sdiff.mp hp).1 hc, c, hc, rfl⟩
   · intro q _
     let f : Fin r → Pairing n r := fun i => turn q b (q.symm ((q a).1,i))
@@ -180,6 +183,8 @@ private theorem count_switches (s : Finset (Test n r)) (k : Test n r) :
     refine le_trans ?_ hcard
     apply card_le_card
     intro p hp
+    change p ∈ (legal s \ legal (insert k s)).filter
+      (fun p => ∃ c ∈ spares p b, turn p b c = q) at hp
     obtain ⟨hp',c,hc,he⟩ := mem_filter.mp hp
     have hbad : ¬ obeys p k := by
       intro hk
@@ -194,7 +199,10 @@ private theorem count_switches (s : Finset (Test n r)) (k : Test n r) :
     have hrow : (p a).1 = (p b).1 := by
       by_contra h
       exact hbad (fun h' => (h h').elim)
-    have hac : a ≠ c := fun e => (safe_spec hc).2.2 (congrArg Prod.fst e)
+    have hac : a ≠ c := by
+      intro e
+      have h₁ := congrArg Prod.fst e
+      exact (spares_spec hc).2.2 h₁
     have hqa : q a = p a := by rw [← he, turn_other hab hac]
     have hqc : q c = p b := by rw [← he, turn_right]
     have hc' : q.symm ((q a).1,(p b).2) = c := by
@@ -267,7 +275,7 @@ theorem simplicity_exp_bound (hr : 0 < r) (hn : 4*r ≤ n) :
     rw [← Real.exp_nat_mul, card_univ]
     simp only [Test, Fintype.card_prod, Fintype.card_fin, Nat.cast_mul]
     congr 1
-    field_simp <;> ring
+    field_simp
   rw [legal_univ, he] at h
   have hf : 0 < (Fintype.card (Pairing n r) : ℝ) :=
     Nat.cast_pos.mpr (Fintype.card_pos_iff.mpr ⟨Equiv.refl _⟩)

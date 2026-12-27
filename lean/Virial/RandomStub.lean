@@ -80,6 +80,7 @@ theorem stubCount_nat_of_simple {p : Pairing n r} (hp : SimplePair p) (i : ℕ) 
     rw [mem_matchingSets, card_image_of_injective _ hinj, matching_image_iff hp]
     exact mem_stubSets.mp hs
   · intro s _ t _ hst
+    change s.image (stubEdge p) = t.image (stubEdge p) at hst
     have hm (u : Finset (Fin n × Fin r)) (a : Fin n × Fin r) :
         stubEdge p a ∈ u.image (stubEdge p) ↔ a ∈ u := by
       constructor
@@ -291,10 +292,11 @@ private theorem sum_choose_stubGraph (n r i : ℕ) :
     rw [he, card_stubGraph] at hfg
     refine hfg.trans (sum_congr rfl ?_)
     intro s _
+    change extensionIndicator e s f * extensionIndicator e s f = extensionIndicator e s f
     by_cases hf : f ∈ stubExtensions e s <;> simp [extensionIndicator, hf]
   calc
     _ = ∑ _f : Fin n → Fin r, n.choose i := by
-      simp [Fintype.card_fun, Nat.mul_comm]
+      simp [Nat.mul_comm]
     _ = ∑ f : Fin n → Fin r, ∑ s ∈ stubSets e i, extensionIndicator e s f :=
       sum_congr rfl fun f _ => h f
     _ = ∑ s ∈ stubSets e i, ∑ f : Fin n → Fin r, extensionIndicator e s f := sum_comm
