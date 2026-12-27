@@ -31,6 +31,8 @@ import Virial.ForwardFixed
 import Virial.Frames
 import Virial.GraphReturns
 import Virial.Green
+import Virial.Grid
+import Virial.GridProduct
 import Virial.HalfJoin
 import Virial.HalfKernel
 import Virial.HalfPlane
