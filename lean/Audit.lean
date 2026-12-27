@@ -3,6 +3,9 @@ import Lean.Util.CollectAxioms
 
 open Lean
 
+#check Virial.RandomMatching.mean_transfer
+#check Virial.RandomMatching.squareBound_of_pairing
+
 #check Virial.RandomMatching.wt_mul_le
 #check Virial.RandomMatching.wt_high
 #check Virial.RandomMatching.wt_low_sharp
