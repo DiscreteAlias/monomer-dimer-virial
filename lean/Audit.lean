@@ -194,6 +194,14 @@ open Lean
 #check Virial.Grid.four_path
 #check Virial.Grid.lift_path
 #check Virial.Grid.five_path
+#check Virial.Grid.four_access
+#check Virial.Grid.lift_access
+#check Virial.Grid.five_access
+#check Virial.Grid.Records.liftChildImages_ok
+#check Virial.Grid.Records.refined_ok
+#check Virial.Grid.Records.refined_chain
+#check Virial.Grid.refined_image
+#print Virial.Grid.FiniteAccess
 #print Virial.Grid.Certified
 #print Virial.Grid.Test.safe
 #print Virial.Grid.spec

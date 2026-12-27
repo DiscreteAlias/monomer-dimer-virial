@@ -54,6 +54,7 @@ import Virial.HexPeriods
 import Virial.HexPrimitive
 import Virial.HexSpace
 import Virial.HexSymmetry
+import Virial.ImageAccess
 import Virial.ImageBound
 import Virial.ImageGrid
 import Virial.ImageLaw
@@ -66,7 +67,9 @@ import Virial.ImagesFive
 import Virial.ImagesFour
 import Virial.ImagesLift
 import Virial.Legendre
+import Virial.LiftChildren
 import Virial.LiftMap
+import Virial.LiftRefinement
 import Virial.Matching
 import Virial.MatchingLimit
 import Virial.MatchingTaylor

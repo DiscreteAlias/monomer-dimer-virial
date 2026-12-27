@@ -31,8 +31,11 @@ theorem coarse_image (law : RootLaw w.graph r n A μ) (h : AtPoint n s z trial M
     {W : ℕ} (hw : WordBound M w mass (val W)) :
     (s.image (s.coarseSum t n access (s.rates n).P W)).has (g A z) := by
   have hd := h.data hz ht hm
-  have he := FirstReturn.coarse (M:=useTrial M access) (w:=w) (W:=val W) law h.equations
-    h.upper h.turn_rates.subcritical (h.mode.trans hs) (nn _) (hd.coarse_ok n access) (nn _) hw
+  have ref : Reference (useTrial M access) n :=
+    ⟨h.equations.root, h.equations.entry, h.equations.step⟩
+  have he := FirstReturn.coarse (M:=useTrial M access) (w:=w) (W:=val W) law ref
+    h.upper h.turn_rates.subcritical (h.mode.trans hs) (nn _) (hd.coarse_ok n access) (nn _)
+    (fun x j => hw x j)
   apply h.enclose hz (coarse_up h t access W)
   rw [← h.param]
   exact he
@@ -62,14 +65,22 @@ theorem four_image {q : Color 3 → EuclideanSpace ℝ (Fin 4)} {r : Site q}
   exact sharp_image (w:=wiring q) law h hz (Sample.good (row_checked Records.fourRows_ok ha)) hw hp
 
 open scoped Classical in
+theorem lift_checked {r : Port Hex.Index 3}
+    {A : TreeSpace (Port Hex.Index 3) →L[ℂ] TreeSpace (Port Hex.Index 3)}
+    (law : RootLaw Hex.wiring.graph r 3 A μ)
+    (ok : (decode 3 a).check 3 false = true) (hz : (decode 3 a).domain.has z) :
+    (liftImage a).has (g A z) := by
+  obtain ⟨M,h,hw⟩ := lift_words ok hz
+  exact coarse_transport (w:=Hex.wiring) _ law h hz (Sample.good ok)
+    hex_agrees rfl (decide ((tile a).side = 4)) hw
+
+open scoped Classical in
 theorem lift_image {r : Port Hex.Index 3}
     {A : TreeSpace (Port Hex.Index 3) →L[ℂ] TreeSpace (Port Hex.Index 3)}
     (law : RootLaw Hex.wiring.graph r 3 A μ)
     (ha : a ∈ Records.liftRows) (hz : (decode 3 a).domain.has z) :
-    (liftImage a).has (g A z) := by
-  obtain ⟨M,h,_,hw⟩ := lift_disks ha hz
-  exact coarse_transport (w:=Hex.wiring) _ law h hz (Sample.good (row_checked Records.liftRows_ok ha))
-    hex_agrees rfl (decide ((tile a).side = 4)) hw
+    (liftImage a).has (g A z) :=
+  lift_checked law (row_checked Records.liftRows_ok ha) hz
 
 open scoped Classical in
 theorem five_image {q : Color 4 → EuclideanSpace ℝ (Fin 6)} {r : Site q}

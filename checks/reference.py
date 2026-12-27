@@ -162,6 +162,7 @@ def check_cover(graph, segments):
     import re
     from .error import turn_rates
     from .images import check_image, check_modules
+    from .circle_margin import compare_circle
     name = NAMES[graph]
     n = graph.block
     codes = []
@@ -177,6 +178,7 @@ def check_cover(graph, segments):
     mesh = 32768
     images = [item[3] for part in segments for item in part]
     check_modules(graph, images)
+    compare_circle(graph, segments)
     cost_count = 0
     for code, pair, expected in zip(codes, actual, images):
         address, lam, proposals = decode(n, code)
