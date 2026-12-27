@@ -119,6 +119,7 @@ import Virial.RandomBaseline
 import Virial.RandomComparison
 import Virial.RandomCore
 import Virial.RandomCounts
+import Virial.RandomEnsemble
 import Virial.RandomNewton
 import Virial.RandomProduct
 import Virial.RandomUniform

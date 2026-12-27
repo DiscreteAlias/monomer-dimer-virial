@@ -21,6 +21,28 @@ def Regular {n : ℕ} (r : ℕ) (A : Adj n) : Prop :=
   (∀ x, (A x).card = r) ∧
   (∀ y, (univ.filter (fun x => y ∈ A x)).card = r)
 
+/-- A row and a column are adjacent exactly when their sum modulo `n`
+belongs to a chosen set of `r` residues. -/
+theorem exists_regular {n r : ℕ} (hrn : r ≤ n) : ∃ A : Adj n, Regular r A := by
+  by_cases hn : n = 0
+  · subst n
+    refine ⟨fun _ => ∅, ?_, ?_⟩ <;> intro x <;> exact Fin.elim0 x
+  letI : NeZero n := ⟨hn⟩
+  have hu : r ≤ (univ : Finset (Fin n)).card := by simpa using hrn
+  obtain ⟨t, _, ht⟩ := exists_subset_card_eq hu
+  let A : Adj n := fun x => t.image (fun z => z - x)
+  have hc (x : Fin n) : (A x).card = r := by
+    have hinj : Function.Injective (fun z : Fin n => z - x) := by
+      intro a b h
+      simpa using congrArg (fun z : Fin n => z + x) h
+    exact (card_image_of_injective t hinj).trans ht
+  refine ⟨A, hc, ?_⟩
+  intro y
+  have he : univ.filter (fun x => y ∈ A x) = A y := by
+    ext x
+    simp only [mem_filter, mem_univ, true_and, A, mem_image, sub_eq_iff_eq_add, add_comm x y]
+  rw [he, hc]
+
 def IsMatching {n : ℕ} (A : Adj n) (s : Finset (Fin n × Fin n)) : Prop :=
   (∀ e ∈ s, e.2 ∈ A e.1) ∧
   (∀ e ∈ s, ∀ d ∈ s, e.1 = d.1 → e = d) ∧
@@ -87,12 +109,14 @@ theorem regular_hall {n r : ℕ} {A : Adj n} (hr : 0 < r) (hA : Regular r A)
       rw [← hA.1 x]
       apply card_le_card
       intro y hy
-      exact mem_bipartiteAbove.mpr ⟨mem_biUnion.mpr ⟨x, hx, hy⟩, hy⟩
+      change y ∈ (s.biUnion A).filter (fun z => z ∈ A x)
+      exact mem_filter.mpr ⟨mem_biUnion.mpr ⟨x, hx, hy⟩, hy⟩
     · intro y _
       rw [← hA.2 y]
       apply card_le_card
       intro x hx
-      exact mem_filter.mpr ⟨mem_univ _, (mem_bipartiteBelow.mp hx).2⟩
+      change x ∈ s.filter (fun z => y ∈ A z) at hx
+      exact mem_filter.mpr ⟨mem_univ _, (mem_filter.mp hx).2⟩
   exact le_of_mul_le_mul_right h hr
 
 theorem matchingCount_pos {n r : ℕ} {A : Adj n} (hr : 0 < r) (hA : Regular r A)

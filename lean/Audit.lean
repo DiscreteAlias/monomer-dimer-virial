@@ -3,6 +3,15 @@ import Lean.Util.CollectAxioms
 
 open Lean
 
+#check Virial.RandomMatching.wt_mul_le
+#check Virial.RandomMatching.wt_high
+#check Virial.RandomMatching.wt_low_sharp
+#check Virial.RandomMatching.ref_lower
+#check Virial.RandomMatching.bothClose_of_bound
+#check Virial.RandomMatching.graphs_nonempty
+#check Virial.RandomMatching.relative_of_tight
+#check Virial.RandomMatching.simultaneous_of_tight
+
 -- Require these particular public statements as well as a nonempty library.
 #check Virial.BlockGeometry.k33_dimension
 #check Virial.BlockGeometry.k44_dimension

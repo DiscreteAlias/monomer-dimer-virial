@@ -61,7 +61,8 @@ theorem graphSeq_one {n r : ℕ} {m : ℕ → ℝ} (hn : 0 < n) (hr : 0 < r)
     unfold completeCount
     rw [show (2 : ℕ) * 1 = 1 + 1 by decide, Nat.descFactorial_succ,
       Nat.descFactorial_one, Nat.cast_mul, Nat.cast_sub h]
-    norm_num <;> ring
+    norm_num
+    ring
   rw [graphSeq, h1, hK, pow_one, pow_one, mul_div_cancel_left₀ _ hr'.ne',
     mul_div_cancel_right₀ _ ht, sub_self]
 

@@ -28,7 +28,10 @@ theorem diff_newton (h : ℕ → ℝ) (i k : ℕ) :
       _ = _ := by
         rw [ih k, ih (k + 1)]
         have hs := (Finset.sum_choose_succ_mul (fun j _ => diff (k + j) h 0) i).symm
-        simpa only [show ∀ j : ℕ, k + (j + 1) = k + 1 + j by intro j; omega] using hs
+        refine Eq.trans ?_ hs
+        congr 1
+        refine sum_congr rfl fun j _ => ?_
+        rw [show k + 1 + j = k + (j + 1) by omega]
 
 /-- Recover an array on the full grid from its normalized Newton coefficients. -/
 theorem newton_reconstruction {n i : ℕ} (hi : i ≤ n) (h : ℕ → ℝ) :
@@ -41,7 +44,7 @@ theorem newton_reconstruction {n i : ℕ} (hi : i ≤ n) (h : ℕ → ℝ) :
       have hjn : j ≤ n := (mem_range_succ_iff.mp hj).trans hi
       have hn : (n.choose j : ℝ) ≠ 0 := by exact_mod_cast Nat.choose_ne_zero hjn
       rw [coeff, B]
-      field_simp <;> ring
+      field_simp
     _ = _ := by
       refine sum_subset (range_mono (by omega : i + 1 ≤ n + 1)) ?_
       intro j _ hj
