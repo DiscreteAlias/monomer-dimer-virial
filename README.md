@@ -1,6 +1,10 @@
 # Sign changes of monomer–dimer virial and entropy coefficients
 
-**Lunars Research** · [Three graph theorems](lean/Virial/CanonicalThermodynamics.lean) · [Lean proof guide](lean/README.md) · [Computational verification](docs/verification.md) · [Original 14-page audit](docs/Lunars-Dimension-Audit.pdf)
+**Lunars Research**
+
+[Manuscript (PDF, 16 pages)](paper/Monomer-Dimer-Signs.pdf) · [Source package](paper/Monomer-Dimer-Signs-source.zip) · [LaTeX](paper/Monomer-Dimer-Signs.tex) · [Standalone checker](paper/supplement/check.py) · [Build instructions](paper/README.md)
+
+[Three graph theorems](lean/Virial/CanonicalThermodynamics.lean) · [Lean proof guide](lean/README.md) · [Computational verification](docs/verification.md) · [Original 14-page audit](docs/Lunars-Dimension-Audit.pdf)
 
 We construct three connected infinite periodic bipartite graphs on which the monomer–dimer virial coefficients and the analytic entropy corrections **each take both signs infinitely often**. Every graph is regular and vertex-transitive. Its edges are exactly the pairs of sites at the minimum distance.
 
@@ -23,6 +27,19 @@ For each graph the virial and entropy-correction series have a common radius $R$
 **Geometry.** Each graph has two [primitive Euclidean placements](lean/README.md#infinite-periodic-graphs). The [radial simplex placements](lean/Virial/Crystals.lean) have closest interblock nonedge distance $\sqrt{2+\sqrt{2}}$. The [untilted lift](lean/Virial/Twisted.lean) has distance $\sqrt{5/2}$. The [sheared simplices](lean/Virial/Sheared.lean) and [tilted lift](lean/Virial/Tilted.lean) attain $\sqrt{3}$. The dimension lower bounds four and six require the specified induced blocks at their optimal global nonedge gap.
 
 ## Reproduce
+
+### Manuscript and standalone certificates
+
+With Python 3.10+ and assertions enabled, run from the repository root
+
+```sh
+python3 -B paper/supplement/check.py > replay.txt
+diff -u paper/supplement/expected.txt replay.txt
+```
+
+Both commands should exit successfully. The checker uses only the Python standard library. It verifies all three windings with integer bounds in units of $10^{-24}$. For the lift it uses 713 boundary disks. Lean uses 764 refined arcs for a stronger directional comparison. Section 8 of the [paper](paper/Monomer-Dimer-Signs.pdf) explains the two calculations.
+
+The [source package](paper/Monomer-Dimer-Signs-source.zip) includes the figure, checker and reference transcript. [Paper CI](.github/workflows/paper.yml) compares the unpacked files with the archive, replays the transcript and compiles the manuscript. The [proof revision cited in the paper](https://github.com/DiscreteAlias/monomer-dimer-virial/tree/2980176c329fdbe845f3e695bce0e923608f63b4) remains available.
 
 ### Formal proof
 
@@ -49,7 +66,7 @@ The command checks the archived file hashes, reruns all 20 original checks and e
 
 ## What the calculation shows
 
-Write $p$ for the fraction of vertices covered by dimers. Let $m_k$ be the coefficients of the pressure $M(p)=p/2+\sum_{k\ge 2}m_kp^k$, and $a_k$ the entropy corrections in the convention on page 6 of the [original audit](docs/Lunars-Dimension-Audit.pdf). They obey $m_k=1/k-(k-1)a_k$.
+Write $p$ for the fraction of vertices covered by dimers. Let $m_k$ be the coefficients of the pressure $M(p)=p/2+\sum_{k\ge 2}m_kp^k$, and $a_k$ the entropy corrections in the convention in Section 1 of the [manuscript](paper/Monomer-Dimer-Signs.pdf). They obey $m_k=1/k-(k-1)a_k$.
 
 The proof bounds the effect of the first return to an already visited block in the tree of simple paths. It encloses the density along a contour and along a path connecting the contour to the low-activity expansion. The contour replay gives winding number two. For the rectangle, Lean proves this by adding changes of continuous argument on six pieces. For the circles, Lean forces a repeated density value by comparison with a quadratic. Two preimages of the same density, counted with multiplicity, obstruct the analytic pressure expansion. Continuation on the positive axis then forces each sign part to have the same radius $R<1$.
 

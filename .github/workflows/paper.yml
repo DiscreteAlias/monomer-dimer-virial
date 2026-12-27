@@ -1,0 +1,67 @@
+name: Paper
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  manuscript:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: paper
+    steps:
+      - name: Check out this revision
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Check the public files against the archive and manifest
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          sha256sum -c <<'SUMS'
+          05738a44809fb3384e72652978ec02a479283d740b54c5d91e8c6b3c01bb3ca9  Monomer-Dimer-Signs-source.zip
+          baf3c64bbaa4ab8fc0912e0e93e5b8efaedb2ae6f046cb46c21be1c4ce84a362  Monomer-Dimer-Signs.pdf
+          SUMS
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          files = ["Monomer-Dimer-Signs.tex", "README.md", "contours.pdf", "SHA256SUMS",
+                   "supplement/check.py", "supplement/expected.txt", "supplement/figure.py"]
+          with ZipFile("Monomer-Dimer-Signs-source.zip") as archive:
+              if sorted(archive.namelist()) != sorted(files):
+                  raise SystemExit("Unexpected archive contents")
+              for name in files:
+                  if archive.read(name) != Path(name).read_bytes():
+                      raise SystemExit(f"Archive mismatch in {name}")
+          print("Seven archive members match the files in paper/")
+          PY
+      - name: Replay the three standalone certificates
+        run: |
+          set -euo pipefail
+          python3 -B supplement/check.py > "$RUNNER_TEMP/replay.txt"
+          diff -u supplement/expected.txt "$RUNNER_TEMP/replay.txt"
+          cat "$RUNNER_TEMP/replay.txt"
+      - name: Install the TeX toolchain
+        run: |
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends \
+            texlive-latex-recommended texlive-fonts-recommended lmodern poppler-utils
+      - name: Build a fresh PDF and check references and page counts
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          stem=Monomer-Dimer-Signs
+          for pass in 1 2 3; do
+            pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode \
+              -output-directory="$RUNNER_TEMP" "$stem.tex"
+          done
+          if grep -E 'undefined (references|citations)|multiply defined|Rerun to get|Missing character:' "$RUNNER_TEMP/$stem.log"; then
+            exit 1
+          fi
+          for pdf in "$stem.pdf" "$RUNNER_TEMP/$stem.pdf"; do
+            pdfinfo "$pdf" | grep -E '^Pages: +16$'
+          done
+          git diff --exit-code HEAD

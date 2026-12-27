@@ -1,0 +1,1203 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,xcolor}
+\usepackage[letterpaper,textwidth=6.18in,textheight=9.04in,centering,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{microtype,fancyhdr}
+\definecolor{ink}{HTML}{19384A}
+\definecolor{accent}{HTML}{006761}
+\usepackage[colorlinks,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Sign changes of monomer-dimer virial and entropy coefficients on vertex-transitive lattices},
+  pdfauthor={Lunars Research},pdfsubject={Mathematical physics and combinatorics}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape\color{ink}Lunars Research}
+\fancyhead[R]{\small\itshape\color{ink}Monomer--dimer sign changes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\textfloatsep}{12pt plus 3pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\interfootnotelinepenalty=10000
+\widowpenalty=7000
+\clubpenalty=7000
+\raggedbottom
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\E}{\mathcal E}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\G}{\mathcal G}
+\newcommand{\gr}{\mathcal S}
+\newcommand{\lift}{\mathcal H}
+\newcommand{\ip}{\mathrm i}
+\newcommand{\diff}{\mathop{}\!\mathrm d}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Wind}{\operatorname{wind}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\repo}{https://github.com/DiscreteAlias/monomer-dimer-virial}
+\newcommand{\commit}{2980176c329fdbe845f3e695bce0e923608f63b4}
+\newcommand{\src}[2]{\href{\repo/blob/\commit/lean/Virial/#1.lean}{\texttt{#2}}}
+\newcommand{\figref}[1]{Figure~\ref{#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Sign changes of monomer--dimer virial and\\[4pt]
+entropy coefficients on vertex-transitive lattices\par}
+\vspace{12pt}
+{\large\scshape Lunars Research\par}
+\vspace{5pt}
+{\small 27 December 2026\par}
+\end{center}
+\begin{abstract}
+We construct three infinite periodic bipartite lattices on which both
+the monomer--dimer virial coefficients and the entropy correction
+coefficients take each sign infinitely often. All three have transitive
+Euclidean symmetry. They disprove Conjectures I.4
+and II.3 of Federbush in the periodic-graph sense of lattice. On each
+graph the positive and negative parts of both sequences have a common
+exponential growth rate greater than one. We compare two path trees
+up to the first return to a previously visited block. The resulting
+bounds certify a contour on which the density winds twice about a
+target value. This forces the virial radius below one despite analyticity
+throughout the physical interval below saturation. We supply a standalone
+integer verification and a Lean formalization.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Let $p$ be the fraction of sites covered by dimers on a regular lattice of
+degree $D$. Write the pressure $M$ and fixed-coverage entropy $S$ per site as
+\begin{align}
+ M(p)&=\tfrac12p+\sum_{k\ge2}m_kp^k,\label{eq:virial}\\
+ S(p)&=S_0(p)+\sum_{k\ge2}a_kp^k,\qquad\label{eq:entropy}\\[-3pt]
+ S_0(p)&=\tfrac12\big[p\log D-p\log p-2(1-p)\log(1-p)-p\big].\notag
+\end{align}
+We expand at $0^+$, using natural logarithms and $0\log0=0$.
+
+The computations of Butera, Federbush and Pernici
+\cite{BFP13,BFP15} found extensive positivity on familiar lattices.
+In particular they obtained positive virial coefficients through order
+twenty on hypercubic lattices in every dimension. Federbush
+\cite[pp.~1--2]{F22} asks in I.4 and II.3 whether all $a_k$ and all
+$m_k$, respectively, are positive on every infinite regular
+vertex-transitive bipartite lattice. We answer both questions negatively.
+
+A lattice here is a connected infinite graph admitting a finitely generated
+abelian group of automorphisms with finitely many vertex orbits
+\cite[p.~1]{F17}. Our group acts freely by full-rank translations.
+Adjacency means distance one, the minimum distance.
+
+\begin{theorem}\label{thm:main}
+For each row of Table~\ref{tab:lattices} there is an infinite connected
+regular bipartite unit-contact graph with transitive Euclidean symmetry
+and the stated primitive cell. The two power series in
+\eqref{eq:virial} and \eqref{eq:entropy} have a common radius $R$ satisfying
+$0<R<\rho$. For $c=m$ and for $c=a$, put $c_k^\pm=\max\{0,\pm c_k\}$.
+Then
+\begin{equation}
+ \limsup_{k\to\infty}(c_k^+)^{1/k}
+ =\limsup_{k\to\infty}(c_k^-)^{1/k}=\frac1R>1.
+ \label{eq:rates}
+\end{equation}
+On the quotients by $j\Lambda$ as $j\to\infty$, the log count per site
+of matchings of any prescribed sizes with coverage tending to
+$p\in[0,1)$ converges to $S(p)$.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{The three lattices. $\Lambda$ is the translation lattice of the
+placement given in Section~\ref{sec:geo}. The last column is a strict
+upper bound on $R$.}
+\label{tab:lattices}
+\medskip
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Graph & Block & Dimension & Degree & Sites per cell & $\rho$\\
+\midrule
+$\gr_3$ & $K_{3,3}$ & 4 & 4 & 12 & $0.9932$\\
+$\lift$ & $K_{3,3}$ & 6 & 4 & 36 & $0.9700$\\
+$\gr_4$ & $K_{4,4}$ & 6 & 5 & 16 & $0.9400$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For example, on $\gr_4$ at $p=0.95$ the terms of each series
+have subsequences tending to $+\infty$ and to $-\infty$. Indeed,
+one can choose $1/p<q<1/R$ in \eqref{eq:rates}. The functions themselves
+are analytic at this density. The signs in the two sequences are coupled
+by the known identity \cite[Eq.~(12)]{BFP15}
+\begin{equation}
+ m_k+(k-1)a_k=1/k,\qquad k\ge2.
+ \label{eq:identity}
+\end{equation}
+Thus the negative subsequences necessarily occur at different indices.
+
+\subsection{Precedents and scope}
+Csikv\'ari \cite[\S4]{C16} observed the failure of entropy coefficient
+positivity on the finite graphs $C_4$ and $K_{3,3}$. Federbush
+\cite{F17} constructed periodic regular bipartite graphs with a negative
+sixth coefficient relative to the Bethe entropy, and singled out
+vertex transitivity as a possible additional hypothesis. The distinction
+between the two subtractions is explicit. In the notation of
+\cite[Eq.~(3)]{F17}, the coefficient relative to the tree of degree $D$ is
+\[
+ d_k=a_k-\frac{1}{2k(k-1)D^{k-1}},
+\]
+by expansion of $(D-p)\log(1-p/D)$ in the tree entropy
+\cite[\S4]{C16}. Thus \eqref{eq:rates} holds for $d$ as well.
+We use $a_k$ throughout to avoid a change of notation between
+\cite{F17} and \cite[Eq.~(1.1)]{F22PW}.
+Our graphs also violate the stronger proposed bounds
+$2k(k-1)D^{k-1}a_k\ge1$ and $m_k\ge1/(2k)$
+\cite[App.~B]{BFP13}, \cite[Eq.~(47)]{BFP15}.
+
+Lebowitz and Scaramazza \cite[pp.~10--11 and App.~A]{LS} obtained infinitely
+many negative virial coefficients from complex singularities in a two-row
+nearest-neighbor site-exclusion gas. For their two-row monomer--dimer
+model they obtained eventual nonnegativity. Our examples concern matchings
+on infinite vertex-transitive lattices. To our knowledge these are the
+first counterexamples to the two conjectures with that symmetry.
+The result leaves the corresponding questions for the usual hypercubic
+lattices untouched. The finite random-graph questions in Sections III and IV
+of \cite{F22} have different quantifiers.
+
+\subsection{Idea of the proof}
+Replace every site of a suitably colored center graph by a complete
+bipartite block. Erasing the cycles of the center graph gives a model whose
+simple-path resolvent is described by a few scalar equations. Restoring
+the cycles can change a path at the first bridge returning to a previously
+used block. We estimate the resulting error by a quadratic resolvent
+identity. In dimension four it matters that one can sum the complex
+squares of the individual path amplitudes before taking absolute values.
+
+On a contour in the spectral plane the density winds twice about a target
+of modulus below one. The contour can be reached from the low-density
+germ without leaving the density disk of radius $\rho$. The pressure is
+injective inside the contour, whereas the density takes the target value
+twice, with multiplicity. This rules out a pressure series of radius
+$\rho$ or greater. Analyticity along the positive density axis then forces
+the two sign parts to have the same radius.
+
+Sections~\ref{sec:thermo} and \ref{sec:obstruction} give the thermodynamic
+and analytic reductions. Sections~\ref{sec:residual}--\ref{sec:computer}
+prove and verify the contour estimates. The accompanying integer program
+uses no external data. Section~\ref{sec:formal} identifies the corresponding
+Lean statements and differences between the two checks.
+
+\section{Three periodic contact graphs}\label{sec:geo}
+
+Write $D=n+1$. A center has $2n$ ports, partitioned into two halves
+$A$ and $B$ of size $n$. Our center graphs are simple, bipartite with
+sides black and white, and have one incident edge of each port label.
+At each center put a copy of $K_{n,n}$ on the ports, joining the opposite
+halves. Across each center edge join the two ports carrying its label.
+Call the latter edges \emph{bridges}, whether or not their removal
+disconnects the graph. Each site is incident to exactly one bridge and
+$n$ internal bonds. The parity of the sum of center side and port half
+gives a bipartition. Connectivity follows from that of the centers.
+
+\subsection{Two orthogonal simplices}
+For $n=3,4$, take the unit vectors $q_i$ of two centered regular
+simplices in orthogonal copies of $\R^{n-1}$. Labels run over $A\sqcup B$,
+one half for each simplex. In a half the inner products off the diagonal
+are $-1/(n-1)$. Put
+\[
+ L=\sum_i\Z q_i,\qquad
+ \Gamma=\Big\{\sum_i u_iq_i:\ u_i\in\Z,\ \sum_i u_i\equiv0\pmod n\Big\}.
+\]
+The only relations are generated by the two half sums. In particular
+$L$ is a full-rank lattice and the sum modulo $n$ is intrinsic.
+Subtracting a multiple of a half sum gives coefficients of sum zero
+for any element of $\Gamma$, so the differences $q_i-q_j$ generate
+$\Gamma$. Use black centers $\Gamma$ and white centers $q_1+\Gamma$,
+where $1$ is any chosen label. From a black center $x$ the edge of
+label $i$ goes to $x+q_i$. Two steps generate the differences above.
+The resulting site graph is $\gr_n$.
+
+Write $\sigma=1$ on black and $-1$ on white. Place port $i$ at
+\begin{equation}
+             (1+\sqrt2)x+\sigma q_i/\sqrt2 .
+ \label{eq:simplex}
+\end{equation}
+Translations by $(1+\sqrt2)\Gamma$, permutations of either simplex,
+interchange of the two factors and inversion about the midpoint of two
+adjacent block centers act transitively on sites. They act transitively
+on oriented center edges as well, preserving equality of port halves.
+
+\begin{lemma}\label{lem:simplex}
+The placement \eqref{eq:simplex} has exactly the prescribed unit bonds.
+The least squared distance of nonadjacent sites is $n/(n-1)$.
+Its primitive translation cell has $4n$ sites.
+\end{lemma}
+\begin{proof}
+Within a block the two possible squared distances are $1$ and $n/(n-1)$.
+For a displacement within one simplex factor with integer weights $u_i$,
+\[
+ \Big\|\sum_i u_i q_i\Big\|^2
+    =\frac{n\sum_i u_i^2-(\sum_i u_i)^2}{n-1}
+    =\frac{\sum_{i<j}(u_i-u_j)^2}{n-1}.
+\]
+A nonzero factor contributes at least one, by separating the least
+weights from the others. Thus a center displacement with two nonzero
+factors has length at least $\sqrt2$ in raw coordinates. With just one
+nonzero factor, normalize the weight sum to zero for like sides and to
+one from black to white. In the first case $\sum u_i^2\ge2$.
+In the second, either the displacement is some $q_i$, or
+$\sum u_i^2\ge3$ by parity. Consequently all nonneighboring distinct
+centers give intersite distances at least
+$(1+\sqrt2)\sqrt2-\sqrt2=2$.
+
+For a step $q_i$ the displacement of the two indicated ports is $q_i$.
+Any incorrect label reduces the offset along $q_i$ by at least
+$1/\sqrt2$. Thus an unintended pair has axial separation at least
+$1+1/\sqrt2$. Finally, the internal edges are exactly those lying on
+four-cycles. Such a cycle using a bridge would require two center edges
+between the same pair of blocks. A translation therefore permutes the
+blocks and their centroids. It preserves the side, since the set of
+offsets differs from its negative for $n\ge3$. The image of the black
+origin now forces the translation to belong to $(1+\sqrt2)\Gamma$.
+\end{proof}
+
+\subsection{A lift with a third complex coordinate}
+Let $\omega=e^{2\pi\ip/3}$, $\E=\Z[\omega]$, and $\varpi=1-\omega$.
+Work in $\C^3$ with the real Euclidean metric. Starting at the black
+origin, write centers as $u=(z_A,z_B,y)\in\E^3$ and set
+$x=z_A\bmod\varpi\in\Z/3$. From a black center the steps are
+\begin{equation}
+ A_i:\ (\omega^i,0,\omega^{x+i}),\qquad
+ B_i:\ (0,\omega^i,-\omega^{x+i}),\qquad i\in\Z/3 .
+ \label{eq:hex}
+\end{equation}
+At white centers reverse the steps, computing $x$ at the black end.
+The black phase is determined by the white phase and the label, so
+each reversal is unique. Retain the connected component of the origin.
+This defines the centers of $\lift$.
+
+\begin{lemma}\label{lem:fibers}
+The centers on side $\tau$ ($0$ black, $1$ white) are precisely
+\begin{equation}
+ z_A+z_B\equiv\tau\pmod\varpi,\qquad
+ y\equiv z_A-z_B-\varpi(x^2-\tau x)\pmod{3\E}.
+ \label{eq:fiber}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first congruence holds on every step. Conversely, express $z_A,z_B$
+in the three roots $1,\omega,\omega^2$, adjusting the total coefficient
+sum to $\tau$ by a multiple of their zero sum. Alternating positive and
+negative occurrences gives a path with these two coordinates.
+For the second congruence, $\varpi^2=-3\omega$ gives
+$\omega^x\equiv1-x\varpi\bmod 3\E$. From black to white the quadratic
+$x^2-\tau x$ changes by $x$ on an $A$ edge and $-x$ on a $B$ edge.
+This proves necessity. From the origin the word
+$A_i B_k A_j A_i B_k A_j$ fixes the first two coordinates and adds
+$\varpi(\omega^i-\omega^j)$ to the third. These changes generate
+$3\E$. Inserting such words before a lifted path reaches the whole fiber.
+\end{proof}
+
+Place the center at $(3z_A,3z_B,y)/\sqrt2$ and add offsets
+$\sigma(\omega^i,0,0)/\sqrt2$ and $\sigma(0,\omega^i,0)/\sqrt2$ for
+$A_i$ and $B_i$, respectively.
+
+\begin{lemma}\label{lem:hex}
+The placement of $\lift$ is a vertex-transitive unit-contact realization
+in $\R^6$ with $36$ sites in a primitive cell. Its least squared nonedge
+distance is $3/2$.
+\end{lemma}
+\begin{proof}
+In raw center coordinates a black center $v$ of phase $h$ is reached
+by the symmetry $u\mapsto v+(z_A,z_B,\omega^h y)$.
+Simultaneous multiplication by $\omega$ cycles the indices, and
+$(z_A,z_B,y)\mapsto(\bar z_B,\bar z_A,-\bar y)$ interchanges halves.
+For a white destination $v$ of phase $h$ use
+\[
+ u\longmapsto v-(\omega^{1-h}\bar z_A,\omega^{-h}\bar z_B,\bar y).
+\]
+This switches sides and sends label $J_i$ to
+$J_{\mathbf1_{\{J=A\}}-h-i}$ for $J=A,B$. Indeed the new black
+endpoint has phase $h-x-\mathbf1_{\{J=A\}}$ on a step from phase $x$.
+Thus the reversed step has exactly the required third component.
+The other maps preserve \eqref{eq:hex} by substitution.
+All linear parts commute with the physical scaling and act on offsets
+by the same label maps, with sign reversal on interchanging sides.
+These isometries give transitivity on sites and on directed center edges
+while preserving equality of halves.
+
+Temporarily multiply lengths by $\sqrt2$. Internal squared distances
+are $2$ and $3$. A difference of norm at least $\sqrt2$ in the first
+two raw coordinates gives intersite distance at least
+$3\sqrt2-2>\sqrt5$. For zero difference distinct centers are separated
+by at least $3$ in the third coordinate alone. A unit projected difference
+must be a positive root $\omega^i$ in one factor from black to white,
+by reduction modulo $\varpi$. By symmetry use the origin and the white
+center $(1,0,1+3w)$ with $w\in\E$. Two correct labels give squared
+distance $1+|1+3w|^2$, equal to $2$ at $w=0$ and at least $5$ otherwise.
+Any incorrect label gives axial separation at least $2$ and
+third-coordinate separation at least $1$.
+
+As before, four-cycles identify the blocks and the offsets distinguish
+the sides. A translation sends the black origin to a black center of
+phase zero, since it preserves the displacement of its $A_0$ bridge.
+Conversely all such shifts are translations. In raw coordinates their
+group is
+\[
+ \{(\varpi a,\varpi b,\varpi(a-b)+3c):a,b,c\in\E\}.
+\]
+It has rank six. By \eqref{eq:fiber} the six pairs $(\tau,x)$ distinguish
+its center orbits. Each carries six sites.
+\end{proof}
+
+\section{Pressure and fixed-size entropy}\label{sec:thermo}
+
+For a finite graph $F$ with $v$ vertices write $C_F(i)$ for the number
+of unordered sets of $i$ pairwise disjoint edges. Define
+\[
+ Z_F(t)=\sum_i C_F(i)t^i,\qquad P_F(t)=v^{-1}\log Z_F(t),\qquad
+ p_F(t)=2tP_F'(t).
+\]
+The last expression is the expected fraction of covered sites. We recall
+the path-tree representation of the matching measure and give the limit
+argument to specify exactly which exhaustion is used. See
+\cite{HL,Godsil,ACH,C17} for the underlying theory.
+
+\subsection{The spectral law}
+Root a graph at $o$. Its simple-path tree $X$ has one vertex for each
+finite vertex-simple path starting at $o$, including the trivial path.
+Children extend a path by one edge. Write $A_X$ for its adjacency operator
+and $e_o$ for the root vector. For $\lambda$ in the upper half-plane
+$\HH$ put
+\[
+ G_X(\lambda)=\langle e_o,(\lambda\Id-A_X)^{-1}e_o\rangle,\qquad
+ g(\lambda)=1-\lambda G_X(\lambda),
+\]
+where the pairing here is the diagonal matrix entry. On a graph of
+maximum degree $D=n+1$ the root has at most $D$ children and other
+vertices at most $n$. Orient each edge away from the root. Summing
+$2|ab|\le |a|^2/\sqrt n+\sqrt n|b|^2$ over parent--child pairs bounds
+$\|A_X\|$ by $2\sqrt n$, since $D/\sqrt n\le2\sqrt n$.
+The root spectral measure is symmetric by change of sign on odd levels.
+Let $\nu$ be its image under squaring. For our regular graphs
+\begin{equation}
+ \supp\nu\subset[0,4n],\qquad \int y\,\diff\nu(y)=D,\qquad
+ g(\lambda)=\int\frac{y}{y-\lambda^2}\,\diff\nu(y).
+ \label{eq:stieltjes}
+\end{equation}
+The moment is $\|A_Xe_o\|^2$. Transitivity makes $\nu$ independent
+of the choice of root.
+
+\begin{proposition}\label{prop:thermo}
+For any of the three graphs, the pressure and coverage along the finite
+quotients by $j\Lambda$, $j\to\infty$, converge at each $t\ge0$ to
+\begin{equation}
+ P(t)=\tfrac12\int\log(1+ty)\,\diff\nu(y),\qquad
+ p(t)=\int\frac{ty}{1+ty}\,\diff\nu(y)=2tP'(t).
+ \label{eq:thermo}
+\end{equation}
+The same limits hold along any uniformly bounded-degree finite graph
+sequence converging locally to the graph, including free boxes of fundamental
+cells with all side lengths tending to infinity.
+\end{proposition}
+\begin{proof}
+The vacancy probability $R_o(F)=Z_{F-o}/Z_F$ obeys
+\[
+ R_o(F)=\Big(1+t\sum_{u\sim o}R_u(F-o)\Big)^{-1}
+\]
+by partition according to the status of $o$. For $t>0$ set
+$\lambda=\ip/\sqrt t$. The Schur complement on the finite path tree
+gives this same recursion for $\lambda G_X(\lambda)$, with terminal
+value one. Hence $p_F(t)$ is the average over roots of \eqref{eq:stieltjes}
+at this $\lambda$. Integrating gives the corresponding averaged logarithm
+in \eqref{eq:thermo}, with integration constant zero.
+
+Root moments of fixed order depend on a bounded neighborhood,
+since they count walks on the path tree. Under local convergence the
+proportion of roots having the specified neighborhood tends to one.
+Uniform degree bounds give a common compact spectral support, so polynomial
+approximation gives convergence of the two averages. For $j\Lambda$ a
+fixed ball and its incident edges project faithfully once the shortest
+nonzero period is longer than twice the ball diameter plus two. For
+free boxes, the proportion of vertices within any fixed distance of the
+boundary tends to zero. This proves both assertions.
+\end{proof}
+
+\begin{proposition}\label{prop:inverse}
+The function $p(t)$ increases strictly from zero to one on
+$0\le t<\infty$, with one attained only as a limit. Its inverse $z(p)$
+and $M(p)=P(z(p))$ are real analytic on $[0,1)$.
+\end{proposition}
+\begin{proof}
+Compact support gives real analyticity in a neighborhood of every
+nonnegative $t$. We have $p'(t)=\int y(1+ty)^{-2}\,\diff\nu>0$ by
+the first moment, and $p(t)<1$. To see saturation, the standard
+quotients retain a perfect matching by choosing one within every
+block. Consequently $P(t)\ge\tfrac12\log t$ for $t>0$. If the limiting
+coverage were $b<1$, integration from $1$ to $t>1$ would give
+$P(t)\le P(1)+(b/2)\log t$, a contradiction. The inverse function
+theorem gives the last assertion, including at zero since $p'(0)=D$.
+\end{proof}
+
+\subsection{A comparison at three activities}
+We give a proof of the canonical interpretation that only needs pointwise
+pressure convergence and a strict minimum. For the finite entropy bounds
+and their relation to graph limits see also \cite[Prop.~2.1 and Rem.~2.2]{C17}.
+
+\begin{lemma}\label{lem:shape}
+For a finite graph let $a_i=C_F(i)$ and write $b_i=C_{F-x}(i)$ for
+the counts after deleting a vertex $x$. For $j\le i$,
+\begin{equation}
+ b_i a_j\le a_i b_j,\qquad a_{i+1}b_j\le a_{j+1}b_i,\qquad
+ a_{i+1}a_j\le a_{j+1}a_i.
+ \label{eq:shape}
+\end{equation}
+For $t>0$ and $k\le i\le l$ this implies
+$a_i t^i\ge\min(a_k t^k,a_l t^l)$.
+\end{lemma}
+\begin{proof}
+Induct simultaneously on the number of vertices, extending all sequences
+by zeros above their support. The empty graph is immediate. With
+$c_i^y=C_{F-x-y}(i)$ one has
+$a_{i+1}=b_{i+1}+\sum_{y\sim x}c_i^y$ and $a_0=b_0=1$.
+For $j\ge1$ the first inequality follows on expanding $a_i,a_j$
+and applying the second inequality on $F-x$ with indices $i-1,j-1$.
+For $j=0$ it is inclusion. Expanding $a_{i+1},a_{j+1}$ proves the
+second by the third inequality for $b$ and the first for each pair
+$(b,c^y)$. For the third assume $a_{i+1}>0$. A submatching of size $j$
+of an $(i+1)$-matching leaves a vertex $x$ available, so $b_j>0$ for
+that choice. Multiply the second inequality by $a_j$, use the first
+and cancel $b_j$. Finally the support is an initial interval by deletion
+of edges, and the ratios of successive positive terms of $a_i t^i$
+are nonincreasing.
+\end{proof}
+
+\begin{proposition}\label{prop:canonical}
+Let $F_j$ be as in Proposition~\ref{prop:thermo}, with
+$v_j=|V(F_j)|\to\infty$. For any integers $i_j\ge0$ with $2i_j/v_j\to
+p\in[0,1)$ one has $C_{F_j}(i_j)>0$ eventually and
+\begin{equation}
+ \lim_{j\to\infty}\frac{\log C_{F_j}(i_j)}{v_j}
+ = S(p)=
+ \begin{cases}
+ M(p)-\frac p2\log z(p),&0<p<1,\\
+ 0,&p=0.
+ \end{cases}
+ \label{eq:legendre}
+\end{equation}
+\end{proposition}
+\begin{proof}
+For a graph of order $v$ and requested size $0\le i\le v$ let
+\[
+ \Phi(x)=P_F(e^x)-ix/v,\qquad
+ L_k(x)=v^{-1}\log C_F(k)+(k-i)x/v,\qquad
+ \ell_v=v^{-1}\log(v+1),
+\]
+where $L_k$ is used only for feasible sizes.
+The sum defining the partition function gives
+$\max_k L_k\le \Phi\le\max_k L_k+\ell_v$ pointwise.
+Suppose $\Phi(x+\delta)>\Phi(x)+\ell_v$ for some $\delta>0$.
+A maximizing line at $x+\delta$ must have positive slope, since
+its value there is greater than $\Phi(x)$. Its index $l$ exceeds $i$,
+which proves feasibility. If also
+$\Phi(x-\delta)>\Phi(x)+\ell_v$, a maximizing line there has index $k<i$.
+Both slopes have absolute value at most one, so at $x$ the two lines
+exceed $\Phi(x)-\delta$. Lemma~\ref{lem:shape} at $t=e^x$ now yields
+\begin{equation}
+  \Phi(x)-\delta\le v^{-1}\log C_F(i)\le \Phi(x).
+  \label{eq:sandwich}
+\end{equation}
+
+Along the sequence, $\Phi(x)$ converges pointwise to $P(e^x)-px/2$,
+whose derivative is $(p(e^x)-p)/2$. For interior $p$ the unique
+minimum is at $x=\log z(p)$. Both strict comparisons eventually hold
+there for every fixed $\delta>0$. Take limits in \eqref{eq:sandwich}
+and then let $\delta\downarrow0$. At $p=0$, strict increase of $P(e^x)$
+gives the right comparison and hence feasibility. The specific log count
+is then nonnegative and its upper limit is at most $P(t)$ for every
+$t>0$. Letting $t\downarrow0$ finishes the proof.
+\end{proof}
+
+Differentiating \eqref{eq:legendre} gives $S'(p)=-\frac12\log z(p)$ and
+$M=S-pS'$. Since $z(p)=p/D+O(p^2)$, the function
+$S-S_0=M-\tfrac p2\log(Dz(p)/p)+(1-p)\log(1-p)+p/2$
+is analytic at zero and has zero constant and linear coefficients.
+Indeed $M'(0)=P'(0)/p'(0)=1/2$.
+Using $S_0-pS_0'=-\log(1-p)-p/2$ gives \eqref{eq:identity}.
+
+\section{An obstruction in the density plane}\label{sec:obstruction}
+
+The change of variables $t=-1/\lambda^2$ puts the physical activity
+axis on the positive imaginary half-axis. On all of $\HH$ define
+\[
+ V(\lambda)=\tfrac12\int\log(1-y/\lambda^2)\,\diff\nu(y).
+\]
+The principal logarithm works throughout. For $y>0$ its argument is
+nonreal off the imaginary axis and positive on it. Thus $V$ is holomorphic
+and $V'=-g/\lambda$. Near infinity the analytic germs from
+\eqref{eq:thermo} satisfy
+\begin{equation}
+                  M(g(\lambda))=V(\lambda).
+                  \label{eq:composition}
+\end{equation}
+
+\begin{lemma}[Accessible contour]\label{lem:contour}
+Let $\Omega$ be a bounded convex domain with piecewise smooth Jordan
+boundary and closure in $\HH$. Write $\lambda=x+\ip\eta$.
+Suppose $3x^2-\eta^2>4n$ on $\Omega$. Let $0<\rho<1$ and suppose that
+\begin{enumerate}
+\item $|g|<\rho$ on $\partial\Omega$ and on a curve from a boundary
+point to infinity in $\HH$,
+\item $g(\partial\Omega)$, parametrized by the positive traversal of
+$\partial\Omega$, avoids some $p_*$ and winds twice about it.
+\end{enumerate}
+Then the radius $R$ of the virial series satisfies $R<\rho$.
+\end{lemma}
+\begin{proof}
+The maximum modulus principle gives $|g|<\rho$ throughout the closure.
+If $R\ge\rho$, both sides of \eqref{eq:composition} are holomorphic on
+the component of $\{|g|<\rho\}$ containing the closure and the access
+curve. They agree on an open set near the far end of the curve, hence
+on $\Omega$. On this domain,
+\[
+ \im\frac{g(\lambda)}{\lambda}
+ =\int\frac{y\eta(3x^2-\eta^2-y)}
+            {|\lambda(y-\lambda^2)|^2}\,\diff\nu(y)>0
+\]
+by \eqref{eq:stieltjes}. The derivative $V'$ has strictly negative
+imaginary part. For any two distinct points of $\Omega$ the divided
+difference of $V$ is an average of $V'$ on their segment, so $V$ is
+injective.
+
+The argument principle counts exactly two zeros of $g-p_*$ in $\Omega$,
+with multiplicity. Two distinct zeros contradict injectivity by
+\eqref{eq:composition}. A double zero would force $V'=M'(g)g'=0$
+there. Both alternatives are impossible.
+\end{proof}
+
+\begin{lemma}[Sign transfer]\label{lem:transfer}
+If $R<1$, then \eqref{eq:rates} holds and the entropy correction has
+radius $R$.
+\end{lemma}
+\begin{proof}
+Proposition~\ref{prop:inverse} continues $M$ through the positive real
+point $R$. Both sign parts of its nonlinear tail have radius at least
+$R$. If either radius were larger, the other would equal $R$ and its
+sum would extend analytically through $R$ by subtraction.
+
+For completeness, a nonnegative series of finite positive radius $R$
+cannot have such an extension. If it did, its Taylor series about a real
+$r<R$ sufficiently close to $R$ would converge at some $s>R$, using
+a disk inside the neighborhood of extension. Each Taylor coefficient at
+$r>0$ can be computed termwise from the original series. Summing these
+nonnegative terms in the other order and using the binomial theorem gives
+convergence of the original series at $s$, a contradiction. This is
+Pringsheim's argument.
+
+Cauchy--Hadamard gives \eqref{eq:rates} for $m$. For $1<q<1/R$ each
+sign of $m_k$ occurs infinitely often with magnitude exceeding $q^k$.
+At those indices \eqref{eq:identity} gives the opposite sign for $a_k$
+and magnitude at least $(q^k-1/k)/(k-1)$. Conversely,
+$|a_k|\le(|m_k|+1/k)/(k-1)$. Taking roots and letting $q\uparrow1/R$
+proves both assertions.
+\end{proof}
+
+\section{The first return to a block}\label{sec:residual}
+
+\subsection{A reference resolvent}
+Pass to the universal covering tree of the \emph{center graph}, retaining
+the port labels. Replace every center again by its complete bipartite
+block and form the simple-path tree $\TT$ of this new graph, rooted
+above the original site. In $\TT$ every bridge enters a fresh block.
+The actual path tree $X$ embeds in $\TT$ by lifting paths.
+
+A forward Green function is the diagonal resolvent at a vertex in the
+subtree of its descendants, including the vertex itself. Denote it by
+$h$ after a bridge and by $b_j$ after $j$ successive internal steps in a
+block. Write $G$ for the full root Green function of $\TT$. Schur
+complements give
+\begin{align}
+ b_{2n}&=0,\qquad
+ b_j=\big[\lambda-h-(n-\ceil{j/2})b_{j+1}\big]^{-1}
+       \quad(1\le j<2n),\label{eq:ref}\\
+ h&=(\lambda-nb_1)^{-1},\qquad
+ G=(\lambda-h-nb_1)^{-1}.\notag
+\end{align}
+Indeed, after $j$ internal steps exactly $\ceil{j/2}$ sites of the
+opposite half have been used, and a bridge is available. At a bridge
+arrival the only possible continuations are internal. At the root
+there is one additional bridge. The resolvent column
+$f=(\lambda\Id-A_{\TT})^{-1}e_o$ starts at $G$ and multiplies at each
+step by the forward Green function of the child, again by block
+elimination.
+
+\subsection{A quadratic estimate}
+Among the forward edges of $\TT$, cut each path just before the first
+bridge that would revisit a center of the original graph. This retained tree is
+common to $X$ and $\TT$. Let $U$ consist of the parents $u$ at which
+such a bridge is cut. There is at most one cut child per parent. In
+$\TT$ its value is $hf_u$. In $X$ it is absent if its destination site
+has already been used.
+
+Fix complex numbers $\alpha,\beta$. Define $F$ on $X$ to equal $f$
+on the retained tree. At each available cut child assign $\alpha f_u$,
+at each of its children assign $\beta f_u$, and set $F=0$ elsewhere.
+These added subtrees are disjoint. Even if one cut parent is an
+ancestor of another, their added subtrees lie off the retained tree.
+Bounded degree and $\sum_{u\in U}|f_u|^2<\infty$ give $F\in\ell^2$.
+Put $r=(\lambda\Id-A_X)F-e_o$ and $R_X=(\lambda\Id-A_X)^{-1}$.
+For the bilinear pairing without conjugation we have
+\begin{equation}
+ G_X-G=-F^\top r+r^\top R_X r,\qquad
+ \norm{R_X+\frac{\ip}{2\eta}\Id}\le\frac1{2\eta}.
+ \label{eq:quadratic}
+\end{equation}
+The identity follows by symmetry from $R_Xr=F-R_Xe_o$ and $F_o=G$.
+The norm bound follows since $|(\lambda-t)^{-1}+\ip/(2\eta)|=1/(2\eta)$
+for real $t$.
+
+An absent child leaves the single residual $hf_u$ at $u$. For a present
+child with $k$ children and $t$ grandchildren, write
+\[
+ a=h-\alpha,\qquad b=\lambda\alpha-1-k\beta,\qquad w=\lambda\beta-\alpha.
+\]
+After factoring out $f_u$, the residual entries are $a,b$, then $k$
+copies of $w$ and $t$ copies of $-\beta$. This lists every nonzero
+residual entry, with disjoint supports for distinct $u$. Hence
+\begin{equation}
+ |G_X-G|\le\abs{\sum_{u\in U} c_u f_u^2}+\sum_{u\in U} v_u |f_u|^2.
+ \label{eq:local}
+\end{equation}
+For an absent child use $c_u=h+\ip h^2/(2\eta)$ and
+$v_u=|h|^2/(2\eta)$. For a present child use
+\begin{align}
+ c_u&=a+\alpha b+k\beta w+
+              \frac{\ip}{2\eta}(a^2+b^2+kw^2+t\beta^2),\label{eq:cv}\\
+ v_u&=\frac{|a|^2+|b|^2+k|w|^2+t|\beta|^2}{2\eta}.\notag
+\end{align}
+Indeed, the centered part of \eqref{eq:quadratic} contributes at most
+$\|r\|^2/(2\eta)$. All sums are absolutely convergent.
+
+We can replace $t$ by any upper bound $T$ in both expressions. The
+modulus of the change in $c_u$ equals the increase in $v_u$, so the
+triangle inequality preserves \eqref{eq:local}. This allows us to remove
+dependence on the intervening path. For the two six-dimensional examples
+use $0\le k\le n$ and $T=nk$. For $\gr_3$ let $r_0,r_1$ count previously
+used sites in the returning port's half and its opposite half. If the
+child is present, $k=3-r_1$ and $T=k(3-r_0)$ suffices. Each continuation
+has at most $3-r_0-1$ internal choices and at most one bridge.
+Except for immediate departure from the root block, the first passage
+must have used both halves. Thus the ordinary list is $0\le k\le2$,
+$T=2k$. For immediate departure add the possibilities $(k,T)=(2,6)$
+and $(3,6)$, according to the returning half. Always include the absent
+case.
+
+\section{Summing the return weights}\label{sec:returns}
+
+\subsection{Internal paths and turns}
+For $1\le j<2n$ put
+\[
+ u_j=\prod_{\ell=1}^j b_\ell,\qquad
+ N_j=\prod_{\ell=1}^j(n-\floor{\ell/2}),\qquad
+ Z=\sum_{j=1}^{2n-1}N_j|u_j|^2,\qquad A=|h|^2 Z .
+\]
+From one port there are $N_j$ internal paths of length $j$, by counting
+the unused sites at each step. For odd $j$ they are equidistributed over
+the $n$ opposite ports and for even $j$ over the $n-1$ other ports of
+the same half. Thus for a prescribed change of port label, the squared
+amplitude factor from crossing the incoming bridge to the next departure
+is one of
+\begin{align}
+ o&=\frac{|h|^2}{n}\sum_{j\ {\rm odd}}N_j|u_j|^2,&
+ s&=\frac{|h|^2}{n-1}\sum_{j\ {\rm even}}N_j|u_j|^2.\label{eq:os}
+\end{align}
+For complex squares the corresponding absolute factors are
+\[
+ o'=\frac{|h|^2}{n}\abs{\sum_{j\ {\rm odd}}N_j u_j^2},\qquad
+ s'=\frac{|h|^2}{n-1}\abs{\sum_{j\ {\rm even}}N_j u_j^2}.
+\]
+These take the modulus only after summing over all internal paths to
+the specified port.
+
+Each cut determines a unique closed suffix of the center walk, beginning
+with the earlier departure from the center about to be revisited and
+ending with the cut bridge. Until the last step all centers visited by
+the entire walk are distinct. Consecutive bridge labels differ since
+immediate reversal is impossible. The last label also differs from the
+first, since otherwise the neighboring center would repeat earlier or
+the walk would reverse immediately.
+
+Let $W(o,s)$ bound the following sum for any specified initial directed
+center edge. Sum over such return words of length $L$, giving each word
+the product of its $L-1$ intervening turn factors, $o$ for an opposite
+half and $s$ for the same half. There is no turn at the closing center.
+The same definition with $o',s'$ will be used. Directed edge transitivity
+and preservation of the half relation make a single initial edge sufficient.
+
+\begin{proposition}\label{prop:error}
+Suppose $A<1$. Put $P_0=(1+Z)/(1-A)$. Then
+\begin{equation}
+             |g-(1-\lambda G)|\le|\lambda|\,|G|^2 B,
+             \label{eq:disk}
+\end{equation}
+where either of the following choices is valid with the indicated lists
+of local costs.
+\begin{align}
+ B&=P_0\max_u(|c_u|+v_u)\, W(o,s)
+          &&\text{on $\lift,\gr_4$},\label{eq:coarse}\\
+ B&=\big[V_1+(P_0-1)V_0\big]W(o,s)+P_0 C W(o',s')
+          &&\text{on $\gr_3$}.\label{eq:sharp}
+\end{align}
+Here $V_0$ bounds $v_u$ on the ordinary list, $V_1$ on the full list,
+and $C$ bounds $|c_u|$ on the full list.
+\end{proposition}
+\begin{proof}
+End the prefix at the port of departure for the first bridge of the
+suffix, before crossing it. For prefixes with $j$ bridges the sum of
+squared moduli at this port, over all prefixes and ports, is at most
+$|G|^2(1+Z)A^j$. Indeed the root allows zero internal steps, and each
+subsequent arrival requires at least one. Dropping exclusions on the
+center paths only increases this sum. Summing over $j\ge0$ gives
+$|G|^2P_0$. The immediate root departure contributes exactly $|G|^2$
+to this unrestricted bound.
+
+Now fix the prefix, including all its site choices, and the exact
+suffix word. Each of the $L-1$ intervening blocks is fresh. Internal
+paths connecting its two labels can be chosen independently. The
+amplitude at the cut parent includes the incoming bridge and the
+internal paths in each such block, with no factor for the cut bridge.
+Multiplying \eqref{eq:os} therefore gives the required mass bound.
+This proves \eqref{eq:coarse} by the triangle inequality, and the part
+of \eqref{eq:sharp} involving $V_0,V_1$.
+
+For the remaining sum in \eqref{eq:local}, the prefix and the last
+label determine whether the cut child exists and how many internal
+children it has. After the replacement of $t$ by $T$, they also fix
+$c_u$. Thus we may sum $f_u^2$ over the intervening site choices before
+taking absolute values. This gives the product of the factors $o',s'$.
+Only now do we enlarge the set of suffix words. The argument uses no
+cancellation between different words. Absolute convergence in
+\eqref{eq:local} justifies the grouping. Multiplication by $|\lambda|$
+concludes the proof.
+\end{proof}
+
+\subsection{A finite enumeration and a tail bound}
+Put $K=2n$, the degree of the center graph. Let $D_m(x,y)$ count
+nonbacktracking walks of length $m$ from $x$ to $y$ in it. Write
+$C_d=\sum_y D_d(x,y)^2$, independent of $x$. For even $L\le2d$ count
+closed nonbacktracking walks with the prescribed first edge. Keep
+the restriction that the last label differ from the first on $\gr_3$,
+and drop it on the two other graphs. These enlargements of the return
+sets may include walks with earlier repetitions.
+
+Put $b=\max(o,s)$. For $\gr_3$ let $H_{L,t}$ be the count with $t$ changes of half among
+the $L-1$ intervening turns and set
+$U_L=\sum_t H_{L,t}o^t s^{L-1-t}$. For the other graphs use the total
+count times $b^{L-1}$. By bipartiteness there are
+no odd lengths. A sufficient choice, whenever $(K-1)b<1$, is
+\begin{equation}
+ W(o,s)=\sum_{m=1}^d U_{2m}
+              +\frac{C_d(K-1)b^{2d+1}}{1-((K-1)b)^2}.
+ \label{eq:tail}
+\end{equation}
+Indeed, for length $2d+2j$ with $j\ge1$, split off $d$ steps at each
+end and drop the two join constraints. With unrestricted first edge
+the count is at most
+$\langle D_d e_x,D_{2j}D_d e_x\rangle$.
+The middle operator is symmetric with row sum $K(K-1)^{2j-1}$, which
+bounds its norm by Cauchy--Schwarz. Divide the count by $K$ by symmetry,
+multiply by $b^{2d+2j-1}$ and sum over $j$. The same proof works with
+the primed factors.
+
+\begin{table}[tb]
+\centering
+\caption{Closed walks for a fixed first edge. The first column of counts
+requires distinct first and last labels. The collision sums $C_d$ use
+all first edges. Lengths two and four give zero.}
+\label{tab:counts}
+\medskip
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Length & $\gr_3$ & $\lift$ & $\gr_4$\\
+\midrule
+6 & 32 & 5 & 42\\
+8 & 216 & 68 & 816\\
+10 & 4,660 & 952 & 23,748\\
+12 & 86,080 & 15,165 & 716,322\\
+14 & 1,646,820 & 245,430 & 23,245,902\\
+16 & 32,567,432 & 4,212,192 & in tail\\
+\midrule
+$d$ & 8 & 8 & 7\\
+$C_d$ & 319,256,382 & 34,302,222 & 231,881,912\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here is the full counting procedure for Table~\ref{tab:counts}. For each
+$m\le d$, grow all $K(K-1)^{m-1}$ walks from the black origin, omitting
+only the preceding label at each extension. Record frequencies by endpoint,
+first and last labels and, on $\gr_3$, the number of changes of half. Use
+the first $n-1$ vectors of each simplex as a basis, the last being minus
+their sum. For $\lift$ also update the last coordinate in the basis
+$1,\omega$ by \eqref{eq:hex}. Join two walks at a common endpoint,
+reversing the second. Require different last labels there, fix the first
+label of the first walk and impose the stated final-label test.
+Multiply the frequencies and add the two change counts plus the change
+at the join. This counts each word once by its unique midpoint split.
+For instance,
+\[
+             U_6(\gr_3)=2s^5+12o^3s^2+6o^4s+12o^5.
+\]
+Squaring the endpoint totals at $m=d$ and summing gives $C_d$.
+The supplement prints every coefficient of every row.
+
+\section{Verification on closed parameter disks}\label{sec:computer}
+
+\subsection{Contours and test vectors}
+Every finite decimal in this section specifies a rational number.
+For $\gr_3$ use the rectangle with horizontal range $[2.218,2.392]$
+and vertical range $[0.116,0.210]$. Start at the upper left and traverse
+the left, bottom, right and top edges in that order. For $\lift,\gr_4$
+use circles of radius $0.06$ with respective centers
+\[
+       2.304846+0.159094\ip,\qquad 2.881293+0.211385\ip.
+\]
+With center $a$ their four successive arcs have parametrizations
+\begin{equation}
+        a+0.06\,\ip^j \frac{1+\ip t}{1-\ip t},
+         \qquad 0\le t\le1,\qquad j=0,1,2,3.
+        \label{eq:circle}
+\end{equation}
+In each case the fifth piece is vertical from the top midpoint of the
+rectangle or the highest point of the circle to height $8$. Above that
+height use the same vertical ray. The leftmost real part $x_0$ and
+largest imaginary part $\eta_1$ on each boundary satisfy
+$x_0>0$ and $3x_0^2-\eta_1^2>4n$. For $\eta\ge8$,
+\[
+ |g(\lambda)|\le \int\frac{y}{|\lambda-\sqrt y|\,|\lambda+\sqrt y|}
+                  \,\diff\nu(y)\le D/64<\rho.
+\]
+The remaining parameters are in Table~\ref{tab:trial}. On the
+six-dimensional access segments put $\alpha=\beta=0$ and bound the
+maximum in \eqref{eq:coarse} by $|h|+(1+|h|^2)/\eta$, directly from
+\eqref{eq:cv}. Use the listed pair everywhere on $\gr_3$.
+
+\begin{table}[ht]
+\centering
+\caption{Targets of the winding calculation and trial amplitudes.}
+\label{tab:trial}
+\medskip
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Graph & $p_*$ & $\alpha$ & $\beta$\\
+\midrule
+$\gr_3$ & $0.3495+0.9000\ip$ & $0.420-0.100\ip$ & $0.100-0.050\ip$\\
+$\lift$ & $0.3463+0.8914\ip$ & $0.380-0.110\ip$ & $0.074-0.107\ip$\\
+$\gr_4$ & $0.1685+0.8977\ip$ & $0.350-0.140\ip$ & $0.064-0.058\ip$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Enclosing the correct branch}
+An approximate solution of \eqref{eq:ref} must enclose the Green
+functions of the infinite reference tree. We give a residual test that
+requires no convergence assumption on the iteration used to find it.
+
+\begin{lemma}\label{lem:flux}
+For each type $i$ in \eqref{eq:ref}, including the root and omitting the
+zero placeholder, let $q_i$ have negative imaginary part. Count children
+with multiplicity and suppose
+\[
+   \zeta_i=q_i^{-1}+\sum_{j\ {\rm child\ of}\ i}q_j,\qquad
+   |\zeta_i-\lambda_0|<\epsilon .
+\]
+If $\eta_0=\im\lambda_0>r+2\epsilon$ and $|\lambda-\lambda_0|\le r$,
+the forward Green function $G_i$ satisfies
+\begin{equation}
+   |G_i(\lambda)-q_i|
+   \le \frac{(-\im q_i)(r+\epsilon)}{\eta_0-r-2\epsilon}.
+   \label{eq:flux}
+\end{equation}
+\end{lemma}
+\begin{proof}
+On the forward tree of type $i$ let $L$ be the diagonal operator of
+the corresponding $\zeta$'s minus adjacency. Both $L$ and its adjoint
+are bounded below in norm by $a=\eta_0-\epsilon$ by taking imaginary
+parts of the quadratic form. Thus $L$ has closed dense range and
+$\|L^{-1}\|\le1/a$. Form a column $u$ by starting at $q_i$ and
+multiplying by $q_j$ at every child of type $j$. It solves $Lu=e_o$
+pointwise. The identity
+\[
+ -\im q_i=|q_i|^2\Big(\im\zeta_i+\sum_{j\ {\rm child\ of}\ i}(-\im q_j)\Big)
+\]
+iterated to any depth bounds $a$ times the partial squared norm by
+$-\im q_i$, since the remaining terms are nonnegative. Hence
+$u=L^{-1}e_o$.
+
+The actual operator $\lambda\Id-A$ on this tree equals $L+E$ with
+$\|E\|\le r+\epsilon=\delta<a$. Resolvent subtraction gives the
+diagonal difference $-u^\top E(\Id+L^{-1}E)^{-1}u$ by transpose
+symmetry. Its modulus is at most
+$\|u\|^2\delta/(1-\delta/a)$, giving \eqref{eq:flux}.
+\end{proof}
+
+\subsection{Integer arithmetic}
+Here we specify the verification implemented in the accompanying
+\texttt{supplement/check.py}. Take $Q=10^{24}$ and
+$\epsilon=10^{-14}$. The real and imaginary parts of centers and all
+radii are integer multiples of $1/Q$. For a dyadic interval $[j/m,(j+1)/m]$
+use its midpoint image, rounding each coordinate to within $1/Q$.
+On circles we round down before applying the quarter-turn rotation.
+Use radius $2/Q$ plus an upper rounding of the speed bound divided by $2m$.
+The speed bound is the segment length on a line and $0.12$ in
+\eqref{eq:circle}. Thus the entire closed parameter interval is covered.
+
+At the rounded center $\lambda_0$ start with $h=1/\lambda_0$, sweep
+\eqref{eq:ref} backwards for the $b_j$ and update $h$ at most 240
+times, rounding the components of reciprocals down. Early stopping
+and the final computation of $G$ merely supply candidates. For each
+candidate $q_i$ verify the sign and the squared inequality
+\[
+        \abs{1+q_i\Big(\sum_j q_j-\lambda_0\Big)}^2
+                          <\epsilon^2|q_i|^2
+\]
+by clearing denominators. Lemma~\ref{lem:flux} supplies all the starting
+disks.
+
+Round nonnegative scalar upper bounds up at each division. For complex
+disks add centers and radii under addition. For multiplication of disks
+$(z,r),(w,s)$ round $zw$ down componentwise and use an upper rounding of
+$|z|s+r(|w|+s)+2/Q$ as radius. An integer square root and the next
+integer bound the Euclidean norm in grid units. For $\ip/(2\eta)$ use
+the two endpoint values of $1/(2\eta)$ over the imaginary interval,
+rounding outwards and enclosing the resulting segment by a disk.
+Use these rules in \eqref{eq:os}, \eqref{eq:tail} and
+\eqref{eq:local}--\eqref{eq:cv}. Increase the radius for $1-\lambda G$
+by the upper bound in \eqref{eq:disk}. Call the resulting density
+disk $(z,s)$.
+
+Accept an interval if all required denominators are positive,
+$|z|+s<\rho$ and, on the boundary, $|z-p_*|-s$ exceeds $0.0015$
+for $\gr_3$ or $0.0001$ for the two circles. Bisect if the bounds are
+insufficient. The program checks exact endpoint coverage on each of
+the five pieces. Table~\ref{tab:disks} gives the resulting bounds.
+The strict gap on the rectangle is small enough that retaining the
+complex sum in \eqref{eq:local} is useful.
+
+\begin{table}[tb]
+\centering
+\caption{Integer verification. Upper bounds include the finite access
+segment. Clearance is a lower bound on the boundary. Here $b=\max(o,s)$,
+$b'=\max(o',s')$, and $m$ is the largest dyadic denominator used.}
+\label{tab:disks}
+\medskip
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & $\gr_3$ & $\lift$ & $\gr_4$\\
+\midrule
+Four boundary counts & $232,729,362,32$ & $58,68,291,296$ & $64,64,64,64$\\
+Access count & 16 & 19 & 16\\
+Largest $m$ & 32,768 & 1,024 & 512\\
+\midrule
+$A$ below & 0.6900 & 0.7165 & 0.5923\\
+$(K-1)b$ below & 0.7458 & 0.7829 & 0.6089\\
+$(K-1)b'$ below & 0.6197 & --- & ---\\
+$|z|+s$ below & 0.99319737 & 0.96753142 & 0.93634633\\
+Clearance above & 0.00150039 & 0.00010372 & 0.00244088\\
+Winding number & $+2$ & $+2$ & $+2$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Counting the winding}
+List the boundary disks in order, subtract $p_*$ from their centers and
+join successive translated centers by straight segments, including the
+last to the first. This polygon and $g(\partial\Omega)-p_*$ have equal
+winding about zero. Indeed, every translated disk avoids zero and
+contains the corresponding image arc. Consecutive disks share the
+image of the common endpoint. Insert each center between the two
+endpoint images in its disk by a straight-line homotopy. Next move
+each shared endpoint inside the intersection to a point on the segment
+joining the centers. Such a point exists since the center distance is
+at most the sum of the radii. Convexity keeps each deformation away
+from zero.
+
+For successive translated centers $u,v$ count $+1$ when
+$\im u\le0<\im v$ and $\re u\,\im v-\im u\,\re v>0$. Count $-1$
+when the reversed edge passes the same test. This is the crossing number
+of the positive real ray, using a half-open convention at vertices.
+Equivalently one can shift the ray upward by a sufficiently small amount
+and count transverse intersections. All tests are integer comparisons.
+The totals in Table~\ref{tab:disks} reverse to $-2$ in reverse order.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{contours.pdf}
+\caption{Above, the polygons of enclosure centers relative to $p_*$,
+with real and imaginary offsets in units of $10^{-3}$. The cross marks
+the target and the dot marks the starting center. The first two pieces
+are solid and the last two dashed. Below, accumulated argument in turns
+against normalized contour parameter, giving each piece one quarter
+of the interval. The polygons illustrate the homotopy. The winding
+test uses exact ray crossings.}
+\label{fig:curves}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Section~\ref{sec:geo} gives the required graphs, and
+Propositions~\ref{prop:thermo}--\ref{prop:canonical} identify their
+physical series and entropy. Proposition~\ref{prop:error},
+\eqref{eq:tail} and Lemma~\ref{lem:flux} justify the enclosures in
+Table~\ref{tab:disks}. The crossing counts, the sector check and the
+access bound verify both hypotheses of Lemma~\ref{lem:contour} for
+each row. Hence $R<\rho<1$. Lemma~\ref{lem:transfer} finishes the proof.
+\end{proof}
+
+The argument detects failure of a single-valued pressure series by a
+repeated density value. It does not locate the nearest singularity,
+determine the first negative indices, or give frequencies of the signs.
+
+\section{Formal verification and reproducibility}\label{sec:formal}
+
+The supplementary checker uses Python 3.10 or later with assertions
+enabled and only the standard library. Running \texttt{python3 -B check.py}
+in the supplement directory regenerates the counts and disks from the
+graph rules, contours and rational constants. The file
+\texttt{expected.txt} is a comparison transcript. No precomputed data
+are read. Floating-point calculations in the optional drawing program
+for \figref{fig:curves} have no part in the verification.
+
+The formalization uses Lean~4.28.0. We refer to
+\href{\repo/tree/\commit}{\texttt{DiscreteAlias/monomer-dimer-virial}}
+at the following commit.
+\begin{center}
+\small\href{\repo/tree/\commit}{\texttt{\commit}}
+\end{center}
+The graph-level statements are in
+\src{CanonicalThermodynamics}{CanonicalThermodynamics.lean}, under the
+namespace \texttt{Virial}. The three entry points, in table order, are
+\begin{center}
+\small
+\texttt{Crystal.canonical\_four}\qquad
+\texttt{Hex.canonical\_six}\qquad
+\texttt{Crystal.canonical\_six}.
+\end{center}
+For each root a single pair of coefficient sequences satisfies
+\src{PhysicalSigns}{FourSigns} and describes the physical expansions
+for both placements of that graph. The normalized log counts of
+fixed-size matchings converge on the quotients by $j\Lambda$ for
+$j\ge6$ tending to infinity. The free-boundary extension is the local convergence argument
+of Section~\ref{sec:thermo}.
+
+The finite verifications differ in two ways. Lean checks stored
+certificates using a grid of $10^{-18}$. For the rectangle it proves
+the winding calculation and the zero count. For the circles it compares
+the translated density with a rotated quadratic by a strictly positive
+scalar product. Two original disks of $\lift$ are insufficient for this
+stronger test. The \src{LiftRefinement}{refinement} replaces 53 of the
+711 arcs by 106 subarcs, giving 764. The present computation constructs
+a new cover on a finer arithmetic grid, using direct winding for all
+three graphs. Thus the number of pieces need not agree.
+
+\par\begin{samepage}
+To run the formal check, execute the following from the repository root.
+\begin{verbatim}
+    cd lean
+    lake exe cache get
+    lake build
+    lake env lean Audit.lean
+\end{verbatim}
+\end{samepage}
+\noindent The \href{\repo/actions/runs/52077936034}{recorded build} passed the
+\href{\repo/blob/\commit/lean/Audit.lean}{transitive axiom audit} for
+2,217 theorem and axiom declarations in the project namespace. The
+allowlist consists of \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The repository also records a separate
+\href{\repo/actions/runs/52077935978}{computational verification}.
+
+\paragraph{Research and writing tools.}
+Lunars Research used OpenAI's ChatGPT and Codex in developing the
+constructions and proofs, implementing and checking the computations
+and formalization, searching the literature, testing the arguments
+adversarially and preparing this manuscript.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{ACH}
+M. Ab\'ert, P. Csikv\'ari and T. Hubai,
+Matching measure, Benjamini--Schramm convergence and the monomer-dimer
+free energy,
+\doi{10.1007/s10955-015-1309-7}{\emph{J. Stat. Phys.} \textbf{161}
+(2015), 16--34}. \arx{1405.6740}.
+
+\bibitem{BFP13}
+P. Butera, P. Federbush and M. Pernici,
+Higher-order expansions for the entropy of a dimer or a monomer-dimer
+system on $d$-dimensional lattices,
+\doi{10.1103/PhysRevE.87.062113}{\emph{Phys. Rev. E} \textbf{87}
+(2013), 062113}. \arx{1305.7028}.
+
+\bibitem{BFP15}
+P. Butera, P. Federbush and M. Pernici,
+Positivity of the virial coefficients in lattice dimer models and upper
+bounds on the number of matchings on graphs,
+\doi{10.1016/j.physa.2015.05.106}{\emph{Physica A} \textbf{437}
+(2015), 278--294}. \arx{1502.06734}.
+
+\bibitem{C16}
+P. Csikv\'ari, Matchings in vertex-transitive bipartite graphs,
+\doi{10.1007/s11856-016-1375-9}{\emph{Israel J. Math.} \textbf{215}
+(2016), 99--134}. \arx{1407.5409}.
+
+\bibitem{C17}
+P. Csikv\'ari, Lower matching conjecture, and a new proof of Schrijver's
+and Gurvits's theorems,
+\doi{10.4171/JEMS/706}{\emph{J. Eur. Math. Soc.} \textbf{19}
+(2017), 1811--1844}. \arx{1406.0766}.
+
+\bibitem{F17}
+P. Federbush, Regular bipartite lattices with large values of
+$\theta_{2,2,2}/C_4$, \arx{1712.00613v4} (2018).
+
+\bibitem{F22}
+P. Federbush, Four amazing positivities with dimers/$i$-matchings,
+\arx{2105.10772v5} (2022).
+
+\bibitem{F22PW}
+P. Federbush, On the Pernici--Wanless expansion for the entropy
+(and virial coefficients) of a dimer gas on an infinite regular lattice,
+\arx{2202.00727v2} (2022).
+
+\bibitem{Godsil}
+C. D. Godsil, Matchings and walks in graphs,
+\doi{10.1002/jgt.3190050310}{\emph{J. Graph Theory} \textbf{5}
+(1981), 285--297}.
+
+\bibitem{HL}
+O. J. Heilmann and E. H. Lieb, Theory of monomer-dimer systems,
+\doi{10.1007/BF01877590}{\emph{Comm. Math. Phys.} \textbf{25}
+(1972), 190--232}.
+
+\bibitem{LS}
+J. L. Lebowitz and J. A. Scaramazza, A note on Lee--Yang zeros in the
+negative half-plane,
+\doi{10.1088/0953-8984/28/41/414004}{\emph{J. Phys. Condens. Matter}
+\textbf{28} (2016), 414004}. \arx{1603.00121}.
+\end{thebibliography}
+
+\end{document}
