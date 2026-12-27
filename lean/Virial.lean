@@ -120,8 +120,10 @@ import Virial.RandomComparison
 import Virial.RandomCore
 import Virial.RandomCounts
 import Virial.RandomEnsemble
+import Virial.RandomExponent
 import Virial.RandomNewton
 import Virial.RandomProduct
+import Virial.RandomTail
 import Virial.RandomUniform
 import Virial.RealActivity
 import Virial.RealExpansion
