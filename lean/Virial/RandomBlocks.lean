@@ -35,21 +35,26 @@ def FixedBlocks (r : ℕ) (S : ℝ) : Prop :=
 
 private theorem fraction_inter_le (n r : ℕ) (P Q : Adj n → Prop) :
     fraction n r P + fraction n r Q ≤ fraction n r (fun A => P A ∧ Q A) + 1 := by
+  let D := fun P : Adj n → Prop => ((graphs n r).filter P).card
   let T := fun A : Adj n => P A ∧ Q A
   change fraction n r P + fraction n r Q ≤ fraction n r T + 1
   have h := card_union_add_card_inter ((graphs n r).filter P) ((graphs n r).filter Q)
   have hsub : (graphs n r).filter P ∪ (graphs n r).filter Q ⊆ graphs n r :=
     union_subset (filter_subset _ _) (filter_subset _ _)
-  have hI : (graphs n r).filter P ∩ (graphs n r).filter Q =
-      (graphs n r).filter T := by ext A; simp [T]; tauto
-  have hc : ((graphs n r).filter P).card + ((graphs n r).filter Q).card ≤
-      ((graphs n r).filter T).card + (graphs n r).card := by
-    rw [← h, hI, Nat.add_comm]
-    exact Nat.add_le_add_left (card_le_card hsub) _
-  unfold fraction
+  have hc : D P + D Q ≤ D T + (graphs n r).card := by
+    unfold D
+    rw [← h]
+    have h₁ := card_le_card hsub
+    have h₂ : ((graphs n r).filter P ∩ (graphs n r).filter Q).card = D T := by
+      unfold D
+      congr 1
+      ext A; simp [T]; tauto
+    rw [h₂, Nat.add_comm]
+    exact Nat.add_le_add_left h₁ _
+  change ((D P : ℝ) / (graphs n r).card + (D Q : ℝ) / (graphs n r).card ≤ (D T : ℝ) / (graphs n r).card + 1)
   rw [← add_div]
   refine (div_le_div_of_nonneg_right (show _ ≤
-      (((graphs n r).filter T).card : ℝ) + (graphs n r).card
+      (D T : ℝ) + (graphs n r).card
       by exact_mod_cast hc) (by positivity)).trans ?_
   rw [add_div]
   exact add_le_add le_rfl (div_le_one_of_le₀ le_rfl (by positivity))

@@ -124,6 +124,7 @@ import Virial.RandomEnsemble
 import Virial.RandomExponent
 import Virial.RandomFunctions
 import Virial.RandomLog
+import Virial.RandomMoments
 import Virial.RandomNewton
 import Virial.RandomProduct
 import Virial.RandomTail
