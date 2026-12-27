@@ -37,14 +37,17 @@ theorem disk_gap {c z w : ℂ} {r e : ℝ} (hr : 0 ≤ r) (he : 0 ≤ e)
     exact hd.trans (add_le_add hz hw)
   calc
     gap z w ≤ (r+e)^2 / ((c.im-r-2*e)*(c.im-e)) :=
-      div_le_div₀ (pow_le_pow_left₀ (norm_nonneg _) hn _) (sq_nonneg _)
-        (mul_le_mul hs ht hp.le (h.trans_le hs).le) (mul_pos h hp)
+      (div_le_div_of_nonneg_right (pow_le_pow_left₀ (norm_nonneg _) hn 2)
+        (mul_pos (h.trans_le hs) (hp.trans_le ht)).le).trans
+        (div_le_div_of_nonneg_left (sq_nonneg _) (mul_pos h hp)
+          (mul_le_mul hs ht hp.le (h.trans_le hs).le))
     _ = _ := by
       have hd : 1 + (r+e)/(c.im-r-2*e) = (c.im-e)/(c.im-r-2*e) := by
-        field_simp
+        rw [← div_self h.ne', ← add_div]
+        congr 1
         ring
       change _ = ((r+e)/(c.im-r-2*e))^2 / (1+(r+e)/(c.im-r-2*e))
-      rw [hd]
+      rw [hd, div_pow, div_div_eq_mul_div, pow_two (c.im-r-2*e)]
       field_simp
 
 theorem im_pos {c z : ℂ} {r e : ℝ} (he : 0 ≤ e) (h : 0 < c.im - r - 2*e)

@@ -32,12 +32,14 @@ theorem residual_ok {p s c : Point} (h : accepts p s c = true) :
   let w := p.center⁻¹ + s.center - c.center
   let D : ℝ := Q * (p.sq:ℝ)
   have hx : w.re * D = ((residual p s c).x:ℝ) := by
-    simp only [w, Complex.sub_re, Complex.add_re, Complex.inv_re, hn, Point.center, residual, D]
+    simp only [w, Complex.sub_re, Complex.add_re, Complex.inv_re, hn]
+    simp only [Point.center, residual, D]
     push_cast
     field_simp
     <;> ring
   have hi : w.im * D = ((residual p s c).y:ℝ) := by
-    simp only [w, Complex.sub_im, Complex.add_im, Complex.inv_im, hn, Point.center, residual, D]
+    simp only [w, Complex.sub_im, Complex.add_im, Complex.inv_im, hn]
+    simp only [Point.center, residual, D]
     push_cast
     field_simp
     <;> ring
@@ -67,7 +69,7 @@ theorem radius_bound {a : Box} {p : Point} (hm : 0 < margin a) (hy : p.y < 0) :
     (val a.r + val eps) / (a.p.center.im - val a.r - 2 * val eps) * (-p.center.im)
       ≤ val (inflate a p).r := by
   have hq := scale_pos
-  have ht : 0 < (margin a).toNat := Int.toNat_pos.mpr hm
+  have ht : 0 < (margin a).toNat := by omega
   have hu := div_le_div_of_nonneg_right
     (round_up ((-p.y).toNat * (eps + a.r)) _ ht) hq.le
   refine le_trans (le_of_eq ?_) hu

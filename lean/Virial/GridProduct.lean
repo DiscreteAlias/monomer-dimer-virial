@@ -13,7 +13,7 @@ theorem floor_error (x : ℤ) :
   have hQ := scale_pos
   have hp : (0:ℤ) < Q := by exact_mod_cast Q_pos
   have h : (x:ℝ) = (x % (Q:ℤ) : ℤ) + (Q:ℝ) * ((x/(Q:ℤ) : ℤ):ℝ) := by
-    exact_mod_cast (Int.emod_add_ediv x Q).symm
+    exact_mod_cast (Int.emod_add_mul_ediv x Q).symm
   have hm : (0:ℝ) ≤ (x % (Q:ℤ) : ℤ) := by
     exact_mod_cast Int.emod_nonneg x hp.ne'
   have hn : ((x % (Q:ℤ) : ℤ):ℝ) < Q := by
