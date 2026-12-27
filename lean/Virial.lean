@@ -11,6 +11,7 @@ import Virial.Cells
 import Virial.CertifiedDensity
 import Virial.CertifiedReturns
 import Virial.Circle
+import Virial.CircleDirections
 import Virial.Consequences
 import Virial.Contacts
 import Virial.CostCases
@@ -23,6 +24,8 @@ import Virial.Crystals
 import Virial.Decode
 import Virial.DensityLimit
 import Virial.Dimension
+import Virial.DirectionGrid
+import Virial.DirectionTables
 import Virial.DiskCertificates
 import Virial.Disks
 import Virial.DisksFive
