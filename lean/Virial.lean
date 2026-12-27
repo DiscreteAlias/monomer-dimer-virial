@@ -131,6 +131,7 @@ import Virial.RandomEnsemble
 import Virial.RandomExchange
 import Virial.RandomExponent
 import Virial.RandomFunctions
+import Virial.RandomGridCollision
 import Virial.RandomInvert
 import Virial.RandomLevels
 import Virial.RandomLog
@@ -141,10 +142,14 @@ import Virial.RandomLoop
 import Virial.RandomLoopFactor
 import Virial.RandomLoopGram
 import Virial.RandomLoopIdentity
+import Virial.RandomLoopMean
+import Virial.RandomMomentOps
+import Virial.RandomMomentSpace
 import Virial.RandomMoments
 import Virial.RandomNewton
 import Virial.RandomOccup
 import Virial.RandomOccupBound
+import Virial.RandomOccupLimit
 import Virial.RandomOccupMean
 import Virial.RandomOccupRows
 import Virial.RandomOccupScale
@@ -156,8 +161,13 @@ import Virial.RandomProjection
 import Virial.RandomRadial
 import Virial.RandomRecover
 import Virial.RandomRecoverDiff
+import Virial.RandomRecoverInverse
+import Virial.RandomRecoverLimit
+import Virial.RandomRecoverPair
 import Virial.RandomRecoverStep
+import Virial.RandomRecoverSubst
 import Virial.RandomRecurrence
+import Virial.RandomRelabel
 import Virial.RandomShift
 import Virial.RandomSquare
 import Virial.RandomStub

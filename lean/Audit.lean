@@ -13,6 +13,12 @@ open Lean
 #check Virial.RandomMatching.recover_triangular
 #check Virial.RandomMatching.cycleLog_majorant
 #check Virial.RandomMatching.logMoments_of_cycles
+#check Virial.RandomMatching.eligiblePairs_limit
+#check Virial.RandomMatching.exceptionalPairs_limit
+#check Virial.RandomMatching.recoverColumn_limit
+#check Virial.RandomMatching.pairAvg_stubCount
+#check Virial.RandomMatching.Relabel.exchange
+#check Virial.RandomMatching.Tiny.mul
 #check Virial.RandomMatching.mean_transfer
 #check Virial.RandomMatching.squareBound_of_pairing
 #check Virial.RandomMatching.simplicity_floor

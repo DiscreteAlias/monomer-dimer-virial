@@ -56,7 +56,7 @@ private theorem recoverD_minus (r : ℕ) :
     recoverD r (1 - C ((r : ℝ) - 1) * X) =
       -(C ((r : ℝ) - 1) * X * (1 + C ((r : ℝ) - 1) * X)⁻¹) *
         (1 - C ((r : ℝ) - 1) * X) := by
-  rw [recoverD, map_sub, (derivative ℝ).leibniz, PowerSeries.derivative_C,
+  rw [recoverD, map_sub (derivative ℝ), (derivative ℝ).leibniz, PowerSeries.derivative_C,
     PowerSeries.derivative_X, (derivative ℝ).map_one_eq_zero]
   simp only [smul_eq_mul]
   ring
@@ -85,7 +85,7 @@ private theorem recoverD_slope (n : ℕ) (hr : 3 ≤ r) :
     ((2*n : ℕ) : PowerSeries ℝ) * (-(C ((r : ℝ) - 1) * X * (1 + C ((r : ℝ) - 1) * X)⁻¹)) +
       (((r-2)*n : ℕ) : PowerSeries ℝ) *
         (X * (1 - C ((r : ℝ) - 1) * X) * (1 + C ((r : ℝ) - 1) * X)⁻¹ * (1 + X)⁻¹) =
-       -(n * recoverP r) := by
+       -((n : PowerSeries ℝ) * recoverP r) := by
   have hg := PowerSeries.inv_mul_cancel (1 + C ((r : ℝ) - 1) * X) (by simp)
   have hh := PowerSeries.inv_mul_cancel (1 + X : PowerSeries ℝ) (by simp)
   rw [recoverP, Nat.cast_mul, Nat.cast_mul, Nat.cast_sub (by omega : 2 ≤ r)]
@@ -96,13 +96,13 @@ private theorem recoverD_slope (n : ℕ) (hr : 3 ≤ r) :
     - (n : PowerSeries ℝ) * (r : PowerSeries ℝ) * X * (1 + X)⁻¹ * hg
 
 theorem recoverD_loopA (n : ℕ) (hr : 3 ≤ r) :
-    recoverD r (loopA n r) = -(n * recoverP r) * loopA n r := by
+    recoverD r (loopA n r) = -((n : PowerSeries ℝ) * recoverP r) * loopA n r := by
   rw [loopA, recoverD_eigen_mul (recoverD_eigen_pow (recoverD_minus r) (2*n))
     (recoverD_eigen_pow (recoverD_plus r) ((r-2)*n)), recoverD_slope n hr]
 
 theorem recoverD_term (n i : ℕ) (hr : 3 ≤ r) :
     recoverD r (loopA n r * loopT r ^ i) =
-      ((i : PowerSeries ℝ) - n * recoverP r) * (loopA n r * loopT r ^ i) := by
+      ((i : PowerSeries ℝ) - (n : PowerSeries ℝ) * recoverP r) * (loopA n r * loopT r ^ i) := by
   rw [recoverD_eigen_mul (recoverD_loopA n hr) (recoverD_eigen_pow (recoverD_loopT r) i)]
   ring
 

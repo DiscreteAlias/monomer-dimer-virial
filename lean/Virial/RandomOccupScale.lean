@@ -30,7 +30,6 @@ theorem desc_limit (hr : 0 < r) (k : ℕ) :
     have hp : (0:ℝ) < n := by exact_mod_cast (show 0 < n by omega)
     rw [Nat.descFactorial_succ, Nat.cast_mul, Nat.cast_sub hk, Nat.cast_mul, pow_succ']
     field_simp
-    <;> ring
 
 theorem choose_limit (hr : 0 < r) (k : ℕ) :
     Tendsto (fun n : ℕ => ((n*r).choose k : ℝ) / (n : ℝ)^k)
@@ -70,7 +69,6 @@ theorem evenValue_eq (hr : 0 < r) (a : ℕ) :
   rw [div_pow, ← pow_mul, Nat.mul_comm a 2, choose_two hr, div_pow, mul_pow, hf,
     div_div_eq_mul_div]
   field_simp
-  <;> ring
 
 theorem evenValue_le (hr : 3 ≤ r) (a : ℕ) :
     evenValue r a ≤ ((r:ℝ)-1)^(2*a) := by

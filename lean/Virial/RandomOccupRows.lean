@@ -110,7 +110,7 @@ theorem card_double_fiber (r : ℕ) (t : Finset (Fin n)) :
       (r.choose 2)^t.card := by
   have hc : (univ : Finset (↥t → LabelPair r)).card = (r.choose 2)^t.card := by
     rw [card_univ, Fintype.card_fun, Fintype.card_coe]
-    simp [LabelPair, card_powersetCard]
+    simp [card_powersetCard]
   rw [← hc]
   symm
   apply card_bij (fun f _ => ofLabels t f)

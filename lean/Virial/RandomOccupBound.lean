@@ -61,7 +61,7 @@ theorem support_bound (F : Finset (Finset (Fin n × Fin r))) (hn : 0 < n)
       exact (layer_bound F k).trans (Nat.mul_le_mul
         (hkn.trans (pow_le_pow_right₀ hn hka))
         (pow_le_pow_right₀ (by norm_num) (Nat.mul_le_mul_right r hka)))
-    _ = _ := by simp [mul_assoc,mul_left_comm,mul_comm]
+    _ = _ := by simp [mul_left_comm,mul_comm]
 
 theorem excess_bound (hn : 0 < n) (r : ℕ) (ha : e ≤ 2*a+2) :
     (eligibleSets n r e).card ≤ (doubleSets n r e).card + ((a+1)*2^(a*r))*n^a := by
