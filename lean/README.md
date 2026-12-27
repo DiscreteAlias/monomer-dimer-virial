@@ -423,3 +423,28 @@ For the two circles the bound is $PBW$. On the boundary, $B$ maximizes the **sum
 The three sign theorems concern the specified periodic graphs. They leave open the first negative indices and relative frequencies of the signs. The fixed-size results cover all densities below one on growing period quotients. They leave close packing and convergence of the pressure on free boxes outside the graph-level statements.
 
 The larger prescribed-neighborhood constructions and earlier first-negative indices are separate results in [the archive](../audit/README.md). They are outside this formalization.
+
+## Finite random bipartite graphs
+
+The results in `Virial.RandomMatching` address the simultaneous questions III.5 and IV.5 in [Federbush, *Four Amazing Positivities*](https://arxiv.org/abs/2105.10772v5). Their scope differs from the three infinite periodic graphs discussed above.
+
+**Status.** The Lean proof of joint positivity is conditional. The two moment estimates in the following table remain hypotheses of [`federbush_of_estimates`](Virial/RandomCoordinates.lean). None of these files declares them as axioms.
+
+For fixed degree $r ≥ 3$, take the uniform distribution on the simple regular bipartite graphs on two specified labelled sets of $n$ vertices. The conclusion of [`simultaneous_of_moments`](Virial/RandomBound.lean) concerns the probability of one event. For every starting size $i$ and order $k ≥ 2$ with $i+k ≤ n$, the differences of both normalized sequences are strictly positive. Graph positivity at orders zero and one is non-strict. [`relative_of_moments`](Virial/RandomBound.lean) controls the relative error for each positive tolerance.
+
+| Formal hypothesis | What a complete proof must still establish |
+|---|---|
+| [`SquareBound`](Virial/RandomCoordinates.lean) | For normalized matching counts, bound the mean square of each explicit triangular coordinate through the last level, with one constant depending only on the degree. |
+| [`LogMoments`](Virial/RandomMoments.lean) | For each fixed Newton coefficient of the logarithm, eventually dominate its weighted absolute mean by a summable sequence independent of graph size. The size threshold may depend on the index. |
+
+### What the library checks
+
+- [Graph model](Virial/RandomAdjacency.lean) and [sampling law](Virial/RandomEnsemble.lean). Regular binary incidence matrices exist for $r ≤ n$. Hall's theorem gives positive matching counts at every size for positive degree. The two initial normalizations hold.
+- [Stub pairings](Virial/RandomPairing.lean). Conditioning a uniform pairing on simplicity gives the uniform graph law. The transfer of high-probability events requires an eventual positive lower bound on the probability of simplicity.
+- [Counting formulas](Virial/RandomCounts.lean), [baseline lower bounds](Virial/RandomBaseline.lean), [Newton bounds](Virial/RandomNewton.lean) and [uniform comparison](Virial/RandomUniform.lean). The estimates include $k=n$ and $i+k=n$.
+- [Weighted products](Virial/RandomProduct.lean), [exponential and logarithm](Virial/RandomFunctions.lean), [exact truncation](Virial/RandomTail.lean) and [finite logarithm estimate](Virial/RandomLog.lean). The [block argument](Virial/RandomBlocks.lean) chooses a single norm bound before fixing a finite cutoff, then lets the graph size grow.
+- [Level shapes](Virial/RandomLevels.lean), [entropy exponent](Virial/RandomExponent.lean) and [amplitude estimates](Virial/RandomAmplitude.lean). These include the geometric contraction, binomial estimates and an amplitude bound given its coefficient majorant. The analytical estimates alone do not identify the random amplitudes.
+- [Forward substitution](Virial/RandomCoordinates.lean) proves existence and uniqueness of the amplitudes for any array, so the remaining bound involves only explicit functions of the graph.
+- [The final implication](Virial/RandomBound.lean) combines the two displayed hypotheses with the estimates above. The alternative [`simultaneous_of_tight`](Virial/RandomEnsemble.lean) accepts tightness of the logarithmic Newton norm directly.
+
+The established mean formula is [Friedland, Krop and Markström, Lemma 4.5](https://arxiv.org/abs/0801.2256). The formal comparison uses its explicit expression. For the original finite-graph conventions see [graph positivity](https://arxiv.org/abs/1409.4549) and [virial positivity](https://arxiv.org/abs/1502.06734).

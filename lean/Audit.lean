@@ -31,6 +31,10 @@ open Lean
 #check Virial.RandomMatching.simultaneous_of_moments
 #check Virial.RandomMatching.shifted_coeff_nonneg
 #check Virial.RandomMatching.relative_of_moments
+#check Virial.RandomMatching.level_expansion
+#check Virial.RandomMatching.coord_unique
+#check Virial.RandomMatching.levelMoments_iff
+#check Virial.RandomMatching.federbush_of_estimates
 
 -- Require these particular public statements as well as a nonempty library.
 #check Virial.BlockGeometry.k33_dimension

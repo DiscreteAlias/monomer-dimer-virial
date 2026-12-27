@@ -120,6 +120,7 @@ import Virial.RandomBaseline
 import Virial.RandomBlocks
 import Virial.RandomBound
 import Virial.RandomComparison
+import Virial.RandomCoordinates
 import Virial.RandomCore
 import Virial.RandomCounts
 import Virial.RandomEnsemble
