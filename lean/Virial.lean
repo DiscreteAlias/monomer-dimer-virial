@@ -6,7 +6,9 @@ import Virial.Bounds
 import Virial.BranchMessage
 import Virial.Branches
 import Virial.CanonicalBounds
+import Virial.CanonicalEntropy
 import Virial.CanonicalLimit
+import Virial.CanonicalVolumes
 import Virial.Cavity
 import Virial.CavityBound
 import Virial.Cells
