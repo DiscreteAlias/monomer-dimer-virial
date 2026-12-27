@@ -1,30 +1,43 @@
-# Monomer–dimer virial signs in four and six dimensions
+# Sign changes of monomer–dimer virial and entropy coefficients
 
-Can the virial coefficients and the entropy corrections of a regular bipartite lattice be negative infinitely often? This repository presents three periodic nearest-neighbor graphs for which a computer-assisted argument gives **both signs infinitely often in both series**.
+**Lunars Research** · [Three graph theorems](lean/Virial/CanonicalThermodynamics.lean) · [Lean proof guide](lean/README.md) · [Computational verification](docs/verification.md) · [Original 14-page audit](docs/Lunars-Dimension-Audit.pdf)
 
-[Read the 14-page audit](docs/Lunars-Dimension-Audit.pdf) · [Follow the proof](audit/Dimensions.tex) · [Reproduce the checks](docs/verification.md) · [Lean proofs and scope](lean/README.md) · [Review the additional calculation](docs/analysis.md)
+We construct three connected infinite periodic bipartite graphs on which the monomer–dimer virial coefficients and the analytic entropy corrections **each take both signs infinitely often**. Every graph is regular and vertex-transitive. Its edges are exactly the pairs of sites at the minimum distance.
 
-**Lean proves both signs infinitely often for the virial and entropy-correction coefficients of all three graphs.** The [four-dimensional theorem](lean/Virial/FourSigns.lean) gives $0<R<0.9932$ for the virial radius. The [six-dimensional theorems](lean/Virial/SixSigns.lean) give $0<R<0.97$ for the degree-four lift and $0<R<0.94$ for the degree-five simplex graph. For each graph all four sign parts have root limsup $1/R$.
+These graphs disprove I.4 and II.3 of [Federbush, *Four Amazing Positivities with Dimers/i-Matchings*](https://arxiv.org/abs/2105.10772v5) under his [periodic-graph definition of a lattice](https://arxiv.org/abs/1712.00613v4). Positivity on the usual hypercubic grids remains a separate question.
 
-**Scope.** Each theorem includes both primitive placements, the thermodynamic limits and the physical series. The [rectangle proof](lean/README.md#four-dimensional-sign-theorem) counts exactly two zeros with multiplicity. The [circle proofs](lean/README.md#six-dimensional-sign-theorems) use a quadratic comparison. Lean identifies the [pressure entropy](lean/README.md#positive-axis-continuation-and-entropy) with the [fixed-size matching entropy](lean/README.md#fixed-size-matching-entropy). For any growing period quotients and $2i/v\to p\in[0,1)$, the number of matchings of size $i$ is eventually positive and its logarithm per vertex converges to $S(p)$. The project is AI-assisted and open for external review.
+## The three results
 
-## Main examples
+For each graph the virial and entropy-correction series have a common radius $R$. Each sign part of each sequence has root limsup $1/R>1$. The last column gives strict upper bounds on the radius.
 
-All bonds have length one. In the displayed placements the minimum distance across different blocks, after excluding bonds, is exactly $\sqrt 3$. The first and third graphs admit a second placement attaining $\sqrt{2+\sqrt 2}$.
+| Lean theorem in `Virial` | Degree | Dimension | Block | Sites per primitive cell | Minimum nonedge distance | Radius |
+|---|---:|---:|---|---:|---|---:|
+| [`Crystal.canonical_four`](lean/Virial/CanonicalThermodynamics.lean#L65) | 4 | 4 | $K_{3,3}$ | 12 | $\sqrt{3/2}$ | $<0.9932$ |
+| [`Hex.canonical_six`](lean/Virial/CanonicalThermodynamics.lean#L38) | 4 | 6 | $K_{3,3}$ | 36 | $\sqrt{3/2}$ | $<0.9700$ |
+| [`Crystal.canonical_six`](lean/Virial/CanonicalThermodynamics.lean#L51) | 5 | 6 | $K_{4,4}$ | 16 | $\sqrt{4/3}$ | $<0.9400$ |
 
-| Site degree | Ambient space | Block | Sites in a primitive cell | Closest nonedge overall | Virial radius |
-|---:|---|---|---:|---|---:|
-| 4 | $\mathbb R^4$ | $K_{3,3}$ | 12 | $\sqrt{3/2}$ | $<0.9932$ |
-| 4 | $\mathbb R^6$ | $K_{3,3}$ | 36 | $\sqrt{3/2}$ | $<0.9700$ |
-| 5 | $\mathbb R^6$ | $K_{4,4}$ | 16 | $\sqrt{4/3}$ | $<0.9400$ |
+**A consequence at physical density.** On the degree-five graph at covered fraction $p=0.95$, the individual terms of both series have subsequences tending to positive and negative infinity. Indeed $p/R>1$. The pressure and entropy themselves are real analytic at that density.
 
-Each point set has full-rank periods and a transitive group of Euclidean symmetries. Lean also proves that the [displayed cells are primitive](lean/Virial/Cells.lean). Its contact graph is connected, bipartite and regular. The two examples in six dimensions use separate point sets. The dimension lower bounds four and six require the specified induced blocks at their optimal global nonedge gap.
+**Thermodynamic limit.** Let $\Lambda$ be the translation lattice of a placement. Lean proves the [fixed-size matching interpretation](lean/Virial/CanonicalVolumes.lean) on quotients by $j\Lambda$ with $j\ge 6$ and $j\to\infty$. For every sequence of sizes $i$ with $2i/v\to p\in[0,1)$, where $v$ is the number of sites, the matching counts are eventually positive and their logarithms per site converge to $S(p)$. Volume growth alone can leave a short period fixed.
 
-**Lean entry points.** [The two simplex constructions](lean/Virial/Sheared.lean) give each graph at both zero and fifteen degrees. [The tilted lift](lean/Virial/Tilted.lean) and [its untilted version](lean/Virial/Twisted.lean) give degree four in six dimensions. Each [realization](lean/Virial/Periodic.lean) identifies unit distance with adjacency, excludes shorter distances and proves both nonedge minima are attained. See the [theorem map](lean/README.md#infinite-periodic-graphs) for the precise statements.
-
-The target statements are I.4 and II.3 in [Federbush, *Four Amazing Positivities with Dimers/i-Matchings*](https://arxiv.org/abs/2105.10772). We use the [periodic graph definition of a lattice](https://arxiv.org/abs/1712.00613). Positivity on the standard hypercubic grids remains a separate question.
+**Geometry.** Each graph has two [primitive Euclidean placements](lean/README.md#infinite-periodic-graphs). The [radial simplex placements](lean/Virial/Crystals.lean) have closest interblock nonedge distance $\sqrt{2+\sqrt{2}}$. The [untilted lift](lean/Virial/Twisted.lean) has distance $\sqrt{5/2}$. The [sheared simplices](lean/Virial/Sheared.lean) and [tilted lift](lean/Virial/Tilted.lean) attain $\sqrt{3}$. The dimension lower bounds four and six require the specified induced blocks at their optimal global nonedge gap.
 
 ## Reproduce
+
+### Formal proof
+
+With Elan installed, run from the repository root
+
+```sh
+cd lean
+lake exe cache get
+lake build
+lake env lean Audit.lean
+```
+
+The [toolchain](lean/lean-toolchain) and [dependency manifest](lean/lake-manifest.json) pin the build. The [audit](lean/Audit.lean) checks the graph-level statements and restricts transitive axiom dependencies of project theorems and axioms to `propext`, `Classical.choice` and `Quot.sound`.
+
+### Computational checks
 
 From the repository root on Linux with Python 3.10+ and a C++17 compiler named `g++`, run
 
@@ -36,7 +49,7 @@ The command checks the archived file hashes, reruns all 20 original checks and e
 
 ## What the calculation shows
 
-Write $p$ for the fraction of vertices covered by dimers. Let $m_k$ be the coefficients of the pressure $M(p)=p/2+\sum_{k\ge 2}m_kp^k$, and $a_k$ the entropy corrections in the convention on page 6. They obey $m_k=1/k-(k-1)a_k$.
+Write $p$ for the fraction of vertices covered by dimers. Let $m_k$ be the coefficients of the pressure $M(p)=p/2+\sum_{k\ge 2}m_kp^k$, and $a_k$ the entropy corrections in the convention on page 6 of the [original audit](docs/Lunars-Dimension-Audit.pdf). They obey $m_k=1/k-(k-1)a_k$.
 
 The proof bounds the effect of the first return to an already visited block in the tree of simple paths. It encloses the density along a contour and along a path connecting the contour to the low-activity expansion. The contour replay gives winding number two. For the rectangle, Lean proves this by adding changes of continuous argument on six pieces. For the circles, Lean forces a repeated density value by comparison with a quadratic. Two preimages of the same density, counted with multiplicity, obstruct the analytic pressure expansion. Continuation on the positive axis then forces each sign part to have the same radius $R<1$.
 
@@ -72,5 +85,7 @@ This gives exponential subsequences. The relative sign frequencies and the first
 The [archived supplement](audit/README.md) preserves earlier stages of the work for comparison. Its first negative pairs $(a_{55},m_{83})$ and $(a_{25},m_{45})$ refer to the larger local-agreement constructions.
 
 ## Review
+
+This AI-assisted project is open for external review. The [audit source](audit/Dimensions.tex) and [additional analysis](docs/analysis.md) describe the computational arguments. The formal proof uses [rectangle winding](lean/README.md#four-dimensional-sign-theorem) and [circle comparisons](lean/README.md#six-dimensional-sign-theorems).
 
 Useful checks include auditing the first-return partition and the analytic continuation argument, testing the period symmetries and comparing the finite arithmetic with other implementations. For a discrepancy, please include the claim or file, the command and the smallest example or failed inequality you can isolate. Cite a specific commit when referring to this work.
