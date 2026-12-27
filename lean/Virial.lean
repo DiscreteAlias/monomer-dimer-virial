@@ -80,6 +80,7 @@ import Virial.LiftMap
 import Virial.LiftRefinement
 import Virial.LogChange
 import Virial.Matching
+import Virial.MatchingCounts
 import Virial.MatchingLimit
 import Virial.MatchingTaylor
 import Virial.Multiplicity
