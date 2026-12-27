@@ -114,7 +114,9 @@ import Virial.Primitive
 import Virial.Pringsheim
 import Virial.Projection
 import Virial.Radial
+import Virial.RandomAddition
 import Virial.RandomAdjacency
+import Virial.RandomAggregate
 import Virial.RandomAmplitude
 import Virial.RandomBaseline
 import Virial.RandomBlocks
@@ -129,6 +131,7 @@ import Virial.RandomEnsemble
 import Virial.RandomExchange
 import Virial.RandomExponent
 import Virial.RandomFunctions
+import Virial.RandomInvert
 import Virial.RandomLevels
 import Virial.RandomLog
 import Virial.RandomMoments

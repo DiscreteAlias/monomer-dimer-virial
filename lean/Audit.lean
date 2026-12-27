@@ -21,6 +21,11 @@ open Lean
 #check Virial.RandomMatching.walk_proportional
 #check Virial.RandomMatching.recover_level
 #check Virial.RandomMatching.kernel_total
+#check Virial.RandomMatching.coord_radial_one
+#check Virial.RandomMatching.coord_radial_inv
+#check Virial.RandomMatching.zonal_addition
+#check Virial.RandomMatching.overlap_covariance
+#check Virial.RandomMatching.coord_overlap
 
 #check Virial.RandomMatching.wt_mul_le
 #check Virial.RandomMatching.wt_high
