@@ -65,7 +65,7 @@ theorem denom_im {x : ι → ℂ} (h : ∀ i, (x i).im ≤ 0) (z : ℂ) (l : Lis
   | nil => simp
   | cons i l ih =>
     rw [List.map_cons, List.sum_cons, add_comm (x i), sub_add_eq_sub_sub, Complex.sub_im]
-    exact ih.trans (le_sub_self_iff.mpr (h i))
+    exact ih.trans (by linarith [h i])
 
 theorem denom_gap {x y : ι → ℂ} {z w : ℂ} {t : ℝ}
     (hz : 0 < z.im) (hw : 0 < w.im) (hx : ∀ i, (x i).im < 0) (hy : ∀ i, (y i).im < 0)

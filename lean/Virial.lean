@@ -26,6 +26,8 @@ import Virial.Estimate
 import Virial.Examples
 import Virial.FirstHit
 import Virial.FixedReturn
+import Virial.ForwardDisk
+import Virial.ForwardFixed
 import Virial.Frames
 import Virial.GraphReturns
 import Virial.Green
