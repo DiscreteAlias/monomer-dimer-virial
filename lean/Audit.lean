@@ -19,6 +19,16 @@ open Lean
 #check Virial.RandomMatching.finite_log_bound
 #check Virial.RandomMatching.tight_of_blocks
 #check Virial.RandomMatching.simultaneous_of_blocks
+#check Virial.RandomMatching.card_pairFiber
+#check Virial.RandomMatching.simplePair_iff_regular
+#check Virial.RandomMatching.pairing_conditional
+#check Virial.RandomMatching.typical_of_pairings
+#check Virial.RandomMatching.wt_level
+#check Virial.RandomMatching.level_eq_choose
+#check Virial.RandomMatching.amplitude_nat_le
+#check Virial.RandomMatching.counts_of_levels
+#check Virial.RandomMatching.fixedBlocks_of_moments
+#check Virial.RandomMatching.simultaneous_of_moments
 
 -- Require these particular public statements as well as a nonempty library.
 #check Virial.BlockGeometry.k33_dimension
