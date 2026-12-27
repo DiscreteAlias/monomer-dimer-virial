@@ -34,6 +34,8 @@ open Lean
 #check Virial.RandomMatching.level_expansion
 #check Virial.RandomMatching.coord_unique
 #check Virial.RandomMatching.levelMoments_iff
+#check Virial.RandomMatching.orthogonal_of_triangular
+#check Virial.RandomMatching.orbit_coord_second
 #check Virial.RandomMatching.federbush_of_estimates
 
 -- Require these particular public statements as well as a nonempty library.

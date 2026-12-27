@@ -132,6 +132,7 @@ import Virial.RandomMoments
 import Virial.RandomNewton
 import Virial.RandomPairing
 import Virial.RandomProduct
+import Virial.RandomProjection
 import Virial.RandomTail
 import Virial.RandomUniform
 import Virial.RealActivity

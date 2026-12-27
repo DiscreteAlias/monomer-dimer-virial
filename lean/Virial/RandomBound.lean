@@ -41,7 +41,7 @@ private theorem level_majorant {C a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (h : 
   have hsum := ((summable_pow_mul_geometric_of_norm_lt_one 1 h').add
     (summable_geometric_of_norm_lt_one h')).mul_left C
   refine hsum.congr (fun j => ?_)
-  simp only [Pi.add_apply, pow_one, mul_pow]
+  simp only [pow_one, mul_pow]
   ring
 
 theorem counts_of_levels {r : ℕ} (hr : 3 ≤ r) (hm : LevelMoments r) :

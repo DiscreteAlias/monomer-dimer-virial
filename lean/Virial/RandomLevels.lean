@@ -90,7 +90,7 @@ theorem wt_level_factor {n : ℕ} {q S D : ℝ} (hn : 0 < n) (hq : 2 ≤ q)
     have he : g = fun i => t * B n 1 i := by
       funext i
       simp only [g, t, B, Nat.choose_one_right]
-      field_simp <;> ring
+      field_simp
     rw [he, wt_const_mul, wt_B (show 1 ≤ n from hn), pow_one, abs_of_pos ht]
   have hres : wt n S (fun i => (1 - g i)⁻¹) ≤ (1 - t * S)⁻¹ := by
     rw [← hw]
@@ -107,7 +107,7 @@ theorem wt_level_factor {n : ℕ} {q S D : ℝ} (hn : 0 < n) (hq : 2 ≤ q)
       rw [div_le_div_iff₀ (sub_pos.mpr hts) (sub_pos.mpr hs)]
       apply sub_nonneg.mp
       have hc := mul_nonneg (sub_nonneg.mpr hS) (sub_nonneg.mpr hqt)
-      convert hc using 1 <;> ring
+      convert hc using 1; ring
 
 theorem wt_prod_range_le {n j : ℕ} {S C : ℝ} (hS : 1 ≤ S) (hC : 0 ≤ C)
     (f : ℕ → ℕ → ℝ) (hf : ∀ l, l < j → wt n S (f l) ≤ C) :
@@ -170,7 +170,7 @@ private theorem level_factor_cast {n q i l : ℕ} (hl : l < n) (hi : i ≤ n) (h
     _ = (D - n) / (D - i) := by
       change (1 - (n : ℝ) / D) / (1 - (i : ℝ) / D) = _
       rw [div_eq_div_iff hden.ne' (sub_pos.mpr hid).ne']
-      field_simp <;> ring
+      field_simp
     _ = _ := by
       dsimp [D]
       rw [Nat.cast_mul, Nat.cast_sub hnat, Nat.cast_mul, Nat.cast_add, Nat.cast_one]
@@ -200,6 +200,6 @@ theorem level_eq_choose {n q i j : ℕ} (hj : j ≤ n) (hi : i ≤ n) (hq : 2 �
   rw [level, B, he, Finset.prod_div_distrib, level_falling_prod h₁, level_falling_prod h₂,
     Nat.descFactorial_eq_factorial_mul_choose, Nat.descFactorial_eq_factorial_mul_choose,
     Nat.cast_mul, Nat.cast_mul]
-  field_simp <;> ring
+  field_simp
 
 end Virial.RandomMatching

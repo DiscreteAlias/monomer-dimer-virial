@@ -25,7 +25,7 @@ theorem level_zero_of_lt {n i j : ℕ} {q : ℝ} (h : i < j) : level n j q i = 0
 
 /-- Forward substitution in the lower triangular matrix of level values. -/
 def coord (n q : ℕ) (f : ℕ → ℝ) (i : ℕ) : ℝ :=
-  (f i - ∑ j ∈ range i, if h : j < i then coord n q f j * level n j q i else 0) /
+  (f i - ∑ j ∈ range i, if _h : j < i then coord n q f j * level n j q i else 0) /
     level n i q i
 termination_by i
 decreasing_by omega
