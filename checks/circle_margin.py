@@ -6,7 +6,7 @@ replace selected parents only in the comparison with a rotated square.
 from math import isqrt
 
 from .contours import SPECS, contour, cover
-from .disks import Q, enclose
+from .disks import Disk, Q, decimal_point, enclose, mul
 from .error import image
 from .images import check_image, pack
 from .reference import ROOT, encode, decode, direct_rates, rounded_boxes
@@ -38,6 +38,19 @@ def slack(address, disk, target, direction):
     magnitude = isqrt((u*u+v*v)*Q**2)+1
     cost = disk.r*m + 2*((disk-target).norm()+1)
     return (projection*Q*m//(magnitude*d) - cost)//m
+
+
+def displacement(graph, lam, disk, target, direction):
+    """Mirror the kernel test, including the non-unit comparison scale."""
+    center = (decimal_point(2304846, 159094, 6) if graph == LIFT
+              else decimal_point(2881293, 211385, 6))
+    coefficient = Disk(direction[0]*Q, direction[1]*Q)
+    radius = 6*Q//100
+    d = lam-center
+    vector = coefficient*(d*d)
+    score = (Disk(disk.x, disk.y)-target)*Disk(vector.x, -vector.y, vector.r)
+    cap = mul(abs(coefficient), mul(radius, radius))
+    return score.x-score.r-mul(disk.r, cap)
 
 
 def conflict(witness):
@@ -91,14 +104,18 @@ def compare_circle(graph, segments, write=False):
     witness = []
     mask, index = 0, 0
     inputs, images, margins = [], [], []
+    original, refined = [], []
+    reserve = 40_000_000_000 if graph == LIFT else 6_000_000_000_000
     for j, part in enumerate(segments[:4]):
-        for i, m, _, disk in part:
+        for i, m, domain, disk in part:
+            original.append(displacement(graph, domain, disk, target, gamma))
             address = (j, i, m)
             if graph == LIFT and address in ((0, 11, 64), (1, 47, 64)):
                 witness.append((*rotate(address, disk, target), disk.r))
             test = slack(address, disk, target, gamma)
             if test > 0:
                 margins.append(test)
+                refined.append(original[-1])
             else:
                 assert graph == LIFT
                 mask |= 1 << index
@@ -116,9 +133,13 @@ def compare_circle(graph, segments, write=False):
                     inputs.append(row)
                     images.append(child)
                     margins.append(slack(addr, child, target, gamma))
+                    refined.append(displacement(graph, lam, child, target, gamma))
             index += 1
     assert min(margins) > 0 and len(margins) == index+mask.bit_count()
+    assert len(refined) == len(margins) and min(refined) > reserve
+    print(f"Displacement {gamma}: minimum {min(refined)}/{Q}, reserve {reserve}/{Q}.", flush=True)
     if graph == LIFT:
+        assert min(original) <= reserve
         conflict(witness)
         assert len(inputs) == 2*mask.bit_count()
         path = ROOT / "LiftChildren.lean"

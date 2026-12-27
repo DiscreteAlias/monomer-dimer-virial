@@ -12,7 +12,7 @@ theorem Point.has_center (p : Point) : p.exactBox.has p.center := by
 
 theorem Box.has.reflect {b : Box} {x : ℂ} (h : b.has x) : b.reflect.has (conj x) := by
   have he : b.reflect.p.center = conj b.p.center := by
-    apply Complex.ext <;> simp [Box.reflect, Point.center]
+    apply Complex.ext <;> simp [Box.reflect, Point.center, neg_div]
   rw [Box.has, he, ← map_sub, Complex.norm_conj]
   exact h
 

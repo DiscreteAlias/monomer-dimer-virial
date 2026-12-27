@@ -211,6 +211,30 @@ open Lean
 #print Virial.Grid.liftTest
 #print Virial.Grid.fiveTest
 
+-- The complete six-dimensional signs, from ordered disks to physical limits.
+#check Virial.Grid.all_arcs
+#check Virial.Grid.lift_directions
+#check Virial.Grid.five_directions
+#check Virial.Grid.lift_needs_refinement
+#check Virial.Grid.Comparison.directional
+#check Virial.Grid.Comparison.boundary
+#check Virial.Grid.lift_boundary
+#check Virial.Grid.five_boundary
+#check Virial.Grid.Comparison.join
+#check Virial.Grid.Comparison.signs
+#check Virial.Grid.lift_signs
+#check Virial.Grid.five_signs
+#check Virial.Hex.signs_six
+#check Virial.Crystal.signs_six
+#print axioms Virial.Hex.signs_six
+#print axioms Virial.Crystal.signs_six
+#print Virial.Grid.Comparison.test
+#print Virial.Grid.Comparison.Boundary
+#print Virial.Grid.liftComparison
+#print Virial.Grid.fiveComparison
+#print Virial.SignedThermodynamics
+#print Virial.Pressure.Growth
+
 -- Expose the definitions behind the graph-level statements in the CI log.
 #print Virial.Signs.CoefficientIdentity
 #print Virial.Signs.Continues
