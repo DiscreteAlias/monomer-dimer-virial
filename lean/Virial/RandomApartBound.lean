@@ -110,14 +110,16 @@ theorem diagonal_lower (hn : 0 < n) (hr : 0 < r)
   have h := hit_fixed hn hr (s.image p) t
   simp only [mark_not, pairAvg_sub, pairAvg_const, card_image_of_injective _ p.injective,
     (mem_eligiblePairs.mp (hf p hs)).1, (mem_eligiblePairs.mp (hg p ht)).1] at h
-  exact sub_le_comm.mp h
+  unfold loss
+  linarith only [h]
 
 theorem diagonal_upper (F G : Selection n r) :
     pairAvg (fun p => pairAvg (fun q => separated F G p q p)) ≤
       pairAvg (fun p => apart (F p) (G p)) := by
   refine pairAvg_mono fun p => ?_
-  rw [apart_eq, ← pairAvg_const n r]
+  refine le_trans ?_ (pairAvg_const n r (apart (F p) (G p))).le
   refine pairAvg_mono fun q => ?_
+  rw [apart_eq]
   unfold separated
   exact sum_le_sum fun _ _ => sum_le_sum fun _ _ =>
     mul_le_of_le_one_right (mark_nonneg _) (mark_le_one _)

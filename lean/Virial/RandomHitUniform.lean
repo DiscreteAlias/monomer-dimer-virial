@@ -20,7 +20,7 @@ def exchange (x y : Fin n × Fin r) : Pairing n r :=
   Equiv.prodCongr (Equiv.swap x.1 y.1) (Equiv.swap x.2 y.2)
 
 theorem exchange_apply (x y : Fin n × Fin r) : exchange x y x = y := by
-  simp [exchange]
+  exact Prod.ext (Equiv.swap_apply_left x.1 y.1) (Equiv.swap_apply_left x.2 y.2)
 
 theorem exchange_eligible {s : EdgeSet n r} (hs : Eligible s) (x y : Fin n × Fin r) :
     Eligible (s.image (exchange x y)) := by
@@ -57,7 +57,7 @@ theorem exchange_sum {D : Finset (EdgeSet n r)}
           exact hz
         · exact fun h => mem_image.mpr ⟨x, h, he⟩
       rw [hm]
-    _ = ∑ t ∈ D.image (fun t => t.image e), mark (y ∈ t) := (sum_image hinj.injOn).symm
+    _ = ∑ t ∈ D.image (fun t => t.image e), mark (y ∈ t) := by rw [sum_image hinj.injOn]
     _ = _ := by rw [hD]
 
 theorem exchange_mean (hn : 0 < n) (hr : 0 < r) {D : Finset (EdgeSet n r)}
@@ -86,7 +86,7 @@ theorem hit_union (s t : EdgeSet n r) :
   · obtain ⟨x,hxs,hxt⟩ := Finset.not_disjoint_iff.mp h
     refine le_trans ?_ (single_le_sum (f := fun y => mark (y ∈ t))
       (fun _ _ => mark_nonneg _) hxs)
-    rw [mark_of_true h, mark_of_true hxt]
+    exact ((mark_of_true h).trans (mark_of_true hxt).symm).le
 
 theorem uniform (hn : 0 < n) (hr : 0 < r) {D : Finset (EdgeSet n r)}
     (hd : ∀ t ∈ D, t.card = d) (hs : ∀ t ∈ D, ∀ x y, t.image (exchange x y) ∈ D)

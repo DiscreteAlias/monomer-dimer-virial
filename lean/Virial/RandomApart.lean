@@ -73,6 +73,7 @@ private theorem avg2_swap {s t : EdgeSet n r} {F G : Selection n r}
     have hm (P : Prop) [Decidable P] (x : ℝ) : mark P * x = if P then x else 0 := by
       by_cases h : P <;> simp [h]
     simp only [mark_of_true h, one_mul, hm, pairAvg, ← sum_div]
+    simp only [hm] at hx
     rw [hx]
   · simp only [mark_of_false h, zero_mul]
 

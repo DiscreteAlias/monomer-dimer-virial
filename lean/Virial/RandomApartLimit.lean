@@ -14,12 +14,14 @@ namespace Virial.RandomMatching
 abbrev SelFamily (r : ℕ) := ∀ n, Selection n r
 variable {r a b : ℕ}
 
-theorem loss_limit (hr : 0 < r) (a b : ℕ) :
+theorem loss_limit (_hr : 0 < r) (a b : ℕ) :
     Tendsto (fun n => loss n r a b) atTop (𝓝 0) := by
-  have hp : (0:ℝ) < r := Nat.cast_pos.mpr hr
-  have ht : Tendsto (fun n : ℕ => (n:ℝ) * r) atTop atTop :=
-    tendsto_natCast_atTop_atTop.atTop_mul_const hp
-  exact tendsto_const_nhds.div_atTop ht
+  have h : Tendsto (fun n : ℕ => ((a:ℝ)*b/r) / (n:ℝ)) atTop (𝓝 0) :=
+    tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop
+  refine h.congr' (Eventually.of_forall fun n => ?_)
+  unfold loss
+  simp only [div_eq_mul_inv,mul_inv_rev]
+  ring
 
 theorem apart_error (hr : 3 ≤ r) (F G : SelFamily r)
     (lf : ∀ n, LocalSel (F n)) (lg : ∀ n, LocalSel (G n))

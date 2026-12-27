@@ -98,6 +98,8 @@ theorem meeting_count (h : Clean p (d+t)) (hdt : d ≤ t) :
     obtain ⟨hs,hu⟩ := mem_product.mp hv
     obtain ⟨hd,hc⟩ := mem_circuits.mp hs
     obtain ⟨ht,hu⟩ := mem_eligiblePairs.mp hu
+    change s.card = d at hd
+    change u.card = t-d at ht
     refine ⟨(s,s ∪ u),mem_meeting.mpr ⟨hs,mem_eligiblePairs.mpr ⟨?_,
       hc.1.union hu⟩,?_⟩,?_⟩
     · change (s ∪ u).card = t
