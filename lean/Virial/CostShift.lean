@@ -22,7 +22,9 @@ theorem Box.has.height (ha : a.has z) (hm : 0 < margin a) :
   unfold margin at hm
   have he : a.p.center.im = val a.p.y.toNat := by
     change (a.p.y:ℝ)/Q = _
-    rw [val, ← Int.cast_natCast, Int.toNat_of_nonneg (by omega)]
+    have hi : (a.p.y.toNat:ℝ) = (a.p.y:ℝ) := by
+      rw [← Int.cast_natCast, Int.toNat_of_nonneg (by omega)]
+    rw [val, hi]
   have hp : a.r < a.p.y.toNat := by omega
   have hd : |(z-a.p.center).im| ≤ val a.r := (Complex.abs_im_le_norm _).trans ha
   rw [Complex.sub_im, he, abs_le] at hd
@@ -67,7 +69,8 @@ theorem Box.has.shift (ha : a.has z) (hm : 0 < margin a) :
     rw [← add_val]
     exact div_le_div_of_nonneg_right (by exact_mod_cast hm₂) scale_pos.le
   have hc : a.shift.p.center = (val m:ℂ)*Complex.I := by
-    apply Complex.ext <;> simp [Box.shift, Point.center, val, m]
+    change (Point.mk 0 m).center = (val m:ℂ)*Complex.I
+    apply Complex.ext <;> simp [Point.center, val]
   have hx : Complex.I / (2*(z.im:ℂ)) = ((1/(2*z.im):ℝ):ℂ)*Complex.I := by
     push_cast
     ring
