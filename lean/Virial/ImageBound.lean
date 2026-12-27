@@ -1,4 +1,5 @@
 import Virial.ImageGrid
+import Virial.CostShift
 import Virial.ReferenceWords
 
 /-! Propagate the local costs and the scalar return bounds with the

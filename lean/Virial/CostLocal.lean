@@ -10,7 +10,7 @@ def Cost.covers (u : Cost) (d : Disk) : Prop :=
   ‖d.1‖ ≤ val u.c ∧ d.2 ≤ val u.v
 
 theorem Cost.covers.size_le {u : Cost} {d : Disk} (h : u.covers d) :
-    size d ≤ val u.size := by
+    FirstReturn.size d ≤ val u.size := by
   rw [Cost.size, add_val]
   exact add_le_add h.1 h.2
 
