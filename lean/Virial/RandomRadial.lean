@@ -21,7 +21,7 @@ theorem hit_change (S B : Finset α) (e p : Equiv.Perm α) :
     hit (S.image e) B p = hit S B (e.trans p) := by
   have he : S.image e ∩ B.image p.symm = (S ∩ B.image (e.trans p).symm).image e := by
     rw [image_inter _ _ e.injective, image_image]
-    have hf : (fun x => e ((e.trans p).symm x)) = p.symm := by funext x; simp
+    have hf : (e ∘ (e.trans p).symm) = p.symm := by funext x; simp
     rw [hf]
   rw [hit, hit, he, card_image_of_injective _ e.injective]
 
@@ -42,7 +42,7 @@ theorem radial_exists (n : ℕ) (B C : Finset α) (f g : ℕ → ℝ) :
   refine ⟨fun t => if he : ∃ a, R t a then he.choose else 0, ?_⟩
   intro S T hS hT
   have he : ∃ a, R (S ∩ T).card a := ⟨_,S,T,hS,hT,rfl,rfl⟩
-  rw [dif_pos he]
+  simp only [dif_pos he]
   obtain ⟨U,V,hU,hV,hc,hf⟩ := he.choose_spec
   obtain ⟨p,hp,hq⟩ := orbit_equiv U V S T (hU.trans hS.symm) (hV.trans hT.symm) hc
   exact Eq.trans (by rw [← hp, ← hq, covar_change] : covar S T B C f g = covar U V B C f g) hf

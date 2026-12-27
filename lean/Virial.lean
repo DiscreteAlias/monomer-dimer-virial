@@ -124,6 +124,7 @@ import Virial.RandomCondition
 import Virial.RandomCoordinates
 import Virial.RandomCore
 import Virial.RandomCounts
+import Virial.RandomCovariance
 import Virial.RandomEnsemble
 import Virial.RandomExchange
 import Virial.RandomExponent
@@ -137,6 +138,7 @@ import Virial.RandomPairing
 import Virial.RandomProduct
 import Virial.RandomProjection
 import Virial.RandomRadial
+import Virial.RandomRecurrence
 import Virial.RandomShift
 import Virial.RandomStub
 import Virial.RandomSwitch

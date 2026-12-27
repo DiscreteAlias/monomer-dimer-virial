@@ -15,6 +15,7 @@ variable {α : Type*} [DecidableEq α] [Fintype α]
 def exchanges (S : Finset α) (F : Finset α → ℝ) : ℝ :=
   ∑ x ∈ S, ∑ y ∈ Sᶜ, (F (S.image (Equiv.swap x y)) - F S)
 
+omit [Fintype α] in
 theorem exchange_image {S : Finset α} {x y : α} (hx : x ∈ S) (hy : y ∉ S) :
     S.image (Equiv.swap x y) = insert y (S.erase x) := by
   ext z
@@ -38,6 +39,7 @@ theorem exchange_image {S : Finset α} {x y : α} (hx : x ∈ S) (hy : y ∉ S) 
     exact Or.inr ⟨hz,e ▸ ha⟩
   · exact fun h => ⟨z, (h.resolve_left hz').2, he⟩
 
+omit [Fintype α] in
 theorem exchange_delta (S T : Finset α) (f : ℕ → ℝ) {x y : α}
     (hx : x ∈ S) (hy : y ∉ S) :
     let t := (S ∩ T).card
@@ -79,6 +81,7 @@ theorem exchange_delta (S T : Finset α) (f : ℕ → ℝ) {x y : α}
         grind
       rw [if_neg hyt, e, he, sub_self]
 
+omit [Fintype α] in
 private theorem sum_cases (U T : Finset α) (a b : ℝ) :
     (∑ z ∈ U, if z ∈ T then a else b) =
       ((U ∩ T).card:ℝ)*a + ((U.card:ℝ) - (U ∩ T).card)*b := by

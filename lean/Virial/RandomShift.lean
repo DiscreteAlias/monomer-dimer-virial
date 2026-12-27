@@ -254,7 +254,7 @@ lemma act_L (q : ℝ) (m : ℕ) (f : Seq) (k : ℕ) :
   | zero => cases k <;> simp [U, act, Y, D_zero]
   | succ m ih =>
     rw [act, L_add, ih, U_succ, D_add]
-    cases k <;> simp [Y] <;> ring
+    cases k <;> simp [Y]; ring
 
 lemma U_expand (q : ℝ) (m : ℕ) (f : Seq) (k : ℕ) :
     U q m f k = (m : ℝ) * f k + Y (D q (V q m f)) k := by
@@ -270,7 +270,7 @@ lemma P_act_L (q : ℝ) (m : ℕ) (f : Seq) (k : ℕ) :
   | zero => cases k <;> simp [U, act, Y]
   | succ m ih =>
     rw [act, P_L_add, ih, U_succ]
-    cases k <;> simp [Y] <;> ring
+    cases k <;> simp [Y]; ring
 
 lemma factor (q : ℝ) (m : ℕ) (f : Seq) (k : ℕ) :
     P q (act (L q) m f) k = f k + ((m : ℝ)-q) * Y f k + Y (Y (D q (V q m f))) k := by
@@ -589,5 +589,23 @@ theorem shiftedSum_le_amplitudeEval {q n j : ℕ} (hq : 2 ≤ q) (hj : 1 ≤ j) 
   obtain ⟨hv, hu⟩ := Shift.saddle_lt_one (by exact_mod_cast hq : (2 : ℝ) ≤ q)
     (div_pos hj₀ hn₀) ((div_le_one hn₀).mpr (by exact_mod_cast hjn))
   exact Shift.evaluation hq hj hjn hv hu
+
+/-- The inverse scalar sum is nonnegative despite its alternating formula. -/
+theorem shiftedSum_nonneg {q n j : ℕ} (hq : 2 ≤ q) (hj : 1 ≤ j) (hjn : j ≤ n) :
+    0 ≤ shiftedSum q n j := by
+  have hb : n-j+1 ≤ n := by omega
+  have h := (Shift.good_W (by omega : 1 ≤ q) (le_refl (0 : ℝ)) (by simp) n (n-j+1) hb).1 j
+  have he : ((q+1)*n-j+1) = q*n+(n-j+1) := by rw [Nat.add_mul, one_mul]; omega
+  rw [← he, Shift.shift_identity q n j hjn] at h
+  apply (mul_le_mul_iff_right₀ (by positivity : 0 < ((q : ℝ)+1)^j)).mp
+  rw [mul_zero]
+  exact h
+
+/-- Scalar decay with the natural binomial dimension and no evaluation hypothesis. -/
+theorem shifted_amplitude_le {q n j : ℕ} (hq : 2 ≤ q) (hj : 1 ≤ j) (hjn : j ≤ n) :
+    Real.sqrt ((((q + 1) * n).choose j : ℝ) - (((q + 1) * n).choose (j - 1) : ℝ)) *
+      shiftedSum q n j / ((q*n).choose j : ℝ) ≤
+      2 * Real.exp 2 * Real.sqrt j * (2 * Real.sqrt q / ((q : ℝ)+1))^j :=
+  amplitude_nat_le hq hj hjn (shiftedSum_le_amplitudeEval hq hj hjn)
 
 end Virial.RandomMatching
