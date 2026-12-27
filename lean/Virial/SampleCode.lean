@@ -14,4 +14,14 @@ def decode (n a : ℕ) : Sample :=
 def verifyRows (n : ℕ) (sharp : Bool) (l : List ℕ) :=
   l.all fun a => (decode n a).check n sharp
 
+theorem rows_append (n : ℕ) (sharp : Bool) {a b : List ℕ}
+    (ha : verifyRows n sharp a = true) (hb : verifyRows n sharp b = true) :
+    verifyRows n sharp (a++b) = true := by
+  simp only [verifyRows, List.all_append, Bool.and_eq_true] at *
+  exact ⟨ha,hb⟩
+
+theorem row_checked {n : ℕ} {sharp : Bool} {l : List ℕ} (ok : verifyRows n sharp l = true)
+    {a : ℕ} (ha : a ∈ l) : (decode n a).check n sharp = true :=
+  (List.all_eq_true.mp ok) a ha
+
 end Virial.Grid

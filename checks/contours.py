@@ -52,20 +52,26 @@ def contour(graph):
     return boundary, line(top, Disk(top.x, 8*Q))
 
 
-def certify(graph, segment, access=False, i=0, m=1):
+def cover(graph, segment, access=False, i=0, m=1):
+    """Retain the dyadic address and input disk as well as the output."""
     target, cutoff, gap = SPECS[graph]
     lam = segment(i, m)
     try:
         g = image(graph, lam, access)
         if abs(g) < cutoff and (access or (g-target).norm() > g.r+gap):
-            yield g
+            yield i, m, lam, g
             return
     except Subdivide:
         pass
     if m >= 2**22:
         raise ArithmeticError(f"Insufficient margins for {graph} at {lam}")
-    yield from certify(graph, segment, access, 2*i, 2*m)
-    yield from certify(graph, segment, access, 2*i+1, 2*m)
+    yield from cover(graph, segment, access, 2*i, 2*m)
+    yield from cover(graph, segment, access, 2*i+1, 2*m)
+
+
+def certify(graph, segment, access=False, i=0, m=1):
+    for _, _, _, g in cover(graph, segment, access, i, m):
+        yield g
 
 
 def winding(disks, target):
