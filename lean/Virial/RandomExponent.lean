@@ -61,7 +61,7 @@ private lemma entropy_mul {a x : ℝ} (hx : 0 < x) (h : x < a) :
   unfold binEntropy
   rw [hd, Real.log_div hx.ne' ha.ne', Real.log_div (sub_pos.mpr h).ne' ha.ne']
   field_simp
-  <;> ring
+  ring
 
 private lemma phi_split {q x : ℝ} (hq : 2 ≤ q) (hx : 0 < x) (hxq : x < q) :
     Phi q x = x * slopeLog q (saddle q x) + correction q (saddle q x) := by
@@ -131,7 +131,7 @@ private lemma correction_deriv {q v : ℝ} (hq : 0 < q) (hv : 0 ≤ v) :
       (q - 1) / 2 * (q * (2 * v) / (1 + q * v^2)) = -density q v * slopeD q v := by
     unfold density slopeD
     field_simp
-    <;> ring
+    ring
   rw [← he]
   exact ((d₂.const_mul q).sub d₁).sub (d₃.const_mul ((q - 1) / 2))
 
