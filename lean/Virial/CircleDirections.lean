@@ -29,10 +29,10 @@ theorem all_arcs {u : ℂ} (hu : ‖u‖ = 1) :
   rcases le_total 0 u.re with hx|hx <;> rcases le_total 0 u.im with hy|hy
   · obtain ⟨t,ht,he⟩ := first_arc hu hx hy
     exact ⟨0,by decide,t,ht,by rw [quarter, one_mul, he]⟩
-  · obtain ⟨t,ht,he⟩ := first_arc (u:=I*u) (by simp [norm_mul, hu])
+  · obtain ⟨t,ht,he⟩ := first_arc (u:=I*u) (by simp [hu])
       (by simpa using hy) (by simpa using hx)
-    exact ⟨3,by decide,t,ht,by rw [quarter, he, neg_mul, ← mul_assoc, I_mul_I]; simp⟩
-  · obtain ⟨t,ht,he⟩ := first_arc (u:=-(I*u)) (by simp [norm_mul, hu])
+    exact ⟨3,by decide,t,ht,by rw [show quarter 3 = -I from rfl, he, neg_mul, ← mul_assoc, I_mul_I]; simp⟩
+  · obtain ⟨t,ht,he⟩ := first_arc (u:=-(I*u)) (by simp [hu])
       (by simpa using hy) (by simpa using hx)
     exact ⟨1,by decide,t,ht,by rw [quarter, he, mul_neg, ← mul_assoc, I_mul_I]; simp⟩
   obtain ⟨t,ht,he⟩ := first_arc (u:= -u) (by simpa using hu)
@@ -47,6 +47,6 @@ theorem round_point (d : Comparison) {j : ℕ} (hj : j < 4) (t : ℝ) :
       norm_num [roundCurve, micro, Point.center, quarter, val, circleRadius, Q]
   have hc : (roundCurve d.x d.y j).circular = true := by interval_cases j <;> rfl
   have hs : (roundCurve d.x d.y j).start = d.origin := by interval_cases j <;> rfl
-  rw [Curve.atTime, hs, he, hc, if_true, mul_assoc]
+  rw [Curve.atTime, hs, he, hc, if_pos rfl, mul_assoc]
 
 end Virial.Grid

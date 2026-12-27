@@ -11,6 +11,7 @@ import Virial.Cells
 import Virial.CertifiedDensity
 import Virial.CertifiedReturns
 import Virial.Circle
+import Virial.CircleCriterion
 import Virial.CircleDirections
 import Virial.Consequences
 import Virial.Contacts
@@ -24,6 +25,8 @@ import Virial.Crystals
 import Virial.Decode
 import Virial.DensityLimit
 import Virial.Dimension
+import Virial.DirectionBound
+import Virial.DirectionCover
 import Virial.DirectionGrid
 import Virial.DirectionTables
 import Virial.DiskCertificates
@@ -135,6 +138,9 @@ import Virial.ShearSymmetry
 import Virial.Sheared
 import Virial.SignRadii
 import Virial.Signs
+import Virial.SixBoundary
+import Virial.SixPhysical
+import Virial.SixSigns
 import Virial.Slots
 import Virial.SpectralActivity
 import Virial.SpectralConsequences
