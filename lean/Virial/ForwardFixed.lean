@@ -58,6 +58,16 @@ theorem compare {z w x y : ι → ℂ} {b : ℝ} (hz : ∀ i, 0 < (z i).im)
   rw [ex, ey] at hh
   exact lt_irrefl _ hh
 
+theorem unique_lower {z : ℂ} (hz : 0 < z.im) {x y : ι → ℂ}
+    (hx : Lower x) (hy : Lower y)
+    (ex : next L (fun _ => z) x = x) (ey : next L (fun _ => z) y = y) : x = y := by
+  by_contra h
+  have hp := peak_pos hx hy h
+  have hlt := decrease L (z := fun _ => z) (w := fun _ => z) (fun _ => hz) (fun _ => hz)
+    hx hy (fun _ => by simpa [gap] using hp)
+  rw [ex, ey] at hlt
+  exact lt_irrefl _ hlt
+
 theorem exists_lower {z : ℂ} (hz : 0 < z.im) :
     ∃ x, Lower x ∧ next L (fun _ => z) x = x := by
   let K : Set ℂ := Metric.closedBall 0 z.im⁻¹ ∩ {a | a.im ≤ 0}

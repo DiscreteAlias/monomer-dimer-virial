@@ -19,6 +19,7 @@ import Virial.Crystals
 import Virial.Decode
 import Virial.DensityLimit
 import Virial.Dimension
+import Virial.DiskCertificates
 import Virial.Disks
 import Virial.DisksFive
 import Virial.DisksFour
@@ -58,6 +59,8 @@ import Virial.Multiplicity
 import Virial.Network
 import Virial.PackedDigits
 import Virial.PackedWalk
+import Virial.ParameterCurve
+import Virial.ParameterMidpoint
 import Virial.PathOperator
 import Virial.PathOperatorBound
 import Virial.PathOperatorParity

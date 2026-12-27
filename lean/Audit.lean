@@ -149,6 +149,29 @@ open Lean
 #print Virial.Certificate.liftBound
 #print Virial.Certificate.fiveBound
 
+-- The reference solution does not depend on which proposal was used.
+#check Virial.Forward.exists_lower
+#check Virial.Forward.unique_lower
+#check Virial.Forward.enclose
+#check Virial.Grid.residual_ok
+#check Virial.Grid.Sample.solve
+#check Virial.Grid.Inside.controls
+#check Virial.Grid.Sample.certify
+#check Virial.Grid.Records.fourRows_length
+#check Virial.Grid.Records.liftRows_length
+#check Virial.Grid.Records.fiveRows_length
+#check Virial.Grid.Records.fourRows_ok
+#check Virial.Grid.Records.liftRows_ok
+#check Virial.Grid.Records.fiveRows_ok
+#check Virial.Grid.four_disks
+#check Virial.Grid.lift_disks
+#check Virial.Grid.five_disks
+#print Virial.Grid.AtPoint
+#print Virial.Grid.Inside
+#print Virial.Grid.Controlled
+#print Virial.Grid.ceiling
+#print Virial.Grid.Sample.check
+
 -- Expose the definitions behind the graph-level statements in the CI log.
 #print Virial.Signs.CoefficientIdentity
 #print Virial.Signs.Continues
