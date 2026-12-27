@@ -2,7 +2,7 @@
 
 [Research audit](../docs/Lunars-Dimension-Audit.pdf) · [Main implications](Virial/PhysicalSigns.lean) · [Axiom check](Audit.lean) · [Computational replay](../docs/verification.md)
 
-**Lean proves the infinite periodic geometry, path-tree spectral representation and thermodynamic pressure for all three graphs.** Both Euclidean placements of each graph give the same pressure and entropy coefficients. Lean proves their [normalization and continuation](#positive-axis-continuation-and-entropy). Lean also proves the [first-return estimates and per-exit weights](#first-returns-and-turn-weights) on the actual path trees. The [return tables and infinite remainder](#certified-return-tables-and-half-walk-tail) give explicit bounds for the three graphs. The sign conclusions still depend on the [remaining hypotheses](#what-remains-to-connect).
+**Lean proves the infinite periodic geometry, path-tree spectral representation and thermodynamic pressure for all three graphs.** Both Euclidean placements of each graph give the same pressure and entropy coefficients. Lean proves their [normalization and continuation](#positive-axis-continuation-and-entropy). Lean also proves the [first-return estimates and per-exit weights](#first-returns-and-turn-weights) on the actual path trees. The [return tables and infinite remainder](#certified-return-tables-and-half-walk-tail) give explicit bounds for the three graphs. Lean now verifies the [reference solutions and turn inputs](#reference-equations-on-parameter-disks) on the parameter disks. The sign conclusions still depend on the [remaining hypotheses](#what-remains-to-connect).
 
 ## Check this revision
 
@@ -274,7 +274,42 @@ $$
 C_h b^{2h-1}\frac{(k-1)b^2}{1-((k-1)b)^2}.
 $$
 
-**Rounded evaluation.** [ReturnRounding](Virial/ReturnRounding.lean) proves the least-integer property of ceiling division and bounds each row and the remainder after scaling. [FixedReturn](Virial/FixedReturn.lean) gives `four_scaled`, `lift_scaled` and `five_scaled`. For natural inputs $O,S,Q$ satisfying $(k-1)\max(O,S)<Q$, they require the applicable turn weights to be at most $O/Q,S/Q$. They return a word bound of `Fixed.total` divided by $Q$, including a separate upward rounding for each row and one for the tail. This matches the arithmetic of [returns](../checks/error.py), which uses $Q=10^{18}$. The Lean proof covers the mathematical evaluator. Certification of the turn inputs on the actual contour disks is still needed.
+**Rounded evaluation.** [ReturnRounding](Virial/ReturnRounding.lean) proves the least-integer property of ceiling division and bounds each row and the remainder after scaling. [FixedReturn](Virial/FixedReturn.lean) gives `four_scaled`, `lift_scaled` and `five_scaled`. For natural inputs $O,S,Q$ satisfying $(k-1)\max(O,S)<Q$, they require the applicable turn weights to be at most $O/Q,S/Q$. They return a word bound of `Fixed.total` divided by $Q$, including a separate upward rounding for each row and one for the tail. This matches the arithmetic of [returns](../checks/error.py), which uses $Q=10^{18}$. The Lean proof covers the mathematical evaluator. The following section supplies the turn inputs.
+
+### Reference equations on parameter disks
+
+[DiskCertificates](Virial/DiskCertificates.lean) supplies a solution of the reference equations and simultaneous enclosures on every stored **closed** disk. The entry points in `Virial.Grid` are `four_disks`, `lift_disks` and `five_disks`. They apply to any starting port and word depth. The two simplex theorems take the Gram identities. For each spectral parameter there is one model providing the equations, the estimates of $G,h,v_j$, the prefix bounds and the word bounds. In dimension four it supplies the mass and phase bounds at the same time.
+
+| Graph | Boundary disks | Access disks | $A$ below | $(2n-1)\max(o,s)$ below |
+|---|---:|---:|---:|---:|
+| [Degree 4, dimension 4](Virial/DisksFour.lean) | 1,355 | 16 | 0.6900 | 0.7458 |
+| [Degree 4, dimension 6](Virial/DisksLift.lean) | 711 | 19 | 0.7166 | 0.7829 |
+| [Degree 5, dimension 6](Virial/DisksFive.lean) | 256 | 16 | 0.5923 | 0.6089 |
+
+The displayed bounds round the integer ceilings upward. In the sharp case the corresponding phase ratio is below 0.6197. [SampleCode](Virial/SampleCode.lean) gives the exact uniform ceilings, in order $Z,A,P,o,s,o',s'$, in units of $10^{-18}$. Each word estimate uses the tighter values for its own disk. Bounds on different columns can be attained on different disks.
+
+**Why a proposal suffices.** For a list of child species $L_i$, consider the finite map $F_z(x)_i=(z_i-\sum_{j\in L_i}x_j)^{-1}$. [HalfPlane](Virial/HalfPlane.lean) uses the normalized squared difference
+
+$$
+d(x,y)=\frac{|x-y|^2}{\Im(x)\Im(y)}
+$$
+
+for two inputs in the same open half-plane. Inversion preserves it. If the spectral inputs have $d<t$ and the child pairs have $d\le t$, the parent pair has $d<t$. For constant $z$ in the upper half-plane the map takes the product of the closed lower half-disks of radius $1/\Im z$ into itself and strictly below the real axis. [ForwardFixed](Virial/ForwardFixed.lean) minimizes the maximum component displacement on this compact image. A positive minimum would decrease after one application. This gives existence and uniqueness among lower-half-plane fixed points.
+
+Let $c$ be the disk center, $r$ the radius and $\varepsilon=10^{-11}$. A proposed vector $v$ with negative imaginary parts is an exact solution with input $w_i=1/v_i+\sum_{j\in L_i}v_j$. If $|w_i-c|\le\varepsilon$ and $\Im c>r+2\varepsilon$, [ForwardDisk](Virial/ForwardDisk.lean) compares the two solutions and proves
+
+$$
+|x_i-v_i|\le\frac{(r+\varepsilon)(-\Im v_i)}{\Im c-r-2\varepsilon}
+\qquad (|z-c|\le r).
+$$
+
+[ReferenceSystem](Virial/ReferenceSystem.lean) specializes the children to the root, bridge and internal levels. [GridProposal](Virial/GridProposal.lean) and [ReferenceCheck](Virial/ReferenceCheck.lean) prove that the cleared integer tests imply these hypotheses and that the rounded radii suffice. The floating-point iteration only proposes centers.
+
+**Turn arithmetic.** [Grid](Virial/Grid.lean) and [GridProduct](Virial/GridProduct.lean) justify the integer square root, ceiling divisions and signed component floors. [TurnGrid](Virial/TurnGrid.lean) groups the odd and even path products with their exact multiplicities. For the phase it sums complex squares before taking a modulus. [TurnBounds](Virial/TurnBounds.lean) proves all seven bounds and strict convergence. [ReferenceWords](Virial/ReferenceWords.lean) applies the scaled return theorems to these very same weights.
+
+**Coverage.** [ParameterCurve](Virial/ParameterCurve.lean) defines the four boundary pieces and a fifth piece for the vertical access segment up to imaginary part eight. Each has parameter $t\in[0,1]$. The quarter circle uses $(1+it)/(1-it)$ and its rotations. [ParameterMidpoint](Virial/ParameterMidpoint.lean) allows one rounding unit per coordinate. [ParameterTiles](Virial/ParameterTiles.lean) checks successive endpoints on a mesh of 32,768 intervals per piece, bounding variation over each entire subinterval by the speed times its half-width. [ParameterCover](Virial/ParameterCover.lean) proves that every parameter on each specified piece belongs to a certified disk. The final endpoint is included.
+
+[The replay](../checks/reference.py) matches the ordered input disks and addresses, checks the residual by multiplication, and recomputes all seven scaled fields using per-exit counts. See the [verification guide](../docs/verification.md#reference-records) for regeneration.
 
 ### Estimates used by the replay
 
@@ -284,7 +319,7 @@ $$
 
 The following are proof obligations for an end-to-end result.
 
-1. Certify the reference equations on parameter disks and the outward-rounded inequalities for the finite enclosures in Lean. This includes the rounded turn inputs needed to instantiate the explicit return bounds. For the circles the enclosures must imply the scalar-product, error, peak and access bounds through height eight.
+1. Complete the outward rounding of local residual costs and density errors. Check the resulting density disks against the required contour and access inequalities through height eight. For the circles, connect the chosen parameterization and estimates to the analytic contour criterion.
 2. For the four-dimensional rectangle, deduce the analytic zero count from the winding certificate.
 
 The larger prescribed-neighborhood constructions and earlier first-negative indices are separate results in [the archive](../audit/README.md). They are outside this formalization.

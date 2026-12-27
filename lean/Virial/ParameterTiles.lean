@@ -75,7 +75,7 @@ theorem locate {n : ℕ} {C : ℕ → Curve} {l : List ℕ} {k q : ℕ}
   | cons a l ih =>
     simp only [chain, Bool.and_eq_true, decide_eq_true_eq] at hc
     by_cases h : q < (tile a).last
-    · exact ⟨a,List.mem_cons_self, hc.1.1.le.trans lo,h,hc.1.2⟩
+    · exact ⟨a,by simp, hc.1.1.le.trans lo,h,hc.1.2⟩
     obtain ⟨b,hb,ht⟩ := ih hc.2 (le_of_not_gt h)
     exact ⟨b,List.mem_cons_of_mem _ hb,ht⟩
 

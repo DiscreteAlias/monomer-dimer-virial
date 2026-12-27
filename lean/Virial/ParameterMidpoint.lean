@@ -15,15 +15,17 @@ def direction (arcFlag : Bool) (a b : ℕ) : Fraction :=
   if arcFlag then ⟨⟨(b:ℤ)^2-(a:ℤ)^2, 2*a*b⟩, b^2+a^2⟩ else ⟨⟨a,0⟩,b⟩
 
 theorem direction_pos (c : Bool) (a b : ℕ) (hb : 0 < b) : 0 < (direction c a b).den := by
-  cases c <;> simp [direction] <;> positivity
+  cases c
+  · exact hb
+  change 0 < b^2 + a^2
+  positivity
 
 theorem arc_rational (a b : ℕ) (hb : 0 < b) :
     arc ((a:ℝ)/b) = (direction true a b).value := by
   have hbr : 0 < (b:ℝ) := by exact_mod_cast hb
   rw [arc, div_eq_iff (bottom_ne _)]
   apply Complex.ext <;>
-    simp [direction, Fraction.value, Complex.mul_re, Complex.mul_im, Complex.sub_re,
-      Complex.sub_im] <;>
+    simp [direction, Fraction.value, -Complex.ofReal_div] <;>
     field_simp <;> ring
 
 theorem rational (c : Bool) (a b : ℕ) (hb : 0 < b) :
@@ -63,14 +65,14 @@ theorem Curve.midpoint (s : Curve) (p : Point) (a b : ℕ) (hb : 0 < b)
   have hx : w.re * ((Q:ℝ) * f.den) = ((s.offset p f).x:ℝ) := by
     simp [w, Point.center, Fraction.value, offset]
     field_simp
-    <;> ring
+    ring
   have hy : w.im * ((Q:ℝ) * f.den) = ((s.offset p f).y:ℝ) := by
     simp [w, Point.center, Fraction.value, offset]
     field_simp
-    <;> ring
+    ring
   refine (Complex.norm_le_abs_re_add_abs_im w).trans
     ((add_le_add (component hd hx hh.1) (component hd hy hh.2)).trans_eq ?_)
-  simp [val, ← add_div]
-  <;> ring
+  simp [val]
+  ring
 
 end Virial.Grid

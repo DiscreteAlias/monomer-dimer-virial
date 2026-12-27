@@ -40,6 +40,21 @@ The [first-return proof guide](../lean/README.md#first-returns-and-turn-weights)
 
 The test compares each row across all initial labels, both sides and every relevant phase. Longer nonbacktracking return counts can include nonsimple walks. The tables used in the contour replay are still verified computationally.
 
+### Reference records
+
+The [disk proofs](../lean/README.md#reference-equations-on-parameter-disks) read 2,373 integer records. Each uses 19 decimal digits per field, read **from the right**. The leading field can omit leading zeroes. For dyadic interval $[i/m,(i+1)/m]$ on piece $j$, the low field is $10^{10}j+10^5m+i$. Pieces zero through three follow the boundary order. Piece four is the vertical access path. Next come the parameter center's two components and its radius. The remaining pairs store the real and negative imaginary proposal components for the root, bridge and internal depths in order. The scale is $10^{18}$.
+
+The [generator and checker](../checks/reference.py) are separate from the kernel proof. The ordinary verification commands read the committed records, compare every address and disk to the adaptive cover, recompute residuals by clearing one factor of the proposal, and compare all seven turn and prefix fields. Three negative controls per graph change a root, bridge or last internal value. [Lean](../lean/Virial/SampleSmoke.lean) tests rejection of the same nine changes.
+
+To propose fresh data, use a clean working copy and run
+
+```sh
+python3 -B -m checks.reference --write
+python3 -B verify.py --new
+```
+
+This rewrites the generated Lean modules. Inspect the diff before using the Lean build and audit commands above. Floating-point proposals may differ between platforms. A changed partition or changed ceilings require checking the new records and updating the corresponding proofs. Rebuilding the existing Lean files requires no Python execution.
+
 ## What the numbers mean
 
 The new checker prints a bound for the largest density modulus over the boundary and access path, and a lower bound for the distance from the boundary image to the target. Divide the printed integers by the displayed scale $10^{18}$. A successful result requires strict inequalities at every accepted piece and a winding number of two.

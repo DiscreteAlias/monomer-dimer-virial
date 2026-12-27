@@ -2,7 +2,7 @@
 
 This calculation reuses the graph constructions, contours and first-return estimate of the [audit](Lunars-Dimension-Audit.pdf), pp. 3–10. It combines explicit half-walk counts, a residual test for the reference Green functions and an adaptive disk cover of the **actual** density image. This is a second implementation of a shared mathematical argument. It cannot detect every possible error in the common argument.
 
-Run `python3 -B verify.py --new` to reproduce it. The Python modules under [checks](../checks/) use the standard library. Only the regression comparison reads the older return polynomials. The enclosures themselves come from newly enumerated counts.
+Run `python3 -B verify.py --new` to reproduce it. The Python modules under [checks](../checks/) use the standard library. Only the regression comparison reads the older return polynomials. The reference checks also compare the parameter disks with the committed Lean records. The enclosures themselves come from newly enumerated counts.
 
 ## 1. Counting suffixes of a first return
 
@@ -49,6 +49,8 @@ $$
 $$
 
 Thus a false floating-point proposal cannot pass on the strength of convergence of its numerical iteration. The integer residual test supplies the inclusion.
+
+The [Lean proof](../lean/README.md#reference-equations-on-parameter-disks) gives an alternative derivation of this same radius. It proves existence and uniqueness of the lower-half-plane solution of the finite reference system and controls its change under separate perturbations of the spectral input at each species. The integer test is verified on every stored parameter disk.
 
 ## 3. Transferring to the actual graph
 

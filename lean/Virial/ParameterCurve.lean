@@ -22,7 +22,7 @@ def Curve.speed (s : Curve) : ℕ :=
 private theorem bottom (t : ℝ) : 1 ≤ ‖1 - (t:ℂ)*Complex.I‖ := by
   simpa using Complex.abs_re_le_norm (1 - (t:ℂ)*Complex.I)
 
-private theorem bottom_ne (t : ℝ) : 1 - (t:ℂ)*Complex.I ≠ 0 :=
+theorem bottom_ne (t : ℝ) : 1 - (t:ℂ)*Complex.I ≠ 0 :=
   norm_pos_iff.mp (lt_of_lt_of_le zero_lt_one (bottom t))
 
 theorem arc_speed (t u : ℝ) : ‖arc t - arc u‖ ≤ 2 * |t-u| := by
