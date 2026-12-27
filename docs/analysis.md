@@ -103,4 +103,20 @@ For interval index $k$, set $b=2m$, $a=2k+1$ and $t_*=a/b$. Before rotation, the
 | Degree 4, dimension 6 | $1+2i$ | 711 | 53 | 764 | 0.000005617868304087 |
 | Degree 5, dimension 6 | $i$ | 256 | 0 | 256 | 0.001708690650488436 |
 
-All selected parents pass after one bisection into two children. The original 19 lift access intervals stay in place. The [separate lift data](../lean/Virial/LiftChildren.lean) and [refinement proof](../lean/Virial/LiftRefinement.lean) certify the new parameter cover and the ordered image disks in Lean. The scalar-product calculation in this section is checked by Python. The transfer from these arc estimates to all unit directions in the analytic theorem still needs a Lean proof.
+All selected parents pass after one bisection into two children. The original 19 lift access intervals stay in place. The [separate lift data](../lean/Virial/LiftChildren.lean) and [refinement proof](../lean/Virial/LiftRefinement.lean) certify the new parameter cover and the ordered image disks in Lean. The midpoint calculation is a Python check. Lean uses the same final arcs and proves a second estimate directly in the parameter plane.
+
+**Displacement on a certified disk.** Write $a$ for the parameter center and $b=0.06$. Put $z=a+bu$ and $V(z)=\gamma(z-a)^2$. For $|u|=1$ we have $V(z)=(\gamma b^2)u^2$ and $|V(z)|=|\gamma|b^2$. The positive factor $b^2$ preserves the comparison. The Lean field `factor` represents the direction $\gamma$ in this section and `Comparison.gamma` represents $\gamma b^2$. [DirectionGrid](../lean/Virial/DirectionGrid.lean) encloses $(c-p)\overline{V(z)}$ in a disk of center $w$ and radius $s$ using the whole parameter disk. For any density value $g(z)$ in the certified image disk,
+
+$$
+\Re\big((g(z)-p)\overline{V(z)}\big)
+\ge \Re w-s-r|\gamma|b^2.
+$$
+
+[DirectionBound](../lean/Virial/DirectionBound.lean) proves this estimate with outward rounding. The term multiplying $r$ uses the sharp modulus on the circle, even when the parameter enclosure extends beyond it. [DirectionTables](../lean/Virial/DirectionTables.lean) checks strict lower bounds in the last column with kernel reduction. The middle column reports the minimum computed by the [integer replay](../checks/circle_margin.py) on the same rows. These quantities use the scale of $V$ and differ from the unit-normalized midpoint clearances above.
+
+| Graph in dimension six | Minimum computed lower bound | Strict reserve in Lean |
+|---|---:|---:|
+| Degree 4 | 0.000000042450188943 | 0.00000004 |
+| Degree 5 | 0.000006142124640828 | 0.000006 |
+
+[CircleDirections](../lean/Virial/CircleDirections.lean) covers every unit direction, including quadrant endpoints, by using $t=\Im u/(1+\Re u)$ after rotation into the first quadrant. The certified partition then supplies the domain and image for each point. [The analytic application](../lean/Virial/CircleCriterion.lean) uses $T(u)=g(a+bu)$ and $E(u)=0$ because the projection and modulus estimates already include all image error. This proves the [two six-dimensional sign theorems](../lean/README.md#six-dimensional-sign-theorems) without a winding-number computation in Lean.

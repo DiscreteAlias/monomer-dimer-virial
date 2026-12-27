@@ -2,7 +2,7 @@
 
 [Research audit](../docs/Lunars-Dimension-Audit.pdf) · [Main implications](Virial/PhysicalSigns.lean) · [Axiom check](Audit.lean) · [Computational replay](../docs/verification.md)
 
-**Lean proves the infinite periodic geometry, path-tree spectral representation and thermodynamic pressure for all three graphs.** Both Euclidean placements of each graph give the same pressure and entropy coefficients. Lean proves their [normalization and continuation](#positive-axis-continuation-and-entropy). Lean also proves the [first-return estimates and per-exit weights](#first-returns-and-turn-weights) on the actual path trees. The [return tables and infinite remainder](#certified-return-tables-and-half-walk-tail) give explicit bounds for the three graphs. Lean verifies the [reference solutions and turn inputs](#reference-equations-on-parameter-disks) and the [density-image disks](#density-image-disks), including the finite access segments. The sign conclusions still depend on the [remaining hypotheses](#what-remains-to-connect).
+**Lean proves the infinite periodic geometry, path-tree spectral representation and thermodynamic pressure for all three graphs.** Both Euclidean placements of each graph give the same pressure and entropy coefficients. Lean proves their [normalization and continuation](#positive-axis-continuation-and-entropy). Lean also proves the [first-return estimates and per-exit weights](#first-returns-and-turn-weights) on the actual path trees. The [return tables and infinite remainder](#certified-return-tables-and-half-walk-tail) give explicit bounds for the three graphs. Lean verifies the [reference solutions and turn inputs](#reference-equations-on-parameter-disks) and the [density-image disks](#density-image-disks), including the finite access segments. The [six-dimensional sign theorems](#six-dimensional-sign-theorems) have no remaining hypotheses. The [rectangle problem](#what-remains-to-connect) is open in Lean.
 
 ## Check this revision
 
@@ -179,6 +179,25 @@ For every $1<q<1/R$ they also give a strictly increasing sequence of indices $k_
 | [SignRadii](Virial/SignRadii.lean) and [Signs](Virial/Signs.lean) | Radius equality for the sign parts, rate estimates and the coefficient transfer $m_k=1/k-(k-1)a_k$ |
 | [Consequences](Virial/Consequences.lean) | Equality of complex and real scalar radii, and the abstract implications before specialization to physical coefficients |
 
+### Six-dimensional sign theorems
+
+The [two theorems](Virial/SixSigns.lean) include both primitive realizations and `SignedThermodynamics`. For any chosen root, one measure gives the density and pressure limits for both placements. The associated physical coefficient sequences satisfy the [four sign estimates](#from-a-contour-to-signs). Each sequence therefore has infinitely many positive and infinitely many negative terms, with exponential growth along subsequences of each sign.
+
+| Theorem | Graph in dimension six | Primitive cell | Virial radius |
+|---|---|---:|---|
+| `Virial.Hex.signs_six` | Degree-four lift, original and tilted | 36 sites | $0<R<97/100$ |
+| `Virial.Crystal.signs_six` | Degree-five simplex graph, original and sheared | 16 sites | $0<R<94/100$ |
+
+**Directional comparison.** Write $z=c+bu$ on a parameter circle with $b=0.06$ and $|u|=1$. [DirectionGrid](Virial/DirectionGrid.lean) computes a disk for $\alpha(z-c)^2$ on the entire parameter disk. On the circle this expression is $\gamma u^2$ with $\gamma=\alpha b^2$. For target $p$ the [disk estimate](Virial/DirectionBound.lean) and [kernel checks](Virial/DirectionTables.lean) give
+
+$$
+\Re\big((g(z)-p)\overline{\gamma u^2}\big)>\delta.
+$$
+
+The lift uses $\alpha=1+2i$ and $\delta=4\cdot10^{-8}$ on 764 arcs. The degree-five graph uses $\alpha=i$ and $\delta=6\cdot10^{-6}$ on 256 arcs. These reserves include the uncertainty of the [density-image disks](#density-image-disks). The [comparison notes](../docs/analysis.md#5-directional-comparison-on-the-circles) distinguish the scaled estimates from the midpoint calculation.
+
+**Coverage and application.** [CircleDirections](Virial/CircleDirections.lean) rotates each unit vector into the first quadrant and inverts the quarter arc there. [DirectionCover](Virial/DirectionCover.lean) uses the certified partition to obtain both the direction and modulus bounds from the same row. [SixBoundary](Virial/SixBoundary.lean) applies this argument to the actual root density. [CircleCriterion](Virial/CircleCriterion.lean) proves the access segment meets the circle at its top. It invokes `four_signs_of_circle` with the actual boundary density as the comparison function and zero **additional** error. [SixPhysical](Virial/SixPhysical.lean) checks the sector, height and radius inequalities and proves the sign conclusions for any compatible physical series on the two graphs.
+
 ### First returns and turn weights
 
 [GraphReturns](Virial/GraphReturns.lean) applies the estimate to the actual root operator in each [thermodynamic theorem](Virial/Thermodynamics.lean). The same graph covers both placements. The three entry points are in `Virial.FirstReturn`. The two trial amplitudes match the [numerical replay](../checks/error.py).
@@ -333,7 +352,7 @@ For the two circles the bound is $PBW$. On the boundary, $B$ maximizes the **sum
 | [Degree 4, dimension 6](Virial/ImagesLift.lean) | 711 + 19 | 0.9700 | $0.3463+0.8914i$ | 0.0001 |
 | [Degree 5, dimension 6](Virial/ImagesFive.lean) | 256 + 16 | 0.9400 | $0.1685+0.8977i$ | 0.0001 |
 
-**Lift refinement.** Two of the original lift disks obstruct the stronger comparison with a rotated square at the stated target. [LiftRefinement](Virial/LiftRefinement.lean) keeps the original tables and replaces 53 boundary rows by two children each in a separate list. Lean checks the additional 106 images, the complete partition of 764 boundary and 19 access intervals, and the ordered estimates. The [directional check](../docs/analysis.md#5-directional-comparison-on-the-circles) for the refined lift and the original degree-five cover runs in Python. Its transfer to the analytic circle theorem remains open.
+**Lift refinement.** Two of the original lift disks obstruct the stronger comparison with a rotated square at the stated target. [LiftRefinement](Virial/LiftRefinement.lean) keeps the original tables and replaces 53 boundary rows by two children each in a separate list. Lean checks the additional 106 images, the complete partition of 764 boundary and 19 access intervals, and the ordered estimates. The [displacement test](Virial/DirectionGrid.lean) uses the refined lift and original degree-five lists. The [midpoint check](../docs/analysis.md#5-directional-comparison-on-the-circles) provides a second calculation.
 
 ### Estimates used by the replay
 
@@ -341,9 +360,6 @@ For the two circles the bound is $PBW$. On the boundary, $B$ maximizes the **sum
 
 ## What remains to connect
 
-The following are proof obligations for an end-to-end result.
-
-1. Connect the two circle parameterizations to all unit directions. Certify the directional comparison and the join of each access segment to the closed ball, then apply the analytic circle criterion.
-2. For the four-dimensional rectangle, identify the frontier and its access point. Transfer the winding certificate to an analytic zero count.
+For the degree-four graph in four dimensions, identify the rectangle frontier and its access point, then transfer winding two to a sum of analytic zero orders of at least two. The circle argument uses a quadratic comparison specific to the other two graphs.
 
 The larger prescribed-neighborhood constructions and earlier first-negative indices are separate results in [the archive](../audit/README.md). They are outside this formalization.

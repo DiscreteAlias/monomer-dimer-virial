@@ -1,4 +1,4 @@
-"""A stronger comparison for the two circles, using exact midpoint directions.
+"""Check both circles by midpoint directions and by parameter displacements.
 
 The original contour certificates are unchanged. The extra lift records
 replace selected parents only in the comparison with a rotated square.

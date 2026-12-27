@@ -11,9 +11,9 @@ open scoped Classical
 namespace Virial
 open Spectral
 
-variable {X T E : Type} [AddCommGroup T] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-  [FiniteDimensional ℝ E] [DecidableEq X]
+variable {X T E : Type} [AddCommGroup T] [NormedAddCommGroup E] [DecidableEq X]
 
+/-- The same witnesses provide the limits for both placements and the four sign estimates. -/
 def SignedThermodynamics (G : SimpleGraph X) [G.LocallyFinite] (n : ℕ)
     (p : X → E) (L : T →+ E) (q : X → E) (J : T →+ E) (ρ : ℝ) : Prop :=
   (∀ k : ℕ, 6 ≤ k → Nonempty (Volume G p L k) ∧ Nonempty (Volume G q J k)) ∧
@@ -22,7 +22,7 @@ def SignedThermodynamics (G : SimpleGraph X) [G.LocallyFinite] (n : ℕ)
 
 theorem Thermodynamics.with_signs {G : SimpleGraph X} [G.LocallyFinite] {n : ℕ}
     {p q : X → E} {L J : T →+ E} {ρ : ℝ} (h : Thermodynamics G n p L q J)
-    (step : ∀ r A μ m a, RootLaw G r n A μ → PhysicalSeries A μ (4*n) (n+1) m a →
+    (step : ∀ r A μ m a, RootLaw G r n A μ → PhysicalSeries A μ (4 * n) (n + 1) m a →
       FourSigns m a ρ) :
     SignedThermodynamics G n p L q J ρ := by
   refine ⟨h.1,fun r => ?_⟩

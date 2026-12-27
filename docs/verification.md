@@ -29,7 +29,7 @@ lake build
 lake env lean Audit.lean
 ```
 
-[The geometry index](../lean/README.md#infinite-periodic-graphs) lists the six placements of the three graphs. Read [the common statement](../lean/Virial/Periodic.lean) alongside the theorem for each placement. The distance parameters in Lean are squared. The [primitive cell proofs](../lean/Virial/Cells.lean) identify the full group of translations before interpreting the orbit counts. Lean checks the parameter and image disks directly. The archive, ray crossings and the directional clearance calculation also run separately in Python.
+[The geometry index](../lean/README.md#infinite-periodic-graphs) lists the six placements of the three graphs. Read [the common statement](../lean/Virial/Periodic.lean) alongside the theorem for each placement. The distance parameters in Lean are squared. The [primitive cell proofs](../lean/Virial/Cells.lean) identify the full group of translations before interpreting the orbit counts. Lean checks the parameter and image disks directly. For the two six-dimensional graphs, [the final statements](../lean/Virial/SixSigns.lean) include the sign and radius conclusions for the physical series. [Audit.lean](../lean/Audit.lean) prints the types and transitive axioms of `Virial.Hex.signs_six` and `Virial.Crystal.signs_six`. It checks every imported theorem and axiom in the Virial namespace against the same three permitted axioms.
 
 The [first-return proof guide](../lean/README.md#first-returns-and-turn-weights) describes how the kernel proofs relate to the computational enclosures. The [small controls](../checks/first_return.py) use direct integer simplex coordinates and a separate phase coordinate for the lift. With the first edge fixed, the number of first returns of length six depends on the number of switches between halves as follows. The seam is excluded from the turn count.
 
@@ -65,6 +65,8 @@ This rewrites the generated Lean modules. Inspect the diff before using the Lean
 [The second evaluator](../checks/images.py) independently groups the local terms, evaluates the Lean coefficient rows and tail with rational arithmetic, and checks both signed center components and the final radius. The original covers use 8,226, 3,574 and 1,552 local cases, respectively. Each zero-trial access bound counts as one case. The script also compares the generated files with the committed modules. This comparison can expose platform-dependent variation in the proposal generator. The Lean build always reads the committed integers.
 
 [The circular comparison](analysis.md#5-directional-comparison-on-the-circles) has a separate lift supplement with 106 image records. The low bit of the mask refers to the first row. A set bit replaces one parent with the next two children in order. The original 711-arc winding computation and its output are unchanged.
+
+For each final arc, [circle_margin.py](../checks/circle_margin.py) checks the midpoint clearance and recomputes the scaled displacement bound used in Lean. The latter test must fail on the original lift list and pass on the refined lift and degree-five lists. [The kernel test](../lean/Virial/DirectionTables.lean) verifies all three outcomes directly. Access rows are outside the directional test. The [access proof](../lean/Virial/ImageAccess.lean) checks those rows separately.
 
 ## What the numbers mean
 
