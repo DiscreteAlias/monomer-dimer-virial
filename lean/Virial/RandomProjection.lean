@@ -86,6 +86,7 @@ theorem orthogonal_of_triangular (hq : 2 ≤ q) (h : Resolves n q K P)
     rw [h i hi, sum_mul] at ha
     simp only [smul_mul_assoc] at ha
     rw [ha]
+    change level n s q i • P s = ∑ t ∈ range (i+1), level n t q i • (if t = s then P s else 0)
     by_cases hsi : s ≤ i
     · rw [sum_eq_single_of_mem s (mem_range.mpr (by omega : s < i+1)), if_pos rfl]
       intro b _ hbs
@@ -121,7 +122,7 @@ theorem pairForm_square (x y : Matrix ι Unit ℝ) (B : Matrix ι ι ℝ) (hs : 
 /-- Exact second moment in the pairing space, in undivided form.
 The orbit vectors have common projected norm, and their summed outer
 product belongs to the kernel span. No distributional limit is used. -/
-theorem orbit_coord_second {n q j : ℕ} {K P : ℕ → Matrix ι ι ℝ}
+theorem orbit_coord_second [DecidableEq ι] {n q j : ℕ} {K P : ℕ → Matrix ι ι ℝ}
     (hq : 2 ≤ q) (hj : j ≤ n) (h : Resolves n q K P)
     (lower : ∀ i, i ≤ n → ∀ s, s ≤ n → ∃ c : ℕ → ℝ,
       K i * P s - level n s q i • P s = ∑ t ∈ range s, c t • P t)
