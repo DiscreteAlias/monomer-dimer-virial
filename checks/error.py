@@ -58,12 +58,8 @@ def residuals(graph, lam, h):
             yield abs(c), v, ordinary
 
 
-def image(graph, lam, access=False):
-    """One disk enclosing the density of the actual graph over the parameter disk."""
-    if lam.y <= 2*lam.r:
-        raise Subdivide
-    n = graph.block
-    root, h, internal = enclose(n, lam)
+def turn_rates(n, h, internal):
+    """Scaled values in the field order of Virial.Grid.Rates."""
     modulus = [0, 0]
     phase = [Disk(0), Disk(0)]
     path = ONE
@@ -83,16 +79,27 @@ def image(graph, lam, access=False):
     def weighted(weights):
         same = ceil_div(mul(hh, weights[0]), n-1)
         opposite = ceil_div(mul(hh, weights[1]), n)
-        return returns(graph, opposite, same)
+        return opposite, same
 
-    positive = weighted(modulus)
+    return z, a, prefix, *weighted(modulus), *weighted(list(map(abs, phase)))
+
+
+def image(graph, lam, access=False):
+    """One disk enclosing the density of the actual graph over the parameter disk."""
+    if lam.y <= 2*lam.r:
+        raise Subdivide
+    n = graph.block
+    root, h, internal = enclose(n, lam)
+    _, _, prefix, o, s, u, v = turn_rates(n, h, internal)
+    hh = sq(abs(h))
+    positive = returns(graph, o, s)
     if graph.split_turns:
         costs = list(residuals(graph, lam, h))
         c_max = max(c for c, v, ordinary in costs)
         v0 = max(v for c, v, ordinary in costs if ordinary)
         v1 = max(v for c, v, ordinary in costs)
         bound = mul(v1 + mul(prefix-Q, v0), positive)
-        bound += mul(mul(prefix, c_max), weighted(list(map(abs, phase))))
+        bound += mul(mul(prefix, c_max), returns(graph, u, v))
     else:
         if access:
             cost = abs(h) + ratio(Q+hh, lam.y-lam.r)

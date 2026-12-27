@@ -1,0 +1,321 @@
+import Virial
+import Lean.Util.CollectAxioms
+
+open Lean
+
+-- Require these particular public statements as well as a nonempty library.
+#check Virial.BlockGeometry.k33_dimension
+#check Virial.BlockGeometry.k44_dimension
+#check Virial.BlockGeometry.k33_example
+#check Virial.BlockGeometry.k44_example
+#check Virial.BlockGeometry.optimal_interblock_rigidity
+#check Virial.Crystal.four
+#check Virial.Crystal.six
+#check Virial.Hex.six
+#check Virial.Crystal.Shear.four
+#check Virial.Crystal.Shear.six
+#check Virial.Hex.Tilt.six
+#check Virial.Crystal.primitive_four
+#check Virial.Crystal.primitive_six
+#check Virial.Hex.primitive_six
+#check Virial.Cell.translated
+#check Virial.Cell.unique
+#check Virial.Cell.rank
+#check Virial.Realization.automorphism
+#check Virial.Dimer.vacancy_rec
+#check Virial.Dimer.pressure_deriv
+#check Virial.Realization.volume
+#check Virial.Realization.volume_map
+#check Virial.Spectral.path_operator
+#check Virial.Spectral.represent
+#check Virial.Spectral.root_law
+#check Virial.Spectral.Column.root_bound
+#check Virial.Spectral.volume_limits
+#check Virial.Spectral.RootLaw.derivative
+#check Virial.Spectral.V_tendsto_cobounded
+#check Virial.Spectral.RootLaw.germ
+#check Virial.Pressure.real_expansion
+#check Virial.Spectral.RootLaw.expansion
+#check Virial.Spectral.RootLaw.vacancy_bound
+#check Virial.Spectral.rho_deriv_pos
+#check Virial.Spectral.fugacity_analytic
+#check Virial.Spectral.RootLaw.fullRange
+#check Virial.Spectral.VirialExpansion.real_germ
+#check Virial.Spectral.VirialExpansion.continues
+#check Virial.Realization.volume_density_error
+#check Virial.Realization.volume_pressure_error_sharp
+#check Virial.Realization.thermodynamics
+#check Virial.Crystal.thermodynamics_four
+#check Virial.Crystal.thermodynamics_six
+#check Virial.Hex.thermodynamics_six
+#check Virial.Spectral.RootLaw.four_signs_of_contour
+#check Virial.Spectral.RootLaw.four_signs_of_circle
+#check Virial.FirstReturn.centered
+#check Virial.FirstReturn.Cover.node
+#check Virial.FirstReturn.Solution.nonneg
+#check Virial.FirstReturn.Cover.pad
+#check Virial.FirstReturn.Solution.cut_child
+#check Virial.FirstReturn.present_eq
+#check Virial.FirstReturn.access_cost
+#check Virial.FirstReturn.children_eq
+#check Virial.FirstReturn.grandchild_bound
+#check Virial.FirstReturn.ticket_cases
+#check Virial.FirstReturn.Solution.crossing
+#check Virial.FirstReturn.collect_step
+#check Virial.FirstReturn.block_three
+#check Virial.FirstReturn.block_four
+#check Virial.FirstReturn.Solution.expand
+#check Virial.FirstReturn.Solution.arrival
+#check Virial.FirstReturn.compare
+#check Virial.FirstReturn.Solution.follow
+#check Virial.FirstReturn.Solution.limit
+#check Virial.FirstReturn.density_bound
+#check Virial.FirstReturn.coarse
+#check Virial.FirstReturn.sharp
+#check Virial.FirstReturn.row_mass
+#check Virial.FirstReturn.phase_le_mass
+#check Virial.FirstReturn.polynomial_test
+#check Virial.FirstReturn.uniform_test
+#check Virial.FirstReturn.Row.truncate
+#check Virial.FirstReturn.simplex_test
+#check Virial.FirstReturn.lift_test
+#check Virial.FirstReturn.WordBound.upper
+#check Virial.FirstReturn.four
+#check Virial.FirstReturn.lift
+#check Virial.FirstReturn.five
+#check Virial.ReturnTail.return_tail
+#check Virial.Spectral.entropy_deriv
+#check Virial.Spectral.entropy_split
+#check Virial.Spectral.entropy_euler
+#check Virial.Spectral.entropy_expansion
+#check Virial.Spectral.FullRange.correction_analyticOn
+#check Virial.Spectral.EntropyExpansion.continues
+#check Virial.Spectral.EntropyExpansion.unique
+#check Virial.Spectral.VirialExpansion.coefficient_identity
+#check Virial.Spectral.RootLaw.physicalSeries
+#check Virial.Spectral.PhysicalSeries.identity
+#check Virial.Spectral.PhysicalSeries.continues
+#check Virial.Spectral.RootLaw.rho_lt_one
+#check Virial.Spectral.RootLaw.saturation
+#check Virial.Spectral.FullRange.entropy_minimum
+#check Virial.Spectral.RootLaw.height_bound
+#check Virial.Spectral.height_cutoffs
+#check Virial.Spectral.VirialExpansion.extend_access
+#check Virial.Spectral.PhysicalSeries.four_signs_of_radius_bound
+#check Virial.Spectral.PhysicalSeries.four_signs_of_contour
+#check Virial.Spectral.PhysicalSeries.four_signs_of_circle
+#check Virial.Signs.euler_series
+#check Virial.Signs.coefficient_identity_of_euler
+#check Virial.Signs.pringsheim
+#check Virial.Signs.sign_conclusion
+#check Virial.Pressure.four_signs_of_contour
+#check Virial.Pressure.four_signs_of_circle
+
+-- Certified walk tables, the infinite tail and the graph-level estimates.
+#check Virial.Certificate.four_table
+#check Virial.Certificate.lift_table
+#check Virial.Certificate.five_table
+#check Virial.Certificate.four_collision
+#check Virial.Certificate.lift_collision
+#check Virial.Certificate.five_collision
+#check Virial.Certificate.four_summary
+#check Virial.Certificate.lift_summary
+#check Virial.Certificate.five_summary
+#check Virial.Certificate.Half.middle
+#check Virial.Certificate.divide_degree
+#check Virial.Certificate.all_later
+#check Virial.Certificate.four_words
+#check Virial.Certificate.lift_words
+#check Virial.Certificate.five_words
+#check Virial.Certificate.four_density
+#check Virial.Certificate.lift_density
+#check Virial.Certificate.five_density
+#check Virial.Certificate.Fixed.up_least
+#check Virial.Certificate.Fixed.row_bound
+#check Virial.Certificate.Fixed.tail_bound
+#check Virial.Certificate.Fixed.total_bound
+#check Virial.Certificate.Fixed.four_scaled
+#check Virial.Certificate.Fixed.lift_scaled
+#check Virial.Certificate.Fixed.five_scaled
+#print Virial.Certificate.Fixed.total
+#print Virial.Certificate.fourRows
+#print Virial.Certificate.liftRows
+#print Virial.Certificate.fiveRows
+#print Virial.Certificate.estimate
+#print Virial.Certificate.score
+#print Virial.Certificate.evaluate
+#print Virial.Certificate.remainder
+#print Virial.Certificate.fourBound
+#print Virial.Certificate.liftBound
+#print Virial.Certificate.fiveBound
+
+-- The reference solution does not depend on which proposal was used.
+#check Virial.Forward.exists_lower
+#check Virial.Forward.unique_lower
+#check Virial.Forward.enclose
+#check Virial.Grid.residual_ok
+#check Virial.Grid.Sample.solve
+#check Virial.Grid.Inside.controls
+#check Virial.Grid.Sample.certify
+#check Virial.Grid.Records.fourRows_length
+#check Virial.Grid.Records.liftRows_length
+#check Virial.Grid.Records.fiveRows_length
+#check Virial.Grid.Records.fourRows_ok
+#check Virial.Grid.Records.liftRows_ok
+#check Virial.Grid.Records.fiveRows_ok
+#check Virial.Grid.four_disks
+#check Virial.Grid.lift_disks
+#check Virial.Grid.five_disks
+#check Virial.Grid.four_cover
+#check Virial.Grid.lift_cover
+#check Virial.Grid.five_cover
+#print Virial.Grid.Curve.atTime
+#print Virial.Grid.fourCurve
+#print Virial.Grid.roundCurve
+#print Virial.Grid.AtPoint
+#print Virial.Grid.Inside
+#print Virial.Grid.Controlled
+#print Virial.Grid.ceiling
+#print Virial.Grid.Sample.check
+
+-- Local costs, ordered image certificates and strict contour tests.
+#check Virial.Grid.Box.has.shift
+#check Virial.Grid.Data.absent_ok
+#check Virial.Grid.Data.local_ok
+#check Virial.Grid.Data.sharp_ok
+#check Virial.Grid.Data.coarse_ok
+#check Virial.Grid.AtPoint.enclose
+#check Virial.Grid.reject_changed_image
+#check Virial.Grid.four_image
+#check Virial.Grid.lift_image
+#check Virial.Grid.five_image
+#check Virial.Grid.Records.fourImages_ok
+#check Virial.Grid.Records.liftImages_ok
+#check Virial.Grid.Records.fiveImages_ok
+#check Virial.Grid.four_path
+#check Virial.Grid.lift_path
+#check Virial.Grid.five_path
+#check Virial.Grid.four_access
+#check Virial.Grid.lift_access
+#check Virial.Grid.five_access
+#check Virial.Grid.Records.liftChildImages_ok
+#check Virial.Grid.Records.refined_ok
+#check Virial.Grid.Records.refined_chain
+#check Virial.Grid.Records.refined_length
+#check Virial.Grid.refined_image
+#print Virial.Grid.FiniteAccess
+#print Virial.Grid.Certified
+#print Virial.Grid.Test.safe
+#print Virial.Grid.spec
+#print Virial.Grid.fourTest
+#print Virial.Grid.liftTest
+#print Virial.Grid.fiveTest
+
+-- The rectangle argument principle and four-dimensional application.
+#check Virial.Grid.covers_interval
+#check Virial.Rect.continuous_log
+#check Virial.Rect.Change.unique
+#check Virial.Rect.zero_free
+#check Virial.Rect.linear
+#check Virial.Rect.TwoTurns.winds
+#check Virial.Rect.extract
+#check Virial.Rect.wind_sum
+#check Virial.Rect.count
+#check Virial.Rect.cuts_ok
+#check Virial.Rect.cut_controls
+#check Virial.Rect.two_turns
+#check Virial.Rect.four_winding
+#check Virial.Rect.four_count
+#check Virial.Grid.four_signs
+#check Virial.Crystal.signs_four
+#print axioms Virial.Rect.four_count
+#print axioms Virial.Crystal.signs_four
+#print Virial.Rect.inside
+#print Virial.Rect.target
+#print Virial.Rect.Change
+#print Virial.Rect.Winds
+#print Virial.Rect.cut
+
+-- The complete six-dimensional signs, from ordered disks to physical limits.
+#check Virial.Grid.all_arcs
+#check Virial.Grid.lift_directions
+#check Virial.Grid.five_directions
+#check Virial.Grid.lift_needs_refinement
+#check Virial.Grid.Comparison.directional
+#check Virial.Grid.Comparison.boundary
+#check Virial.Grid.lift_boundary
+#check Virial.Grid.five_boundary
+#check Virial.Grid.Comparison.join
+#check Virial.Grid.Comparison.signs
+#check Virial.Grid.lift_signs
+#check Virial.Grid.five_signs
+#check Virial.Spectral.FourSigns.at_cutoff
+#check Virial.Hex.signs_six
+#check Virial.Crystal.signs_six
+#print axioms Virial.Hex.signs_six
+#print axioms Virial.Crystal.signs_six
+#print Virial.Grid.Comparison.test
+#print Virial.Grid.Comparison.Boundary
+#print Virial.Grid.liftComparison
+#print Virial.Grid.fiveComparison
+#print Virial.SignedThermodynamics
+#print Virial.Pressure.Growth
+
+-- Fixed-size entropy, feasibility, rounding, and the same signed coefficients.
+#check Virial.Dimer.Z_by_size
+#check Virial.Dimer.count_rec
+#check Virial.Dimer.count_shape
+#check Virial.Dimer.weight_between
+#check Virial.Dimer.sandwich
+#check Virial.Dimer.canonical_of_minimum
+#check Virial.Dimer.canonical_zero
+#check Virial.Dimer.rounded_density
+#check Virial.Realization.volume_growth
+#check Virial.Spectral.FullRange.fixed_size
+#check Virial.Spectral.CountsAt.unique
+#check Virial.Spectral.Limits.canonical
+#check Virial.SignedThermodynamics.canonical
+#check Virial.Crystal.canonical_four
+#check Virial.Hex.canonical_six
+#check Virial.Crystal.canonical_six
+#print axioms Virial.Crystal.canonical_four
+#print axioms Virial.Hex.canonical_six
+#print axioms Virial.Crystal.canonical_six
+#print Virial.Dimer.count
+#print Virial.Dimer.specific
+#print Virial.Dimer.HasCanonicalEntropy
+#print Virial.Spectral.CountsAt
+#print Virial.Spectral.CanonicalLimits
+#print Virial.CanonicalThermodynamics
+
+-- Expose the definitions behind the graph-level statements in the CI log.
+#print Virial.Signs.CoefficientIdentity
+#print Virial.Signs.Continues
+#print Virial.Spectral.EntropyExpansion
+#print Virial.Spectral.PhysicalSeries
+#print Virial.Spectral.FourSigns
+#print Virial.Thermodynamics
+#print Virial.FirstReturn.Reference
+#print Virial.FirstReturn.Model.allowed
+#print Virial.FirstReturn.Model.turns
+#print Virial.FirstReturn.Model.W
+#print Virial.FirstReturn.Model.coarseError
+#print Virial.FirstReturn.Model.sharpError
+
+/- Fail on an unapproved transitive axiom, including a placeholder or native reduction. -/
+run_cmd do
+  let env ← getEnv
+  let allowed : List Name := [`propext, `Classical.choice, `Quot.sound]
+  let mut total := 0
+  for (name, info) in env.constants.toList do
+    unless (`Virial).isPrefixOf name do continue
+    match info with
+    | .thmInfo _ | .axiomInfo _ =>
+      let deps ← collectAxioms name
+      for dep in deps do
+        unless allowed.contains dep do
+          throwError m!"{name} depends on {dep}"
+      total := total + 1
+    | _ => pure ()
+  if total == 0 then throwError "No Virial theorems were imported"
+  logInfo m!"Axiom check passed for {total} Virial declarations"

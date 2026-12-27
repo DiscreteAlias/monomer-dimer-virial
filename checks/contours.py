@@ -52,20 +52,26 @@ def contour(graph):
     return boundary, line(top, Disk(top.x, 8*Q))
 
 
-def certify(graph, segment, access=False, i=0, m=1):
+def cover(graph, segment, access=False, i=0, m=1):
+    """Retain the dyadic address and input disk as well as the output."""
     target, cutoff, gap = SPECS[graph]
     lam = segment(i, m)
     try:
         g = image(graph, lam, access)
         if abs(g) < cutoff and (access or (g-target).norm() > g.r+gap):
-            yield g
+            yield i, m, lam, g
             return
     except Subdivide:
         pass
     if m >= 2**22:
         raise ArithmeticError(f"Insufficient margins for {graph} at {lam}")
-    yield from certify(graph, segment, access, 2*i, 2*m)
-    yield from certify(graph, segment, access, 2*i+1, 2*m)
+    yield from cover(graph, segment, access, 2*i, 2*m)
+    yield from cover(graph, segment, access, 2*i+1, 2*m)
+
+
+def certify(graph, segment, access=False, i=0, m=1):
+    for _, _, _, g in cover(graph, segment, access, i, m):
+        yield g
 
 
 def winding(disks, target):
@@ -85,15 +91,50 @@ def winding(disks, target):
     return turns
 
 
-def verify(graph):
+def rectangle_cuts(sides, target):
+    """Distance to each forbidden ray, independently of the polygon winding."""
+    from math import isqrt
+
+    # West, lower left, lower right, eastern low and high, north.
+    # Sign +1 means log(w), -1 means log(-w) up to an additive constant.
+    pieces = ((1, 1), (-1, 1), (1, -1), (-1, -1))
+    ray_gaps = []
+    switches = [[], [], [], []]
+    for j, rows in enumerate(sides):
+        for i, m, _, disk in rows:
+            v = disk - target
+            for half, sign in enumerate(pieces[j]):
+                if 2*i <= (half+1)*m and half*m <= 2*(i+1):
+                    # Orthogonal projection to the negative real ray after rotation.
+                    d = isqrt(max(sign*v.x, 0)**2 + v.y**2)
+                    ray_gaps.append(d-v.r)
+            if j == 1 and i == 0:
+                switches[0].append(v.y-v.r)
+            if j in (1, 2) and 2*i <= m <= 2*(i+1):
+                switches[j].append((-v.y if j == 1 else v.y)-v.r)
+            if j == 3 and i+1 == m:
+                switches[3].append(-v.y-v.r)
+    assert len(sides) == 4 and min(ray_gaps) > 0
+    assert all(values and min(values) > 0 for values in switches)
+    print("Rectangle cuts: ray clearance", min(ray_gaps),
+          "switch clearances", *(min(v) for v in switches), "scale", Q, flush=True)
+
+
+def verify(graph, check_cover=None):
     boundary, entry = contour(graph)
     target, cutoff, gap = SPECS[graph]
-    disks = [d for f in boundary for d in certify(graph, f)]
-    access = list(certify(graph, entry, True))
+    segments = [list(cover(graph, f)) for f in boundary] + [list(cover(graph, entry, True))]
+    if check_cover is not None:
+        check_cover(graph, segments)
+    disks = [item[3] for part in segments[:-1] for item in part]
+    access = [item[3] for item in segments[-1]]
     assert max(map(abs, disks+access)) < cutoff
     assert min((d-target).norm()-d.r for d in disks) > gap
     assert 4*graph.block*Q**2 < 64*cutoff**2  # height >= 8
     assert winding(disks, target) == 2
+    if graph == FOUR:
+        rectangle_cuts(segments[:4], target)
+        assert winding(disks[::-1], target) == -2
     print("degree", graph.block+1, "dimension", graph.dimension,
           "boundary/access pieces", len(disks), len(access), "winding 2", flush=True)
     print("  density upper", max(map(abs, disks+access)), "boundary clearance lower",
