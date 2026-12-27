@@ -36,6 +36,34 @@ open Lean
 #check Virial.RandomMatching.pairLogBound
 #check Virial.RandomMatching.logMoments
 #check Virial.RandomMatching.federbush
+
+-- Show the two probability statements and the hypotheses discharged here.
+#print Virial.RandomMatching.Adj
+#print Virial.RandomMatching.Regular
+#print Virial.RandomMatching.graphs
+#print Virial.RandomMatching.fraction
+#print Virial.RandomMatching.IsMatching
+#print Virial.RandomMatching.matchingSets
+#print Virial.RandomMatching.matchingCount
+#print Virial.RandomMatching.completeCount
+#print Virial.RandomMatching.pairingMean
+#print Virial.RandomMatching.graphSeq
+#print Virial.RandomMatching.virialSeq
+#print Virial.RandomMatching.diff
+#print Virial.RandomMatching.L
+#print Virial.RandomMatching.dRef
+#print Virial.RandomMatching.uRef
+#print Virial.RandomMatching.CloseTo
+#print Virial.RandomMatching.BothPositive
+#print Virial.RandomMatching.BothClose
+#print Virial.RandomMatching.coeff
+#print Virial.RandomMatching.residual
+#print Virial.RandomMatching.logError
+#print Virial.RandomMatching.PairLogBound
+#print Virial.RandomMatching.LogMoments
+#print axioms Virial.RandomMatching.logMoments
+#print axioms Virial.RandomMatching.federbush
+
 #check Virial.RandomMatching.mean_transfer
 #check Virial.RandomMatching.squareBound_of_pairing
 #check Virial.RandomMatching.simplicity_floor

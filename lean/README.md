@@ -428,9 +428,16 @@ The larger prescribed-neighborhood constructions and earlier first-negative indi
 
 The results in `Virial.RandomMatching` address the simultaneous questions III.5 and IV.5 in [Federbush, *Four Amazing Positivities*](https://arxiv.org/abs/2105.10772v5). Their scope differs from the three infinite periodic graphs discussed above.
 
-**Status.** [`squareBound`](Virial/RandomSquare.lean) establishes the second moment estimate for every fixed degree $r ≥ 3$. The joint positivity theorem [`federbush_of_logMoments`](Virial/RandomSquare.lean) still takes one explicit hypothesis, [`LogMoments r (51/50)`](Virial/RandomMoments.lean).
+[**Joint theorem**](Virial/RandomPositivity.lean) `Virial.RandomMatching.federbush` assumes only $3 ≤ r$. Fix this degree and choose uniformly among simple regular bipartite graphs on two specified labelled sets of $n$ vertices each. With probability tending to one as $n$ tends to infinity, the sampled graph satisfies both families of inequalities simultaneously.
 
-For fixed degree $r ≥ 3$, take the uniform distribution on the simple regular bipartite graphs on two specified labelled sets of $n$ vertices. The conclusion of [`simultaneous_of_moments`](Virial/RandomBound.lean) concerns the probability of one event. For every starting size $i$ and order $k ≥ 2$ with $i+k ≤ n$, the differences of both normalized sequences are strictly positive. Graph positivity at orders zero and one is non-strict. [`relative_of_moments`](Virial/RandomBound.lean) controls the relative error for each positive tolerance.
+Let $m_i$ count size-$i$ matchings, and let $K_i$ be the corresponding count in the complete graph on $2n$ vertices. Put
+
+$$
+d_i=\log(m_i/r^i)-\log(K_i/(2n-1)^i),\qquad
+u_i=-\log(i!\,m_i),\qquad \Delta f_i=f_{i+1}-f_i .
+$$
+
+All defined forward differences of $d$ are nonnegative, including order zero. For every $k ≥ 2$ and $i+k ≤ n$, the differences of both $d$ and $u$ are strictly positive. The second conclusion controls relative error simultaneously over this entire triangle, including $k=n$. The reference differences use the unconditional pairing mean in place of each matching count. The Lean reference sequences omit affine terms, which disappear at order two and above. For every positive tolerance, the fraction of graphs satisfying [both relative bounds](Virial/RandomComparison.lean) tends to one.
 
 ### Uniform second moments
 
@@ -449,9 +456,23 @@ The expectation is the arithmetic mean over labelled binary incidence matrices. 
 4. [Radial inversion](Virial/RandomInvert.lean) computes the multiplicity and the identity-pairing coordinate. The [coefficient shift](Virial/RandomShift.lean) uses positive factors and bounds finite weighted sums. The [pairing identity](Virial/RandomPairMoment.lean) gives an exact second moment, followed by geometric decay.
 5. A [switching argument](Virial/RandomSwitch.lean) bounds the simplicity probability below by $\exp(-2r^2)$ for $n ≥ 4r$. [Transfer along equal fibres](Virial/RandomCondition.lean) gives the stated simple-graph bound.
 
-### The remaining logarithmic estimate
+### Logarithmic moments
 
-For each fixed index $j$, the weighted mean of the absolute Newton coefficient of the logarithm of the same normalized counts must eventually be bounded by $c_j$. The weight is $(51/50)^j$. One nonnegative summable sequence must work for all indices, and the size threshold may depend on $j$. The hypothesis is explicit in the theorem type and no axiom asserts it.
+The proof of [`logMoments`](Virial/RandomPositivity.lean) uses the same normalization $F(i)=m_i/M_i$ on the two probability spaces, where $M_i$ is the unconditional pairing mean. For each fixed $j$ and all sufficiently large $n$,
+
+$$
+(51/50)^j\,\mathbb{E}_{\mathrm{simple}}
+\left|\binom nj\Delta^j\log F(0)\right|
+\le 9e^{2r^2}(51/55)^j.
+$$
+
+The size threshold may depend on $r,j$. Summability lets the [block argument](Virial/RandomBlocks.lean) choose a finite cutoff before taking the limit. The joint theorem covers orders that grow with $n$.
+
+1. [Loop identity](Virial/RandomLoopIdentity.lean). Average the product of two row scores over complete choices. Sets with a singleton row at either end have zero weight.
+2. [Occupancy moments](Virial/RandomOccupMoment.lean). Bounded products are controlled by counting their union. At fixed size the expected number of eligible unions with a row of degree at least three tends to zero.
+3. [Marked circuits](Virial/RandomPointTotal.lean). Mark an edge and remove the minimal eligible set containing it. An [exchange of two permutations](Virial/RandomRelabel.lean) gives a [finite disjoint-count estimate](Virial/RandomApartBound.lean). It yields the [centering](Virial/RandomCenter.lean) and [variance](Virial/RandomCircuitVariance.lean) without a distributional limit.
+4. [Recovery](Virial/RandomRecoverBridge.lean). Invert the mean columns at each fixed index. The [Newton product](Virial/RandomGridProduct.lean) and [Taylor remainder](Virial/RandomGridTaylor.lean) justify passage to the logarithm.
+5. [Cycle majorant](Virial/RandomLogCycles.lean). A binomial comparison gives $9(10/11)^j$ for the unweighted pairing coefficient. The [simplicity floor](Virial/RandomLogTransfer.lean) supplies the factor $e^{2r^2}$.
 
 ### What the library checks
 
