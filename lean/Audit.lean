@@ -28,6 +28,14 @@ open Lean
 #check Virial.RandomMatching.pairAvg_separated
 #check Virial.RandomMatching.pointed_total
 #check Virial.RandomMatching.tiny_pairLog_logAt
+#check Virial.RandomMatching.apart_bounds
+#check Virial.RandomMatching.apart_error
+#check Virial.RandomMatching.cMean_limit
+#check Virial.RandomMatching.circuit_variance_limit
+#check Virial.RandomMatching.recoversLog
+#check Virial.RandomMatching.pairLogBound
+#check Virial.RandomMatching.logMoments
+#check Virial.RandomMatching.federbush
 #check Virial.RandomMatching.mean_transfer
 #check Virial.RandomMatching.squareBound_of_pairing
 #check Virial.RandomMatching.simplicity_floor

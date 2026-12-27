@@ -67,7 +67,7 @@ theorem pairLog_remainder (hr : 0 < r) (hn : 0 < n) (hj : j ≤ n)
   refine (mul_le_mul hc (diff_le ha) (abs_nonneg _) (by positivity)).trans_eq ?_
   unfold u
   rw [div_pow, pow_succ (n : ℝ)]
-  field_simp <;> ring
+  field_simp
 
 end Grid
 

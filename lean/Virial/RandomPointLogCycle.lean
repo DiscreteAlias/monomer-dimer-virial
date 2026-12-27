@@ -39,7 +39,7 @@ theorem PointLog.weighted_sum
         Nat.cast_succ]
 
 theorem logAt_of_circuit_pointing (hD : D 0 = 1) (hC : C 0 = 0)
-    (h : ∀ k, k ≤ j → (k : ℝ) * D k =
+    (h : ∀ k : ℕ, k ≤ j → (k : ℝ) * D k =
       ∑ i ∈ range k, ((i : ℝ)+1) * a (i+1) (k-(i+1)))
     (ha : ∀ d t, 0 < d → d+t ≤ j → C d * D t =
       a d t + if d ≤ t then a d (t-d) else 0) :

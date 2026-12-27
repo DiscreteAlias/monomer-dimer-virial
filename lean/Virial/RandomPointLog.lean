@@ -29,7 +29,7 @@ theorem logAt_pointed (hD : D 0 = 1) (k : ℕ) :
     ring
 
 theorem logAt_of_pointed_through (hD : D 0 = 1) (hm : m 0 = 0)
-    (h : ∀ k, k ≤ j → (k : ℝ) * D k = ∑ i ∈ range k,
+    (h : ∀ k : ℕ, k ≤ j → (k : ℝ) * D k = ∑ i ∈ range k,
       ((i : ℝ)+1) * (m (i+1) * D (k-(i+1)))) :
     logAt (PowerSeries.mk D) j = m j := by
   induction j using Nat.strong_induction_on with
@@ -49,7 +49,7 @@ theorem logAt_of_pointed_through (hD : D 0 = 1) (hm : m 0 = 0)
       exact mul_left_cancel₀ (by positivity) he
 
 theorem logAt_of_pointed (hD : D 0 = 1) (hm : m 0 = 0)
-    (h : ∀ k, (k : ℝ) * D k = ∑ i ∈ range k,
+    (h : ∀ k : ℕ, (k : ℝ) * D k = ∑ i ∈ range k,
       ((i : ℝ)+1) * (m (i+1) * D (k-(i+1)))) (j : ℕ) :
     logAt (PowerSeries.mk D) j = m j :=
   logAt_of_pointed_through hD hm (fun k _ => h k)
