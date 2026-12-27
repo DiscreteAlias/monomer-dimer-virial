@@ -97,7 +97,7 @@ theorem squareBound_of_pairing {r : ℕ}
   · subst j
     simp only [normalized_coord_zero, one_pow, sum_const, nsmul_eq_mul, mul_one,
       Nat.cast_zero, zero_add, pow_zero]
-    exact le_mul_of_one_le_right (by positivity) (one_le_pow₀ (by linarith) 2)
+    exact le_mul_of_one_le_right (by positivity) (one_le_pow₀ (by linarith : 1 ≤ 1 + K / Real.sqrt c))
   let x := ((j:ℝ)+1) * (2 * Real.sqrt ((r:ℝ)-1) / (((r:ℝ)-1)+1))^j
   have hb := mean_transfer hc hs (fun A => (coord n (r-1) (normalized r A) j)^2)
     (fun p => (coord n (r-1) (F n p) j)^2)
@@ -109,7 +109,7 @@ theorem squareBound_of_pairing {r : ℕ}
   change (K * x)^2 / c ≤ ((1 + K / Real.sqrt c) * x)^2
   have he : (K * x)^2 / c = (K / Real.sqrt c)^2 * x^2 := by
     rw [div_pow, Real.sq_sqrt hc.le, mul_pow, div_mul_eq_mul_div]
-  rw [he, mul_pow]
-  exact mul_le_mul_of_nonneg_right (by nlinarith) (sq_nonneg x)
+  rw [he, mul_pow (1 + K / Real.sqrt c) x]
+  exact mul_le_mul_of_nonneg_right (by nlinarith : (K / Real.sqrt c)^2 ≤ (1 + K / Real.sqrt c)^2) (sq_nonneg x)
 
 end Virial.RandomMatching

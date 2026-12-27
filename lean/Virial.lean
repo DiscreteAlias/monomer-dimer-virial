@@ -134,6 +134,9 @@ import Virial.RandomNewton
 import Virial.RandomPairing
 import Virial.RandomProduct
 import Virial.RandomProjection
+import Virial.RandomShift
+import Virial.RandomStub
+import Virial.RandomSwitch
 import Virial.RandomTail
 import Virial.RandomUniform
 import Virial.RealActivity

@@ -5,6 +5,11 @@ open Lean
 
 #check Virial.RandomMatching.mean_transfer
 #check Virial.RandomMatching.squareBound_of_pairing
+#check Virial.RandomMatching.simplicity_floor
+#check Virial.RandomMatching.sum_choose_stubOverlap
+#check Virial.RandomMatching.stubCount_of_simple
+#check Virial.RandomMatching.stubCount_refl
+#check Virial.RandomMatching.Shift.shift_identity
 
 #check Virial.RandomMatching.wt_mul_le
 #check Virial.RandomMatching.wt_high
