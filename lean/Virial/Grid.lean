@@ -24,8 +24,7 @@ def ratio (a b : ℕ) := up (a*Q) b
 
 theorem mul_bound (a b : ℕ) : val a * val b ≤ val (mul a b) := by
   rw [val, val, val, mul, div_mul_div_comm, ← div_div]
-  exact div_le_div_of_nonneg_right (by simpa only [Nat.cast_mul] using
-    round_up (a*b) Q Q_pos) scale_pos.le
+  exact div_le_div_of_nonneg_right (by simpa only [Nat.cast_mul] using round_up (a*b) Q Q_pos) scale_pos.le
 
 theorem ratio_bound (a b : ℕ) (hb : 0 < b) : val a / val b ≤ val (ratio a b) := by
   have h := scale_pos
@@ -54,10 +53,10 @@ def Box.has (a : Box) (z : ℂ) := ‖z-a.p.center‖ ≤ val a.r
 def Box.upper (a : Box) := a.p.upper + a.r
 
 theorem Point.center_plus (p q : Point) : (p.plus q).center = p.center + q.center := by
-  ext <;> simp [center, plus, add_div]
+  apply Complex.ext <;> simp [center, plus, add_div]
 
 theorem Point.center_times (p : Point) (m : ℕ) : (p.times m).center = (m:ℂ) * p.center := by
-  ext <;> simp [center, times] <;> ring
+  apply Complex.ext <;> simp [center, times] <;> ring
 
 theorem Point.sq_real (p : Point) :
     (p.sq:ℝ) = (p.x:ℝ)^2 + (p.y:ℝ)^2 := by simp [sq]
@@ -65,7 +64,8 @@ theorem Point.sq_real (p : Point) :
 theorem Point.upper_ok (p : Point) : ‖p.center‖ ≤ val p.upper := by
   have h : p.sq ≤ (p.upper:ℤ)^2 := by
     have he : p.sq.toNat < p.upper^2 := Nat.lt_succ_sqrt' _
-    exact (Int.le_toNat _).trans (by exact_mod_cast he.le)
+    have ht : (p.sq.toNat:ℤ) ≤ (p.upper:ℤ)^2 := by exact_mod_cast he.le
+    exact le_trans (by omega : p.sq ≤ (p.sq.toNat:ℤ)) ht
   have hr : (p.x:ℝ)^2 + (p.y:ℝ)^2 ≤ (p.upper:ℝ)^2 := by
     rw [← p.sq_real]
     exact_mod_cast h
@@ -90,12 +90,12 @@ def Box.plus (a b : Box) : Box := ⟨a.p.plus b.p, a.r+b.r⟩
 def Box.times (a : Box) (m : ℕ) : Box := ⟨a.p.times m, m*a.r⟩
 
 theorem has_zero : Box.zero.has 0 := by
-  have h : Box.zero.p.center = 0 := by ext <;> simp [Box.zero, Point.center]
+  have h : Box.zero.p.center = 0 := by apply Complex.ext <;> simp [Box.zero, Point.center]
   simp [Box.has, h, nn]
 
 theorem has_one : Box.one.has 1 := by
   have h : Box.one.p.center = 1 := by
-    ext <;> simp [Box.one, Point.center, scale_pos.ne']
+    apply Complex.ext <;> simp [Box.one, Point.center, scale_pos.ne']
   simp [Box.has, h, nn]
 
 variable {a b : Box} {z w : ℂ}

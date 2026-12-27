@@ -33,6 +33,7 @@ import Virial.GraphReturns
 import Virial.Green
 import Virial.Grid
 import Virial.GridProduct
+import Virial.GridProposal
 import Virial.HalfJoin
 import Virial.HalfKernel
 import Virial.HalfPlane

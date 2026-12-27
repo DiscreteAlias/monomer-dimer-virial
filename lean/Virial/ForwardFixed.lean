@@ -22,7 +22,7 @@ theorem next_lower {z x : ι → ℂ} (hz : ∀ i, 0 < (z i).im) (hx : ∀ i, (x
 theorem continuous_denom (z : ℂ) (l : List ι) : Continuous (fun x : ι → ℂ => denom z x l) := by
   have hs : Continuous (fun x : ι → ℂ => (l.map x).sum) := by
     induction l with
-    | nil => simp
+    | nil => simp; exact continuous_const
     | cons i l ih => simpa only [List.map_cons, List.sum_cons] using (continuous_apply i).add ih
   exact continuous_const.sub hs
 
@@ -42,7 +42,7 @@ theorem peak_pos {x y : ι → ℂ} (hx : Lower x) (hy : Lower y) (h : x ≠ y) 
 theorem decrease {z w x y : ι → ℂ} (hz : ∀ i, 0 < (z i).im) (hw : ∀ i, 0 < (w i).im)
     (hx : Lower x) (hy : Lower y) (h : ∀ i, gap (z i) (w i) < peak x y) :
     peak (next L z x) (next L w y) < peak x y := by
-  apply Finset.sup'_lt_iff.mpr
+  rw [peak, Finset.sup'_lt_iff]
   intro i _
   rw [next, next, gap_inv ((hz i).trans_le (denom_im (fun j => (hx j).le) _ _))
     ((hw i).trans_le (denom_im (fun j => (hy j).le) _ _))]
