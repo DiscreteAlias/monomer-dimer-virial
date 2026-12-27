@@ -134,8 +134,11 @@ import Virial.RandomFunctions
 import Virial.RandomInvert
 import Virial.RandomLevels
 import Virial.RandomLog
+import Virial.RandomLogTransfer
+import Virial.RandomLoop
 import Virial.RandomMoments
 import Virial.RandomNewton
+import Virial.RandomOccup
 import Virial.RandomOrbit
 import Virial.RandomPairMoment
 import Virial.RandomPairing
