@@ -211,6 +211,30 @@ open Lean
 #print Virial.Grid.liftTest
 #print Virial.Grid.fiveTest
 
+-- The rectangle argument principle and four-dimensional application.
+#check Virial.Grid.covers_interval
+#check Virial.Rect.continuous_log
+#check Virial.Rect.Change.unique
+#check Virial.Rect.zero_free
+#check Virial.Rect.linear
+#check Virial.Rect.TwoTurns.winds
+#check Virial.Rect.extract
+#check Virial.Rect.wind_sum
+#check Virial.Rect.count
+#check Virial.Rect.cuts_ok
+#check Virial.Rect.two_turns
+#check Virial.Rect.four_winding
+#check Virial.Rect.four_count
+#check Virial.Grid.four_signs
+#check Virial.Crystal.signs_four
+#print axioms Virial.Rect.four_count
+#print axioms Virial.Crystal.signs_four
+#print Virial.Rect.inside
+#print Virial.Rect.target
+#print Virial.Rect.Change
+#print Virial.Rect.Winds
+#print Virial.Rect.cut
+
 -- The complete six-dimensional signs, from ordered disks to physical limits.
 #check Virial.Grid.all_arcs
 #check Virial.Grid.lift_directions

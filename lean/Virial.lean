@@ -43,6 +43,7 @@ import Virial.FixedReturn
 import Virial.ForwardDisk
 import Virial.ForwardFixed
 import Virial.FourRectangle
+import Virial.FourSigns
 import Virial.Frames
 import Virial.GraphReturns
 import Virial.Green
@@ -110,6 +111,8 @@ import Virial.RealActivity
 import Virial.RealExpansion
 import Virial.RealValues
 import Virial.RectangleCount
+import Virial.RectangleCover
+import Virial.RectangleDensity
 import Virial.RectangleTable
 import Virial.RectangleTurns
 import Virial.RectangleWinding
@@ -147,6 +150,7 @@ import Virial.Signs
 import Virial.SixBoundary
 import Virial.SixPhysical
 import Virial.SixSigns
+import Virial.SlitDisk
 import Virial.Slots
 import Virial.SpectralActivity
 import Virial.SpectralConsequences
