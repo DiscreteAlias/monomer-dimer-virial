@@ -5,6 +5,7 @@ import Virial.BlockGeometry
 import Virial.Bounds
 import Virial.BranchMessage
 import Virial.Branches
+import Virial.CanonicalBounds
 import Virial.Cavity
 import Virial.CavityBound
 import Virial.Cells

@@ -37,7 +37,9 @@ private theorem build {Y : Type*} (N : Finset Y) (a b : ℕ → ℕ) (c : Y → 
         exact (ih y hy).low i j (Nat.le_of_succ_le_succ h)
   · intro i j h
     rw [hr i,hr j,add_mul,add_mul,sum_mul,sum_mul]
-    exact Nat.add_le_add (hc i j h) (sum_le_sum fun y hy => (ih y hy).high i j h)
+    refine Nat.add_le_add (hc i j h) (sum_le_sum fun y hy => ?_)
+    rw [mul_comm (c y j)]
+    exact (ih y hy).high i j h
 
 private theorem cancel {a b : ℕ → ℕ} (h : Interlaces a b)
     {i j : ℕ} (hj : j ≤ i) (hb : 0 < b j) :
