@@ -79,9 +79,11 @@ theorem locate {n : ℕ} {C : ℕ → Curve} {l : List ℕ} {k q : ℕ}
     obtain ⟨b,hb,ht⟩ := ih hc.2 (le_of_not_gt h)
     exact ⟨b,List.mem_cons_of_mem _ hb,ht⟩
 
-theorem covers_piece {n : ℕ} {C : ℕ → Curve} {l : List ℕ} (hc : chain n C 0 l = true)
+/-- Retain the tick interval so branch choices can depend on the position in a piece. -/
+theorem covers_interval {n : ℕ} {C : ℕ → Curve} {l : List ℕ} (hc : chain n C 0 l = true)
     {j : ℕ} (hj : j < 5) {u : ℝ} (hu : u ∈ Set.Icc (0:ℝ) 1) :
-    ∃ a ∈ l, (tile a).side = j ∧ (decode n a).domain.has ((C j).atTime u) := by
+    ∃ a ∈ l, (tile a).side = j ∧ (tile a).lo ≤ u*mesh ∧
+      u*mesh ≤ (tile a).hi ∧ (decode n a).domain.has ((C j).atTime u) := by
   let r := min ⌊u*mesh⌋₊ (mesh-1)
   have hr : r < mesh := by unfold r mesh; omega
   obtain ⟨a,ha,hl,hh,hf⟩ := locate hc (Nat.zero_le (j*mesh+r))
@@ -93,7 +95,9 @@ theorem covers_piece {n : ℕ} {C : ℕ → Curve} {l : List ℕ} (hc : chain n 
   have he : (tile a).side = j := by unfold mesh at *; omega
   rw [he] at hl hh hf
   have hv : (0:ℝ) ≤ u*mesh := mul_nonneg hu.1 (Nat.cast_nonneg _)
-  refine ⟨a,ha,he,Tile.encloses hf ?_ ?_⟩
+  suffices (tile a).lo ≤ u*mesh ∧ u*mesh ≤ (tile a).hi from
+    ⟨a,ha,he,this.1,this.2,Tile.encloses hf this.1 this.2⟩
+  constructor
   · have hl' : (tile a).lo ≤ ⌊u*mesh⌋₊ := by unfold r at hl; omega
     exact (Nat.le_floor_iff hv).mp hl'
   by_cases h : (tile a).hi = mesh
@@ -101,6 +105,12 @@ theorem covers_piece {n : ℕ} {C : ℕ → Curve} {l : List ℕ} (hc : chain n 
     exact mul_le_of_le_one_left (Nat.cast_nonneg _) hu.2
   have hh' : ⌊u*mesh⌋₊ < (tile a).hi := by unfold r at hh; omega
   exact ((Nat.floor_lt hv).mp hh').le
+
+theorem covers_piece {n : ℕ} {C : ℕ → Curve} {l : List ℕ} (hc : chain n C 0 l = true)
+    {j : ℕ} (hj : j < 5) {u : ℝ} (hu : u ∈ Set.Icc (0:ℝ) 1) :
+    ∃ a ∈ l, (tile a).side = j ∧ (decode n a).domain.has ((C j).atTime u) := by
+  obtain ⟨a,ha,he,_,_,hz⟩ := covers_interval hc hj hu
+  exact ⟨a,ha,he,hz⟩
 
 theorem covers {n : ℕ} {C : ℕ → Curve} {l : List ℕ} (hc : chain n C 0 l = true)
     {j : ℕ} (hj : j < 5) {u : ℝ} (hu : u ∈ Set.Icc (0:ℝ) 1) :

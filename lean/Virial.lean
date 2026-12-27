@@ -109,6 +109,8 @@ import Virial.Radial
 import Virial.RealActivity
 import Virial.RealExpansion
 import Virial.RealValues
+import Virial.RectangleCount
+import Virial.RectangleTable
 import Virial.RectangleTurns
 import Virial.RectangleWinding
 import Virial.ReferenceCheck
