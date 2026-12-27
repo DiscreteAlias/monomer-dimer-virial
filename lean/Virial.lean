@@ -13,6 +13,8 @@ import Virial.CertifiedReturns
 import Virial.Circle
 import Virial.Consequences
 import Virial.Contacts
+import Virial.CostGrid
+import Virial.CostShift
 import Virial.Crystal
 import Virial.CrystalPrimitive
 import Virial.Crystals
@@ -50,6 +52,8 @@ import Virial.HexPeriods
 import Virial.HexPrimitive
 import Virial.HexSpace
 import Virial.HexSymmetry
+import Virial.ImageGrid
+import Virial.ImageProbe
 import Virial.Legendre
 import Virial.LiftMap
 import Virial.Matching
