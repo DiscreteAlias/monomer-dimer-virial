@@ -394,5 +394,200 @@ lemma good_ED {q y a : ℝ} {f : Seq} (hq : 1 ≤ q) (hy : 0 ≤ y) (hd : 0 < 1-
   exact good_rec hy (sub_nonneg.mpr hq) (by linarith : 0 ≤ q)
     (by rw [← he']; positivity) hf hr
 
+def ell (q y : ℝ) : ℝ := 1 + y / (1-q*y)
+def uSum (l : ℝ) (m : ℕ) : ℝ := ∑ i ∈ range m, l^i
+def vSum (l : ℝ) (m : ℕ) : ℝ := ∑ i ∈ range m, uSum l i
+
+lemma uSum_succ (l : ℝ) (m : ℕ) : uSum l (m+1) = uSum l m + l^m := sum_range_succ _ _
+lemma vSum_succ (l : ℝ) (m : ℕ) : vSum l (m+1) = vSum l m + uSum l m := sum_range_succ _ _
+
+lemma good_L {q y a : ℝ} {f : Seq} (hq : 0 ≤ q) (hy : 0 ≤ y) (hd : 0 < 1-q*y)
+    (hf : Good y f a) : Good y (L q f) (ell q y * a) := by
+  have he : L q f = f + Y (D q f) := funext (L_add q f)
+  rw [he, show ell q y * a = a + y * (a / (1-q*y)) by unfold ell; ring]
+  exact hf.add ((good_D hq hy hd hf).delay hy)
+
+lemma good_act {q y a : ℝ} {f : Seq} (hq : 0 ≤ q) (hy : 0 ≤ y) (hd : 0 < 1-q*y)
+    (hf : Good y f a) (m : ℕ) : Good y (act (L q) m f) (ell q y ^ m * a) := by
+  induction m with
+  | zero => simpa [act] using hf
+  | succ m ih =>
+    rw [act, pow_succ', mul_assoc]
+    exact good_L hq hy hd ih
+
+lemma good_U {q y a : ℝ} {f : Seq} (hq : 0 ≤ q) (hy : 0 ≤ y) (hd : 0 < 1-q*y)
+    (hf : Good y f a) (m : ℕ) : Good y (U q m f) (uSum (ell q y) m * a) := by
+  induction m with
+  | zero => simpa [U, uSum] using good_zero y
+  | succ m ih =>
+    rw [U_succ, uSum_succ, add_mul]
+    exact ih.add (good_act hq hy hd hf m)
+
+lemma good_V {q y a : ℝ} {f : Seq} (hq : 0 ≤ q) (hy : 0 ≤ y) (hd : 0 < 1-q*y)
+    (hf : Good y f a) (m : ℕ) : Good y (V q m f) (vSum (ell q y) m * a) := by
+  induction m with
+  | zero => simpa [V, vSum] using good_zero y
+  | succ m ih =>
+    rw [V_succ, vSum_succ, add_mul]
+    exact ih.add (good_U hq hy hd hf m)
+
+lemma scalar_factor {q y : ℝ} (hd : 0 < 1-q*y) (m : ℕ) :
+    (1-q*y) * ell q y ^ m =
+      1 + ((m : ℝ)-q)*y + y^2 * vSum (ell q y) m / (1-q*y) := by
+  have hu (l : ℝ) (i : ℕ) : l^i = 1 + (l-1) * uSum l i := by
+    induction i with
+    | zero => simp [uSum]
+    | succ i ih =>
+      rw [uSum_succ, pow_succ]
+      linarith only [ih]
+  have hv (l : ℝ) (i : ℕ) : uSum l i = (i : ℝ) + (l-1) * vSum l i := by
+    induction i with
+    | zero => simp [uSum, vSum]
+    | succ i ih =>
+      rw [uSum_succ, vSum_succ, Nat.cast_succ]
+      linarith only [ih, hu l i]
+  rw [hu (ell q y) m, hv (ell q y) m]
+  have he : ell q y - 1 = y/(1-q*y) := by unfold ell; ring
+  rw [he]
+  field_simp
+  ring
+
+lemma good_factor_q {q : ℕ} {y a : ℝ} {f : Seq} (hy : 0 ≤ y)
+    (hd : 0 < 1-(q : ℝ)*y) (hf : Good y f a) :
+    Good y (P q (act (L q) q f)) ((1-(q : ℝ)*y)*ell q y^q*a) := by
+  have h₀ : 0 ≤ (q : ℝ) := by positivity
+  have h := good_D h₀ hy hd (good_V h₀ hy hd hf q)
+  rw [factor_q, scalar_factor hd q]
+  have he : (1 + ((q : ℝ)-q)*y + y^2 * vSum (ell q y) q / (1-q*y)) * a =
+      a + y*(y*(vSum (ell q y) q * a / (1-q*y))) := by ring
+  rw [he]
+  exact hf.add ((h.delay hy).delay hy)
+
+lemma good_factor_succ {q : ℕ} {y a : ℝ} {f : Seq} (hq : 1 ≤ q) (hy : 0 ≤ y)
+    (hd : 0 < 1-(q : ℝ)*y) (hf : Good y f a) :
+    Good y (D (-1) (P q (act (L q) (q+1) f))) ((1-(q : ℝ)*y)*ell q y^(q+1)/(1+y)*a) := by
+  have h₁ : (1 : ℝ) ≤ q := by exact_mod_cast hq
+  have h₀ : 0 ≤ (q : ℝ) := by positivity
+  have h := good_ED h₁ hy hd (good_V h₀ hy hd hf (q+1))
+  rw [factor_succ, scalar_factor hd (q+1), Nat.cast_succ]
+  have he : (1 + ((q : ℝ)+1-q)*y + y^2 * vSum (ell q y) (q+1) / (1-q*y)) / (1+y) * a =
+      a + y*(y*(vSum (ell q y) (q+1) * a / ((1-q*y)*(1+y)))) := by
+    have ht : 0 < 1+y := by positivity
+    field_simp
+    ring
+  rw [he]
+  exact hf.add ((h.delay hy).delay hy)
+
+/-- Each step introduces either a factor with q powers of L,
+or a factor with q+1 powers and an extra denominator 1+Y. -/
+lemma good_W {q : ℕ} {y : ℝ} (hq : 1 ≤ q) (hy : 0 ≤ y) (hd : 0 < 1-(q : ℝ)*y)
+    (n b : ℕ) (hb : b ≤ n) :
+    Good y (W q n (q*n+b) b) ((1-(q : ℝ)*y)^n * ell q y^(q*n+b) / (1+y)^b) := by
+  induction n generalizing b with
+  | zero =>
+    have : b = 0 := by omega
+    subst b
+    simpa [W, act] using good_unit y
+  | succ n ih =>
+    cases b with
+    | zero =>
+      have h := good_factor_q hy hd (ih 0 (by omega))
+      have he : q*(n+1)+0 = q*n+0+q := by ring
+      rw [he, W_inc_n, W_inc_many, pow_succ (1-(q : ℝ)*y), pow_add (ell q y)]
+      simpa only [pow_zero, div_one, mul_comm, mul_left_comm, mul_assoc] using h
+    | succ b =>
+      have h := good_factor_succ hq hy hd (ih b (by omega))
+      have he : q*(n+1)+(b+1) = q*n+b+(q+1) := by ring
+      rw [he, W_inc_b, W_inc_n, W_inc_many, pow_succ (1-(q : ℝ)*y),
+        pow_add (ell q y), pow_succ (1+y)]
+      convert h using 1
+      have ht : 0 < 1+y := by positivity
+      field_simp
+
+lemma Good.coeff {f : Seq} {a y : ℝ} (hy : 0 ≤ y) (hf : Good y f a) (j : ℕ) :
+    y^j * f j ≤ a := by
+  refine le_trans ?_ (hf.2 j)
+  exact single_le_sum (f := fun k : ℕ => y^k * f k)
+    (fun k _ => mul_nonneg (pow_nonneg hy k) (hf.1 k)) (mem_range_succ_iff.mpr le_rfl)
+
+lemma saddle_lt_one {q x : ℝ} (hq : 2 ≤ q) (hx : 0 < x) (hx₁ : x ≤ 1) :
+    0 < saddle q x ∧ saddle q x < 1 := by
+  have hq₀ : 0 < q := by linarith
+  have hd : 4 ≤ q * (q+1-x) := by
+    calc
+      (4 : ℝ) = 2 * 2 := by norm_num
+      _ ≤ q * (q+1-x) := mul_le_mul hq (by linarith) (by norm_num) hq₀.le
+  have hd₀ : 0 < q * (q+1-x) := by linarith
+  have hp : 0 < saddle q x := Real.sqrt_pos.mpr (div_pos hx hd₀)
+  have hs : saddle q x ^ 2 < 1 := by
+    unfold saddle
+    rw [Real.sq_sqrt (div_pos hx hd₀).le, div_lt_one hd₀]
+    linarith
+  exact ⟨hp, by nlinarith⟩
+
+lemma evaluation {q n j : ℕ} {v : ℝ} (hq : 2 ≤ q) (hj : 1 ≤ j) (hjn : j ≤ n)
+    (hv : 0 < v) (hu : v < 1) :
+    shiftedSum q n j ≤ amplitudeEval q n j v := by
+  let c := 1 + ((q : ℝ)-1)*v
+  let y := v/c
+  have hq₁ : (1 : ℝ) ≤ q := by exact_mod_cast (show 1 ≤ q by omega)
+  have hc : 0 < c := by
+    unfold c
+    exact add_pos_of_pos_of_nonneg zero_lt_one (mul_nonneg (sub_nonneg.mpr hq₁) hv.le)
+  have hy : 0 < y := div_pos hv hc
+  have hd : 1-(q : ℝ)*y = (1-v)/c := by
+    unfold y
+    field_simp
+    unfold c
+    ring
+  have ht : 1+y = (1+q*v)/c := by
+    unfold y
+    field_simp
+    unfold c
+    ring
+  have h₁ : 0 < 1-v := sub_pos.mpr hu
+  have h₂ : 0 < 1+(q : ℝ)*v := by positivity
+  have hd₀ : 0 < 1-(q : ℝ)*y := by rw [hd]; positivity
+  have hl : ell q y = 1/(1-v) := by
+    unfold ell
+    rw [hd]
+    unfold y
+    field_simp
+    ring
+  have hqn : j ≤ q*n := by
+    have h := Nat.mul_le_mul_right n hq
+    omega
+  have hcast : (q : ℝ)*n-j = ((q*n-j : ℕ) : ℝ) := by
+    rw [Nat.cast_sub hqn, Nat.cast_mul]
+  have he : ((q+1)*n-j+1) = q*n+(n-j+1) := by rw [Nat.add_mul, one_mul]; omega
+  have hb : n-j+1 ≤ n := by omega
+  have hk := (good_W (by omega : 1 ≤ q) hy.le hd₀ n (n-j+1) hb).coeff hy.le j
+  have hid := shift_identity q n j hjn
+  rw [he] at hid
+  rw [hid, ← mul_assoc] at hk
+  apply (mul_le_mul_iff_right₀ (by positivity : 0 < y^j * ((q : ℝ)+1)^j)).mp
+  refine hk.trans_eq ?_
+  have hpow : q*n+(n-j+1) = n+(q*n-j)+1 := by omega
+  have hcp : c^(n-j) * c^j = c^n := by rw [← pow_add, Nat.sub_add_cancel hjn]
+  unfold amplitudeEval
+  rw [hcast, Real.rpow_natCast, hd, hl, ht, hpow]
+  change ((1-v)/c)^n * (1/(1-v))^(n+(q*n-j)+1) / ((1+q*v)/c)^(n-j+1) =
+    (v/c)^j * ((q : ℝ)+1)^j *
+      (c / ((1-v)*(1+q*v)) / ((((q : ℝ)+1)*v)^j * (1-v)^(q*n-j) * (1+q*v)^(n-j)))
+  rw [pow_succ (1/(1-v)), pow_add (1/(1-v)), pow_succ ((1+q*v)/c)]
+  simp only [div_pow, mul_pow, one_pow]
+  rw [← hcp]
+  field_simp
+
 end Shift
+
+/-- The scalar majorant at the saddle, including the endpoint j=n. -/
+theorem shiftedSum_le_amplitudeEval {q n j : ℕ} (hq : 2 ≤ q) (hj : 1 ≤ j) (hjn : j ≤ n) :
+    shiftedSum q n j ≤ amplitudeEval q n j (saddle q ((j : ℝ) / n)) := by
+  have hn₀ : 0 < (n : ℝ) := by exact_mod_cast (show 0 < n by omega)
+  have hj₀ : 0 < (j : ℝ) := by exact_mod_cast (show 0 < j by omega)
+  obtain ⟨hv, hu⟩ := Shift.saddle_lt_one (by exact_mod_cast hq : (2 : ℝ) ≤ q)
+    (div_pos hj₀ hn₀) ((div_le_one hn₀).mpr (by exact_mod_cast hjn))
+  exact Shift.evaluation hq hj hjn hv hu
+
 end Virial.RandomMatching

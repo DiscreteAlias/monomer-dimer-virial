@@ -132,14 +132,17 @@ import Virial.RandomLevels
 import Virial.RandomLog
 import Virial.RandomMoments
 import Virial.RandomNewton
+import Virial.RandomOrbit
 import Virial.RandomPairing
 import Virial.RandomProduct
 import Virial.RandomProjection
+import Virial.RandomRadial
 import Virial.RandomShift
 import Virial.RandomStub
 import Virial.RandomSwitch
 import Virial.RandomTail
 import Virial.RandomUniform
+import Virial.RandomWalk
 import Virial.RealActivity
 import Virial.RealExpansion
 import Virial.RealValues

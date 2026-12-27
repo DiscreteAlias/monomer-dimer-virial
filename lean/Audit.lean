@@ -12,6 +12,10 @@ open Lean
 #check Virial.RandomMatching.Shift.shift_identity
 #check Virial.RandomMatching.walk_zonal
 #check Virial.RandomMatching.level_step
+#check Virial.RandomMatching.orbit_equiv
+#check Virial.RandomMatching.exchanges_radial
+#check Virial.RandomMatching.covar_exchanges
+#check Virial.RandomMatching.shiftedSum_le_amplitudeEval
 
 #check Virial.RandomMatching.wt_mul_le
 #check Virial.RandomMatching.wt_high

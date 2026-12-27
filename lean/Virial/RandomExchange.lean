@@ -40,7 +40,7 @@ theorem choose_lower_real (t i : ℕ) :
   | zero => simp
   | succ t =>
     have e := choose_step_real t i
-    rw [Nat.succ_sub_one, Nat.choose_succ_succ, Nat.cast_add, Nat.cast_succ]
+    simp only [Nat.succ_sub_one, Nat.choose_succ_succ, Nat.cast_add, Nat.cast_succ]
     linear_combination -e
 
 theorem scale_step {n N i : ℕ} (hi : i+1 ≤ n) :
