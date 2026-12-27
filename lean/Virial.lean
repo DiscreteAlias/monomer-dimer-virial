@@ -114,6 +114,9 @@ import Virial.Primitive
 import Virial.Pringsheim
 import Virial.Projection
 import Virial.Radial
+import Virial.RandomCore
+import Virial.RandomNewton
+import Virial.RandomUniform
 import Virial.RealActivity
 import Virial.RealExpansion
 import Virial.RealValues
