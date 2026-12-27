@@ -34,8 +34,8 @@ theorem simple_coord_second {r n j : ℕ} (hr : 3 ≤ r) (hn : 4*r ≤ n)
     (PairSwitch.simplicity_exp_bound (by omega) hn)
     (fun A => (coord n q (normalized (q+1) A) j)^2)
     (fun p => (coord n q (pairRatio p) j)^2)
-    (fun p hs => by rw [show pairRatio p = normalized (q+1) (pairGraph p)
-        from funext (pairRatio_simple hs)])
+    (fun _ hs => congrArg (fun f : ℕ → ℝ => (coord n q f j)^2)
+      (funext (pairRatio_simple hs)).symm)
     (fun _ => sq_nonneg _) (sq_nonneg x) hp
   simp only [Nat.succ_sub_one, Nat.cast_succ, add_sub_cancel_right] at hb ⊢
   refine hb.trans_eq ?_
