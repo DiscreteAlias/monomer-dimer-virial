@@ -31,6 +31,7 @@ import Virial.GraphReturns
 import Virial.Green
 import Virial.HalfJoin
 import Virial.HalfKernel
+import Virial.HalfPlane
 import Virial.Hex
 import Virial.HexContacts
 import Virial.HexFiber
