@@ -1,3 +1,4 @@
+import Virial.ImageAccess
 import Virial.RectangleDensity
 import Virial.SignedThermodynamics
 
