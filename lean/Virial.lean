@@ -96,6 +96,8 @@ import Virial.ReturnRounding
 import Virial.ReturnTail
 import Virial.ReturnWords
 import Virial.RootLaw
+import Virial.SampleCode
+import Virial.SampleSmoke
 import Virial.Shear
 import Virial.ShearBonds
 import Virial.ShearFar
@@ -131,6 +133,7 @@ import Virial.Tilted
 import Virial.Transfer
 import Virial.Transform
 import Virial.TrialResidual
+import Virial.TurnBounds
 import Virial.TurnGrid
 import Virial.TurnWeights
 import Virial.Twisted

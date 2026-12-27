@@ -1,4 +1,5 @@
 import Virial.ReferenceCheck
+import Virial.GridProduct
 import Virial.WordTruncation
 
 /-! Accumulate all paths of each parity. For phase, take the norm only

@@ -36,13 +36,13 @@ theorem residual_ok {p s c : Point} (h : accepts p s c = true) :
     simp only [Point.center, residual, D]
     push_cast
     field_simp
-    <;> ring
+    ring
   have hi : w.im * D = ((residual p s c).y:ℝ) := by
     simp only [w, Complex.sub_im, Complex.add_im, Complex.inv_im, hn]
     simp only [Point.center, residual, D]
     push_cast
     field_simp
-    <;> ring
+    ring
   have hD : 0 < D := mul_pos hq hp
   apply le_of_sq_le_sq _ (nn eps)
   apply (mul_le_mul_iff_left₀ (sq_pos_of_pos hD)).mp
@@ -81,6 +81,6 @@ theorem radius_bound {a : Box} {p : Point} (hm : 0 < margin a) (hy : p.y < 0) :
   simp only [val, Point.center]
   have hp : (0:ℝ) < margin a := by exact_mod_cast hm
   field_simp
-  <;> ring
+  ring
 
 end Virial.Grid
