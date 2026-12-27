@@ -39,16 +39,18 @@ theorem sector {z : ℂ} (hz : z ∈ inside) : 12 < 3 * z.re^2 - z.im^2 := by
 def edge (j : ℕ) (t : ℝ) : ℂ := (fourCurve j).atTime t
 
 theorem west (t : ℝ) : edge 0 t = ⟨(2218/1000), (210/1000)-(94/1000)*t⟩ := by
-  apply Complex.ext <;> norm_num [edge, fourCurve, Curve.atTime, micro, Point.center, Q] <;> ring
+  apply Complex.ext <;> norm_num [edge, fourCurve, Curve.atTime, micro, Point.center, Q]
+  ring
 
 theorem south (t : ℝ) : edge 1 t = ⟨(2218/1000)+(174/1000)*t, (116/1000)⟩ := by
-  apply Complex.ext <;> norm_num [edge, fourCurve, Curve.atTime, micro, Point.center, Q] <;> ring
+  apply Complex.ext <;> norm_num [edge, fourCurve, Curve.atTime, micro, Point.center, Q]
 
 theorem east (t : ℝ) : edge 2 t = ⟨(2392/1000), (116/1000)+(94/1000)*t⟩ := by
-  apply Complex.ext <;> norm_num [edge, fourCurve, Curve.atTime, micro, Point.center, Q] <;> ring
+  apply Complex.ext <;> norm_num [edge, fourCurve, Curve.atTime, micro, Point.center, Q]
 
 theorem north (t : ℝ) : edge 3 t = ⟨(2392/1000)-(174/1000)*t, (210/1000)⟩ := by
-  apply Complex.ext <;> norm_num [edge, fourCurve, Curve.atTime, micro, Point.center, Q] <;> ring
+  apply Complex.ext <;> norm_num [edge, fourCurve, Curve.atTime, micro, Point.center, Q]
+  ring
 
 theorem nw : edge 3 1 = edge 0 0 := by rw [north,west]; norm_num
 theorem sw : edge 0 1 = edge 1 0 := by rw [west,south]; norm_num
@@ -71,7 +73,7 @@ theorem edge_in {j : ℕ} (hj : j < 4) {t : ℝ} (ht : t ∈ Icc (0:ℝ) 1) :
   rcases ht with ⟨ha,hb⟩
   change ((2218/1000) ≤ (edge j t).re ∧ (edge j t).re ≤ (2392/1000)) ∧
     (116/1000) ≤ (edge j t).im ∧ (edge j t).im ≤ (210/1000)
-  interval_cases j <;> simp only [west,south,east,north, Complex.re_mk, Complex.im_mk] <;> constructor <;> constructor <;> linarith
+  interval_cases j <;> simp only [west,south,east,north] <;> constructor <;> constructor <;> linarith
 
 theorem perimeter {z : ℂ} (hz : z ∈ box) (hn : z ∉ inside) :
     ∃ j < 4, ∃ t ∈ Icc (0:ℝ) 1, edge j t = z := by

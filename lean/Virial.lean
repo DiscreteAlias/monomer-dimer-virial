@@ -109,6 +109,8 @@ import Virial.Radial
 import Virial.RealActivity
 import Virial.RealExpansion
 import Virial.RealValues
+import Virial.RectangleTurns
+import Virial.RectangleWinding
 import Virial.ReferenceCheck
 import Virial.ReferenceSystem
 import Virial.ReferenceWords
@@ -181,3 +183,4 @@ import Virial.VolumeLimit
 import Virial.WalkBounds
 import Virial.WordMajorant
 import Virial.WordTruncation
+import Virial.ZeroExtraction
