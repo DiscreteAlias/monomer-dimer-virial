@@ -146,6 +146,7 @@ import Virial.ShearFar
 import Virial.ShearSymmetry
 import Virial.Sheared
 import Virial.SignRadii
+import Virial.SignedThermodynamics
 import Virial.Signs
 import Virial.SixBoundary
 import Virial.SixPhysical

@@ -222,6 +222,7 @@ open Lean
 #check Virial.Rect.wind_sum
 #check Virial.Rect.count
 #check Virial.Rect.cuts_ok
+#check Virial.Rect.cut_controls
 #check Virial.Rect.two_turns
 #check Virial.Rect.four_winding
 #check Virial.Rect.four_count

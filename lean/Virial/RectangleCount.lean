@@ -36,7 +36,8 @@ theorem wind_sum (s : Finset ℂ) {f : ℂ → ℂ} (hf : AnalyticOnNhd ℂ f bo
         corner.1 (hsub hx) ht)
     have hs' (z : ℂ) (h : z ∈ s) : z ∈ inside := hs z (Finset.mem_insert_of_mem h)
     have hz' (z : ℂ) (h : z ∈ box) (hgz : g z = 0) : z ∈ s := by
-      have hfz : f z = 0 := by rw [he,hgz,mul_zero]
+      have hfz : f z = 0 := (congrFun he z).trans
+        (show (z-x)^analyticOrderNatAt f x * g z = 0 by rw [hgz,mul_zero])
       exact (Finset.mem_insert.mp (hz z h hfz)).resolve_left (by rintro rfl; contradiction)
     have heq : ∑ z ∈ s, analyticOrderNatAt f z = ∑ z ∈ s, analyticOrderNatAt g z := by
       refine Finset.sum_congr rfl fun z h => ho z (hsub (hs' z h)) ?_
@@ -55,7 +56,7 @@ theorem count {f : ℂ → ℂ} {n : ℕ} (hf : AnalyticOnNhd ℂ f box)
     hf corner.1 (hb _ corner.1 corner.2)
   let s := hfz.toFinset
   have hm (z : ℂ) : z ∈ s ↔ z ∈ box ∧ f z = 0 := by
-    simp [s, Set.mem_diff]
+    simp [s]
   have hs (z : ℂ) (h : z ∈ s) : z ∈ inside := by
     obtain ⟨hz,he⟩ := (hm z).mp h
     by_contra hn

@@ -1,5 +1,5 @@
 import Virial.RectangleDensity
-import Virial.SixSigns
+import Virial.SignedThermodynamics
 
 /-! Complete four-dimensional sign theorem with the same graph,
 spectral law and physical series for both primitive placements. -/

@@ -4,9 +4,9 @@ Can the virial coefficients and the entropy corrections of a regular bipartite l
 
 [Read the 14-page audit](docs/Lunars-Dimension-Audit.pdf) · [Follow the proof](audit/Dimensions.tex) · [Reproduce the checks](docs/verification.md) · [Lean proofs and scope](lean/README.md) · [Review the additional calculation](docs/analysis.md)
 
-**Lean proves both sign conclusions for the two six-dimensional graphs.** [The two theorems](lean/Virial/SixSigns.lean) include the primitive placements, thermodynamic limits and physical coefficient sequences. For the degree-four lift the virial radius satisfies $0<R<0.97$. For the degree-five graph it satisfies $0<R<0.94$. In each example the positive and negative parts of both sequences have root limsup $1/R$. [The proof guide](lean/README.md#six-dimensional-sign-theorems) explains the circle comparison and how to check the assumptions.
+**Lean proves both signs infinitely often for the virial and entropy-correction coefficients of all three graphs.** The [four-dimensional theorem](lean/Virial/FourSigns.lean) gives $0<R<0.9932$ for the virial radius. The [six-dimensional theorems](lean/Virial/SixSigns.lean) give $0<R<0.97$ for the degree-four lift and $0<R<0.94$ for the degree-five simplex graph. For each graph all four sign parts have root limsup $1/R$.
 
-**Scope.** For all three graphs Lean establishes the [thermodynamic pressure](lean/README.md#path-trees-and-thermodynamic-pressure), [normalization and positive-axis continuation](lean/README.md#positive-axis-continuation-and-entropy), [first-return estimates](lean/README.md#first-returns-and-turn-weights) and [density-image disks](lean/README.md#density-image-disks). The four-dimensional sign argument still needs a formal transfer from the rectangle winding to an analytic zero count. The project is AI-assisted and open for external review.
+**Scope.** Each theorem includes both primitive placements, the thermodynamic limits and the physical series. The [rectangle proof](lean/README.md#four-dimensional-sign-theorem) counts exactly two zeros with multiplicity. The [circle proofs](lean/README.md#six-dimensional-sign-theorems) use a quadratic comparison. The entropy correction is defined using the [thermodynamic pressure](lean/README.md#positive-axis-continuation-and-entropy). The separate fixed-size counting argument remains outside Lean. The project is AI-assisted and open for external review.
 
 ## Main examples
 
@@ -38,7 +38,7 @@ The command checks the archived file hashes, reruns all 20 original checks and e
 
 Write $p$ for the fraction of vertices covered by dimers. Let $m_k$ be the coefficients of the pressure $M(p)=p/2+\sum_{k\ge 2}m_kp^k$, and $a_k$ the entropy corrections in the convention on page 6. They obey $m_k=1/k-(k-1)a_k$.
 
-The proof bounds the effect of the first return to an already visited block in the tree of simple paths. It encloses the density along a contour and along a path connecting the contour to the low-activity expansion. The contour replay gives winding number two. On the circles, Lean also forces a repeated density value by a direct comparison with a quadratic. Two preimages of the same density, counted with multiplicity, obstruct the analytic pressure expansion. Continuation on the positive axis then forces each sign part to have the same radius $R<1$.
+The proof bounds the effect of the first return to an already visited block in the tree of simple paths. It encloses the density along a contour and along a path connecting the contour to the low-activity expansion. The contour replay gives winding number two. For the rectangle, Lean proves this by adding changes of continuous argument on six pieces. For the circles, Lean forces a repeated density value by comparison with a quadratic. Two preimages of the same density, counted with multiplicity, obstruct the analytic pressure expansion. Continuation on the positive axis then forces each sign part to have the same radius $R<1$.
 
 For either $c_k=m_k$ or $c_k=a_k$, define $c_k^\pm=\max(0,\pm c_k)$. The conclusion is
 
@@ -60,6 +60,7 @@ This gives exponential subsequences. The relative sign frequencies and the first
 | Return tables and infinite remainder | [Certified return sums](lean/Virial/CertifiedReturns.lean), [density estimates](lean/Virial/CertifiedDensity.lean) and [independent half-walk counts](checks/walks.py) |
 | Reference solutions and turn inputs | [Disk certificates](lean/Virial/DiskCertificates.lean), [parameter coverage](lean/Virial/ParameterCover.lean) and [integer replay](checks/reference.py) |
 | Rounded residual costs and density-image disks | [Disk inclusion](lean/Virial/ImageLaw.lean), [boundary and access bounds](lean/Virial/ImagePath.lean), [lift refinement](lean/Virial/LiftRefinement.lean) and [second evaluation](checks/images.py) |
+| Four-dimensional sign theorem | [Graph and physical signs](lean/Virial/FourSigns.lean), [density winding](lean/Virial/RectangleDensity.lean) and [exact analytic order sum](lean/Virial/RectangleCount.lean) |
 | Both six-dimensional sign theorems | [Geometric and thermodynamic conclusions](lean/Virial/SixSigns.lean), [physical signs](lean/Virial/SixPhysical.lean) and [circle comparison](lean/Virial/CircleCriterion.lean) |
 | Spectral comparison and analytic obstruction | Audit pp. 6–10, [four-dimensional proof](audit/dim26_analytic/certificate.md), [second calculation](audit/dim26_secondopinion/report.md) and [six-dimensional proof](audit/lead/proof.md) |
 | New implementation of all three contours | [Method](docs/analysis.md) and [checkers](checks/) |

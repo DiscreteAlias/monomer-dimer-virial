@@ -39,6 +39,16 @@ set_option maxHeartbeats 16000000
 theorem cuts_ok : scan fourTest.target fourRows (fourImages.map unpack) = true := by
   decide +kernel
 
+/-- Touching the forbidden ray is unsafe, even away from the origin.
+The two midpoints require opposite imaginary signs on both incident rows. -/
+theorem cut_controls :
+    row ⟨0,0⟩ ⟨0,0,1⟩ ⟨⟨-3,1⟩,1⟩ = false ∧
+    row ⟨0,0⟩ ⟨0,0,1⟩ ⟨⟨-3,2⟩,1⟩ = true ∧
+    row ⟨0,0⟩ ⟨0,0,1⟩ ⟨⟨3,4⟩,5⟩ = false ∧
+    cut 1 16383 16384 ⟨0,2⟩ 1 = false ∧ cut 1 16384 16385 ⟨0,2⟩ 1 = false ∧
+    cut 2 16383 16384 ⟨0,-2⟩ 1 = false ∧ cut 2 16384 16385 ⟨0,-2⟩ 1 = false := by
+  decide +kernel
+
 theorem checked {p : Point} {b : ℕ → Box} {l : List ℕ} {a : ℕ}
     (hc : scan p l (l.map b) = true) (ha : a ∈ l) (hs : (tile a).side ≠ 4) :
     row p (tile a) (b a) = true := by

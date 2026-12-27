@@ -120,3 +120,26 @@ $$
 | Degree 5 | 0.000006142124640828 | 0.000006 |
 
 [CircleDirections](../lean/Virial/CircleDirections.lean) covers every unit direction, including quadrant endpoints, by using $t=\Im u/(1+\Re u)$ after rotation into the first quadrant. The certified partition then supplies the domain and image for each point. [The analytic application](../lean/Virial/CircleCriterion.lean) uses $T(u)=g(a+bu)$ and $E(u)=0$ because the projection and modulus estimates already include all image error. This proves the [two six-dimensional sign theorems](../lean/README.md#six-dimensional-sign-theorems) without a winding-number computation in Lean.
+
+## 6. Rectangle winding and zero count
+
+[The Lean argument](../lean/README.md#four-dimensional-sign-theorem) measures the change of a continuous logarithm of the density difference $w=g(z)-(0.3495+0.9i)$. It applies directly to the boundary image of the analytic function. The polygon test in Section 4 is a separate calculation with the same image disks.
+
+**Cuts.** For a translated image disk of center $x+iy$ and radius $r$, choose $s=1$ for $\log w$ and $s=-1$ for $\log(-w)$. The latter needs an additive constant to be a logarithm of $w$. The distance from the rotated center to the negative real ray equals
+
+$$
+\sqrt{\max(sx,0)^2+y^2}.
+$$
+
+The integer [replay](../checks/contours.py) rounds this down, then subtracts $r$. The minimum lower bound over the required branches is $0.000407614502077571$. In Lean the equivalent strict test requires $x^2+y^2>r^2$ and either $sx>0$ or $|y|>r$. Both closed pieces adjoining each midpoint must pass.
+
+| Switch along the positive traversal | Branch sign before and after | Signed imaginary part bounded below | Replay lower bound |
+|---|---|---|---:|
+| Southwest corner | $+1$ to $-1$ | $\Im w$ | 0.004328168043305141 |
+| Bottom midpoint | $-1$ to $+1$ | $-\Im w$ | 0.002893389747854106 |
+| Right midpoint | $+1$ to $-1$ | $\Im w$ | 0.000462716429007348 |
+| Northwest corner | $-1$ to $+1$ | $-\Im w$ | 0.002796218620862995 |
+
+The southwest and northwest signs use the first bottom and last top disk respectively. The numeric lower bounds here come from the replay. Lean checks the strict signs. Summing the argument increments on the six pieces gives $4\pi$. The polygon calculation gives winding two and reversing its orientation gives minus two.
+
+**Analytic count.** [RectangleCount](../lean/Virial/RectangleCount.lean) proves the order sum equals the winding. The compact rectangle and nonzero boundary give finiteness of the zero set by analyticity. Removing $(z-a)^k$ at an interior zero of order $k$ subtracts $k$ turns. A nonzero continuous function on the filled rectangle admits a continuous logarithm by the covering property of the exponential, so the remaining factor contributes zero. [RectangleDensity](../lean/Virial/RectangleDensity.lean) gives exactly two zeros with multiplicity. The result allows a double zero and makes no assertion that the two preimages are distinct.

@@ -2,7 +2,7 @@
 
 [Research audit](../docs/Lunars-Dimension-Audit.pdf) · [Main implications](Virial/PhysicalSigns.lean) · [Axiom check](Audit.lean) · [Computational replay](../docs/verification.md)
 
-**Lean proves the infinite periodic geometry, path-tree spectral representation and thermodynamic pressure for all three graphs.** Both Euclidean placements of each graph give the same pressure and entropy coefficients. Lean proves their [normalization and continuation](#positive-axis-continuation-and-entropy). Lean also proves the [first-return estimates and per-exit weights](#first-returns-and-turn-weights) on the actual path trees. The [return tables and infinite remainder](#certified-return-tables-and-half-walk-tail) give explicit bounds for the three graphs. Lean verifies the [reference solutions and turn inputs](#reference-equations-on-parameter-disks) and the [density-image disks](#density-image-disks), including the finite access segments. The [six-dimensional sign theorems](#six-dimensional-sign-theorems) have no remaining hypotheses. The [rectangle problem](#what-remains-to-connect) is open in Lean.
+**Lean proves the infinite periodic geometry, path-tree spectral representation and thermodynamic pressure for all three graphs.** Both Euclidean placements of each graph give the same pressure and entropy coefficients. Lean proves their [normalization and continuation](#positive-axis-continuation-and-entropy). Lean also proves the [first-return estimates and per-exit weights](#first-returns-and-turn-weights) on the actual path trees. The [return tables and infinite remainder](#certified-return-tables-and-half-walk-tail) give explicit bounds for the three graphs. Lean verifies the [reference solutions and turn inputs](#reference-equations-on-parameter-disks) and the [density-image disks](#density-image-disks), including the finite access segments. The [four-dimensional](#four-dimensional-sign-theorem) and [six-dimensional](#six-dimensional-sign-theorems) sign theorems have no remaining hypotheses.
 
 ## Check this revision
 
@@ -178,6 +178,25 @@ For every $1<q<1/R$ they also give a strictly increasing sequence of indices $k_
 | [Pringsheim](Virial/Pringsheim.lean) | A nonnegative real scalar series of finite positive radius cannot continue analytically through its positive endpoint. The proof shifts the center and regroups nonnegative terms. |
 | [SignRadii](Virial/SignRadii.lean) and [Signs](Virial/Signs.lean) | Radius equality for the sign parts, rate estimates and the coefficient transfer $m_k=1/k-(k-1)a_k$ |
 | [Consequences](Virial/Consequences.lean) | Equality of complex and real scalar radii, and the abstract implications before specialization to physical coefficients |
+
+### Four-dimensional sign theorem
+
+[FourSigns](Virial/FourSigns.lean) proves `Virial.Crystal.signs_four` for the degree-four simplex graph in four dimensions. The two primitive placements have 12 sites per cell. [SignedThermodynamics](Virial/SignedThermodynamics.lean) packages the common physical and limit statements in both dimensions. Their common graph has thermodynamic density and pressure limits with a virial radius $0<R<9932/10000$. Each of $m,-m,a,-a$ exceeds $(2500/2483)^k$ along its own strictly increasing sequence of indices, by `Virial.Spectral.FourSigns.at_cutoff`.
+
+**The actual density winds twice.** The [rectangle](Virial/FourRectangle.lean) has open interior $(2.218,2.392)\times(0.116,0.210)$ in real and imaginary coordinates. Put $w=g(z)-p$ with $p=0.3495+0.9i$. Start at the upper left and move counterclockwise. Split the bottom and right sides at their midpoints. The [table](Virial/RectangleTable.lean) checks 1,355 certified boundary rows on the closed pieces, including both branches at each midpoint. The 16 access rows are checked by [ImageAccess](Virial/ImageAccess.lean).
+
+| Parameter piece | Continuous argument from | Sign of $\Im w$ at the next branch change |
+|---|---|---|
+| West, down | $\log w$ | Positive at the southwest corner |
+| South, first half | $\log(-w)$ | Negative at the south midpoint |
+| South, second half and east, first half | $\log w$ | Positive at the east midpoint |
+| East, second half and north | $\log(-w)$ | Negative at the northwest corner |
+
+A constant added to $\log(-w)$ makes it a logarithm of $w$ and cancels from each increment. [SlitDisk](Virial/SlitDisk.lean) proves the required branch is valid everywhere in each translated image disk. [RectangleCover](Virial/RectangleCover.lean) transfers the signs and cuts to the actual density. At a switch in the upper half-plane $\arg(-w)=\arg w-\pi$. In the lower half-plane $\arg(-w)=\arg w+\pi$. The four changes contribute $\pi$ each to the telescoping sum. [RectangleTurns](Virial/RectangleTurns.lean) thus gives $4\pi$ in total.
+
+**From winding to multiplicity.** [LogChange](Virial/LogChange.lean) proves that any two continuous logarithms give the same increment on a piece. [RectangleWinding](Virial/RectangleWinding.lean) adds increments on products and uses a continuous logarithm on the filled rectangle to prove zero winding for a nonvanishing function. The linear factor $z-a$ winds once for each interior $a$. [ZeroExtraction](Virial/ZeroExtraction.lean) proves finiteness of the zero set and removes a factor with its full analytic order while preserving all other orders. Induction gives the [argument principle on this rectangle](Virial/RectangleCount.lean).
+
+[RectangleDensity](Virial/RectangleDensity.lean) applies the argument to every compatible root law. The theorem `Virial.Rect.four_count` exhibits the **entire** finite fiber in the open rectangle and proves that its analytic orders sum to exactly two. This permits two simple zeros or one double zero. The [physical implication](Virial/FourSigns.lean) checks the sector inequality and the join to the access segment at $2.305+0.210i$ and applies `four_signs_of_contour`.
 
 ### Six-dimensional sign theorems
 
@@ -360,8 +379,8 @@ For the two circles the bound is $PBW$. On the boundary, $B$ maximizes the **sum
 
 [ReturnTail](Virial/ReturnTail.lean) proves a quadratic kernel bound and the summable geometric majorant for all omitted return lengths. The preceding construction discharges its hypotheses. [Bounds](Virial/Bounds.lean) proves the scalar flux inequality and exact sector and height cutoffs. [Disks](Virial/Disks.lean) proves the product error bound given center-rounding inequalities and the modulus and clearance consequences of disk acceptance.
 
-## What remains to connect
+## Scope of the formalization
 
-For the degree-four graph in four dimensions, identify the rectangle frontier and its access point, then transfer winding two to a sum of analytic zero orders of at least two. The circle argument uses a quadratic comparison specific to the other two graphs.
+The three sign theorems concern the specified periodic graphs. They leave open the first negative indices and relative frequencies of the signs. The fixed-size interpretation of the entropy uses a separate counting argument.
 
 The larger prescribed-neighborhood constructions and earlier first-negative indices are separate results in [the archive](../audit/README.md). They are outside this formalization.
