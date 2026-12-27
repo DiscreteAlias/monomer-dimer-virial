@@ -10,6 +10,7 @@ Start at the repository root with Python 3.10 or newer. The complete run also ne
 | `python3 -B verify.py --core` | The ten low-dimensional archive checks and all additional runs, using Python only |
 | `python3 -B verify.py --new` | Additional implementation and regression checks only |
 | `python3 -B audit/replay.py --python` | The 19 original Python checks, omitting the independent C++ enumeration |
+| `python3 -B -m checks.canonical` | Enumerate small matching counts and check the interlacing and finite entropy bounds |
 | `python3 -B -m checks.first_return` | Enumerate block paths, check local caps and count length-six returns from all 64 oriented representatives |
 | `python3 -B -m checks.circle_margin` | Check the two-disk obstruction, the lift supplement and both directional bounds |
 | `python3 -B -m checks.walks` | Print the new return tables and the sum of squared endpoint counts |
@@ -30,6 +31,8 @@ lake env lean Audit.lean
 ```
 
 [The geometry index](../lean/README.md#infinite-periodic-graphs) lists the six placements of the three graphs. Read [the common statement](../lean/Virial/Periodic.lean) alongside the theorem for each placement. The distance parameters in Lean are squared. The [primitive cell proofs](../lean/Virial/Cells.lean) identify the full group of translations before interpreting the orbit counts. Lean checks the parameter and image disks directly. [FourSigns](../lean/Virial/FourSigns.lean) and [SixSigns](../lean/Virial/SixSigns.lean) give the three graph-level sign and radius results. [Audit.lean](../lean/Audit.lean) prints the types and transitive axioms of `Virial.Crystal.signs_four`, `Virial.Hex.signs_six`, `Virial.Crystal.signs_six` and the exact rectangle count `Virial.Rect.four_count`. It checks every imported theorem and axiom in the Virial namespace against the same three permitted axioms.
+
+[CanonicalThermodynamics](../lean/Virial/CanonicalThermodynamics.lean) adds the counting interpretation to all three graph results. The same audit prints the three canonical theorem types and their axioms, together with the definitions of the count, its per-vertex logarithm and the [equivalence](../lean/README.md#fixed-size-matching-entropy). Check that feasibility is eventual and that the occupied fraction is $2i/v$. The separate [enumeration](../checks/canonical.py) checks 1,100 labelled simple graphs on zero through five vertices. At activities $1/64,1,64$ it tests the finite comparisons by clearing denominators in integer arithmetic.
 
 The [first-return proof guide](../lean/README.md#first-returns-and-turn-weights) describes how the kernel proofs relate to the computational enclosures. The [small controls](../checks/first_return.py) use direct integer simplex coordinates and a separate phase coordinate for the lift. With the first edge fixed, the number of first returns of length six depends on the number of switches between halves as follows. The seam is excluded from the turn count.
 
@@ -89,7 +92,7 @@ The additional checker uses the same estimates and target densities as the archi
 1. **Geometry.** Start with pp. 2–5 of the [report](Lunars-Dimension-Audit.pdf). Compare the proposed edge rules with the [Lean network](../lean/Virial/Network.lean) and the [phase-dependent jumps](../lean/Virial/HexNetwork.lean). The [triangle lift proof](../audit/dim26_hexref/proof.md) supplies the phase and period calculations.
 2. **Return weights.** Compare the grouped bound in the [analytic certificate](../audit/dim26_analytic/certificate.md) with [error.py](../checks/error.py). The exceptional immediate root departure must remain in the estimate. The two turn weights count the internal paths of a whole group before taking a modulus.
 3. **Contours.** Review [the enclosure method](analysis.md), including the residual inequality, the tail sum, the access path and the homotopy. The [negative controls](../checks/selftest.py) check rejection of disconnected disks, a disk containing the target and a divergent geometric tail.
-4. **Passage to coefficients.** Read pp. 6 and 10 of the report and [the entropy argument](../audit/previous/entropy.md). This is where pressure injectivity, perfect matchings and Pringsheim's theorem enter. Computer arithmetic alone does not establish these steps.
+4. **Passage to coefficients.** Read pp. 6 and 10 of the report and [the entropy argument](../audit/previous/entropy.md). The [Lean argument](../lean/README.md#fixed-size-matching-entropy) uses the strict pressure minimum, coefficient interlacing and the convergence of pressures along period quotients. Computer arithmetic alone does not establish these steps.
 5. **Separate large examples.** Read pp. 11–13 and the [guide to the archived proof notes](../audit/README.md). The larger common dimensions are sufficient bounds. The construction with step 786,432 preserves the specified coefficient orders. The two signed-matrix progressions preserve the larger exact graph balls.
 
 ## Evidence and provenance

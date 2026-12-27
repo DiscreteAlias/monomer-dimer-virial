@@ -261,6 +261,33 @@ open Lean
 #print Virial.SignedThermodynamics
 #print Virial.Pressure.Growth
 
+-- Fixed-size entropy, feasibility, rounding, and the same signed coefficients.
+#check Virial.Dimer.Z_by_size
+#check Virial.Dimer.count_rec
+#check Virial.Dimer.count_shape
+#check Virial.Dimer.weight_between
+#check Virial.Dimer.sandwich
+#check Virial.Dimer.canonical_of_minimum
+#check Virial.Dimer.canonical_zero
+#check Virial.Dimer.rounded_density
+#check Virial.Realization.volume_growth
+#check Virial.Spectral.FullRange.fixed_size
+#check Virial.Spectral.CountsAt.unique
+#check Virial.Spectral.Limits.canonical
+#check Virial.SignedThermodynamics.canonical
+#check Virial.Crystal.canonical_four
+#check Virial.Hex.canonical_six
+#check Virial.Crystal.canonical_six
+#print axioms Virial.Crystal.canonical_four
+#print axioms Virial.Hex.canonical_six
+#print axioms Virial.Crystal.canonical_six
+#print Virial.Dimer.count
+#print Virial.Dimer.specific
+#print Virial.Dimer.HasCanonicalEntropy
+#print Virial.Spectral.CountsAt
+#print Virial.Spectral.CanonicalLimits
+#print Virial.CanonicalThermodynamics
+
 -- Expose the definitions behind the graph-level statements in the CI log.
 #print Virial.Signs.CoefficientIdentity
 #print Virial.Signs.Continues

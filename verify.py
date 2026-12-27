@@ -79,8 +79,10 @@ def main():
     from checks.walks import EXAMPLES, FOUR, count
     from checks.selftest import test
     from checks.first_return import test as first_return_test
+    from checks.canonical import test as canonical_test
     test()
     print("Arithmetic, graph and winding controls passed.", flush=True)
+    canonical_test()
     first_return_test()
     print("Internal paths, grandchild caps and all oriented six-step returns passed.", flush=True)
     for graph in EXAMPLES:

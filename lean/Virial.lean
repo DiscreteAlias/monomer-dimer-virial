@@ -8,6 +8,7 @@ import Virial.Branches
 import Virial.CanonicalBounds
 import Virial.CanonicalEntropy
 import Virial.CanonicalLimit
+import Virial.CanonicalThermodynamics
 import Virial.CanonicalVolumes
 import Virial.Cavity
 import Virial.CavityBound

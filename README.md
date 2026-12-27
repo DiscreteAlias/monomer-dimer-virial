@@ -6,7 +6,7 @@ Can the virial coefficients and the entropy corrections of a regular bipartite l
 
 **Lean proves both signs infinitely often for the virial and entropy-correction coefficients of all three graphs.** The [four-dimensional theorem](lean/Virial/FourSigns.lean) gives $0<R<0.9932$ for the virial radius. The [six-dimensional theorems](lean/Virial/SixSigns.lean) give $0<R<0.97$ for the degree-four lift and $0<R<0.94$ for the degree-five simplex graph. For each graph all four sign parts have root limsup $1/R$.
 
-**Scope.** Each theorem includes both primitive placements, the thermodynamic limits and the physical series. The [rectangle proof](lean/README.md#four-dimensional-sign-theorem) counts exactly two zeros with multiplicity. The [circle proofs](lean/README.md#six-dimensional-sign-theorems) use a quadratic comparison. The entropy correction is defined using the [thermodynamic pressure](lean/README.md#positive-axis-continuation-and-entropy). The separate fixed-size counting argument remains outside Lean. The project is AI-assisted and open for external review.
+**Scope.** Each theorem includes both primitive placements, the thermodynamic limits and the physical series. The [rectangle proof](lean/README.md#four-dimensional-sign-theorem) counts exactly two zeros with multiplicity. The [circle proofs](lean/README.md#six-dimensional-sign-theorems) use a quadratic comparison. Lean identifies the [pressure entropy](lean/README.md#positive-axis-continuation-and-entropy) with the [fixed-size matching entropy](lean/README.md#fixed-size-matching-entropy). For any growing period quotients and $2i/v\to p\in[0,1)$, the number of matchings of size $i$ is eventually positive and its logarithm per vertex converges to $S(p)$. The project is AI-assisted and open for external review.
 
 ## Main examples
 
@@ -55,6 +55,7 @@ This gives exponential subsequences. The relative sign frequencies and the first
 |---|---|
 | Unit contacts, symmetry, separation and minimal dimensions under the gap hypothesis | Audit pp. 2–5, [coordinate verification](audit/dim26_hexref/proof.md) and [Lean geometry](lean/README.md#infinite-periodic-graphs) |
 | Path-tree spectral representation, density and pressure limits | Audit p. 6, [graph theorems](lean/Virial/Thermodynamics.lean) and [Lean proof guide](lean/README.md#path-trees-and-thermodynamic-pressure) |
+| Fixed-size matching counts and the same entropy coefficients | [Proof guide](lean/README.md#fixed-size-matching-entropy), [counting definition](lean/Virial/CanonicalVolumes.lean) and [three graph theorems](lean/Virial/CanonicalThermodynamics.lean) |
 | Positive-axis continuation, Legendre entropy and coefficient identity | [Proof guide](lean/README.md#positive-axis-continuation-and-entropy), [paired series](lean/Virial/PhysicalSeries.lean) and [graph-level sign tests](lean/Virial/PhysicalSigns.lean) |
 | First-return residual and internal paths | [Graph theorems](lean/Virial/GraphReturns.lean), [turn weights](lean/Virial/TurnWeights.lean) and [finite controls](checks/first_return.py) |
 | Return tables and infinite remainder | [Certified return sums](lean/Virial/CertifiedReturns.lean), [density estimates](lean/Virial/CertifiedDensity.lean) and [independent half-walk counts](checks/walks.py) |

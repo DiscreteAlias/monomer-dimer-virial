@@ -2,7 +2,7 @@
 
 [Research audit](../docs/Lunars-Dimension-Audit.pdf) · [Main implications](Virial/PhysicalSigns.lean) · [Axiom check](Audit.lean) · [Computational replay](../docs/verification.md)
 
-**Lean proves the infinite periodic geometry, path-tree spectral representation and thermodynamic pressure for all three graphs.** Both Euclidean placements of each graph give the same pressure and entropy coefficients. Lean proves their [normalization and continuation](#positive-axis-continuation-and-entropy). Lean also proves the [first-return estimates and per-exit weights](#first-returns-and-turn-weights) on the actual path trees. The [return tables and infinite remainder](#certified-return-tables-and-half-walk-tail) give explicit bounds for the three graphs. Lean verifies the [reference solutions and turn inputs](#reference-equations-on-parameter-disks) and the [density-image disks](#density-image-disks), including the finite access segments. The [four-dimensional](#four-dimensional-sign-theorem) and [six-dimensional](#six-dimensional-sign-theorems) sign theorems have no remaining hypotheses.
+**Lean proves the infinite periodic geometry, path-tree spectral representation and thermodynamic pressure for all three graphs.** Both Euclidean placements of each graph give the same pressure and [fixed-size matching entropy](#fixed-size-matching-entropy). Lean proves their [normalization and continuation](#positive-axis-continuation-and-entropy). Lean also proves the [first-return estimates and per-exit weights](#first-returns-and-turn-weights) on the actual path trees. The [return tables and infinite remainder](#certified-return-tables-and-half-walk-tail) give explicit bounds for the three graphs. Lean verifies the [reference solutions and turn inputs](#reference-equations-on-parameter-disks) and the [density-image disks](#density-image-disks), including the finite access segments. The [four-dimensional](#four-dimensional-sign-theorem) and [six-dimensional](#six-dimensional-sign-theorems) sign theorems have no remaining hypotheses.
 
 ## Check this revision
 
@@ -151,7 +151,46 @@ $$
 
 For a small arithmetic cross-check run `python3 -B -m checks.entropy` from the repository root. The [standalone check](../checks/entropy.py) shares the replay's center translations and enumerates the simple site paths to depth ten. It reverts the density series, integrates the pressure and subtracts the elementary entropy before testing the identity. It gives $(m_2,a_2)=(7/16,1/16)$ in degree four and $(9/20,1/20)$ in degree five. The Lean identity holds for every $k\ge2$.
 
-The entropy is defined from the thermodynamic pressure. The [argument for counts of matchings of fixed size](../audit/previous/entropy.md) remains outside Lean.
+### Fixed-size matching entropy
+
+Let $C_j(i)$ be the number of matchings of exactly $i$ edges on a quotient with $v_j$ vertices. Each matching is an unordered set of disjoint unordered edges. Use either primitive placement, any sequence of period multipliers $k_j\ge6$ tending to infinity and any choice of quotient representatives. For **every** sequence of nonnegative integers $i_j$ with $2i_j/v_j\to p$ and $0\le p<1$, Lean proves eventual positivity of $C_j(i_j)$ and
+
+$$
+\lim_{j\to\infty}\frac{\log C_j(i_j)}{v_j}
+= S(p)
+= \begin{cases}
+P(z(p))-\frac p2\log z(p) & 0<p<1,\\
+0 & p=0 .
+\end{cases}
+$$
+
+[CanonicalVolumes](Virial/CanonicalVolumes.lean) defines `CountsAt` using only finite graphs and their counts. `CanonicalLimits.equivalence` says a value satisfies this definition if and only if it equals the pressure entropy. [VolumeGrowth](Virial/VolumeGrowth.lean) proves $v_j\to\infty$ by projecting arbitrarily many distinct vertices injectively. Thus $i_j=\lfloor pv_j/2\rfloor$ always gives a test sequence. The existence of quotients at every multiplier and uniqueness of the limit make the converse meaningful.
+
+**Finite step.** [MatchingCounts](Virial/MatchingCounts.lean) extracts the recurrence for $C(i)$ from the vertex deletion identity for $Z(t)=\sum_i C(i)t^i$. For the counts $B(i)$ after deleting a vertex, [CountInterlace](Virial/CountInterlace.lean) proves, for $j\le i$,
+
+$$
+B(i)C(j)\le C(i)B(j),\qquad C(i+1)B(j)\le C(j+1)B(i).
+$$
+
+When $C(i+1)>0$, a submatching of size $j$ leaves a spare vertex. Deleting that vertex gives $B(j)>0$, so the two inequalities imply $C(i+1)C(j)\le C(j+1)C(i)$. [TiltedCounts](Virial/TiltedCounts.lean) deduces that $C(i)t^i$ at any intermediate size is at least the smaller endpoint weight for $t>0$.
+
+**From three pressures to one count.** Write $F(x)=(\log Z(e^x)-ix)/v$ and $\ell=\log(v+1)/v$. Replacing the partition sum by its largest term loses at most $\ell$ per vertex. For $\delta>0$, suppose both $F(x-\delta)$ and $F(x+\delta)$ exceed $F(x)+\ell$. The maximizing sizes at the displaced activities then bracket $i$. Each log weight after subtracting $ix$ and dividing by $v$ has slope of absolute value at most one for these sizes. Moving both back to $x$ and applying the intermediate weight bound gives the estimate in [CanonicalBounds](Virial/CanonicalBounds.lean)
+
+$$
+C(i)>0,\qquad F(x)-\delta\le\frac{\log C(i)}v\le F(x).
+$$
+
+For $0<p<1$, set $x=\log z(p)$. The strict limiting minimum and $\ell\to0$ eventually give both comparisons for each fixed $\delta>0$. [CanonicalLimit](Virial/CanonicalLimit.lean) passes to the limit and lets $\delta$ decrease to zero. At $p=0$ one increasing pair of limiting pressure values gives feasibility. Integrality supplies the lower bound zero and arbitrarily small positive activities give the upper bound. [FullRange.fixed_size](Virial/CanonicalEntropy.lean) works for any growing finite vertex sets with the stated pointwise pressure limit. The graph applications establish that hypothesis on the period quotients.
+
+**Graph applications.** [CanonicalThermodynamics](Virial/CanonicalThermodynamics.lean) retains the root law, the physical series and all four sign estimates. For small positive $p$, `CanonicalLimits.expansion` gives the counting limit as the elementary entropy plus $\sum_k a_k p^k$ for exactly the same $a_k$.
+
+| Theorem in `Virial` | Dimension | Degree | Sites per cell |
+|---|---:|---:|---:|
+| `Crystal.canonical_four` | 4 | 4 | 12 |
+| `Hex.canonical_six` | 6 | 4 | 36 |
+| `Crystal.canonical_six` | 6 | 5 | 16 |
+
+The [finite controls](../checks/canonical.py) enumerate all labelled simple graphs through five vertices. The [archived argument](../audit/previous/entropy.md) instead uses finite-volume minimizers and real-rootedness. The Lean proof uses deletion and pointwise pressure convergence.
 
 ### From a contour to signs
 
@@ -381,6 +420,6 @@ For the two circles the bound is $PBW$. On the boundary, $B$ maximizes the **sum
 
 ## Scope of the formalization
 
-The three sign theorems concern the specified periodic graphs. They leave open the first negative indices and relative frequencies of the signs. The fixed-size interpretation of the entropy uses a separate counting argument.
+The three sign theorems concern the specified periodic graphs. They leave open the first negative indices and relative frequencies of the signs. The fixed-size results cover all densities below one on growing period quotients. They leave close packing and convergence of the pressure on free boxes outside the graph-level statements.
 
 The larger prescribed-neighborhood constructions and earlier first-negative indices are separate results in [the archive](../audit/README.md). They are outside this formalization.
