@@ -114,8 +114,13 @@ import Virial.Primitive
 import Virial.Pringsheim
 import Virial.Projection
 import Virial.Radial
+import Virial.RandomAdjacency
+import Virial.RandomBaseline
+import Virial.RandomComparison
 import Virial.RandomCore
+import Virial.RandomCounts
 import Virial.RandomNewton
+import Virial.RandomProduct
 import Virial.RandomUniform
 import Virial.RealActivity
 import Virial.RealExpansion

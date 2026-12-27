@@ -60,7 +60,7 @@ theorem diff_succ_left (k : ℕ) (f : ℕ → ℝ) (i : ℕ) :
     diff (k+1) f i = diff k (diff 1 f) i := by
   induction k generalizing i with
   | zero => rfl
-  | succ k ih => rw [diff, ih, ih] <;> rfl
+  | succ k ih => rw [diff, ih, ih]; rfl
 
 theorem diff_congr {k i : ℕ} {f g : ℕ → ℝ}
     (h : ∀ t, i ≤ t → t ≤ i+k → f t = g t) :
@@ -74,11 +74,12 @@ theorem diff_congr {k i : ℕ} {f g : ℕ → ℝ}
 theorem diff_affine {k : ℕ} (hk : 2 ≤ k) (a b : ℝ) (i : ℕ) :
     diff k (fun t => a + b * t) i = 0 := by
   obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le hk
+  clear hk
   induction t generalizing i with
   | zero => norm_num [diff]; ring
   | succ t ih => rw [← Nat.add_assoc, diff, ih, ih, sub_self]
 
 theorem wt_nonneg (n : ℕ) {R : ℝ} (hR : 0 ≤ R) (h : ℕ → ℝ) : 0 ≤ wt n R h :=
-  Finset.sum_nonneg fun j _ => mul_nonneg (pow_nonneg hR _) (abs_nonneg _)
+  Finset.sum_nonneg fun _ _ => mul_nonneg (pow_nonneg hR _) (abs_nonneg _)
 
 end Virial.RandomMatching
