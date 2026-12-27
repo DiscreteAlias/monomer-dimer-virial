@@ -21,6 +21,8 @@ import Virial.DensityLimit
 import Virial.Dimension
 import Virial.Disks
 import Virial.DisksFive
+import Virial.DisksFour
+import Virial.DisksLift
 import Virial.Entropy
 import Virial.EntropySeries
 import Virial.Estimate

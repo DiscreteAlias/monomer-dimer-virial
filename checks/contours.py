@@ -91,11 +91,14 @@ def winding(disks, target):
     return turns
 
 
-def verify(graph):
+def verify(graph, check_cover=None):
     boundary, entry = contour(graph)
     target, cutoff, gap = SPECS[graph]
-    disks = [d for f in boundary for d in certify(graph, f)]
-    access = list(certify(graph, entry, True))
+    segments = [list(cover(graph, f)) for f in boundary] + [list(cover(graph, entry, True))]
+    if check_cover is not None:
+        check_cover(graph, segments)
+    disks = [item[3] for part in segments[:-1] for item in part]
+    access = [item[3] for item in segments[-1]]
     assert max(map(abs, disks+access)) < cutoff
     assert min((d-target).norm()-d.r for d in disks) > gap
     assert 4*graph.block*Q**2 < 64*cutoff**2  # height >= 8

@@ -8,12 +8,13 @@ namespace Virial.Grid.Records
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 8000
 
-def fiveRows : List ℕ := fivePart00 ++ fivePart01 ++ fivePart02
+def fiveRows : List ℕ := fivePart00 ++ (fivePart01 ++ (fivePart02))
 
-theorem fiveRows_ok : verifyRows 4 false fiveRows = true :=
-  rows_append 4 false fivePart00_ok (
-    rows_append 4 false fivePart01_ok (
-    fivePart02_ok))
+theorem fiveRows_ok : verifyRows 4 false fiveRows = true := by
+  have h0 := rows_append 4 false (a:=fivePart01) (b:=fivePart02) fivePart01_ok fivePart02_ok
+  have h1 := rows_append 4 false (a:=fivePart00) (b:=fivePart01 ++ (fivePart02)) fivePart00_ok h0
+  unfold fiveRows
+  exact h1
 
 theorem fiveRows_length : fiveRows.length = 272 := by
   decide +kernel

@@ -29,7 +29,8 @@ theorem fiveBlock016_ok : verifyRows 4 false fiveBlock016 = true := by
 
 def fivePart02 : List ℕ := fiveBlock016
 
-theorem fivePart02_ok : verifyRows 4 false fivePart02 = true :=
-  fiveBlock016_ok
+theorem fivePart02_ok : verifyRows 4 false fivePart02 = true := by
+  unfold fivePart02
+  exact fiveBlock016_ok
 
 end Virial.Grid.Records

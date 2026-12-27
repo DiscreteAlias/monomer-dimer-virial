@@ -75,6 +75,7 @@ def main():
         mode = ["--small"] if args.core else []
         subprocess.run([sys.executable, "-B", "replay.py", *mode], cwd=AUDIT, check=True)
     from checks.contours import verify
+    from checks.reference import check_cover
     from checks.walks import EXAMPLES, FOUR, count
     from checks.selftest import test
     from checks.first_return import test as first_return_test
@@ -89,7 +90,7 @@ def main():
         if graph == FOUR:
             compare_polynomials(table)
             print("All four-dimensional return polynomial coefficients agree.", flush=True)
-        verify(graph)
+        verify(graph, check_cover)
     print("All three additional contour certificates passed.", flush=True)
 
 

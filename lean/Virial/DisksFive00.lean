@@ -174,16 +174,17 @@ def fiveBlock007 : List ℕ := [
 theorem fiveBlock007_ok : verifyRows 4 false fiveBlock007 = true := by
   decide +kernel
 
-def fivePart00 : List ℕ := fiveBlock000 ++ fiveBlock001 ++ fiveBlock002 ++ fiveBlock003 ++ fiveBlock004 ++ fiveBlock005 ++ fiveBlock006 ++ fiveBlock007
+def fivePart00 : List ℕ := fiveBlock000 ++ (fiveBlock001 ++ (fiveBlock002 ++ (fiveBlock003 ++ (fiveBlock004 ++ (fiveBlock005 ++ (fiveBlock006 ++ (fiveBlock007)))))))
 
-theorem fivePart00_ok : verifyRows 4 false fivePart00 = true :=
-  rows_append 4 false fiveBlock000_ok (
-    rows_append 4 false fiveBlock001_ok (
-    rows_append 4 false fiveBlock002_ok (
-    rows_append 4 false fiveBlock003_ok (
-    rows_append 4 false fiveBlock004_ok (
-    rows_append 4 false fiveBlock005_ok (
-    rows_append 4 false fiveBlock006_ok (
-    fiveBlock007_ok)))))))
+theorem fivePart00_ok : verifyRows 4 false fivePart00 = true := by
+  have h0 := rows_append 4 false (a:=fiveBlock006) (b:=fiveBlock007) fiveBlock006_ok fiveBlock007_ok
+  have h1 := rows_append 4 false (a:=fiveBlock005) (b:=fiveBlock006 ++ (fiveBlock007)) fiveBlock005_ok h0
+  have h2 := rows_append 4 false (a:=fiveBlock004) (b:=fiveBlock005 ++ (fiveBlock006 ++ (fiveBlock007))) fiveBlock004_ok h1
+  have h3 := rows_append 4 false (a:=fiveBlock003) (b:=fiveBlock004 ++ (fiveBlock005 ++ (fiveBlock006 ++ (fiveBlock007)))) fiveBlock003_ok h2
+  have h4 := rows_append 4 false (a:=fiveBlock002) (b:=fiveBlock003 ++ (fiveBlock004 ++ (fiveBlock005 ++ (fiveBlock006 ++ (fiveBlock007))))) fiveBlock002_ok h3
+  have h5 := rows_append 4 false (a:=fiveBlock001) (b:=fiveBlock002 ++ (fiveBlock003 ++ (fiveBlock004 ++ (fiveBlock005 ++ (fiveBlock006 ++ (fiveBlock007)))))) fiveBlock001_ok h4
+  have h6 := rows_append 4 false (a:=fiveBlock000) (b:=fiveBlock001 ++ (fiveBlock002 ++ (fiveBlock003 ++ (fiveBlock004 ++ (fiveBlock005 ++ (fiveBlock006 ++ (fiveBlock007))))))) fiveBlock000_ok h5
+  unfold fivePart00
+  exact h6
 
 end Virial.Grid.Records

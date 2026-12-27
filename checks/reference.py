@@ -42,11 +42,17 @@ def preamble(modules):
 
 
 def join(name, params, pieces):
+    rows = pieces[-1]
     proof = pieces[-1] + "_ok"
-    for part in reversed(pieces[:-1]):
-        proof = f"rows_append {params} {part}_ok (\n    {proof})"
-    return (f"def {name} : List ℕ := " + " ++ ".join(pieces) +
-            f"\n\ntheorem {name}_ok : verifyRows {params} {name} = true :=\n  {proof}\n\n")
+    steps = []
+    for j, part in enumerate(reversed(pieces[:-1])):
+        steps.append(f"  have h{j} := rows_append {params} (a:={part}) (b:={rows}) {part}_ok {proof}")
+        proof = f"h{j}"
+        rows = f"{part} ++ ({rows})"
+    return (f"def {name} : List ℕ := {rows}\n\n"
+            f"theorem {name}_ok : verifyRows {params} {name} = true := by\n"
+            + "".join(line+"\n" for line in steps)
+            + f"  unfold {name}\n  exact {proof}\n\n")
 
 
 def files(graph, records):
@@ -75,6 +81,118 @@ def files(graph, records):
     text += (f"theorem {main}_length : {main}.length = {len(records)} := by\n"
              "  decide +kernel\n\nend Virial.Grid.Records\n")
     yield "Disks" + name, text
+
+
+def decode(n, record):
+    fields = []
+    for _ in range(4 + 2*(2*n+1)):
+        record, val = divmod(record, BASE)
+        fields.append(val)
+    assert record == 0
+    side, rest = divmod(fields[0], 10**10)
+    m, i = divmod(rest, 10**5)
+    return (side, i, m), Disk(*fields[1:4]), list(zip(fields[4::2], (-y for y in fields[5::2])))
+
+
+def rounded_boxes(n, lam, points):
+    """Use |1 + p*(children-lambda)| < eps*|p|, avoiding inversion."""
+    assert len(points) == 2*n+1
+    margin = lam.y - lam.r - 2*EPS
+    assert margin > 0
+    boxes = []
+    for i, (x, y) in enumerate(points):
+        assert y < 0
+        if i == 0:
+            children = [1] + [2]*n
+        elif i == 1:
+            children = [2]*n
+        else:
+            children = [1] + [i+1]*(n-i//2)
+        a = sum(points[j][0] for j in children) - lam.x
+        b = sum(points[j][1] for j in children) - lam.y
+        assert (Q*Q + x*a-y*b)**2 + (x*b+y*a)**2 < EPS**2*(x*x+y*y)
+        boxes.append(Disk(x, y, (y*(EPS + lam.r) // margin)*-1))
+    return boxes
+
+
+def direct_rates(n, boxes):
+    """Recompute all seven fields from the per-exit multiplicities."""
+    from math import isqrt
+
+    def ceil(x, d=Q):
+        return (x+d-1)//d
+
+    def norm(x, y):
+        return isqrt(x*x+y*y) + 1
+
+    def radius(d):
+        return norm(d.x, d.y) + d.r
+
+    def prod(a, b):
+        r = ceil(radius(a)*b.r) + ceil(norm(b.x, b.y)*a.r) + 2
+        return Disk((a.x*b.x-a.y*b.y)//Q, (a.y*b.x+a.x*b.y)//Q, r)
+
+    path = Disk(Q)
+    paths = []
+    for p in boxes[2:]:
+        path = prod(path, p)
+        paths.append(path)
+
+    def bin_totals(terms, exits, coeff):
+        assert len(terms) == len(coeff)
+        squares = [prod(p, p) for p in terms]
+        mass = sum(c*ceil(radius(p)**2) for c, p in zip(coeff, terms))
+        x, y, r = [sum(c*getattr(p, part) for c, p in zip(coeff, squares))
+                   for part in ("x", "y", "r")]
+        return exits*mass, norm(exits*x, exits*y)+exits*r
+
+    odd, even = {3: ([1, 4, 4], [3, 6]), 4: ([1, 9, 36, 36], [4, 24, 48])}[n]
+    a, u = bin_totals(paths[0::2], n, odd)
+    b, v = bin_totals(paths[1::2], n-1, even)
+    H = ceil(radius(boxes[1])**2)
+    Z = a+b
+    A = ceil(H*Z)
+    assert A < Q
+    return (Z, A, ceil((Q+Z)*Q, Q-A), ceil(H*a, Q*n), ceil(H*b, Q*(n-1)),
+            ceil(H*u, Q*n), ceil(H*v, Q*(n-1)))
+
+
+def check_cover(graph, segments):
+    """Bind the stored proposals to the full ordered list of accepted disks."""
+    import re
+    from .error import turn_rates
+    name = NAMES[graph]
+    n = graph.block
+    codes = []
+    for path in sorted(ROOT.glob(f"Disks{name}[0-9][0-9].lean")):
+        codes.extend(map(int, re.findall(r"^  (\d{300,})[,\]]", path.read_text(), re.M)))
+    for module, source in files(graph, codes):
+        assert (ROOT / f"{module}.lean").read_text() == source, module
+    actual = [((side, i, m), lam) for side, part in enumerate(segments) for i, m, lam, _ in part]
+    assert len(codes) == len(actual) > 0
+    peak = 0
+    for code, pair in zip(codes, actual):
+        address, lam, proposals = decode(n, code)
+        assert (address, lam) == pair
+        boxes = rounded_boxes(n, lam, proposals)
+        rates = direct_rates(n, boxes)
+        assert turn_rates(n, boxes[1], boxes[2:]) == rates
+        largest = max(rates[3:] if graph.split_turns else rates[3:5])
+        peak = max(peak, (2*n-1)*largest)
+        assert peak < Q
+    # Negative controls preserve all other data in the first certificate.
+    _, lam, proposals = decode(n, codes[0])
+    for j in (0, 1, len(proposals)-1):
+        changed = proposals.copy()
+        x, y = changed[j]
+        changed[j] = (x + Q, y)
+        try:
+            rounded_boxes(n, lam, changed)
+        except AssertionError:
+            continue
+        raise AssertionError("Accepted a corrupted reference value")
+    print(f"{name}: {len(codes)} parameter disks, seven rate fields each, "
+          f"peak scaled turn ratio {peak}/{Q}", flush=True)
 
 
 if __name__ == "__main__":
