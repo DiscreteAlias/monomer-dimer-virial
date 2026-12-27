@@ -32,6 +32,7 @@ open Lean
 #check Virial.RandomMatching.squareBound
 #check Virial.RandomMatching.countsBound
 #check Virial.RandomMatching.federbush_of_logMoments
+#check Virial.RandomMatching.simple_coord_second
 
 #check Virial.RandomMatching.wt_mul_le
 #check Virial.RandomMatching.wt_high

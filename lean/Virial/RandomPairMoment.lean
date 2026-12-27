@@ -1,3 +1,4 @@
+import Virial.RandomCondition
 import Virial.RandomAggregate
 import Virial.RandomInvert
 import Virial.RandomStub
@@ -74,7 +75,7 @@ theorem pairing_coord_identity (hq : 2 ≤ q) (hj : 1 ≤ j) (hjn : j ≤ n) :
       (radialDim n q j * shiftedSum q n j / ((q*n).choose j : ℝ))^2 := by
   have hN : Fintype.card (Fin n × Fin (q+1)) = (q+1)*n := by simp [Nat.mul_comm]
   have e := overlap_covariance hq hjn hN (stubGraph (n := n) (r := q+1)) card_stubGraph
-  rw [← coord_kernel_end hq hj hjn, ← coord_pairRatio_refl hq hj hjn]
+  rw [← coord_pairRatio_refl hq hj hjn, ← coord_kernel_end hq hj hjn]
   simp_rw [pairRatio_coord hq hjn, mul_pow]
   let d := ((((q+1 : ℕ):ℝ)^n)^2)⁻¹
   simp only [← sum_mul, ← mul_assoc]

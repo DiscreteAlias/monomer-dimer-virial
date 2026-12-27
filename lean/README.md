@@ -428,24 +428,39 @@ The larger prescribed-neighborhood constructions and earlier first-negative indi
 
 The results in `Virial.RandomMatching` address the simultaneous questions III.5 and IV.5 in [Federbush, *Four Amazing Positivities*](https://arxiv.org/abs/2105.10772v5). Their scope differs from the three infinite periodic graphs discussed above.
 
-**Status.** The Lean proof of joint positivity is conditional. The two moment estimates in the following table remain hypotheses of [`federbush_of_estimates`](Virial/RandomCoordinates.lean). None of these files declares them as axioms.
+**Status.** [`squareBound`](Virial/RandomSquare.lean) establishes the second moment estimate for every fixed degree $r ≥ 3$. The joint positivity theorem [`federbush_of_logMoments`](Virial/RandomSquare.lean) still takes one explicit hypothesis, [`LogMoments r (51/50)`](Virial/RandomMoments.lean).
 
 For fixed degree $r ≥ 3$, take the uniform distribution on the simple regular bipartite graphs on two specified labelled sets of $n$ vertices. The conclusion of [`simultaneous_of_moments`](Virial/RandomBound.lean) concerns the probability of one event. For every starting size $i$ and order $k ≥ 2$ with $i+k ≤ n$, the differences of both normalized sequences are strictly positive. Graph positivity at orders zero and one is non-strict. [`relative_of_moments`](Virial/RandomBound.lean) controls the relative error for each positive tolerance.
 
-| Formal hypothesis | What a complete proof must still establish |
-|---|---|
-| [`SquareBound`](Virial/RandomCoordinates.lean) | For normalized matching counts, bound the mean square of each explicit triangular coordinate through the last level, with one constant depending only on the degree. |
-| [`LogMoments`](Virial/RandomMoments.lean) | For each fixed Newton coefficient of the logarithm, eventually dominate its weighted absolute mean by a summable sequence independent of graph size. The size threshold may depend on the index. |
+### Uniform second moments
+
+Write $X_j$ for the [triangular coordinate](Virial/RandomCoordinates.lean) of the matching counts divided by their pairing means, with level shape normalized at $i=n$. For $n ≥ 4r$ and $1 ≤ j ≤ n$, the finite theorem [`simple_coord_second`](Virial/RandomSquare.lean) proves
+
+$$
+\mathbb{E}_{\mathrm{simple}} X_j^2
+\le 4\exp(4+2r^2)\, j\left(\frac{2\sqrt{r-1}}r\right)^{2j}.
+$$
+
+The expectation is the arithmetic mean over labelled binary incidence matrices. Lean states the inequality after multiplying by their number. The zeroth coordinate equals one. The following steps give a direct proof for all levels, including $j=n$.
+
+1. [Stub choices](Virial/RandomStub.lean) count completions of partial matchings with parallel edges distinguished. On simple pairings this count agrees with the graph matching count.
+2. [Exchanging a point](Virial/RandomWalk.lean) in an $n$-set gives a three-term recurrence for intersection sizes. [The exchange operator](Virial/RandomExchange.lean) acts on level $j$ by the scalar $-j(rn-j+1)$.
+3. [Pair transitivity](Virial/RandomOrbit.lean) makes the [permutation average](Virial/RandomRadial.lean) depend only on the overlap. [Radial uniqueness](Virial/RandomRecurrence.lean) and [normalization](Virial/RandomCovariance.lean) yield the [addition formula](Virial/RandomAddition.lean). [Summing it](Virial/RandomAggregate.lean) gives the covariance for arbitrary families of $n$-sets.
+4. [Radial inversion](Virial/RandomInvert.lean) computes the multiplicity and the identity-pairing coordinate. The [coefficient shift](Virial/RandomShift.lean) uses positive factors and bounds finite weighted sums. The [pairing identity](Virial/RandomPairMoment.lean) gives an exact second moment, followed by geometric decay.
+5. A [switching argument](Virial/RandomSwitch.lean) bounds the simplicity probability below by $\exp(-2r^2)$ for $n ≥ 4r$. [Transfer along equal fibres](Virial/RandomCondition.lean) gives the stated simple-graph bound.
+
+### The remaining logarithmic estimate
+
+For each fixed index $j$, the weighted mean of the absolute Newton coefficient of the logarithm of the same normalized counts must eventually be bounded by $c_j$. The weight is $(51/50)^j$. One nonnegative summable sequence must work for all indices, and the size threshold may depend on $j$. The hypothesis is explicit in the theorem type and no axiom asserts it.
 
 ### What the library checks
 
 - [Graph model](Virial/RandomAdjacency.lean) and [sampling law](Virial/RandomEnsemble.lean). Regular binary incidence matrices exist for $r ≤ n$. Hall's theorem gives positive matching counts at every size for positive degree. The two initial normalizations hold.
-- [Stub pairings](Virial/RandomPairing.lean). Conditioning a uniform pairing on simplicity gives the uniform graph law. The transfer of high-probability events requires an eventual positive lower bound on the probability of simplicity.
+- [Stub pairings](Virial/RandomPairing.lean). Conditioning a uniform pairing on simplicity gives the uniform graph law. The proof counts all pairings over each graph.
 - [Counting formulas](Virial/RandomCounts.lean), [baseline lower bounds](Virial/RandomBaseline.lean), [Newton bounds](Virial/RandomNewton.lean) and [uniform comparison](Virial/RandomUniform.lean). The estimates include $k=n$ and $i+k=n$.
 - [Weighted products](Virial/RandomProduct.lean), [exponential and logarithm](Virial/RandomFunctions.lean), [exact truncation](Virial/RandomTail.lean) and [finite logarithm estimate](Virial/RandomLog.lean). The [block argument](Virial/RandomBlocks.lean) chooses a single norm bound before fixing a finite cutoff, then lets the graph size grow.
-- [Level shapes](Virial/RandomLevels.lean), [entropy exponent](Virial/RandomExponent.lean) and [amplitude estimates](Virial/RandomAmplitude.lean). These include the geometric contraction, binomial estimates and an amplitude bound given its coefficient majorant. The analytical estimates alone do not identify the random amplitudes.
-- [Forward substitution](Virial/RandomCoordinates.lean) proves existence and uniqueness of the amplitudes for any array, so the remaining bound involves only explicit functions of the graph.
-- [Finite kernel calculation](Virial/RandomProjection.lean). A triangular multiplication rule yields orthogonal idempotents. In the matrix case a finite orbit sum then gives an exact second moment for the same triangular coordinates. Application to the subset transition kernels requires the triangular rule, symmetry, invariance, the orbit expansion and the combinatorial evaluations. This is a separate step toward the square bound.
-- [The final implication](Virial/RandomBound.lean) combines the two displayed hypotheses with the estimates above. The alternative [`simultaneous_of_tight`](Virial/RandomEnsemble.lean) accepts tightness of the logarithmic Newton norm directly.
+- [Level shapes](Virial/RandomLevels.lean), [entropy exponent](Virial/RandomExponent.lean) and [amplitude estimates](Virial/RandomAmplitude.lean) provide the deterministic estimates for the square bound.
+- [The abstract matrix identity](Virial/RandomProjection.lean) is an alternative algebraic result. The graph proof uses the direct exchange calculation above.
+- [The two-moment implication](Virial/RandomBound.lean) combines these estimates. The alternative [`simultaneous_of_tight`](Virial/RandomEnsemble.lean) accepts tightness of the logarithmic Newton norm directly.
 
 The established mean formula is [Friedland, Krop and Markström, Lemma 4.5](https://arxiv.org/abs/0801.2256). The formal comparison uses its explicit expression. For the original finite-graph conventions see [graph positivity](https://arxiv.org/abs/1409.4549) and [virial positivity](https://arxiv.org/abs/1502.06734).
