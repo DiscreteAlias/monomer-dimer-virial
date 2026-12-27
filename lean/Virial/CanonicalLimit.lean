@@ -29,7 +29,7 @@ theorem loss_limit {v : ℕ → ℝ} (hv : Tendsto v atTop atTop) :
   filter_upwards [hv.eventually (eventually_gt_atTop 0)] with j hj
   change log (v j + 1) / (v j + 1) * (1 + 1 / v j) = log (v j + 1) / v j
   have hp : 0 < v j + 1 := by positivity
-  field_simp <;> ring
+  field_simp
 
 /-- One explicit choice of sizes attaining any prescribed nonnegative
 covered fraction. No divisibility assumption on the vertex counts. -/
