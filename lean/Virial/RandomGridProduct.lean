@@ -24,7 +24,7 @@ theorem diff_product (f g : ℕ → ℝ) (j i : ℕ) :
       (fun a b => diff a f i * diff b g (i+a)) j, ← sum_sub_distrib, ← sum_add_distrib]
     refine sum_congr rfl fun a ha => ?_
     have hj := mem_range_succ_iff.mp ha
-    rw [show j+1-a = j-a+1 by omega, diff (j-a+1) g (i+a), diff (a+1) f i,
+    rw [show j+1-a = j-a+1 by omega, diff, diff,
       show i+1+a = i+a+1 by omega, Nat.add_assoc i a 1]
     ring
 
@@ -46,7 +46,7 @@ theorem coeff_product (f g : ℕ → ℝ) (hj : j ≤ n) :
   have hy : (n.choose (j-a+b) : ℝ) ≠ 0 := by
     exact_mod_cast Nat.choose_ne_zero (by omega : j-a+b ≤ n)
   rw [gridKernel, coeff, coeff]
-  field_simp <;> ring
+  field_simp
 
 private theorem choose_scaled (j : ℕ) :
     Tendsto (fun n : ℕ => (n.choose j : ℝ) / (n : ℝ)^j) atTop (𝓝 (1 / (j.factorial : ℝ))) := by
@@ -66,7 +66,7 @@ private theorem kernel_value (ha : a ≤ j) (b : ℕ) :
     have hx := hf a
     have hy := hf (j-a)
     field_simp
-    <;> linarith only [hc]
+    linarith only [hc]
   · rw [zero_pow hb, mul_zero, if_neg hb]
 
 theorem kernel_limit (ha : a ≤ j) (b : ℕ) :
@@ -85,7 +85,7 @@ theorem kernel_limit (ha : a ≤ j) (b : ℕ) :
     exact_mod_cast Nat.choose_ne_zero (by omega : j-a+b ≤ n)
   have he : (n : ℝ)^j = (n : ℝ)^a * (n : ℝ)^(j-a) := by
     rw [← pow_add, Nat.add_sub_of_le ha]
-  rw [gridKernel, he, pow_add (n : ℝ) (j-a) b, div_pow, one_pow]
-  field_simp <;> ring
+  rw [Pi.div_apply, gridKernel, he, pow_add (n : ℝ) (j-a) b, div_pow, one_pow]
+  field_simp
 
 end Virial.RandomMatching.Grid

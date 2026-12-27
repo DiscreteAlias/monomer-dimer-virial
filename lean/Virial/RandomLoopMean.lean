@@ -45,6 +45,6 @@ theorem pairAvg_stubCount (hr : 3 ≤ r) (hi : i ≤ n) :
       rw [show stubCount E i = n.choose i * r^i from stubCount_refl _ _ _,
         Nat.cast_mul, Nat.cast_pow, Nat.mul_comm n r, pairingMean,
         Nat.descFactorial_eq_factorial_mul_choose, Nat.cast_mul, Nat.mul_comm 2 i, pow_mul]
-      field_simp <;> ring
+      field_simp
 
 end Virial.RandomMatching

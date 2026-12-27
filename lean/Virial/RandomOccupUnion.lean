@@ -84,7 +84,7 @@ private theorem tuple_bound {α : Type*} [DecidableEq α] (F H : Finset (Finset 
         intro f₁ f₂ hg
         apply Subtype.ext
         funext i
-        exact Subtype.ext (congrArg Subtype.val (congrFun hg i))
+        exact Subtype.ext (congrArg (fun x : ↥s.powerset => x.val) (congrFun hg i))
       have hv := Fintype.card_le_of_injective g hi
       rw [Fintype.card_coe,Fintype.card_fun,Fintype.card_coe,Fintype.card_fin,
         card_powerset,← pow_mul] at hv
@@ -104,7 +104,16 @@ theorem eligible_pow (p : Pairing n r) (e k : ℕ) :
       obtain ⟨h₁,h₂,h₃⟩ := mem_eligibleThrough.mp ih
       obtain ⟨he,hs,ht⟩ := mem_eligiblePairs.mp (f i).property
       have hu : U f (insert i t) = (f i).val ∪ U f t := by
-        simp only [U,insert_biUnion]
+        ext x
+        simp only [U,mem_biUnion,mem_insert,mem_union]
+        constructor
+        · rintro ⟨j,hj,hx⟩
+          rcases hj with rfl|hj
+          · exact Or.inl hx
+          · exact Or.inr ⟨j,hj,hx⟩
+        · rintro (hx|⟨j,hj,hx⟩)
+          · exact ⟨i,Or.inl rfl,hx⟩
+          · exact ⟨j,Or.inr hj,hx⟩
       rw [hu,card_insert_of_notMem hi,mem_eligibleThrough,image_union]
       refine ⟨?_,eligible_union hs h₂,eligible_union ht h₃⟩
       refine (card_union_le _ _).trans ?_

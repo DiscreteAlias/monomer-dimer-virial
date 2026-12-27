@@ -58,6 +58,7 @@ theorem pairLog_remainder (hr : 0 < r) (hn : 0 < n) (hj : j ≤ n)
         (pow_le_pow_left₀ (by positivity) (by exact_mod_cast (by omega : i ≤ j)) _) (by positivity)
     have hz : 0 ≤ (i : ℝ)^2 / n := by positivity
     refine taylor_remainder j ?_ hsmall
+    unfold u
     rw [mul_div_assoc] at hsmall ⊢
     exact (pairRatio_collision hr hn (by omega) (by linarith) p).trans (by linarith)
   have hc : (n.choose j : ℝ) ≤ (n : ℝ)^j := by exact_mod_cast Nat.choose_le_pow n j

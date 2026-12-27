@@ -118,6 +118,7 @@ import Virial.RandomAddition
 import Virial.RandomAdjacency
 import Virial.RandomAggregate
 import Virial.RandomAmplitude
+import Virial.RandomApart
 import Virial.RandomBaseline
 import Virial.RandomBlocks
 import Virial.RandomBound
@@ -134,6 +135,8 @@ import Virial.RandomExponent
 import Virial.RandomFunctions
 import Virial.RandomGridClose
 import Virial.RandomGridCollision
+import Virial.RandomGridLog
+import Virial.RandomGridPower
 import Virial.RandomGridProduct
 import Virial.RandomGridTaylor
 import Virial.RandomInvert
@@ -147,7 +150,9 @@ import Virial.RandomLoop
 import Virial.RandomLoopFactor
 import Virial.RandomLoopGram
 import Virial.RandomLoopIdentity
+import Virial.RandomLoopLimit
 import Virial.RandomLoopMean
+import Virial.RandomMark
 import Virial.RandomMomentOps
 import Virial.RandomMomentSpace
 import Virial.RandomMoments
@@ -164,6 +169,12 @@ import Virial.RandomOccupWeight
 import Virial.RandomOrbit
 import Virial.RandomPairMoment
 import Virial.RandomPairing
+import Virial.RandomPoint
+import Virial.RandomPointLog
+import Virial.RandomPointLogCycle
+import Virial.RandomPointLogRay
+import Virial.RandomPointLogSign
+import Virial.RandomPointTotal
 import Virial.RandomProduct
 import Virial.RandomProjection
 import Virial.RandomRadial

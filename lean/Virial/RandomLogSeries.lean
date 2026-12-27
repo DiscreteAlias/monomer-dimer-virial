@@ -39,7 +39,7 @@ theorem logPart_deriv (f : PowerSeries ℝ) (m : ℕ) :
         (div_mul_cancel₀ ((-1 : ℝ)^i) (by positivity : (i : ℝ)+1 ≠ 0))
       simpa only [map_mul, map_add, map_natCast, map_one, map_pow, map_neg] using he
     rw [(derivative ℝ).leibniz, hp, PowerSeries.derivative_C]
-    simp only [smul_eq_mul, mul_zero, add_zero, zero_add, ← mul_assoc, hc]
+    simp only [smul_eq_mul, mul_zero, add_zero, ← mul_assoc, hc]
     rw [← mul_pow, show -(1:PowerSeries ℝ)*(f-1) = 1-f by ring]
   induction m with
   | zero => simp [logPart]
@@ -84,7 +84,7 @@ theorem logAt_unique (hf : constantCoeff f = 1) (hg : constantCoeff g = 0)
 theorem logAt_mul (hf : constantCoeff f = 1) (hg : constantCoeff g = 1) :
     PowerSeries.mk (logAt (f*g)) = PowerSeries.mk (logAt f) + PowerSeries.mk (logAt g) := by
   refine logAt_unique (by rw [map_mul,hf,hg,one_mul]) ?_ ?_
-  · simp [← PowerSeries.coeff_zero_eq_constantCoeff_apply, logAt]
+  · simp only [map_add, PowerSeries.constantCoeff_mk, logAt, range_zero, sum_empty, zero_add]
   · rw [map_add, (derivative ℝ).leibniz]
     simp only [smul_eq_mul]
     linear_combination g * logAt_deriv hf + f * logAt_deriv hg

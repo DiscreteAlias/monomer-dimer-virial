@@ -112,7 +112,7 @@ theorem pairRatio_collision (hr : 0 < r) (hn : 0 < n) (hi : i ≤ n)
   have hrati : pairRatio p i =
       (stubCount p i : ℝ) * ((r*n).choose i : ℝ) / ((n.choose i : ℝ) * (r : ℝ)^i)^2 := by
     rw [pairRatio_formula hr hi, scale]
-    field_simp <;> ring
+    field_simp
   rw [hrati]
   obtain ⟨hm,hu⟩ := Loop.count_union p i
   exact Loop.ratio_bound (by positivity) (by exact_mod_cast hm) (by exact_mod_cast hu)
