@@ -224,6 +224,7 @@ open Lean
 #check Virial.Grid.Comparison.signs
 #check Virial.Grid.lift_signs
 #check Virial.Grid.five_signs
+#check Virial.Spectral.FourSigns.at_cutoff
 #check Virial.Hex.signs_six
 #check Virial.Crystal.signs_six
 #print axioms Virial.Hex.signs_six

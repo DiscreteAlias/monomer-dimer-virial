@@ -188,6 +188,8 @@ The [two theorems](Virial/SixSigns.lean) include both primitive realizations and
 | `Virial.Hex.signs_six` | Degree-four lift, original and tilted | 36 sites | $0<R<97/100$ |
 | `Virial.Crystal.signs_six` | Degree-five simplex graph, original and sheared | 16 sites | $0<R<94/100$ |
 
+`Virial.Spectral.FourSigns.at_cutoff` makes the rate explicit. For each of $m,-m,a,-a$ there is a strictly increasing sequence of indices $k$ on which the coefficient exceeds $(100/97)^k$ on the lift or $(50/47)^k$ on the degree-five graph. Each sign can have its own sequence of indices.
+
 **Directional comparison.** Write $z=c+bu$ on a parameter circle with $b=0.06$ and $|u|=1$. [DirectionGrid](Virial/DirectionGrid.lean) computes a disk for $\alpha(z-c)^2$ on the entire parameter disk. On the circle this expression is $\gamma u^2$ with $\gamma=\alpha b^2$. For target $p$ the [disk estimate](Virial/DirectionBound.lean) and [kernel checks](Virial/DirectionTables.lean) give
 
 $$

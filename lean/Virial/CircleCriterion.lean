@@ -18,7 +18,8 @@ theorem Comparison.join (d : Comparison) :
   have he : (roundCurve d.x d.y 4).start.center - d.origin.center =
       (val circleRadius : ℂ) * Complex.I := by
     apply Complex.ext <;>
-      norm_num [roundCurve, origin, micro, Point.center, circleRadius, val, Q] <;> ring
+      norm_num [roundCurve, origin, micro, Point.center, circleRadius, val, Q]
+    ring
   rw [Metric.mem_closedBall, dist_eq_norm, he, norm_mul, Complex.norm_I,
     mul_one, Complex.norm_of_nonneg radius_pos.le]
 
