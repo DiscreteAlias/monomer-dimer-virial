@@ -64,8 +64,8 @@ private theorem extract_labels {n r : ℕ} {A : Adj n} (p : Pairing n r)
     apply (Fintype.bijective_iff_surjective_and_card (f x)).mpr
     constructor
     · rintro ⟨y, hy⟩
-      rw [← hp] at hy
-      obtain ⟨i, hi⟩ := mem_pairGraph.mp hy
+      have hy' : y ∈ pairGraph p x := by rw [hp]; exact hy
+      obtain ⟨i, hi⟩ := mem_pairGraph.mp hy'
       exact ⟨i, Subtype.ext hi⟩
     · rw [Fintype.card_fin, Fintype.card_coe, hA]
   exact ⟨fun x => Equiv.ofBijective (f x) (hbij x), fun _ _ => rfl⟩
@@ -222,14 +222,21 @@ theorem card_pairFiber {n r : ℕ} {A : Adj n} (ha : Regular r A) :
       rw [← Fintype.card_congr (labelsEquivFiber ha), Fintype.card_prod,
         card_stubLabels ha.1, card_stubLabels (A := reverseRows A) ha.2, two_mul, pow_add]
 
+/-- The subset of a finite sample space on which a predicate holds. -/
+def eventSet {α : Type*} (s : Finset α) (P : α → Prop) : Finset α := s.filter P
+
+theorem mem_eventSet {α : Type*} {s : Finset α} {P : α → Prop} {a : α} :
+    a ∈ eventSet s P ↔ a ∈ s ∧ P a := by
+  simp only [eventSet, mem_filter]
+
 /-- Count simple pairings above any prescribed subset of the regular graphs. -/
 theorem card_simple_event (n r : ℕ) (P : Adj n → Prop) :
-    (univ.filter (fun p : Pairing n r => SimplePair p ∧ P (pairGraph p))).card =
+    (eventSet univ (fun p : Pairing n r => SimplePair p ∧ P (pairGraph p))).card =
       ((graphs n r).filter P).card * r.factorial ^ (2*n) := by
-  have he : univ.filter (fun p : Pairing n r => SimplePair p ∧ P (pairGraph p)) =
+  have he : eventSet univ (fun p : Pairing n r => SimplePair p ∧ P (pairGraph p)) =
       univ.filter (fun p : Pairing n r => pairGraph p ∈ (graphs n r).filter P) := by
     ext p
-    simp [simplePair_iff_regular, mem_graphs]
+    simp [mem_eventSet, simplePair_iff_regular, mem_graphs]
   rw [he, ← sum_card_fiberwise_eq_card_filter]
   calc
     _ = ∑ _A ∈ (graphs n r).filter P, r.factorial ^ (2*n) := by
@@ -239,12 +246,12 @@ theorem card_simple_event (n r : ℕ) (P : Adj n → Prop) :
     _ = _ := by simp
 
 theorem card_simple_pairings (n r : ℕ) :
-    (univ.filter (SimplePair (n := n) (r := r))).card =
+    (eventSet univ (SimplePair (n := n) (r := r))).card =
       (graphs n r).card * r.factorial ^ (2*n) := by
   simpa using card_simple_event n r (fun _ => True)
 
 def pairingFraction (n r : ℕ) (Q : Pairing n r → Prop) : ℝ :=
-  ((univ.filter Q).card : ℝ) / Fintype.card (Pairing n r)
+  ((eventSet univ Q).card : ℝ) / Fintype.card (Pairing n r)
 
 private theorem card_pairings_pos (n r : ℕ) : 0 < (Fintype.card (Pairing n r) : ℝ) :=
   Nat.cast_pos.mpr (Fintype.card_pos_iff.mpr ⟨Equiv.refl _⟩)
@@ -268,13 +275,22 @@ theorem pairing_conditional {n r : ℕ} (hrn : r ≤ n) (P : Adj n → Prop) :
 
 private theorem complement_fraction {α : Type*} (s : Finset α) (hs : 0 < s.card)
     (P : α → Prop) :
-    ((s.filter (fun a => ¬P a)).card : ℝ) / s.card =
-      1 - ((s.filter P).card : ℝ) / s.card := by
+    ((eventSet s (fun a => ¬P a)).card : ℝ) / s.card =
+      1 - ((eventSet s P).card : ℝ) / s.card := by
   have hp : 0 < (s.card : ℝ) := Nat.cast_pos.mpr hs
-  have he : ((s.filter P).card : ℝ) + ((s.filter (fun a => ¬P a)).card : ℝ) = s.card := by
-    exact_mod_cast card_filter_add_card_filter_not s P
+  have he : ((eventSet s P).card : ℝ) + ((eventSet s (fun a => ¬P a)).card : ℝ) = s.card := by
+    have h : eventSet s (fun a => ¬P a) = s.filter (fun a => ¬P a) := by
+      ext a
+      simp only [mem_eventSet, mem_filter]
+    rw [h]
+    unfold eventSet
+    exact_mod_cast card_filter_add_card_filter_not (s := s) P
   apply eq_sub_iff_add_eq.mpr
   rw [← add_div, add_comm, he, div_self hp.ne']
+
+private theorem graphFraction_compl {n r : ℕ} (hrn : r ≤ n) (P : Adj n → Prop) :
+    fraction n r (fun A => ¬P A) = 1 - fraction n r P :=
+  complement_fraction (graphs n r) (card_pos.mpr (graphs_nonempty hrn)) P
 
 private theorem pairingFraction_compl (n r : ℕ) (Q : Pairing n r → Prop) :
     pairingFraction n r (fun p => ¬Q p) = 1 - pairingFraction n r Q := by
@@ -291,19 +307,18 @@ theorem fraction_transfer_bound {n r : ℕ} {c : ℝ} (hrn : r ≤ n) (hc : 0 < 
       (1 - fraction n r P) * pairingFraction n r SimplePair := by
     have h := (div_eq_iff (simplicity_pos hrn).ne').mp
       (pairing_conditional hrn (fun A => ¬P A))
-    unfold fraction at h ⊢
-    rw [complement_fraction _ (card_pos.mpr (graphs_nonempty hrn)) P] at h
+    rw [graphFraction_compl hrn P] at h
     exact h
   rw [le_div_iff₀ hc]
   refine (mul_le_mul_of_nonneg_left hs (sub_nonneg.mpr (fraction_le_one n r P))).trans ?_
   rw [← he, ← pairingFraction_compl]
   unfold pairingFraction
   refine div_le_div_of_nonneg_right ?_ (by positivity)
-  have hsub : univ.filter (fun p : Pairing n r => SimplePair p ∧ ¬P (pairGraph p)) ⊆
-      univ.filter (fun p : Pairing n r => ¬Q p) := by
+  have hsub : eventSet univ (fun p : Pairing n r => SimplePair p ∧ ¬P (pairGraph p)) ⊆
+      eventSet univ (fun p : Pairing n r => ¬Q p) := by
     intro p hp
-    obtain ⟨_, hsp, hbad⟩ := mem_filter.mp hp
-    exact mem_filter.mpr ⟨mem_univ _, fun hq => hbad (hgood p hsp hq)⟩
+    obtain ⟨_, hsp, hbad⟩ := mem_eventSet.mp hp
+    exact mem_eventSet.mpr ⟨mem_univ _, fun hq => hbad (hgood p hsp hq)⟩
   exact_mod_cast card_le_card hsub
 
 /-- Transfer a probability-one limit to the uniform simple bipartite model. -/

@@ -63,7 +63,7 @@ theorem choose_entropy_lower {N j : ℕ} (hj : 0 < j) (h : j < N) :
   have hm : Real.log ((N - j : ℕ) : ℝ) ≤ Real.log N :=
     Real.log_le_log hk₀ (by exact_mod_cast Nat.sub_le N j)
   have hp : 0 ≤ Real.log (2 * Real.pi) := Real.log_nonneg (by linarith [Real.pi_gt_three])
-  apply (Real.log_le_log_iff (by positivity) hc).mp
+  refine (Real.log_le_log_iff (by positivity) hc).mp ?_
   rw [Real.log_div (Real.exp_pos _).ne' (mul_pos (Real.exp_pos 2) (Real.sqrt_pos.mpr hj₀)).ne',
     Real.log_mul (Real.exp_pos 2).ne' (Real.sqrt_pos.mpr hj₀).ne',
     Real.log_sqrt hj₀.le, Real.log_exp, Real.log_exp, entropy_nat hj h]
@@ -84,7 +84,7 @@ theorem choose_entropy_upper {N j : ℕ} (hj : 0 < j) (h : j < N) :
   have hs : p^j * (1 - p)^(N-j) * (N.choose j : ℝ) ≤ 1 := by
     calc
       _ ≤ ∑ i ∈ range (N + 1), p^i * (1 - p)^(N-i) * (N.choose i : ℝ) := by
-        exact single_le_sum (f := fun i => p^i * (1 - p)^(N-i) * (N.choose i : ℝ))
+        exact single_le_sum (f := fun i : ℕ => p^i * (1 - p)^(N-i) * (N.choose i : ℝ))
           (fun _ _ => by positivity) (mem_range.mpr (by omega : j < N + 1))
       _ = 1 := by rw [← add_pow, show p + (1 - p) = 1 by ring, one_pow]
   have hs' := Real.log_le_log (by positivity) hs
@@ -192,7 +192,8 @@ theorem amplitude_le {q : ℝ} {n j : ℕ} (hq : 2 ≤ q) (hj : 1 ≤ j) (hjn : 
   have hj₀ : 0 < (j : ℝ) := by exact_mod_cast (show 0 < j by omega)
   obtain ⟨hv, hu⟩ := saddle_half hq (div_pos hj₀ hn₀)
     ((div_le_one hn₀).mpr (by exact_mod_cast hjn))
-  have h := combine_amplitude (by positivity) hD hC (hS.trans (amplitudeEval_le hq hv hu hjn))
+  have h := combine_amplitude (mul_pos (Real.exp_pos 2) (Real.sqrt_pos.mpr hj₀)) hD hC
+    (hS.trans (amplitudeEval_le hq hv hu hjn))
   have hx : (n : ℝ) * ((j : ℝ) / n) = j := mul_div_cancel₀ _ hn₀.ne'
   rw [exponent_identity (q := q) hx, ← mul_assoc 2 (Real.exp 2) _] at h
   exact h.trans (mul_le_mul_of_nonneg_left (exp_phi_le hq hn hjn) (by positivity))
@@ -209,10 +210,64 @@ theorem amplitude_nat_le {q n j : ℕ} (hq : 2 ≤ q) (hj : 1 ≤ j) (hjn : j �
     omega
   have hrn : j < (q + 1) * n := by rw [Nat.add_mul, one_mul]; omega
   refine amplitude_le (q := (q : ℝ)) (by exact_mod_cast hq) hj hjn ?_ ?_ hS
-  · refine (sub_le_self _ (by positivity)).trans ?_
+  · refine (sub_le_self _ (by positivity : 0 ≤ (((q+1) * n).choose (j-1) : ℝ))).trans ?_
     simpa only [Nat.cast_mul, Nat.cast_add, Nat.cast_one, div_mul_eq_div_div_swap] using
       choose_entropy_upper (by omega : 0 < j) hrn
   · simpa only [Nat.cast_mul, div_mul_eq_div_div_swap] using
       choose_entropy_lower (by omega : 0 < j) hqn
+
+/-! ### The shifted logarithmic coefficients -/
+
+/-- The expression for l times the degree-l coefficient of log Q. -/
+def shiftedLogCoeff (q : ℝ) (n j l : ℕ) : ℝ :=
+  (q * n - j + 1) * q^l + ((n : ℝ) - j + 1) * (-1 : ℝ)^l -
+    ((q + 1) * n - j + 1) * (q - 1)^l
+
+theorem shifted_log_nonneg {q : ℝ} {n j l : ℕ} (hq : 2 ≤ q) (hj : 1 ≤ j)
+    (hjn : j ≤ n) (hl : 1 ≤ l) : 0 ≤ shiftedLogCoeff q n j l := by
+  obtain ⟨k, rfl⟩ : ∃ k : ℕ, l = k + 1 := ⟨l - 1, by omega⟩
+  have hq₀ : 0 < q := by linarith
+  have hq₁ : 1 ≤ q := by linarith
+  have hq' := sub_nonneg.mpr hq₁
+  have hj₀ : (1 : ℝ) ≤ j := by exact_mod_cast hj
+  have hnj : (j : ℝ) ≤ n := by exact_mod_cast hjn
+  have hn : 0 ≤ (n : ℝ) - j + 1 := by linarith
+  have hm : 0 ≤ (j : ℝ) - 1 := by linarith
+  have hp : 0 ≤ q^k - (q - 1)^k :=
+    sub_nonneg.mpr (pow_le_pow_left₀ hq' (by linarith) k)
+  have hc : 0 ≤ q^k - 1 := sub_nonneg.mpr (one_le_pow₀ hq₁)
+  have hs : 0 ≤ 1 + (-1 : ℝ)^(k+1) := by
+    have ha : |(-1 : ℝ)^(k+1)| ≤ 1 := by simp [abs_pow]
+    linarith [(abs_le.mp ha).1]
+  have he : shiftedLogCoeff q n j (k + 1) =
+      ((n : ℝ) - j + 1) *
+        ((q + 1) * (q - 1) * (q^k - (q - 1)^k) + (q^k - 1) + (1 + (-1 : ℝ)^(k+1))) +
+      ((j : ℝ) - 1) * (q * (q - 1) * (q^k - (q - 1)^k)) := by
+    unfold shiftedLogCoeff
+    rw [pow_succ q k, pow_succ (q - 1) k]
+    ring
+  rw [he]
+  exact add_nonneg
+    (mul_nonneg hn (add_nonneg (add_nonneg
+      (mul_nonneg (mul_nonneg (by positivity) hq') hp) hc) hs))
+    (mul_nonneg hm (mul_nonneg (mul_nonneg hq₀.le hq') hp))
+
+/-- If the coefficients satisfy the recurrence from Q' = Q (log Q)',
+nonnegativity follows at every degree. -/
+theorem shifted_coeff_nonneg {q : ℝ} {n j : ℕ} (hq : 2 ≤ q) (hj : 1 ≤ j)
+    (hjn : j ≤ n) {a : ℕ → ℝ} (h₀ : 0 ≤ a 0)
+    (hrec : ∀ m : ℕ, ((m : ℝ) + 1) * a (m + 1) =
+      ∑ t ∈ range (m + 1), shiftedLogCoeff q n j (t + 1) * a (m - t)) :
+    ∀ m, 0 ≤ a m := by
+  intro m
+  induction m using Nat.strong_induction_on with
+  | h m ih =>
+    cases m with
+    | zero => exact h₀
+    | succ m =>
+      apply (mul_le_mul_iff_right₀ (by positivity : 0 < (m : ℝ) + 1)).mp
+      rw [mul_zero, hrec m]
+      exact sum_nonneg fun t _ =>
+        mul_nonneg (shifted_log_nonneg hq hj hjn (Nat.succ_pos t)) (ih (m-t) (by omega))
 
 end Virial.RandomMatching

@@ -118,3 +118,17 @@ theorem simultaneous_of_moments {r : ℕ} (hr : 3 ≤ r)
     (fixedBlocks_of_moments (by norm_num) hb)
 
 end Virial.RandomMatching
+
+namespace Virial.RandomMatching
+
+/-- The moment assumptions also control the largest relative error, with no
+exclusion of the perfect matching boundary or of orders depending on n. -/
+theorem relative_of_moments {r : ℕ} (hr : 3 ≤ r)
+    (hl : LevelMoments r) (hb : LogMoments r (51/50)) {ε : ℝ} (he : 0 < ε) :
+    Tendsto (fun n => fraction n r (fun A => BothClose n r ε (matchingCount A)))
+      atTop (𝓝 1) :=
+  relative_of_tight hr (by norm_num : (1:ℝ) < 101/100)
+    (tight_of_blocks (by omega) (by norm_num) (by norm_num : (101:ℝ)/100 < 51/50)
+      (counts_of_levels hr hl) (fixedBlocks_of_moments (by norm_num) hb)) he
+
+end Virial.RandomMatching
