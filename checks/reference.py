@@ -111,7 +111,7 @@ def rounded_boxes(n, lam, points):
         a = sum(points[j][0] for j in children) - lam.x
         b = sum(points[j][1] for j in children) - lam.y
         assert (Q*Q + x*a-y*b)**2 + (x*b+y*a)**2 < EPS**2*(x*x+y*y)
-        boxes.append(Disk(x, y, (y*(EPS + lam.r) // margin)*-1))
+        boxes.append(Disk(x, y, -(y*(EPS + lam.r) // margin)))
     return boxes
 
 
@@ -171,15 +171,25 @@ def check_cover(graph, segments):
     actual = [((side, i, m), lam) for side, part in enumerate(segments) for i, m, lam, _ in part]
     assert len(codes) == len(actual) > 0
     peak = 0
+    maxima = [0]*7
+    ticks = 0
+    mesh = 32768
     for code, pair in zip(codes, actual):
         address, lam, proposals = decode(n, code)
         assert (address, lam) == pair
+        side, i, m = address
+        assert m > 0 and mesh % m == 0
+        assert side*mesh + i*(mesh//m) == ticks
+        ticks += mesh//m
         boxes = rounded_boxes(n, lam, proposals)
         rates = direct_rates(n, boxes)
         assert turn_rates(n, boxes[1], boxes[2:]) == rates
+        maxima = list(map(max, maxima, rates))
         largest = max(rates[3:] if graph.split_turns else rates[3:5])
         peak = max(peak, (2*n-1)*largest)
         assert peak < Q
+    assert ticks == 5*mesh
+    print(f"{name} maxima Z A P O S U V in units of 1/{Q}", *maxima, flush=True)
     # Negative controls preserve all other data in the first certificate.
     _, lam, proposals = decode(n, codes[0])
     for j in (0, 1, len(proposals)-1):

@@ -59,8 +59,10 @@ import Virial.Multiplicity
 import Virial.Network
 import Virial.PackedDigits
 import Virial.PackedWalk
+import Virial.ParameterCover
 import Virial.ParameterCurve
 import Virial.ParameterMidpoint
+import Virial.ParameterTiles
 import Virial.PathOperator
 import Virial.PathOperatorBound
 import Virial.PathOperatorParity

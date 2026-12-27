@@ -32,17 +32,22 @@ theorem arc_speed (t u : ℝ) : ‖arc t - arc u‖ ≤ 2 * |t-u| := by
       2*((t-u:ℝ):ℂ)*Complex.I/((1-t*Complex.I)*(1-u*Complex.I)) := by
     unfold arc
     push_cast
-    field_simp
-    <;> ring
+    rw [div_sub_div _ _ ht hu]
+    congr 1
+    ring
   rw [e, norm_div, norm_mul, norm_mul, norm_mul, Complex.norm_real, Real.norm_eq_abs,
-    Complex.norm_I, mul_one, norm_ofNat]
+    Complex.norm_I, mul_one, Complex.norm_two]
   exact div_le_self (by positivity) (one_le_mul_of_one_le_of_one_le (bottom t) (bottom u))
 
 theorem step_norm (p : Point) : ‖p.center‖ ≤ val (p.x.natAbs+p.y.natAbs) := by
   have hr (x : ℤ) : |(x:ℝ)/Q| = val x.natAbs := by
     rw [abs_div, abs_of_pos scale_pos, val]
     congr 1
-    norm_cast
+    rcases le_total 0 x with h|h
+    · rw [abs_of_nonneg (by exact_mod_cast h : (0:ℝ) ≤ x), ← Int.cast_natCast,
+        Int.ofNat_natAbs_of_nonneg h]
+    rw [abs_of_nonpos (by exact_mod_cast h : (x:ℝ) ≤ 0), ← Int.cast_natCast,
+      Int.ofNat_natAbs_of_nonpos h, Int.cast_neg]
   exact (Complex.norm_le_abs_re_add_abs_im p.center).trans_eq (by
     simp only [Point.center, hr, add_val])
 
@@ -52,7 +57,8 @@ theorem Curve.lipschitz (s : Curve) (t u : ℝ) :
   have hb : val s.speed = val (s.step.x.natAbs + s.step.y.natAbs) *
       (if s.circular then 2 else 1 : ℝ) := by
     unfold speed
-    split <;> simp [val] <;> ring
+    split <;> simp [val]
+    ring
   rw [hb, mul_assoc]
   apply mul_le_mul (step_norm _) _ (norm_nonneg _) (nn _)
   split

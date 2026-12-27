@@ -166,6 +166,12 @@ open Lean
 #check Virial.Grid.four_disks
 #check Virial.Grid.lift_disks
 #check Virial.Grid.five_disks
+#check Virial.Grid.four_cover
+#check Virial.Grid.lift_cover
+#check Virial.Grid.five_cover
+#print Virial.Grid.Curve.atTime
+#print Virial.Grid.fourCurve
+#print Virial.Grid.roundCurve
 #print Virial.Grid.AtPoint
 #print Virial.Grid.Inside
 #print Virial.Grid.Controlled
