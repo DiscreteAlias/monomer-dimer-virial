@@ -3,6 +3,10 @@ import Lean.Util.CollectAxioms
 
 open Lean
 
+-- Inverse results for matching counts.
+#check Virial.RandomMatching.Inverse.central_zero
+#check Virial.RandomMatching.Inverse.extract_count
+
 -- Cycle laws and the full graph and virial comparisons.
 #check Virial.RandomMatching.Circuit.doubleRows
 #check Virial.RandomMatching.Inventory.mem_graphCycles_iff_connected
