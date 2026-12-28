@@ -160,6 +160,7 @@ import Virial.RandomLoopIdentity
 import Virial.RandomLoopLimit
 import Virial.RandomLoopMean
 import Virial.RandomMark
+import Virial.RandomMaximum
 import Virial.RandomMomentOps
 import Virial.RandomMomentSpace
 import Virial.RandomMoments
