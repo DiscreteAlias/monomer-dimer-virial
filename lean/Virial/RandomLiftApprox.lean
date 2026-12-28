@@ -120,6 +120,8 @@ theorem finite_bound (hP : Blocks P A) (μ : Means) (S : Finset (Counts (Fin m))
     simp only [exp_eq,expectation,Set.mem_setOf_eq]
     rw [sum_comm]
     simp only [← mul_sum,h,mul_sub,sum_sub_distrib,← sum_mul,total,one_mul]
+    congr 1
+    exact sum_congr rfl fun x _ => by split_ifs <;> rfl
   rw [abs_sub_comm, ← he]
   exact (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun i _ => coordinate hP μ S i)
 

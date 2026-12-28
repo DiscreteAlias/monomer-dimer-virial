@@ -43,7 +43,8 @@ theorem trace_all (hr : G.IsRegularOfDegree d) (hd : 3 ≤ d)
       (Fintype.card G.Dart:ℂ) - 2 * (Fintype.card V:ℂ) + 2 := by
     simp only [modes,Nat.cast_add,Nat.cast_sub hcard,Nat.cast_mul,Nat.cast_ofNat]
   rw [trace_formula G hr, Modes.moment_eq,hx]
-  conv_lhs => push_cast
+  conv_lhs => simp only [Complex.ofReal_sub, Complex.ofReal_add, Complex.ofReal_mul,
+    Complex.ofReal_ofNat, Complex.ofReal_natCast, Complex.ofReal_sum]
   have hadd := sum_filter_add_sum_filter_not univ b f
   rw [hh] at hadd
   change (Fintype.card G.Dart:ℂ) - 2 * (Fintype.card V:ℂ) + (∑ i, f i) =

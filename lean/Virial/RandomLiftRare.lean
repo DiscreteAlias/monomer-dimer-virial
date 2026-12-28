@@ -82,11 +82,11 @@ theorem rare_cost (x : Fin n) (hA : 0 ≤ A) (hb : ImageBound P A k)
     _ ≤ (n:ℝ)^j * ((j+1:ℝ) * C^(j+1) * (A/n)^(j+1)) :=
       mul_le_mul_of_nonneg_right hd (by positivity)
     _ = ((j+1:ℝ) * (C*A)^(j+1)) / n := by
-      rw [div_pow,pow_succ (n:ℝ),mul_pow]
+      rw [div_pow,pow_succ (n:ℝ),mul_pow C A]
       field_simp
     _ ≤ _ := by
       apply div_le_div_of_nonneg_right _ hn.le
-      have hh : (j:ℝ)+1 ≤ 2^(j+1) := by exact_mod_cast (Nat.lt_two_pow_self (j+1)).le
+      have hh : (j:ℝ)+1 ≤ 2^(j+1) := by exact_mod_cast (show j+1 < 2^(j+1) from Nat.lt_two_pow_self).le
       refine (mul_le_mul_of_nonneg_right hh (by positivity : 0 ≤ (C*A)^(j+1))).trans ?_
       rw [← mul_pow]
       exact pow_le_pow_left₀ (by positivity) (le_add_of_nonneg_left zero_le_one) _
