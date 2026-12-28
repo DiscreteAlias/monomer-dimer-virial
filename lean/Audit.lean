@@ -19,6 +19,8 @@ open Lean
 #check Virial.RandomMatching.virial_prefix_approximation
 #check Virial.RandomMatching.Inventory.virial_poisson_transfer
 #check Virial.RandomMatching.Stein.Smoothing.smooth_integral_order
+#check Virial.RandomMatching.Inventory.logarithmic_poisson_of_pairing
+#check Virial.RandomMatching.Inventory.product_event_bound
 #check Virial.RandomMatching.scaled_graph_sandwich
 #check Virial.RandomMatching.scaled_graph_limit
 #check Virial.RandomMatching.scaled_virial_limit
@@ -52,6 +54,10 @@ open Lean
 #check Virial.RandomMatching.virialWeight_uniform
 #check Virial.RandomMatching.virialPrefix_eventually_eq
 #check Virial.RandomMatching.Inventory.poisson_of_countBound
+#check Virial.RandomMatching.Inventory.simple_iff_two
+#check Virial.RandomMatching.Inventory.raw_zero_mass
+#check Virial.RandomMatching.Inventory.condition_events
+#check Virial.RandomMatching.Inventory.raw_of_means
 #print Virial.RandomMatching.maxError
 #print Virial.RandomMatching.relativeAt
 #print Virial.RandomMatching.orderError
@@ -70,6 +76,8 @@ open Lean
 #print Virial.RandomMatching.Inventory.onMatch
 #print Virial.RandomMatching.Inventory.goodMass
 #print Virial.RandomMatching.virialPrefix
+#print Virial.RandomMatching.Inventory.rawParameter
+#print Virial.RandomMatching.Inventory.RawBound
 #print axioms Virial.RandomMatching.matching_maxima
 #print axioms Virial.RandomMatching.scaled_margins
 #print axioms Virial.RandomMatching.graph_window_comparison
@@ -85,6 +93,8 @@ open Lean
 #print axioms Virial.RandomMatching.virial_prefix_approximation
 #print axioms Virial.RandomMatching.Inventory.virial_poisson_transfer
 #print axioms Virial.RandomMatching.Stein.Smoothing.smooth_integral_order
+#print axioms Virial.RandomMatching.Inventory.logarithmic_poisson_of_pairing
+#print axioms Virial.RandomMatching.Inventory.product_event_bound
 
 #check Virial.RandomMatching.pairAvg_le_iff
 #check Virial.RandomMatching.simple_log_majorant

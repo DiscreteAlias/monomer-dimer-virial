@@ -92,7 +92,7 @@ theorem virialPrefix_bound (hr : 3 ≤ r) {p : Pairing n r} (hp : SimplePair p)
     · rw [← sub_mul,abs_mul,abs_abs]
       exact (mul_le_mul_of_nonneg_right (hun i hi (hi'.trans hm)) (abs_nonneg _)).trans
         (hw i (hi'.trans hm))
-    · change |virialWeight r i * |A| - virialWeight r i * |B| | ≤ _
+    · change abs (virialWeight r i * |A| - virialWeight r i * |B|) ≤ _
       rw [← mul_sub,abs_mul,abs_of_pos (virialWeight_pos hr hi)]
       have h₁ : virialWeight r i ≤ (m:ℝ)^3 := (virialWeight_bound hr hi).trans
         (pow_le_pow_left₀ (Nat.cast_nonneg _) (Nat.cast_le.mpr hi') _)
@@ -121,7 +121,7 @@ theorem virialPrefix_bound (hr : 3 ≤ r) {p : Pairing n r} (hp : SimplePair p)
         (scaledVirial_bound h₀ hj hjn f).trans
           ((mul_le_mul_of_nonneg_right (htail j (by omega)) (abs_nonneg _)).trans (hw j hjn))
       exact (sub_le_self _ hgj).trans (ht'.trans (le_add_of_nonneg_right
-        (mul_nonneg (by positivity) (truncMass_nonneg _ _))))
+        (mul_nonneg (by positivity) (truncMass_nonneg m (fun i => coeff n f i - cycleTarget r (circuitCount p) i)))))
 
 /-- For the observed cycles, the exact weights from the limiting random
 variable already approximate the full scaled maximum in probability. -/
@@ -170,10 +170,6 @@ theorem virial_prefix_approximation (hr : 3 ≤ r) (hc : 0 < c)
   change 1-δ/2 < simpleProb n r P at h₁
   change 1-δ < simpleProb n r T
   linarith only [h₁,h₂',hh]
-
-end Virial.RandomMatching
-
-namespace Virial.RandomMatching
 
 theorem virialPrefix_eventually_eq {r : ℕ} (hr : 3 ≤ r) {v : ℕ → ℕ}
     (ht : Tendsto (virialTerm r v) atTop (𝓝 0)) :

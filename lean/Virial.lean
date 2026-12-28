@@ -247,6 +247,7 @@ import Virial.RandomTruncation
 import Virial.RandomUniform
 import Virial.RandomUniformColumns
 import Virial.RandomVirialLimit
+import Virial.RandomVirialPoisson
 import Virial.RandomVirialWeights
 import Virial.RandomWalk
 import Virial.RealActivity
