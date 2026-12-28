@@ -13,6 +13,9 @@ open Lean
 #check Virial.RandomMatching.Inverse.Spectrum.spectral_threshold
 #check Virial.RandomMatching.Inverse.Estimation.precision_consistency
 #check Virial.RandomMatching.Inverse.Estimation.relative_error_obstruction
+#check Virial.RandomMatching.Inverse.Estimation.product_affinity
+#check Virial.RandomMatching.Inverse.Estimation.spectral_separation
+#check Virial.RandomMatching.Inverse.Estimation.subcritical_test_bound
 
 -- Cycle laws and the full graph and virial comparisons.
 #check Virial.RandomMatching.Circuit.doubleRows
