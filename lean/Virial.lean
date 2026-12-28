@@ -153,6 +153,7 @@ import Virial.RandomExchange
 import Virial.RandomExponent
 import Virial.RandomForcing
 import Virial.RandomFunctions
+import Virial.RandomGraphInventory
 import Virial.RandomGraphWindow
 import Virial.RandomGridClose
 import Virial.RandomGridCollision

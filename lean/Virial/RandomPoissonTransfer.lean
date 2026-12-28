@@ -37,6 +37,10 @@ theorem simpleMass_event (P : Pairing n r → Prop) :
   rw [← sum_filter,sum_const,nsmul_eq_mul,mul_one_div]
   unfold simpleProb pairingFraction eventSet
   rw [div_div_eq_mul_div,div_mul_cancel₀ _ hc]
+  apply congrArg (fun x : ℝ => x / ((eventSet univ (@SimplePair n r)).card : ℝ))
+  apply congrArg (fun s : Finset (Pairing n r) => (s.card : ℝ))
+  ext p
+  simp only [mem_filter]
 
 theorem simpleMass_total (hrn : r ≤ n) :
     ∑ p : Pairing n r, simpleMass p = 1 := by
@@ -61,9 +65,14 @@ def agreement (J : Table n r m) : ℝ :=
 theorem poisson_of_countBound (hr : 3 ≤ r) (hrn : r ≤ n) {ε : ℝ}
     (ht : CountBound n r m ε) :
     ∃ J : Table n r m, Marginals J ∧ 1 - ε ≤ agreement J := by
-  obtain ⟨J,h₀,h₁,h₂,h₃⟩ := couple (@observed n r m) simpleMass (poisson r m)
+  obtain ⟨J,h₀,h₁,h₂,h₃⟩ := couple (ε := ε) (@observed n r m) simpleMass (poisson r m)
     simpleMass_nonneg (simpleMass_total hrn) (poisson_nonneg hr) (poisson_total hr m)
-    (fun S hs => by rw [simpleMass_event]; exact ht S hs)
+    (fun S hs => by
+      refine le_trans (le_of_eq ?_) (ht S hs)
+      rw [← simpleMass_event]
+      refine congrArg (fun a : ℝ => a - ∑ z ∈ S, poisson r m z) ?_
+      refine sum_congr rfl fun p _ => ?_
+      by_cases h : observed m p ∈ S <;> simp [h])
   exact ⟨J,⟨h₀,h₁,h₂⟩,h₃⟩
 
 def onMatch (J : Table n r m) (P : Pairing n r → Vector m → Prop) : ℝ :=
@@ -137,13 +146,21 @@ open Stein.Smoothing
 
 variable {n r m : ℕ} {c : ℝ}
 
+private theorem single_filter (x : Fin n × Fin r) (i : Fin n) :
+    ({x} : EdgeSet n r).filter (fun y => y.1 = i) = if x.1 = i then {x} else ∅ := by
+  ext y
+  by_cases hy : y = x
+  · subst y
+    by_cases h : x.1 = i <;> simp [h]
+  · by_cases h : x.1 = i <;> simp [h,hy]
+
 private theorem eligible_pair {x y : Fin n × Fin r} (h : x ≠ y) :
     Eligible {x,y} ↔ x.1 = y.1 := by
   constructor
   · intro he
     by_contra hn
     apply he x.1
-    simp [filter_insert,hn.symm]
+    simp [filter_insert,single_filter,Ne.symm hn]
   · intro he i
     by_cases hi : y.1 = i
     · rw [filter_eq_self.mpr (by
@@ -152,7 +169,7 @@ private theorem eligible_pair {x y : Fin n × Fin r} (h : x ≠ y) :
         · rw [h',he,hi]
         · rw [mem_singleton.mp h',hi]),card_pair h]
       decide
-    · simp [filter_insert,he,hi]
+    · simp [filter_insert,single_filter,he,hi]
 
 theorem simple_iff_two (p : Pairing n r) :
     SimplePair p ↔ (circuits p 2).card = 0 := by
@@ -186,7 +203,7 @@ theorem simple_iff_two (p : Pairing n r) :
       have h₁ : t.card ≠ 1 := by
         intro h'
         obtain ⟨z,rfl⟩ := card_eq_one.mp h'
-        exact ht'.1 z.1 (by simp)
+        exact ht'.1 z.1 (by rw [single_filter,if_pos rfl,card_singleton])
       have := card_pos.mpr htne
       omega
     exact (card_pos.mpr ⟨_,hm⟩).ne' h
@@ -232,7 +249,8 @@ theorem zero_event (hm : 2 ≤ m) {ε : ℝ} (ht : RawBound n r m ε) (P : Vecto
       (fun p => SimplePair p ∧ P (observed m p)) := by
     funext p
     simp only [simple_iff_two,observed,two]
-  have h₂ : (fun z : Vector m => if z (two hm) = 0 ∧ P z then rawPoisson r m z else 0) =
+  have h₂ : (fun z : Vector m => @ite ℝ (z (two hm) = 0 ∧ P z) (Classical.propDecidable _)
+      (rawPoisson r m z) 0) =
       fun z => zeroMass r * (if P z then poisson r m z else 0) := by
     funext z
     by_cases hp : P z
@@ -249,8 +267,10 @@ theorem condition_events (hr : 3 ≤ r) (hm : 2 ≤ m) (hrn : r ≤ n)
   simp only [and_true, if_true, (poisson_total hr m).tsum_eq, mul_one] at h₀
   intro S _
   have h := zero_event hm ht (fun z => z ∈ S)
-  have hv : HasSum (fun z => if z ∈ S then poisson r m z else 0) (∑ z ∈ S, poisson r m z) := by
-    have ha : ∑ z ∈ S, (if z ∈ S then poisson r m z else 0) = ∑ z ∈ S, poisson r m z :=
+  have hv : HasSum (fun z => @ite ℝ (z ∈ S) (Classical.propDecidable _) (poisson r m z) 0)
+      (∑ z ∈ S, poisson r m z) := by
+    have ha : ∑ z ∈ S, @ite ℝ (z ∈ S) (Classical.propDecidable _) (poisson r m z) 0 =
+        ∑ z ∈ S, poisson r m z :=
       sum_congr rfl fun z hz => if_pos hz
     rw [← ha]
     exact hasSum_sum_of_ne_finset_zero fun z hz => if_neg hz
