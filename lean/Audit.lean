@@ -9,6 +9,10 @@ open Lean
 #check Virial.RandomMatching.Inverse.weight_step
 #check Virial.RandomMatching.Inverse.Estimation.pointwise_consistency
 #check Virial.RandomMatching.Inverse.Estimation.decoded_consistency
+#check Virial.RandomMatching.Inverse.decode_matching
+#check Virial.RandomMatching.Inverse.Spectrum.spectral_threshold
+#check Virial.RandomMatching.Inverse.Estimation.precision_consistency
+#check Virial.RandomMatching.Inverse.Estimation.relative_error_obstruction
 
 -- Cycle laws and the full graph and virial comparisons.
 #check Virial.RandomMatching.Circuit.doubleRows

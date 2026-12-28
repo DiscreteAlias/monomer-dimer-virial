@@ -411,3 +411,6 @@ import Virial.RandomWeightedTransfer
 import Virial.RandomSingleCount
 import Virial.RandomSingleWeights
 import Virial.RandomSpectralEstimator
+import Virial.RandomSingleDecoder
+import Virial.RandomSpectralThreshold
+import Virial.RandomSpectralPrecision
