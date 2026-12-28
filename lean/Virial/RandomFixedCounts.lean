@@ -55,7 +55,7 @@ theorem simple_event_bound (hr : 3 ≤ r) (hm : 2 ≤ m) (hrn : r ≤ n)
   obtain ⟨ha,hb⟩ := poissonEvent_bounds hr P
   have hd' := mul_le_mul_of_nonneg_right h₀ ha
   have he := hd'.trans (mul_le_of_le_one_right hε hb)
-  rw [simpleProb,div_sub' _ _ _ hd.ne',abs_div,abs_of_pos hd]
+  rw [simpleProb,div_sub' hd.ne',abs_div,abs_of_pos hd]
   apply div_le_div_of_nonneg_right _ hd.le
   have h₁ := abs_le.mp h
   have h₂ := abs_le.mp (show |(pairingFraction n r SimplePair - zeroMass r) *

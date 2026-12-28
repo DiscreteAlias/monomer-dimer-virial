@@ -60,7 +60,7 @@ theorem cubic_full_graph {δ a : ℝ} (hd : 0 < δ) (ha : 0 < a) :
   have hq := simpleProb_inter_le hn P T Q (by
     intro p _ h₁ h₂
     apply (div_lt_iff₀ hs).mpr
-    refine graphPrefix_error (by decide) hm (by have := hc.half; omega) h₁ ?_ h₂
+    refine graphPrefix_error (by decide) hm (by have := hc.half; unfold cubicCut; omega) h₁ ?_ h₂
     apply (div_lt_iff₀ hs).mp
     rw [mul_div_assoc]
     exact hkn)

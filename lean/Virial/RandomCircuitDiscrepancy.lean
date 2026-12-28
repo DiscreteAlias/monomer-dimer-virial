@@ -141,7 +141,7 @@ theorem meanChange_bound (hn : 0 < n) (hr : 0 < r) (i j : Fin (m+1)) :
       · refine (forced_discrepancy hn hr i j hw).trans_eq ?_
         unfold u b
         ring
-      · unfold a pairingFraction
+      · unfold pairingFraction
         exact div_nonneg (Nat.cast_nonneg _) (pairCard_pos n r).le
     _ = _ := by
       simp_rw [mul_sub]

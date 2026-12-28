@@ -351,8 +351,16 @@ import Virial.RandomCubicMaxima
 import Virial.RandomCubicRaw
 import Virial.RandomCubicScale
 import Virial.RandomFixedCounts
+import Virial.RandomFlowBounds
+import Virial.RandomFlowBox
+import Virial.RandomFlowComparison
+import Virial.RandomFlowIntegral
+import Virial.RandomFlowProduct
+import Virial.RandomFullCoupling
+import Virial.RandomFullRate
 import Virial.RandomGrowingCounts
 import Virial.RandomHalfLengths
+import Virial.RandomImmigration
 import Virial.RandomScalarCard
 import Virial.RandomScalarFixed
 import Virial.RandomScalarPatterns
@@ -377,3 +385,4 @@ import Virial.RandomVirialCDF
 import Virial.RandomVirialDistribution
 import Virial.RandomVirialMass
 import Virial.RandomVirialStability
+import Virial.RandomVirialSupport

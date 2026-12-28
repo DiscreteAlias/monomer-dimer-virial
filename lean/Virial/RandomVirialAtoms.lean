@@ -31,18 +31,20 @@ theorem cycleTarget_two (hr : 3 ≤ r) (h : ∀ i, i ≤ 2 → z i = 0) :
   have h₁ : center r 1 = 0 := by simpa using center_odd hr 0
   have h₂ : center r 2 = ((r:ℝ)-1)^2 / 2 := by simpa using center_even hr 1
   rw [cycleTarget_congr (c := z) (d := fun _ => 0) (j := 2) r h]
-  norm_num [cycleTarget,logPull,sum_range_succ,cycleLog,h₁,h₂] <;> ring
+  norm_num [cycleTarget,logPull,sum_range_succ,cycleLog,h₁,h₂]
+  ring
 
 theorem virial_two (hr : 3 ≤ r) (h : ∀ i, i ≤ 2 → z i = 0) :
     virialWeight r 2 * |cycleTarget r z 2| = virialFloor r := by
   have hr' : (3:ℝ) ≤ r := by exact_mod_cast hr
   have hp : 0 < (r:ℝ) := by linarith
   have hq : 0 < 2*(r:ℝ)-1 := by linarith
-  have he : 2 - 1/(r:ℝ) = (2*(r:ℝ)-1)/r := by field_simp <;> ring
+  have he : 2 - 1/(r:ℝ) = (2*(r:ℝ)-1)/r := by field_simp
   rw [cycleTarget_two hr h,abs_neg,abs_of_nonneg (by positivity)]
   simp only [virialWeight,virialFloor,Nat.cast_ofNat,show (2:ℕ)-1 = 1 by decide,pow_one]
   rw [he]
-  field_simp <;> ring
+  field_simp
+  ring
 
 theorem virialPrefix_two (hr : 3 ≤ r) (h : ∀ i, i ≤ 2 → z i = 0) :
     virialPrefix r 2 z = virialFloor r := by
@@ -70,7 +72,10 @@ theorem virialPrefix_floor_simple (hr : 3 ≤ r) (hm : 2 ≤ m)
       obtain ⟨hd,hc⟩ := mem_circuits.mp hs
       obtain ⟨x,hx⟩ := card_eq_one.mp hd
       rw [hx] at hc
-      exact hc.1.1 x.1 (by simp)
+      apply hc.1.1 x.1
+      rw [filter_eq_self.mpr (by
+        intro y hy
+        rw [mem_singleton.mp hy]),card_singleton]
     rw [circuitCount,he,card_empty,Nat.cast_zero]
   · rw [circuitCount,(simple_iff_two p).mp hp,Nat.cast_zero]
 
@@ -86,6 +91,7 @@ theorem extend_zero_of_positive {v : Vector m} (h : 0 < poisson r m v)
       have he : parameter r j.val = 0 := by
         unfold parameter
         rw [if_neg (fun hh => (not_le.mpr hi) hh.1)]
+      change mass (parameter r j.val) (v j) = 0
       rw [he,mass,zero_pow hn,zero_div,mul_zero]
     rw [extend,dif_pos hm]
     exact_mod_cast hz

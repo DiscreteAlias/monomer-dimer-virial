@@ -48,6 +48,21 @@ open Lean
 #check Virial.RandomMatching.Inventory.virialMass_total
 #check Virial.RandomMatching.Inventory.virialMass_support
 #check Virial.RandomMatching.Inventory.virialMass_cdf
+#check Virial.RandomMatching.Inventory.virialCDF_lt_one
+#check Virial.RandomMatching.Inventory.virialMass_unbounded
+#check Virial.RandomMatching.Stein.Flow.K_deriv
+#check Virial.RandomMatching.Stein.Flow.DD_smooth
+#check Virial.RandomMatching.Stein.Flow.H_deriv
+#check Virial.RandomMatching.Stein.Flow.J_diff
+#check Virial.RandomMatching.Stein.Flow.interpolation
+#check Virial.RandomMatching.Stein.Flow.finite_comparison
+#check Virial.RandomMatching.Stein.totalRate_bound
+#check Virial.RandomMatching.Stein.totalRate_tendsto
+#check Virial.RandomMatching.Inventory.full_raw_bound
+#check Virial.RandomMatching.Inventory.raw_logarithmic_rate
+#check Virial.RandomMatching.Inventory.logarithmic_count_bound
+#check Virial.RandomMatching.Inventory.logarithmic_poisson
+#check Virial.RandomMatching.Inventory.full_joint_poisson
 #print axioms Virial.RandomMatching.Circuit.doubleRows
 #print axioms Virial.RandomMatching.Inventory.mem_graphCycles_iff_connected
 #print axioms Virial.RandomMatching.Inventory.graphObserved_event
@@ -92,6 +107,21 @@ open Lean
 #print axioms Virial.RandomMatching.Inventory.virialMass_total
 #print axioms Virial.RandomMatching.Inventory.virialMass_support
 #print axioms Virial.RandomMatching.Inventory.virialMass_cdf
+#print axioms Virial.RandomMatching.Inventory.virialCDF_lt_one
+#print axioms Virial.RandomMatching.Inventory.virialMass_unbounded
+#print axioms Virial.RandomMatching.Stein.Flow.K_deriv
+#print axioms Virial.RandomMatching.Stein.Flow.DD_smooth
+#print axioms Virial.RandomMatching.Stein.Flow.H_deriv
+#print axioms Virial.RandomMatching.Stein.Flow.J_diff
+#print axioms Virial.RandomMatching.Stein.Flow.interpolation
+#print axioms Virial.RandomMatching.Stein.Flow.finite_comparison
+#print axioms Virial.RandomMatching.Stein.totalRate_bound
+#print axioms Virial.RandomMatching.Stein.totalRate_tendsto
+#print axioms Virial.RandomMatching.Inventory.full_raw_bound
+#print axioms Virial.RandomMatching.Inventory.raw_logarithmic_rate
+#print axioms Virial.RandomMatching.Inventory.logarithmic_count_bound
+#print axioms Virial.RandomMatching.Inventory.logarithmic_poisson
+#print axioms Virial.RandomMatching.Inventory.full_joint_poisson
 
 -- Full-triangle maxima, growing-order estimates and the scope of the count comparison.
 #check Virial.RandomMatching.matching_maxima
