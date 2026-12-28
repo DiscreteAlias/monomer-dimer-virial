@@ -27,6 +27,9 @@ open Lean
 #check Virial.RandomMatching.Inverse.recover_base
 #check Virial.RandomMatching.Inverse.Profile.phase_transition
 #check Virial.RandomMatching.Inverse.Profile.summable_of_hidden
+#check Virial.RandomMatching.Inverse.reverse_prefix
+#check Virial.RandomMatching.Inverse.observation_tail
+#check Virial.RandomMatching.Inverse.quiet_bound
 
 -- Cycle laws and the full graph and virial comparisons.
 #check Virial.RandomMatching.Circuit.doubleRows
