@@ -77,7 +77,7 @@ theorem survive {p : Pairing n r} {s : EdgeSet n r} {i : Fin m}
     exact disjoint_left.mp ha hx (by rw [h]; exact hx)
   have he : (D.card:ℝ) + (hits p s q j).card = counts q m j := by
     exact_mod_cast (show D.card + (hits p s q j).card = counts q m j from
-      card_filter_add_card_filter_not _ _)
+      card_filter_add_card_filter_not _)
   refine le_trans (b := (D.card:ℝ)) (by linarith [hits_le p s q j]) ?_
   apply Nat.cast_le.mpr
   by_cases h : j = i

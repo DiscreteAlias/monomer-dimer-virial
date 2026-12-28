@@ -75,7 +75,8 @@ theorem weight_step (he : ∀ q, P.mass q = if ∀ a, v (q a) = u a then w else 
         exact hx (q.injective (((word_fits_iff _ _ _).mp hq a ha).trans he') ▸ ha)
       simp [Set.indicator,extend,hq,hf,sum_ite_eq]
     · simp [Set.indicator,extend,hq]
-  · simp [Set.indicator,he,h]
+  · have hz : P.mass q = 0 := (he q).trans (if_neg h)
+    simp [Set.indicator,hz]
 
 
 theorem free_large (hA : 0 ≤ A) (hs : A * s.card ≤ (n:ℝ))

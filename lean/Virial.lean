@@ -447,3 +447,6 @@ import Virial.RandomLiftLoss
 import Virial.RandomLiftMoments
 import Virial.RandomLiftFree
 import Virial.RandomLiftDisjoint
+import Virial.RandomLiftFirst
+import Virial.RandomLiftOverlap
+import Virial.RandomLiftVariance

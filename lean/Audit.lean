@@ -31,6 +31,11 @@ open Lean
 #check Virial.RandomMatching.Inverse.Lift.inventory_bound
 #check Virial.RandomMatching.Inverse.Lift.weight_step
 #check Virial.RandomMatching.Inverse.Lift.weight_low
+#check Virial.RandomMatching.Inverse.Lift.weight_upper
+#check Virial.RandomMatching.Inverse.Lift.apart_mean
+#check Virial.RandomMatching.Inverse.Lift.first_bound
+#check Virial.RandomMatching.Inverse.Lift.overlap_bound
+#check Virial.RandomMatching.Inverse.Lift.second_bound
 
 -- Inverse results for matching counts.
 #check Virial.RandomMatching.Inverse.central_zero
