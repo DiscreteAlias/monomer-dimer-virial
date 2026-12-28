@@ -18,6 +18,10 @@ open Lean
 #check Virial.RandomMatching.Inverse.Estimation.subcritical_test_bound
 #check Virial.RandomMatching.Inverse.readCount_eq
 #check Virial.RandomMatching.Inverse.inverse_consistency
+#check Virial.RandomMatching.Inverse.depth_grows
+#check Virial.RandomMatching.Inverse.depth_price
+#check Virial.RandomMatching.Inverse.fromCycles_correct
+#check Virial.RandomMatching.Inverse.matching_obstruction
 
 -- Cycle laws and the full graph and virial comparisons.
 #check Virial.RandomMatching.Circuit.doubleRows

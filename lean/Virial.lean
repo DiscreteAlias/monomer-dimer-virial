@@ -416,3 +416,5 @@ import Virial.RandomSpectralThreshold
 import Virial.RandomSpectralPrecision
 import Virial.RandomSpectralAffinity
 import Virial.RandomSingleExperiment
+import Virial.RandomSingleDepth
+import Virial.RandomSingleConverse

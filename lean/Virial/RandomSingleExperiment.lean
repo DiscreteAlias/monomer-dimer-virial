@@ -97,8 +97,8 @@ theorem error_le {S δ : ℝ} (label : ℕ → K) (a : ℕ → Means)
     apply tsum_congr
     intro x
     by_cases he : label (selectIndex law c x) = label h
-    · simp [E, Set.indicator, he, loss]
-    · simp [E, Set.indicator, he, loss]
+    · simp [E, Set.indicator, he, Estimation.loss]
+    · simp [E, Set.indicator, he, Estimation.loss]
   have hu : eventMass P {p | inventory p m ∈ E} ≤ risk label law c h + δ := by
     rw [← hrisk]
     exact sub_le_iff_le_add'.mp (abs_le.mp (ha E)).2
