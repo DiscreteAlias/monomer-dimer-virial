@@ -45,7 +45,7 @@ structure LocalInput (P : (n : ℕ) → Law (Pairing n r)) (μ : Means) (k : ℕ
     (l : Filter ℕ) : Prop where
   image : ∃ A : ℝ, 0 ≤ A ∧ ∀ᶠ n in l, ImageBound (P n) A (k n)
   window : ∃ c : ℝ, 0 < c ∧ ∃ δ : ℕ → ℝ, Tendsto δ l (𝓝 0) ∧
-    ∀ᶠ n in l, ∀ m : ℕ, 2*(m:ℝ) ≤ c * Real.log n →
+    ∀ᶠ (n : ℕ) in l, ∀ m : ℕ, 2*(m:ℝ) ≤ c * Real.log n →
       eventMass (P n) {p | ¬ CleanSimple p m} ≤ δ n ∧
       NearLaw (P n) (fun p => inventory p m) (productLaw μ m) (δ n)
 

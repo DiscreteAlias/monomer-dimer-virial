@@ -47,6 +47,8 @@ open Lean
 #check Virial.RandomMatching.Inverse.ImageBound.sparse
 #check Virial.RandomMatching.Inverse.local_recovery
 #check Virial.RandomMatching.Inverse.RightSymmetry.image_bound
+#check Virial.RandomMatching.Inverse.cover_recovery
+#check Virial.RandomMatching.Inverse.cover_recovery_bits
 
 -- Cycle laws and the full graph and virial comparisons.
 #check Virial.RandomMatching.Circuit.doubleRows
