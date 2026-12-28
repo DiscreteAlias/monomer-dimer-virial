@@ -37,7 +37,13 @@ theorem GraphMarginals.graph {T : GraphTable n m} (hT : GraphMarginals r T)
 
 theorem GraphMarginals.row {T : GraphTable n m} (hT : GraphMarginals r T)
     (A : Adj n) : HasSum (T A) (fraction n r (fun B => B = A)) := by
-  simpa using hT.rows (fun B => B = A)
+  convert hT.rows (fun B => B = A) using 1
+  funext v
+  rw [sum_eq_single A]
+  · simp
+  · intro B _ hB
+    exact if_neg hB
+  · simp
 
 theorem GraphMarginals.vector {T : GraphTable n m} (hT : GraphMarginals r T)
     (P : Vector m → Prop) :

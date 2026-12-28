@@ -78,7 +78,7 @@ theorem latticePeak_subsequence (hr : 2 < r)
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
       Tendsto (fun i => latticePeak r (graphCenter r (φ i))) atTop (𝓝 (latticeProfile r h)) := by
   obtain ⟨p,hp,hq⟩ := center_predecessors hr h
-  have ht : Tendsto (fun i => (i:ℝ) - graphCenter r (p i)) atTop (𝓝 h) := by
+  have ht : Tendsto (fun i : ℕ => (i:ℝ) - graphCenter r (p i)) atTop (𝓝 h) := by
     have hu := ((graphCenter_step_zero hr).comp hp).const_add h
     rw [add_zero] at hu
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hu ?_ ?_

@@ -130,9 +130,9 @@ theorem stable_events (hr : 3 ≤ r) {δ : ℝ} (hd : 0 < δ) :
   have h₅ := h₃ (fun v => P (virialPrefix r m (extend v)))
   simp only [virialPrefix_extend] at h₄ h₅
   have h₆ := simpleProb_inter_le hn E (fun p => P (A p)) (fun p => P (B p))
-    (fun _ _ he hp => he ▸ hp)
+    (fun _ _ he hp => Eq.mp (congrArg P he) hp)
   have h₇ := simpleProb_inter_le hn E (fun p => P (B p)) (fun p => P (A p))
-    (fun _ _ he hp => he.symm ▸ hp)
+    (fun _ _ he hp => Eq.mpr (congrArg P he) hp)
   change 1-δ/3 < simpleProb n r E at h₁
   change |simpleProb n r (fun p => P (A p)) - finiteVirialEvent r b P| < δ/3 at h₄
   change |simpleProb n r (fun p => P (B p)) - finiteVirialEvent r m P| < δ/3 at h₅

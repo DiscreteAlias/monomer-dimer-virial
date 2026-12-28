@@ -51,8 +51,8 @@ theorem binomialMass_eq (r k j : ℕ) :
       unfold prob
       field_simp
       <;> ring
-    rw [binomialMass, hc, prob, div_pow, div_pow, one_pow, ← mul_div_assoc,
-      div_mul_div_comm, mul_one, ← pow_add, Nat.add_sub_of_le hj]
+    rw [binomialMass, hc, prob, div_pow, div_pow, one_pow,
+      ← mul_div_assoc (k.choose j : ℝ), div_mul_div_comm, mul_one, ← pow_add, Nat.add_sub_of_le hj]
   · simp [binomialMass, Nat.choose_eq_zero_of_lt (lt_of_not_ge hj)]
 
 theorem binomialMass_total (r k : ℕ) :

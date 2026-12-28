@@ -21,7 +21,7 @@ theorem J_bound (ha : ∀ i, 0 ≤ a i) (hu : 0 ≤ u) (hv : u ≤ 1)
     |J a S i x u| ≤ 2 := by
   refine box_one S (changed i (row a x u)) i ?_ ?_
   · intro s
-    simp only [changed, if_pos rfl, row]
+    simp [changed, row]
     exact D_sum (ha i) hu hv (x i) s
   · intro l hl s
     simp only [changed, if_neg hl, row]
@@ -34,7 +34,7 @@ private theorem mixed_same (ha : ∀ i, 0 ≤ a i) (hu : 0 < u) (hv : u ≤ 1)
   rw [← sq, Real.sq_sqrt hi.le]
   refine box_one S (changed i (changed i (row a x u))) i ?_ ?_
   · intro s
-    simp only [changed, if_pos rfl, row]
+    simp [changed, row]
     exact le_min (DD_sum (ha i) hu.le hv (x i) s) (DD_smooth hi hu hv (x i) s)
   · intro l hl s
     simp only [changed, if_neg hl, row]
@@ -47,9 +47,9 @@ private theorem mixed_distinct (ha : ∀ i, 0 ≤ a i) (hu : 0 < u) (hv : u ≤ 
       min 4 (2 / (u * (Real.sqrt (a i) * Real.sqrt (a j)))) := by
   let F := changed j (changed i (row a x u))
   have hi' : F i = D (K (a i) u (x i)) := by
-    simp only [F,changed,if_pos rfl,if_neg hij,row]
+    simp [F,changed,hij,row]
   have hj' : F j = D (K (a j) u (x j)) := by
-    simp only [F,changed,if_pos rfl,if_neg hij.symm,row]
+    simp [F,changed,hij.symm,row]
   have h (l : Fin k) (h₁ : l ≠ i) (h₂ : l ≠ j) (s : Finset ℕ) :
       ∑ z ∈ s, |F l z| ≤ 1 := by
     simp only [F, changed, if_neg h₁, if_neg h₂, row]

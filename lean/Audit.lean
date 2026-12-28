@@ -82,6 +82,21 @@ open Lean
 #check Virial.RandomMatching.Profile.scaledWeight_tendsto
 #check Virial.RandomMatching.Profile.weight_variance
 #check Virial.RandomMatching.Profile.scaled_variance
+#check Virial.RandomMatching.Inventory.virialLaw_eq_pmf
+#check Virial.RandomMatching.Inventory.virialLaw_singleton
+#check Virial.RandomMatching.Inventory.virialLaw_atomic
+#check Virial.RandomMatching.Inventory.fixed_prefix_law
+#check Virial.RandomMatching.Inventory.graph_critical_coupling
+#check Virial.RandomMatching.Inventory.stream_event
+#check Virial.RandomMatching.Inventory.stream_probability
+#check Virial.RandomMatching.Inventory.streamMax_attained
+#check Virial.RandomMatching.Inventory.streamSup_is_maximum
+#check Virial.RandomMatching.Inventory.streamSup_law
+#check Virial.RandomMatching.Inventory.graph_virial_limit
+#check Virial.RandomMatching.Profile.critical_mean
+#check Virial.RandomMatching.Profile.tail_probability_small
+#check Virial.RandomMatching.Inventory.stream_independent
+#check Virial.RandomMatching.Inventory.stream_marginal
 #print axioms Virial.RandomMatching.Circuit.doubleRows
 #print axioms Virial.RandomMatching.Inventory.mem_graphCycles_iff_connected
 #print axioms Virial.RandomMatching.Inventory.graphObserved_event
@@ -160,6 +175,21 @@ open Lean
 #print axioms Virial.RandomMatching.Profile.scaledWeight_tendsto
 #print axioms Virial.RandomMatching.Profile.weight_variance
 #print axioms Virial.RandomMatching.Profile.scaled_variance
+#print axioms Virial.RandomMatching.Inventory.virialLaw_eq_pmf
+#print axioms Virial.RandomMatching.Inventory.virialLaw_singleton
+#print axioms Virial.RandomMatching.Inventory.virialLaw_atomic
+#print axioms Virial.RandomMatching.Inventory.fixed_prefix_law
+#print axioms Virial.RandomMatching.Inventory.graph_critical_coupling
+#print axioms Virial.RandomMatching.Inventory.stream_event
+#print axioms Virial.RandomMatching.Inventory.stream_probability
+#print axioms Virial.RandomMatching.Inventory.streamMax_attained
+#print axioms Virial.RandomMatching.Inventory.streamSup_is_maximum
+#print axioms Virial.RandomMatching.Inventory.streamSup_law
+#print axioms Virial.RandomMatching.Inventory.graph_virial_limit
+#print axioms Virial.RandomMatching.Profile.critical_mean
+#print axioms Virial.RandomMatching.Profile.tail_probability_small
+#print axioms Virial.RandomMatching.Inventory.stream_independent
+#print axioms Virial.RandomMatching.Inventory.stream_marginal
 
 -- Full-triangle maxima, growing-order estimates and the scope of the count comparison.
 #check Virial.RandomMatching.matching_maxima

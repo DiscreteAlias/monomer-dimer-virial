@@ -120,6 +120,6 @@ theorem graphScale_asymptotic (hr : 2 < r) :
     2 * graphCenter r n ^ ((1:ℝ)/4) * latticePeak r (graphCenter r n) *
       (latticeTheta r ^ graphCenter r n * (n:ℝ) ^ graphExponent r) by ring,
     graphCenter_power_exact hr hn']
-  field_simp <;> ring
+  field_simp
 
 end Virial.RandomMatching

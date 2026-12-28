@@ -339,6 +339,7 @@ import Virial.WordTruncation
 import Virial.ZeroExtraction
 import Virial.RandomBinomialProfile
 import Virial.RandomBinomialRemainder
+import Virial.RandomBinomialTail
 import Virial.RandomBinomialWeights
 import Virial.RandomCircuitCross
 import Virial.RandomCircuitDiscrepancy
@@ -367,6 +368,8 @@ import Virial.RandomGrowingCounts
 import Virial.RandomHalfLengths
 import Virial.RandomImmigration
 import Virial.RandomLatticePhases
+import Virial.RandomPoissonStream
+import Virial.RandomPrefixLaw
 import Virial.RandomScalarCard
 import Virial.RandomScalarFixed
 import Virial.RandomScalarPatterns
@@ -377,6 +380,8 @@ import Virial.RandomScalarVector
 import Virial.RandomSimpleCycles
 import Virial.RandomSimpleCyclesConnected
 import Virial.RandomSimpleCyclesParity
+import Virial.RandomStreamLimit
+import Virial.RandomStreamMaximum
 import Virial.RandomStrongBeyond
 import Virial.RandomStrongLevels
 import Virial.RandomStrongTail
@@ -390,6 +395,8 @@ import Virial.RandomUniversalTail
 import Virial.RandomVirialAtoms
 import Virial.RandomVirialCDF
 import Virial.RandomVirialDistribution
+import Virial.RandomVirialLaw
 import Virial.RandomVirialMass
 import Virial.RandomVirialStability
 import Virial.RandomVirialSupport
+import Virial.RandomWeightedTransfer

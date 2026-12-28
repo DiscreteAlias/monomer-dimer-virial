@@ -82,7 +82,7 @@ private theorem term_deriv (a : Fin k → ℝ) (x y : Counts (Fin k)) (u : ℝ) 
     refine prod_congr rfl fun l hl => ?_
     simp only [row,death,putAt,if_neg (mem_erase.mp hl).1]
   have hi : row a (death x i) u i = K (a i) u (x i - 1) := by
-    simp only [row,death,putAt,if_pos rfl]
+    simp [row,death,putAt]
   rw [prod_changed,prod_changed,he,hi,smul_eq_mul]
   unfold g row
   ring
@@ -116,9 +116,9 @@ private theorem term_birth (a : Fin k → ℝ) (i j : Fin k) (x y : Counts (Fin 
     simp only [F,G,changed,row,birth,putAt,if_neg (mem_erase.mp hl).1]
   have hj : G j (y j) = F j (y j) + (1-u) * D (F j) (y j) := by
     by_cases h : j = i
-    · simp only [F,G,changed,row,birth,putAt,if_pos rfl,if_pos h]
+    · simp [F,G,changed,row,birth,putAt,h]
       exact D_succ _ _ _ _
-    · simp only [F,G,changed,row,birth,putAt,if_pos rfl,if_neg h]
+    · simp [F,G,changed,row,birth,putAt,h]
       exact K_succ _ _ _ _
   change (∏ l, G l (y l)) - (∏ l, F l (y l)) = (1-u) * ∏ l, changed j F l (y l)
   rw [prod_changed j F y, ← mul_prod_erase univ (fun l => G l (y l)) (mem_univ j),
