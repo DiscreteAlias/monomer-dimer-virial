@@ -53,7 +53,7 @@ theorem window_budget (hA : 0 ≤ A) (he : C = envelope r A)
       rw [← pow_mul]
       exact hu
     rw [div_le_div_iff₀ hn' (Real.sqrt_pos.mpr hn')]
-    have hh := mul_le_mul_of_nonneg_right hsq (Real.sqrt_nonneg _)
+    have hh := mul_le_mul_of_nonneg_right hsq (Real.sqrt_nonneg (n:ℝ))
     rw [Real.mul_self_sqrt hn'.le] at hh
     change 28 * U^7 * _ ≤ _
     linarith
@@ -67,8 +67,13 @@ theorem radius_pos (r : ℕ) (hA : 0 ≤ A) : 0 < radius r A := by
   unfold radius
   positivity
 
+theorem cast_top : Tendsto (fun n : ℕ => (n:ℝ)) atTop atTop := by
+  refine tendsto_atTop.2 fun x => ?_
+  obtain ⟨k,hk⟩ := exists_nat_gt x
+  exact (eventually_ge_atTop k).mono fun n hn => hk.le.trans (Nat.cast_le.mpr hn)
+
 theorem slack_zero : Tendsto slack atTop (𝓝 0) := by
-  exact tendsto_const_nhds.div_atTop (Real.tendsto_sqrt_atTop.comp tendsto_natCast_atTop)
+  exact tendsto_const_nhds.div_atTop (Real.tendsto_sqrt_atTop.comp cast_top)
 
 
 theorem growing_approximation (hA : 0 ≤ A) (hP : Blocks P A) (hs : simple P)
@@ -91,7 +96,7 @@ theorem window (hl : l ≤ atTop) (hA : 0 ≤ A)
       NearLaw (law n) (fun p => inventory p m) (productLaw (exactRates (law n)) m) (δ n) := by
   refine ⟨_,radius_pos r hA,_,slack_zero.mono_left hl,?_⟩
   have hn : ∀ᶠ n : ℕ in l, envelope r A ^ 42 ≤ (n:ℝ) :=
-    (tendsto_natCast_atTop.mono_left hl).eventually (eventually_ge_atTop _)
+    (cast_top.mono_left hl).eventually (eventually_ge_atTop _)
   filter_upwards [hp,hn] with n hp' hn'
   exact fun _ hm => growing_approximation hA hp'.1 hp'.2 hn' hm
 

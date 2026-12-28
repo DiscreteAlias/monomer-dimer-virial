@@ -22,7 +22,7 @@ theorem cover_of_means {μ : Means} (hl : l ≤ atTop) (hA : 0 ≤ A)
     fun n => 2 * δ n + slack n,?_,?_⟩
   · simpa using (hδ.const_mul 2).add (slack_zero.mono_left hl)
   have hn : ∀ᶠ n : ℕ in l, envelope r A ^ 42 ≤ (n:ℝ) :=
-    (tendsto_natCast_atTop.mono_left hl).eventually (eventually_ge_atTop _)
+    (cast_top.mono_left hl).eventually (eventually_ge_atTop _)
   filter_upwards [hp,hn,hfit,(eventually_ge_atTop 1).filter_mono hl] with n h he ht hn'
   intro m hm
   have hlog := Real.log_nonneg (by exact_mod_cast hn' : (1:ℝ) ≤ n)

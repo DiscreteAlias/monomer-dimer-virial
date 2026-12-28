@@ -455,3 +455,6 @@ import Virial.RandomLiftEstimate
 import Virial.RandomLiftWindow
 import Virial.RandomLiftTraceInput
 import Virial.RandomLiftUniform
+import Virial.RandomLiftWalks
+import Virial.RandomLiftCensus
+import Virial.RandomLiftRate

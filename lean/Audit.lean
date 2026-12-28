@@ -43,6 +43,9 @@ open Lean
 #check Virial.RandomMatching.Inverse.Lift.recover_from_means
 #check Virial.RandomMatching.Inverse.Lift.Uniform.bounds
 #check Virial.RandomMatching.Inverse.Lift.Uniform.simplePair
+#check Virial.RandomMatching.Inverse.Lift.trace_tours
+#check Virial.RandomMatching.Inverse.Lift.Census.sandwich
+#check Virial.RandomMatching.Inverse.Lift.mean_error
 
 -- Inverse results for matching counts.
 #check Virial.RandomMatching.Inverse.central_zero
