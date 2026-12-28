@@ -36,7 +36,7 @@ theorem exists_graphCenter_Icc {r : ℝ} (hr : 2 < r) (n : ℕ) :
     ∃ x ∈ Set.Icc (1 : ℝ) (1 + 2 * (n : ℝ)), centerEquation r x = 2 * (n : ℝ) := by
   have hn : 0 ≤ 2 * (n : ℝ) := by positivity
   have h₀ : centerEquation r 1 ≤ 2 * (n : ℝ) := by
-    simpa [centerEquation] using hn
+    simp [centerEquation]
   have h₁ : 2 * (n : ℝ) ≤ centerEquation r (1 + 2 * (n : ℝ)) := by
     have he : 1 + 2 * (n : ℝ) - 1 = 2 * (n : ℝ) := by ring
     rw [centerEquation, he]

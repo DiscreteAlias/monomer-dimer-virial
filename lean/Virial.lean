@@ -140,8 +140,14 @@ import Virial.RandomCore
 import Virial.RandomCounts
 import Virial.RandomCoupledPrefix
 import Virial.RandomCovariance
+import Virial.RandomCutoff
 import Virial.RandomDeconvolution
+import Virial.RandomDoubleMean
 import Virial.RandomEnsemble
+import Virial.RandomExcess
+import Virial.RandomExcessAverage
+import Virial.RandomExcessControl
+import Virial.RandomExcessSum
 import Virial.RandomExchange
 import Virial.RandomExponent
 import Virial.RandomForcing
@@ -171,9 +177,11 @@ import Virial.RandomLoopGram
 import Virial.RandomLoopIdentity
 import Virial.RandomLoopLimit
 import Virial.RandomLoopMean
+import Virial.RandomMarginLimits
 import Virial.RandomMark
 import Virial.RandomMaximum
 import Virial.RandomMaximumTail
+import Virial.RandomMeanInverse
 import Virial.RandomMomentOps
 import Virial.RandomMomentSpace
 import Virial.RandomMoments

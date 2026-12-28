@@ -35,8 +35,12 @@ theorem seriesExp_hasSum {A : ℕ → ℝ} (ha : A 0 = 0) (j : ℕ) :
 theorem truncMass_conv_sub (m : ℕ) (A B D : ℕ → ℝ) :
     truncMass m (fun j => truncConv A D j - truncConv B D j) ≤
       truncMass m (fun j => A j - B j) * truncMass m D := by
-  simpa only [truncConv, sub_mul, sum_sub_distrib] using
-    truncMass_conv m (fun j => A j - B j) D
+  have he : (fun j => truncConv A D j - truncConv B D j) =
+      truncConv (fun j => A j - B j) D := by
+    funext j
+    simp only [truncConv, sub_mul, sum_sub_distrib]
+  rw [he]
+  exact truncMass_conv _ _ _
 
 variable {m : ℕ}
 

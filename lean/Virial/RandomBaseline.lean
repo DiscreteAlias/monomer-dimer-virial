@@ -12,17 +12,19 @@ noncomputable section
 
 namespace Virial.RandomMatching
 
-private def logStep (m i : ℕ) (a : ℝ) : ℝ := diff (m + 1) (L a) i
+namespace Margin
+
+def logStep (m i : ℕ) (a : ℝ) : ℝ := diff (m + 1) (L a) i
 
 private lemma logStep_zero (i : ℕ) (a : ℝ) :
     logStep 0 i a = Real.log (a - i) := by
   simp [logStep, diff, L, Finset.sum_range_succ]
 
-private lemma logStep_succ (m i : ℕ) (a : ℝ) :
+lemma logStep_succ (m i : ℕ) (a : ℝ) :
     logStep (m + 1) i a = logStep m (i + 1) a - logStep m i a := by
   rfl
 
-private lemma logStep_shift (m i : ℕ) (a : ℝ) :
+lemma logStep_shift (m i : ℕ) (a : ℝ) :
     logStep m (i + 1) a = logStep m i (a - 1) := by
   induction m generalizing i with
   | zero =>
@@ -32,7 +34,7 @@ private lemma logStep_shift (m i : ℕ) (a : ℝ) :
   | succ m ih =>
     rw [logStep_succ, logStep_succ, ih (i + 1), ih i]
 
-private def logKernel (m i : ℕ) (a : ℝ) : ℝ :=
+def logKernel (m i : ℕ) (a : ℝ) : ℝ :=
   (m.factorial : ℝ) / (descPochhammer ℝ (m + 1)).eval (a - i)
 
 private lemma reciprocal_step (m : ℕ) {x : ℝ} (hx : (m : ℝ) + 1 < x) :
@@ -60,7 +62,7 @@ private lemma reciprocal_step (m : ℕ) {x : ℝ} (hx : (m : ℝ) + 1 < x) :
       · rw [hR, ← mul_assoc, div_mul_cancel₀ _ h₁.ne']
     _ = _ := by rw [Nat.factorial_succ, Nat.cast_mul]; ring
 
-private lemma logStep_deriv (m i : ℕ) {a : ℝ} (ha : (i : ℝ) + m < a) :
+lemma logStep_deriv (m i : ℕ) {a : ℝ} (ha : (i : ℝ) + m < a) :
     HasDerivAt (logStep m i) (logKernel m i a) a := by
   induction m generalizing i with
   | zero =>
@@ -83,7 +85,7 @@ private lemma logKernel_nonneg (m i : ℕ) {a : ℝ} (ha : (i : ℝ) + m < a) :
   unfold logKernel
   exact div_nonneg (by positivity) (descPochhammer_nonneg (by push_cast; linarith))
 
-private lemma logStep_bound (m i : ℕ) {a b : ℝ}
+lemma logStep_bound (m i : ℕ) {a b : ℝ}
     (hb : (i : ℝ) + m < b) (h : b < a) :
     logKernel m i a * (a - b) ≤ logStep m i a - logStep m i b := by
   have hc : ContinuousOn (logStep m i) (Set.Icc b a) := by
@@ -109,7 +111,7 @@ private lemma logStep_neg_bound (m i : ℕ) {a : ℝ} (ha : (i : ℝ) + m + 1 < 
   rw [logStep_succ, logStep_shift, neg_sub]
   exact h
 
-private lemma logKernel_nat (m i n : ℕ) (hi : i ≤ n) :
+lemma logKernel_nat (m i n : ℕ) (hi : i ≤ n) :
     logKernel m i n = (m.factorial : ℝ) / (n - i).descFactorial (m + 1) := by
   unfold logKernel
   rw [← Nat.cast_sub hi, descPochhammer_eval_eq_descFactorial]
@@ -119,7 +121,7 @@ private lemma desc_cast_pos {x k : ℕ} (hk : k ≤ x) :
   rw [Nat.descFactorial_eq_factorial_mul_choose]
   exact_mod_cast Nat.mul_pos (Nat.factorial_pos k) (Nat.choose_pos hk)
 
-private lemma logKernel_power (m i n : ℕ) (h : i + m < n) :
+lemma logKernel_power (m i n : ℕ) (h : i + m < n) :
     (m.factorial : ℝ) / (n : ℝ) ^ (m + 1) ≤ logKernel m i n := by
   rw [logKernel_nat m i n (by omega)]
   refine div_le_div_of_nonneg_left (by positivity) (desc_cast_pos (by omega)) ?_
@@ -158,6 +160,10 @@ private lemma logKernel_scaled (m i n : ℕ) (h : i + (m + 2) ≤ n) :
   · refine h₀.trans (mul_le_mul_of_nonneg_right ?_ (by norm_num))
     refine div_le_div_of_nonneg_right ?_ (by positivity)
     exact_mod_cast Nat.factorial_le (Nat.le_succ m)
+
+end Margin
+
+open Margin
 
 /-- Two complementary lower bounds, valid also at the last position i + k = n. -/
 theorem ref_lower {n r i k : ℕ} (hr : 2 ≤ r) (hk : 2 ≤ k) (hik : i + k ≤ n)

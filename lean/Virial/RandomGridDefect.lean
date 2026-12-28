@@ -54,8 +54,8 @@ private theorem basisProduct_top (h : a+b ≤ n) :
       have hc : (n.choose a : ℝ) ≠ 0 := by exact_mod_cast Nat.choose_ne_zero ha
       have hd : (n.choose b : ℝ) ≠ 0 := by exact_mod_cast Nat.choose_ne_zero hb
       simp only [Grid.gridKernel, grid_basis_coeff ha, grid_basis_coeff hb, hs, Nat.add_zero,
-        Nat.choose_zero_right, Nat.cast_one, if_true, one_mul, mul_one, he]
-      field_simp <;> ring
+        Nat.choose_zero_right, Nat.cast_one, if_true, mul_one, he]
+      field_simp
     · intro k _ hk
       rw [grid_basis_coeff hb, if_neg (by omega : b ≠ a+b-a+k), mul_zero, mul_zero]
   · intro k _ hk

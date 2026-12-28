@@ -79,6 +79,7 @@ private theorem column_increment (hm : 2*m ≤ n)
       unfold truncMass
       refine sum_congr rfl fun j hj => ?_
       have hj' := mem_range.mp hj
+      dsimp only
       rw [hstep s hs j (by omega), add_sub_cancel_left, div_eq_mul_inv, mul_comm]
     _ ≤ ((n : ℝ)-s)⁻¹ * (K*m*V) := by
       rw [truncMass_scale, abs_of_pos (inv_pos.mpr hns)]

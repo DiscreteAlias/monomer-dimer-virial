@@ -286,7 +286,7 @@ private theorem sqrt_product (x y a b H L : ℝ) (hx : 0 < x) (hy : 0 < y) :
     _ = (Real.sqrt x)^2 *
         (H / (Real.sqrt x * Real.sqrt y) * (L * (a * (b * (Real.sqrt y)^2)))) := by
       rw [Real.sq_sqrt hx.le, Real.sq_sqrt hy.le]
-    _ = _ := by field_simp <;> ring
+    _ = _ := by field_simp
 
 /-- In the cycle application a is length, H is of order m and L is of
 order 1/n. The factor a k times the mean of count k is comparable to
@@ -300,6 +300,7 @@ theorem tv_sqrt_bound (G : Patterns n r ι) (ν : Set (Counts ι) → ℝ)
   intro i k
   exact (sqrt_product _ _ (a i) (a k) H L (hm i) (hm k)).le
 
+omit [DecidableEq ι] in
 private theorem geom_bound (q : ℝ) (hq : 1 < q) (h : ℕ) (d : ι → ℕ)
     (hinj : Function.Injective d) (hd : ∀ i, d i ≤ h) :
     (∑ i, q ^ d i) ≤ q ^ (h+1) / (q-1) := by
