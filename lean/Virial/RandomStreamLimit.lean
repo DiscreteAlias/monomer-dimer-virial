@@ -28,7 +28,9 @@ theorem streamSup_cdf (hr : 3 ≤ r) (x : ℝ) :
   have hh : {z | streamSup r z ≤ x} =ᵐ[stream hr] ⋂ b, E b := by
     filter_upwards [streamMax_attained hr] with z hz
     obtain ⟨b,hb⟩ := hz
-    simp only [E,Set.mem_iInter,Set.mem_setOf_eq,streamMax_eq_sup r z hb]
+    change (streamSup r z ≤ x) = (z ∈ ⋂ i, E i)
+    rw [streamMax_eq_sup r z hb,Set.mem_iInter]
+    change (streamMax r b z ≤ x) = (∀ i, streamMax r i z ≤ x)
     exact propext ⟨fun hy i => (hb i).trans hy,fun hy => hy b⟩
   rw [measureReal_congr hh]
   have heq (b : ℕ) : (stream hr).real (E b) = finiteVirialCDF r (b+2) x := by

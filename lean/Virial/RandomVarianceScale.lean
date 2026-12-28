@@ -56,7 +56,7 @@ theorem mix_total (p : ℝ) (k : ℕ) :
     ∑ j ∈ range (k+1), mix p k j = 1 := by
   have h := add_pow p (1-p) k
   rw [show p+(1-p) = 1 by ring,one_pow] at h
-  rw [← h]
+  rw [h]
   exact sum_congr rfl fun j _ => by unfold mix; ring
 
 theorem mix_step (p : ℝ) (k j : ℕ) :
@@ -136,7 +136,7 @@ private theorem tangent_lo {A x : ℝ} (ha : 0 < A) (hx : 0 < x) :
   field_simp
   nlinarith only [mul_nonneg (sq_nonneg (A-x)) (show 0 ≤ 2*A+x by positivity)]
 
-private theorem tangent_hi {A x : ℝ} (ha : 0 < A) (hx : 0 < x) :
+private theorem tangent_hi {A x : ℝ} (_ha : 0 < A) (hx : 0 < x) :
     2 * (A * (1/x)) ≤ 1 + A^2 / x^2 := by
   field_simp
   nlinarith only [sq_nonneg (A-x)]
@@ -278,10 +278,8 @@ theorem central_wallis (j : ℕ) :
       _ = ((4:ℝ)^2)^j := by norm_num
       _ = _ := by rw [← pow_mul,Nat.mul_comm 2 j,pow_mul]
   rw [Real.Wallis.W_eq_factorial_ratio,central]
-  push_cast
   rw [hp,← h]
   field_simp
-  all_goals ring
 
 theorem central_scaled_lower (j : ℕ) :
     1 / Real.sqrt Real.pi ≤ Real.sqrt ((j:ℝ)+1) * central j := by
@@ -308,7 +306,7 @@ theorem central_scaled_upper (j : ℕ) :
       rw [mul_pow,Real.sq_sqrt (by positivity),div_pow,mul_pow,
         Real.sq_sqrt Real.pi_pos.le]
       field_simp
-      linarith only [mul_le_mul_of_nonneg_right h (show 0 ≤ (j:ℝ)+1 by positivity)]
+      simpa only [mul_assoc,mul_comm,mul_left_comm] using h
     _ = 1 / Real.sqrt Real.pi + 1 / (((2:ℝ)*j+1)*Real.sqrt Real.pi) := by
       field_simp
       ring
@@ -500,13 +498,23 @@ private theorem balance_sum (hr : 3 ≤ r) (k : ℕ) :
     · simp only [f,g,if_pos (h.mpr h₀),if_neg h₀,mass_recurrence hr (mem_range.mp hj).le]
   simp only [he,sum_sub_distrib,hs,sub_self]
 
+private theorem parity_cauchy (s : Finset ℕ) (u v : ℕ → ℝ) :
+    (∑ i ∈ s, u i * v i)^2 ≤ (∑ i ∈ s, u i ^ 2) * (∑ i ∈ s, v i ^ 2) := by
+  have he (i j : ℕ) : (u i * v j - v i * u j)^2 =
+      u i ^ 2 * v j ^ 2 + v i ^ 2 * u j ^ 2 -
+        (u i * v i) * (u j * v j) - (u i * v i) * (u j * v j) := by ring
+  have hn : 0 ≤ ∑ i ∈ s, ∑ j ∈ s, (u i * v j - v i * u j)^2 :=
+    sum_nonneg fun _ _ => sum_nonneg fun _ _ => sq_nonneg _
+  simp only [he,sum_add_distrib,sum_sub_distrib,← mul_sum,← sum_mul] at hn
+  linarith only [hn]
+
 private theorem deviation_sum (hr : 3 ≤ r) (k : ℕ) :
     ∑ j ∈ range (k+1), |(j:ℝ) - k*prob r| * binomialMass r k j ^ 2 ≤
       Real.sqrt k * Real.sqrt (collision r k) := by
   have hp := prob_bounds hr
   have hc : 0 ≤ collision r k := sum_nonneg fun _ _ => sq_nonneg _
   let f := fun j => binomialMass r k j * ((j:ℝ) - k*prob r)^2
-  let g := fun j => binomialMass r k j ^ 2
+  let u := fun j => |(j:ℝ) - k*prob r| * binomialMass r k j
   have hf : (∑ j ∈ range (k+1), f j) ≤ (k:ℝ) := by
     have hm := mix_variance (prob r) k
     simp only [mix_eq_mass] at hm
@@ -515,16 +523,18 @@ private theorem deviation_sum (hr : 3 ≤ r) (k : ℕ) :
       (mul_le_of_le_one_right (by positivity) hp.2.le)
   refine le_of_sq_le_sq ?_ (by positivity)
   rw [mul_pow,Real.sq_sqrt (Nat.cast_nonneg k),Real.sq_sqrt hc]
-  refine le_trans ?_ (mul_le_mul_of_nonneg_right hf hc)
-  refine sum_sq_le_sum_mul_sum_of_sq_le_mul (f := f) (g := g) _
-    (fun j _ => mul_nonneg (binomialMass_nonneg _ _ _) (sq_nonneg _))
-    (fun _ _ => sq_nonneg _) ?_
-  intro j _
-  rw [mul_pow,sq_abs]
-  have hn : 0 ≤ f j * g j := mul_nonneg
-    (mul_nonneg (binomialMass_nonneg _ _ _) (sq_nonneg _)) (sq_nonneg _)
-  refine le_trans ?_ (mul_le_of_le_one_right hn (binomialMass_le_one r k j))
-  exact le_of_eq (by unfold f g; ring)
+  have hu : (∑ j ∈ range (k+1), u j ^ 2) ≤ (k:ℝ) := by
+    refine le_trans (sum_le_sum ?_) hf
+    intro j _
+    unfold u f
+    rw [mul_pow,sq_abs,mul_comm (binomialMass r k j),sq (binomialMass r k j)]
+    exact mul_le_mul_of_nonneg_left
+      (mul_le_of_le_one_right (binomialMass_nonneg _ _ _) (binomialMass_le_one _ _ _))
+      (sq_nonneg _)
+  have he (j : ℕ) : |(j:ℝ) - k*prob r| * binomialMass r k j ^ 2 =
+      u j * binomialMass r k j := by unfold u; ring
+  simp only [he]
+  exact (parity_cauchy _ u (binomialMass r k)).trans (mul_le_mul_of_nonneg_right hu hc)
 
 private theorem even_error {p n x d : ℝ} (hp : 0 < p) (hp' : p < 1)
     (hx : 0 ≤ x) (hn : x ≤ n) :
@@ -635,7 +645,6 @@ private theorem scaled_error (hr : 3 ≤ r) (hk : 0 < k) :
       rw [show (k:ℝ)*prob r*collision r k = (Real.sqrt k)^2*prob r*collision r k by
         rw [Real.sq_sqrt hp.le]]
       field_simp
-      ring
     rw [he,abs_div,abs_of_pos (by positivity : 0 < 2 * parityFactor r * Real.sqrt k)]
     refine (div_le_div_of_nonneg_right (parity_error hr hk) (by positivity)).trans_eq ?_
     field_simp
@@ -707,6 +716,7 @@ theorem varianceConstant_eq (hr : 3 ≤ r) :
       linear_combination -4 * prob r * he
     rw [hx,Real.sqrt_sq (by positivity)]
   field_simp
+  rw [mul_comm 4 (prob r)] at h
   nlinarith only [h]
 
 theorem variance_scale_limit (hr : 3 ≤ r) :

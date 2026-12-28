@@ -27,10 +27,10 @@ theorem streamSum_eq (r : ℕ) (S : ℝ) (m : ℕ) (z : ℕ → ℕ) :
   simp only [streamSum,subcriticalTail,Nat.sub_zero,zero_add]
   refine sum_congr rfl fun k hk => ?_
   have he : cycleTarget r (fun j => z j) k =
-      cycleTarget r (extend (streamPrefix m z)) k := by
+      cycleTarget r (Inventory.extend (streamPrefix m z)) k := by
     apply cycleTarget_congr
     intro j hj
-    rw [extend,dif_pos (hj.trans (mem_range_succ_iff.mp hk)),streamPrefix]
+    rw [Inventory.extend,dif_pos (hj.trans (mem_range_succ_iff.mp hk)),streamPrefix]
   rw [he]
 
 theorem streamSum_measurable (r : ℕ) (S : ℝ) (m : ℕ) : Measurable (streamSum r S m) := by

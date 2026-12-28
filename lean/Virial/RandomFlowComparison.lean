@@ -144,7 +144,6 @@ theorem coordinate_comparison (hr : 3 ≤ r) (n : ℕ) (S : Finset (Vector m))
       exact Scalar.inactive_observed i hi p
     simp only [hz,hz',Nat.cast_zero,zero_mul,sub_zero,pairAvg_const]
     simp [smoothCost]
-    positivity
 
 theorem finite_comparison (hr : 3 ≤ r) (n : ℕ) (S : Finset (Vector m)) :
     |pairingFraction n r (fun p => observed m p ∈ S) -
@@ -164,8 +163,12 @@ theorem finite_comparison (hr : 3 ≤ r) (n : ℕ) (S : Finset (Vector m)) :
       pairingFraction n r (fun p => observed m p ∈ S) := by
     simp_rw [h]
     rw [pairAvg_sub,pairAvg_const]
-    unfold pairAvg pairingFraction eventSet
-    rw [← sum_filter,sum_const,nsmul_eq_mul,mul_one]
+    have hc : (univ : Finset (Pairing n r)).filter (fun p => observed m p ∈ S) =
+        eventSet univ (fun p => observed m p ∈ S) := by
+      ext p
+      simp [eventSet]
+    unfold pairAvg pairingFraction
+    rw [← sum_filter,sum_const,nsmul_eq_mul,mul_one,hc]
   rw [abs_sub_comm, ← he, pairAvg_sum univ f]
   exact (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun i _ => coordinate_comparison hr n S i)
 
