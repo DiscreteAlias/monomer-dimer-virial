@@ -172,7 +172,7 @@ theorem occ_inverse_mass_succ (hr : 3 ≤ r) (k : ℕ) :
     have hcancel : ((r : ℝ)-1)^2 * occSeries r k / ((r : ℝ)-1)^(k+2) =
         occSeries r k / ((r : ℝ)-1)^k := by
       rw [pow_add]
-      field_simp <;> ring
+      field_simp
     rw [sum_range_succ, ih, occ_inverse_step hr k, abs_of_nonpos (sub_nonpos.mpr
       (occSeries_step_le hr k)), neg_sub, sub_div, hcancel]
     ring

@@ -21,7 +21,8 @@ def loopMass (p : Pairing n r) (e : ℕ) : ℝ :=
 theorem rowWt_unit {s : Finset (Fin n × Fin r)} (hs : Eligible s) :
     1 ≤ |rowWt s| := by
   rw [rowWt_support,abs_prod]
-  refine one_le_prod (fun i hi => ?_)
+  refine le_trans (le_of_eq (by simp : (1:ℝ) = ∏ _i ∈ occupiedRows s, (1:ℝ))) ?_
+  refine prod_le_prod (fun _ _ => zero_le_one) (fun i hi => ?_)
   have hd := mem_occupiedRows.mp hi
   have ht : (2:ℝ) ≤ (s.filter (fun a => a.1 = i)).card := by
     exact_mod_cast (show 2 ≤ (s.filter (fun a => a.1 = i)).card by have := hs i; omega)

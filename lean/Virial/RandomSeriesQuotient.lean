@@ -46,7 +46,7 @@ private lemma seriesTaylor_deriv (A : ℕ → ℝ) (s : ℕ) :
     have hreal : (((i+1).factorial : ℝ)⁻¹) * ((i : ℝ)+1) = (i.factorial : ℝ)⁻¹ := by
       have hf : 0 < (i.factorial : ℝ) := Nat.cast_pos.mpr (Nat.factorial_pos i)
       rw [Nat.factorial_succ, Nat.cast_mul, Nat.cast_succ]
-      field_simp <;> ring
+      field_simp
     have hc : C (((i+1).factorial : ℝ)⁻¹) * (i+1 : PowerSeries ℝ) =
         C ((i.factorial : ℝ)⁻¹) := by
       simpa only [map_mul, map_add, map_natCast, map_one] using congrArg (C (R := ℝ)) hreal

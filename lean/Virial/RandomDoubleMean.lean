@@ -61,7 +61,7 @@ private lemma chooseBase_succ (hn : 0 < n) (a : ℕ) :
   have hf : 0 < (a.factorial : ℝ) := Nat.cast_pos.mpr (Nat.factorial_pos _)
   unfold chooseBase
   rw [pow_succ, Nat.factorial_succ, Nat.cast_mul, Nat.cast_succ]
-  field_simp <;> ring
+  field_simp
 
 private lemma double_denominator (hr : 3 ≤ r) (hn : 0 < n) (he : e ≤ n) :
     0 < ((n*r).choose e : ℝ) ∧
@@ -189,9 +189,11 @@ theorem double_mean_error (hr : 3 ≤ r) (hn : 0 < n) (he : e ≤ n)
       2 * ((e : ℝ)^2 / n) * ((r : ℝ)-1)^e := by
   by_cases h : e = 2*(e/2)
   · obtain ⟨hc,hb⟩ := double_denominator hr hn he
-    exact double_ratio_error (by positivity) (double_card_lower r hn he h)
+    have hd : (0 : ℝ) ≤ (doubleSets n r e).card := Nat.cast_nonneg _
+    have hz₀ : 0 ≤ (e : ℝ)^2 / n := div_nonneg (sq_nonneg _) (Nat.cast_nonneg n)
+    exact double_ratio_error hd (double_card_lower r hn he h)
       (card_doubleSets_le_doubleLead n r e) hc (chooseBase_nonneg _ _) hb
-      (chooseBase_upper _ _) (by positivity) hz (occSeries_nonneg hr e)
+      (chooseBase_upper _ _) hz₀ hz (occSeries_nonneg hr e)
       (occSeries_le hr e) (doubleLead_square_even hr n h)
   · obtain ⟨a, rfl⟩ : ∃ a, e = 2*a+1 := ⟨e/2, by omega⟩
     have hr' : (3 : ℝ) ≤ r := by exact_mod_cast hr

@@ -27,6 +27,7 @@ theorem truncMass_inv_cancel (m : ℕ) (A B : ℕ → ℝ) {D : PowerSeries ℝ}
   have hd : psVector (F*D) =
       (fun j => truncConv A (psVector D) j - truncConv B (psVector D) j) := by
     rw [psVector_mul,he]
+    funext j
     simp only [truncConv,sub_mul,sum_sub_distrib]
   have h := truncMass_conv m (psVector (F*D)) (psVector D⁻¹)
   rw [← psVector_mul, mul_assoc, PowerSeries.mul_inv_cancel _ (by rw [h₀]; norm_num),
@@ -36,7 +37,7 @@ theorem truncMass_inv_cancel (m : ℕ) (A B : ℕ → ℝ) {D : PowerSeries ℝ}
 theorem seriesPow_bound (m : ℕ) (A : ℕ → ℝ) (l : ℕ) :
     truncMass m (seriesPow A l) ≤ truncMass m A ^ l := by
   induction l with
-  | zero => simp [truncMass,seriesPow,PowerSeries.coeff_one]
+  | zero => simp [truncMass,seriesPow,PowerSeries.coeff_one,apply_ite abs]
   | succ l ih =>
     rw [seriesPow_succ,pow_succ]
     exact (truncMass_conv m _ _).trans (mul_le_mul_of_nonneg_right ih (truncMass_nonneg _ _))

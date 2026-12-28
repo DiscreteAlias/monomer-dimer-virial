@@ -32,7 +32,7 @@ private theorem colMass_sub (m : ℕ) (f g : PowerSeries ℝ) :
   unfold colMass truncMass
   rw [← sum_add_distrib]
   refine sum_le_sum fun j _ => ?_
-  rw [map_sub]
+  simp only [map_sub]
   exact abs_sub _ _
 
 private theorem colMass_X (m : ℕ) (f : PowerSeries ℝ) :
@@ -53,7 +53,7 @@ private theorem colMass_one (m : ℕ) : colMass m 1 = 1 := by
   rw [sum_eq_single_of_mem 0 (mem_range_succ_iff.mpr (Nat.zero_le m))]
   · simp
   · intro i _ hi
-    simp [PowerSeries.coeff_one, hi, Ne.symm hi]
+    simp [PowerSeries.coeff_one, hi]
 
 private theorem colMass_base (m : ℕ) : colMass m (1-X) ≤ 2 := by
   have hx := colMass_X m 1

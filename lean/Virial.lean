@@ -129,6 +129,7 @@ import Virial.RandomCenterScale
 import Virial.RandomCircuit
 import Virial.RandomCircuitVariance
 import Virial.RandomClean
+import Virial.RandomCleanLog
 import Virial.RandomColumnBound
 import Virial.RandomColumnIdentity
 import Virial.RandomColumnMass
@@ -152,6 +153,7 @@ import Virial.RandomExchange
 import Virial.RandomExponent
 import Virial.RandomForcing
 import Virial.RandomFunctions
+import Virial.RandomGraphWindow
 import Virial.RandomGridClose
 import Virial.RandomGridCollision
 import Virial.RandomGridDefect
@@ -167,6 +169,7 @@ import Virial.RandomInvert
 import Virial.RandomLattice
 import Virial.RandomLevels
 import Virial.RandomLog
+import Virial.RandomLogCoupling
 import Virial.RandomLogCycles
 import Virial.RandomLogEnvelope
 import Virial.RandomLogSeries
@@ -225,16 +228,20 @@ import Virial.RandomRecoverStep
 import Virial.RandomRecoverSubst
 import Virial.RandomRecurrence
 import Virial.RandomRelabel
+import Virial.RandomReverseLog
+import Virial.RandomReversePrefix
 import Virial.RandomSeriesExp
 import Virial.RandomSeriesQuotient
 import Virial.RandomShift
 import Virial.RandomSquare
 import Virial.RandomStein
+import Virial.RandomSteinSmooth
 import Virial.RandomStub
 import Virial.RandomSwitch
 import Virial.RandomTail
 import Virial.RandomTruncation
 import Virial.RandomUniform
+import Virial.RandomUniformColumns
 import Virial.RandomWalk
 import Virial.RealActivity
 import Virial.RealExpansion

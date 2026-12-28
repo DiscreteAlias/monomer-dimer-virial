@@ -41,7 +41,7 @@ theorem truncMass_log (hm : m ≤ n) (hf : truncMass m (coeff n f) ≤ 1/2) :
   rw [truncMass_wt hm] at hf
   rw [truncMass_coeff_congr (m := m) (f := fun i => Real.log (1 + f i))
     (g := fun i => Real.log (1 + truncNewton m f i)) n
-    (fun i hi => by rw [truncNewton_eval hi]), truncMass_wt hm f]
+    (fun i hi => by dsimp only; rw [truncNewton_eval hi]), truncMass_wt hm f]
   exact (truncMass_le_wt hm _).trans (wt_log_linear_le n le_rfl _ hf)
 
 theorem grid_log_stability (hm : m ≤ n) (h g : ℕ → ℝ) {e : ℝ}
@@ -54,10 +54,11 @@ theorem grid_log_stability (hm : m ≤ n) (h g : ℕ → ℝ) {e : ℝ}
   let G := fun i => Real.exp (-g i)
   let Z := fun i => F i * G i
   have hF : truncMass m (coeff n F) ≤ e := by
-    simpa only [F,coeff,diff_sub,mul_sub] using he
+    simpa only [truncMass,F,coeff,diff_sub,mul_sub] using he
   have hneg : truncMass m (coeff n (fun i => -g i)) = truncMass m (coeff n g) := by
     rw [show (fun i => -g i) = fun i => (-1:ℝ) * g i by funext; simp]
-    simp only [truncMass, coeff, diff_mul, neg_one_mul, mul_neg, abs_neg]
+    simp only [truncMass, coeff, diff_mul]
+    simp only [neg_one_mul, mul_neg, abs_neg]
   have hG : truncMass m (coeff n G) ≤ Real.exp (truncMass m (coeff n g)) := by
     simpa only [G,hneg] using truncMass_exp hm (fun i => -g i)
   have hZ : truncMass m (coeff n Z) ≤ e * Real.exp (truncMass m (coeff n g)) :=
@@ -70,8 +71,8 @@ theorem grid_log_stability (hm : m ≤ n) (h g : ℕ → ℝ) {e : ℝ}
       ← add_sub_assoc, add_comm 1, add_sub_cancel_right, Real.log_exp, sub_eq_add_neg]
   have hl := truncMass_log hm (hZ.trans hs)
   rw [hlog] at hl
-  simp only [coeff, diff_sub, mul_sub] at hl
-  exact hl.trans (mul_le_mul_of_nonneg_left hZ (by norm_num))
+  refine le_trans (le_of_eq ?_) (hl.trans (mul_le_mul_of_nonneg_left hZ (by norm_num)))
+  simp only [truncMass, coeff, diff_sub, mul_sub]
 
 def gridLift (n m : ℕ) (A : ℕ → ℝ) (i : ℕ) : ℝ :=
   ∑ a ∈ range (m+1), A a * B n a i

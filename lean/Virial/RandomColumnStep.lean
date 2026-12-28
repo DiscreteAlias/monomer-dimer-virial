@@ -28,7 +28,7 @@ def columnH (r j : ℕ) : ℝ := PowerSeries.coeff j (columnHSeries r)
 private theorem column_deriv_coeff (f : PowerSeries ℝ) (j : ℕ) :
     PowerSeries.coeff j (derivative ℝ f) =
       PowerSeries.coeff (j+1) f * ((j : ℝ)+1) := by
-  simp only [PowerSeries.coeff_derivative, Nat.cast_succ] <;> ring
+  simp only [PowerSeries.coeff_derivative]
 
 private theorem column_deriv_pow (f : PowerSeries ℝ) (i : ℕ) :
     derivative ℝ (f^(i+1)) = C ((i : ℝ)+1) * (f^i * derivative ℝ f) := by

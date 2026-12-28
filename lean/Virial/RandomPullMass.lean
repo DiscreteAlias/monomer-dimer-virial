@@ -39,7 +39,7 @@ theorem pull_mass_pow (hr : 3 ≤ r) (m l : ℕ) :
   have hr' : (3:ℝ) ≤ r := by exact_mod_cast hr
   have hq : 0 < (r:ℝ)-1 := by linarith
   induction l with
-  | zero => simp [truncMass,psVector,PowerSeries.coeff_one]
+  | zero => simp [truncMass,psVector,PowerSeries.coeff_one,apply_ite abs]
   | succ l ih =>
     rw [pow_succ,psVector_mul,pow_succ]
     exact (truncMass_conv m _ _).trans ((mul_le_mul ih (pull_mass_one hr m)

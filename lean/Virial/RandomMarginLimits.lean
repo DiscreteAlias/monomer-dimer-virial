@@ -125,7 +125,7 @@ private lemma single_margin_sandwich {n r k : ℕ} (hr : 1 ≤ r) (hk : 2 ≤ k)
     rw [show m+2-1 = m+1 by omega, Nat.factorial_succ (m+1), Nat.factorial_succ m,
       Nat.cast_mul, Nat.cast_mul, pow_succ (n : ℝ) (m+1), mul_pow,
       show (↑(m+2) : ℝ)-1 = (↑(m+1) : ℝ) by push_cast; ring]
-    field_simp <;> ring
+    field_simp
   have he : -diff (m+2) (L ((r : ℝ)*n)) 0 =
       logStep m 0 ((r : ℝ)*n) - logStep m 0 ((r : ℝ)*n-1) := by
     change -logStep (m+1) 0 ((r : ℝ)*n) = _
@@ -147,7 +147,7 @@ private lemma half_margin_sandwich {n k : ℕ} (hk : 2 ≤ k) (hkn : k^2 < n) :
   have ht : (n : ℝ)^(m+2) / (m+2).factorial *
       (((m+1).factorial : ℝ)/(n : ℝ)^(m+2)*(1/2)) = 1/(2*(↑(m+2) : ℝ)) := by
     rw [Nat.factorial_succ (m+1), Nat.cast_mul]
-    field_simp <;> ring
+    field_simp
   rw [ht] at h
   exact h
 
@@ -162,7 +162,8 @@ theorem scaled_graph_sandwich {n r k : ℕ} (hr : 2 ≤ r) (hk : 2 ≤ k) (hkn :
   have he : coeff n (dRef n r) k =
       (n.choose k : ℝ) * (diff k (L n) 0 - diff k (L ((n : ℝ)-1/2)) 0) +
       (n.choose k : ℝ) * (-diff k (L ((r : ℝ)*n)) 0) := by
-    simp only [coeff, dRef, diff_sub]
+    unfold coeff dRef
+    simp only [diff_sub]
     ring
   rw [he, mul_add, add_div]
   exact ⟨add_le_add hl hl', add_le_add hu hu'⟩
@@ -226,7 +227,8 @@ theorem scaled_virial_limit {r k : ℕ} (hr : 2 ≤ r) (hk : 2 ≤ k) :
   rw [he] at h
   refine h.congr' ?_
   filter_upwards with n
-  simp only [coeff, uRef, diff_add, diff_mul]
+  unfold coeff uRef
+  simp only [diff_add, diff_mul]
   ring
 
 end Virial.RandomMatching
