@@ -19,7 +19,8 @@ variable {r : ℕ}
 
 theorem virialCDF_zero_below (hr : 3 ≤ r) {x : ℝ} (hx : x < virialFloor r) :
     virialCDF r x = 0 := by
-  have hz (v : Vector 2) : (if virialPrefix r 2 (extend v) ≤ x then poisson r 2 v else 0) = 0 := by
+  have hz (v : Vector 2) : @ite ℝ (virialPrefix r 2 (extend v) ≤ x)
+      (Classical.propDecidable _) (poisson r 2 v) 0 = 0 := by
     split
     · rename_i h
       exact le_antisymm (le_of_not_gt (fun hp =>

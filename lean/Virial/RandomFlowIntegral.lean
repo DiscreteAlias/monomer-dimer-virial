@@ -60,9 +60,11 @@ theorem interpolation (a : Fin k → ℝ) (S : Finset (Counts (Fin k))) (x : Cou
   rw [← he]
   refine sum_congr rfl fun i _ => ?_
   unfold f test
-  rw [intervalIntegral.integral_sub
-    ((continuous_const.mul (J_continuous a S i x)).intervalIntegrable _ _)
-    ((continuous_const.mul (J_continuous a S i (death x i))).intervalIntegrable _ _),
+  have ha : Continuous (fun u => a i * J a S i x u) :=
+    continuous_const.mul (J_continuous a S i x)
+  have hx : Continuous (fun u => (x i:ℝ) * J a S i (death x i) u) :=
+    continuous_const.mul (J_continuous a S i (death x i))
+  rw [intervalIntegral.integral_sub (ha.intervalIntegrable _ _) (hx.intervalIntegrable _ _),
     intervalIntegral.integral_const_mul,intervalIntegral.integral_const_mul]
 
 end Virial.RandomMatching.Stein.Flow

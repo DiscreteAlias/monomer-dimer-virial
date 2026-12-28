@@ -36,7 +36,8 @@ theorem finite_event_add (hr : 3 ≤ r) (m : ℕ) (P Q : ℝ → Prop)
   apply tsum_congr
   intro v
   by_cases h : P (virialPrefix r m (extend v))
-  · simp [f,h,hd _ h]
+  · have hn : ¬ Q (virialPrefix r m (extend v)) := hd _ h
+    simp [f,h,hn]
   · by_cases h' : Q (virialPrefix r m (extend v)) <;> simp [f,h,h']
 
 theorem virialEvent_add (hr : 3 ≤ r) (P Q : ℝ → Prop)

@@ -119,7 +119,7 @@ theorem coordinate_comparison (hr : 3 ≤ r) (n : ℕ) (S : Finset (Vector m))
       have hh : (∑ w ∈ G i, P w * pairAvg (fun p => X p - f (moved G i w p))) =
           means G i * pairAvg X - ∑ w ∈ G i, P w * pairAvg (fun p => f (moved G i w p)) := by
         rw [means,sum_mul,← sum_sub_distrib]
-        exact sum_congr rfl fun _ _ => by rw [pairAvg_sub,mul_sub]; rfl
+        exact sum_congr rfl fun _ _ => by simp only [pairAvg_sub,mul_sub,P]
       rw [hh]
       unfold P moved
       ring

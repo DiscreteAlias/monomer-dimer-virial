@@ -21,8 +21,8 @@ open Inventory Stein Stein.Smoothing
 variable {r m k : ℕ} {S x : ℝ}
 
 private theorem absolute_deviation {u : ℝ} (hu : 0 ≤ u) (s : Finset ℕ) :
-    ∑ z ∈ s, |mass u z * |(z:ℝ)-u|| ≤ Real.sqrt u := by
-  have he (z : ℕ) : |mass u z * |(z:ℝ)-u|| = u * |shift u z| := by
+    ∑ z ∈ s, |mass u z * (|(z:ℝ)-u|)| ≤ Real.sqrt u := by
+  have he (z : ℕ) : |mass u z * (|(z:ℝ)-u|)| = u * |shift u z| := by
     have h := congrArg (fun t : ℝ => |t|) (shift_identity u z)
     simp only [abs_mul,abs_of_nonneg hu,abs_of_nonneg (mass_nonneg hu z)] at h
     rw [abs_mul,abs_abs,h,abs_of_nonneg (mass_nonneg hu z),mul_comm]
@@ -172,7 +172,7 @@ theorem tail_probability_le (hr : 3 ≤ r) (hS : 0 ≤ S) (hu : S < criticalRadi
     poissonEvent r (fun v : Inventory.Vector m => x ≤ subcriticalTail r S b v) ≤
       ((r:ℝ)+2) * (S / criticalRadius r)^b * (1 - S / criticalRadius r)⁻¹ / x := by
   let f (v : Inventory.Vector m) :=
-    if x ≤ subcriticalTail r S b v then poisson r m v else 0
+    @ite ℝ (x ≤ subcriticalTail r S b v) (Classical.propDecidable _) (poisson r m v) 0
   have hs : Summable f := by
     refine Summable.of_nonneg_of_le ?_ ?_ (poisson_total hr m).summable
     · intro v

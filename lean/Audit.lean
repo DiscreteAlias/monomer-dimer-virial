@@ -103,6 +103,17 @@ open Lean
 #check Virial.RandomMatching.Inventory.joint_event
 #check Virial.RandomMatching.Inventory.common_logarithmic_coupling
 #check Virial.RandomMatching.Inventory.common_joint_approximation
+#check Virial.RandomMatching.Profile.mix_variance
+#check Virial.RandomMatching.Profile.root_lower
+#check Virial.RandomMatching.Profile.root_upper
+#check Virial.RandomMatching.Profile.central_limit
+#check Virial.RandomMatching.Profile.collision_eq
+#check Virial.RandomMatching.Profile.mixed_limit
+#check Virial.RandomMatching.Profile.collision_limit
+#check Virial.RandomMatching.Profile.parity_limit
+#check Virial.RandomMatching.Profile.variance_scale_limit
+#check Virial.RandomMatching.Inventory.stream_variance
+#check Virial.RandomMatching.Profile.linear_variance_limit
 #print axioms Virial.RandomMatching.Circuit.doubleRows
 #print axioms Virial.RandomMatching.Inventory.mem_graphCycles_iff_connected
 #print axioms Virial.RandomMatching.Inventory.graphObserved_event
@@ -202,6 +213,17 @@ open Lean
 #print axioms Virial.RandomMatching.Inventory.joint_event
 #print axioms Virial.RandomMatching.Inventory.common_logarithmic_coupling
 #print axioms Virial.RandomMatching.Inventory.common_joint_approximation
+#print axioms Virial.RandomMatching.Profile.mix_variance
+#print axioms Virial.RandomMatching.Profile.root_lower
+#print axioms Virial.RandomMatching.Profile.root_upper
+#print axioms Virial.RandomMatching.Profile.central_limit
+#print axioms Virial.RandomMatching.Profile.collision_eq
+#print axioms Virial.RandomMatching.Profile.mixed_limit
+#print axioms Virial.RandomMatching.Profile.collision_limit
+#print axioms Virial.RandomMatching.Profile.parity_limit
+#print axioms Virial.RandomMatching.Profile.variance_scale_limit
+#print axioms Virial.RandomMatching.Inventory.stream_variance
+#print axioms Virial.RandomMatching.Profile.linear_variance_limit
 
 -- Full-triangle maxima, growing-order estimates and the scope of the count comparison.
 #check Virial.RandomMatching.matching_maxima
