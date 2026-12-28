@@ -3,6 +3,105 @@ import Lean.Util.CollectAxioms
 
 open Lean
 
+-- Full-triangle maxima, growing-order estimates and the scope of the count comparison.
+#check Virial.RandomMatching.matching_maxima
+#check Virial.RandomMatching.scaled_margins
+#check Virial.RandomMatching.graph_window_comparison
+#check Virial.RandomMatching.virial_max_tight
+#check Virial.RandomMatching.logarithmic_inventory
+#check Virial.RandomMatching.logarithmic_coupling_transfer
+#check Virial.RandomMatching.virial_inventory_approximation
+#check Virial.RandomMatching.weighted_inventory
+#check Virial.RandomMatching.Stein.tv_geometric_bound
+#check Virial.RandomMatching.Stein.Smoothing.survival_smoothing
+#check Virial.RandomMatching.Inventory.couple
+#check Virial.RandomMatching.Inventory.logarithmic_poisson_of_counts
+#check Virial.RandomMatching.virial_prefix_approximation
+#check Virial.RandomMatching.Inventory.virial_poisson_transfer
+#check Virial.RandomMatching.Stein.Smoothing.smooth_integral_order
+#check Virial.RandomMatching.Inventory.logarithmic_poisson_of_pairing
+#check Virial.RandomMatching.Inventory.product_event_bound
+#check Virial.RandomMatching.graph_inventory_approximation
+#check Virial.RandomMatching.scaled_graph_sandwich
+#check Virial.RandomMatching.scaled_graph_limit
+#check Virial.RandomMatching.scaled_virial_limit
+#check Virial.RandomMatching.latticePeak_isGreatest
+#check Virial.RandomMatching.latticeValue_eq_peak_iff
+#check Virial.RandomMatching.latticePeak_periodic
+#check Virial.RandomMatching.existsUnique_graphCenter
+#check Virial.RandomMatching.virial_tail_tight
+#check Virial.RandomMatching.Forcing.pairing_size_bias
+#check Virial.RandomMatching.Forcing.force_disjoint
+#check Virial.RandomMatching.grid_mul_defect
+#check Virial.RandomMatching.grid_exp_defect
+#check Virial.RandomMatching.grid_log_transport
+#check Virial.RandomMatching.reverse_log_stability
+#check Virial.RandomMatching.composedColumn_step
+#check Virial.RandomMatching.composedColumn_perturbation
+#check Virial.RandomMatching.clean_composed_log
+#check Virial.RandomMatching.center_even
+#check Virial.RandomMatching.center_odd
+#check Virial.RandomMatching.occ_inverse_mass
+#check Virial.RandomMatching.Excess.finite_excess
+#check Virial.RandomMatching.clean_log_pairing
+#check Virial.RandomMatching.clean_log_simple
+#check Virial.RandomMatching.uniform_column_error
+#check Virial.RandomMatching.matching_prefix_bound
+#check Virial.RandomMatching.virialSup_mem
+#check Virial.RandomMatching.virialAtoms_countable
+#check Virial.RandomMatching.virialSup_four
+#check Virial.RandomMatching.Inventory.poisson_total
+#check Virial.RandomMatching.Inventory.extend_observed
+#check Virial.RandomMatching.virialWeight_uniform
+#check Virial.RandomMatching.virialPrefix_eventually_eq
+#check Virial.RandomMatching.Inventory.poisson_of_countBound
+#check Virial.RandomMatching.Inventory.simple_iff_two
+#check Virial.RandomMatching.Inventory.raw_zero_mass
+#check Virial.RandomMatching.Inventory.condition_events
+#check Virial.RandomMatching.Inventory.raw_of_means
+#check Virial.RandomMatching.graph_inventory_comparison
+#print Virial.RandomMatching.maxError
+#print Virial.RandomMatching.relativeAt
+#print Virial.RandomMatching.orderError
+#print Virial.RandomMatching.graphCenter
+#print Virial.RandomMatching.graphScale
+#print Virial.RandomMatching.simpleProb
+#print Virial.RandomMatching.cycleTarget
+#print Virial.RandomMatching.prefixRate
+#print Virial.RandomMatching.prefixDistance
+#print Virial.RandomMatching.inventoryDistance
+#print Virial.RandomMatching.Stein.Solutions
+#print Virial.RandomMatching.Stein.Discrepancies
+#print Virial.RandomMatching.Inventory.parameter
+#print Virial.RandomMatching.Inventory.CountBound
+#print Virial.RandomMatching.Inventory.Marginals
+#print Virial.RandomMatching.Inventory.onMatch
+#print Virial.RandomMatching.Inventory.goodMass
+#print Virial.RandomMatching.virialPrefix
+#print Virial.RandomMatching.Inventory.rawParameter
+#print Virial.RandomMatching.Inventory.RawBound
+#print Virial.RandomMatching.GraphComparison
+#print Virial.RandomMatching.graphBeyond
+#print Virial.RandomMatching.graphFromCounts
+#print axioms Virial.RandomMatching.matching_maxima
+#print axioms Virial.RandomMatching.scaled_margins
+#print axioms Virial.RandomMatching.graph_window_comparison
+#print axioms Virial.RandomMatching.virial_max_tight
+#print axioms Virial.RandomMatching.logarithmic_inventory
+#print axioms Virial.RandomMatching.logarithmic_coupling_transfer
+#print axioms Virial.RandomMatching.virial_inventory_approximation
+#print axioms Virial.RandomMatching.weighted_inventory
+#print axioms Virial.RandomMatching.Stein.tv_geometric_bound
+#print axioms Virial.RandomMatching.Stein.Smoothing.survival_smoothing
+#print axioms Virial.RandomMatching.Inventory.couple
+#print axioms Virial.RandomMatching.Inventory.logarithmic_poisson_of_counts
+#print axioms Virial.RandomMatching.virial_prefix_approximation
+#print axioms Virial.RandomMatching.Inventory.virial_poisson_transfer
+#print axioms Virial.RandomMatching.Stein.Smoothing.smooth_integral_order
+#print axioms Virial.RandomMatching.Inventory.logarithmic_poisson_of_pairing
+#print axioms Virial.RandomMatching.Inventory.product_event_bound
+#print axioms Virial.RandomMatching.graph_inventory_approximation
+
 #check Virial.RandomMatching.pairAvg_le_iff
 #check Virial.RandomMatching.simple_log_majorant
 #check Virial.RandomMatching.logMoments_of_pairing

@@ -26,6 +26,12 @@ For each graph the virial and entropy-correction series have a common radius $R$
 
 **Geometry.** Each graph has two [primitive Euclidean placements](lean/README.md#infinite-periodic-graphs). The [radial simplex placements](lean/Virial/Crystals.lean) have closest interblock nonedge distance $\sqrt{2+\sqrt{2}}$. The [untilted lift](lean/Virial/Twisted.lean) has distance $\sqrt{5/2}$. The [sheared simplices](lean/Virial/Sheared.lean) and [tilted lift](lean/Virial/Tilted.lean) attain $\sqrt{3}$. The dimension lower bounds four and six require the specified induced blocks at their optimal global nonedge gap.
 
+## Finite random bipartite graphs
+
+[Emma Vine](https://doi.org/10.5281/zenodo.25579974) previously proved the simultaneous graph and virial positivity inequalities for fixed degree at least three, including a stronger factorial correction. Her [Lean proof](https://github.com/emmavine/asymptotic-combinatorics/tree/8610a22750e626fe540f43208404cb6873ce92a4/matching-positivity/lean) covers the labelled bipartite case. Her article also gives a weighted Poisson limit.
+
+Our [finite-graph development](lean/README.md#finite-random-bipartite-graphs) proves simultaneous relative-error bounds for two prescribed labelled parts. It also [compares the logarithmic Newton coefficients](lean/Virial/RandomLogCoupling.lean) with the cycles observed in the same graph through orders proportional to $\log n$. The transfer to independent Poisson counts assumes a count-distribution estimate.
+
 ## Reproduce
 
 ### Manuscript and standalone certificates

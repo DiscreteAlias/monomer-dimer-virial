@@ -428,6 +428,8 @@ The larger prescribed-neighborhood constructions and earlier first-negative indi
 
 The results in `Virial.RandomMatching` address the simultaneous questions III.5 and IV.5 in [Federbush, *Four Amazing Positivities*](https://arxiv.org/abs/2105.10772v5). Their scope differs from the three infinite periodic graphs discussed above.
 
+**Prior work.** [Emma Vine](https://doi.org/10.5281/zenodo.25579974), *Positivity of the differences of matching numbers in random regular graphs*, previously proved the simultaneous inequalities for fixed degree at least three. Her [Lean proof](https://github.com/emmavine/asymptotic-combinatorics/tree/8610a22750e626fe540f43208404cb6873ce92a4/matching-positivity/lean) covers labelled bipartite graphs, including the stronger virial inequality for $u_i-\log((n-i)!)$. The article also proves a weighted Poisson limit. We give a separate proof of the signs via uniform relative errors.
+
 [**Joint theorem**](Virial/RandomPositivity.lean) `Virial.RandomMatching.federbush` assumes only $3 ≤ r$. Fix this degree and choose uniformly among simple regular bipartite graphs on two specified labelled sets of $n$ vertices each. With probability tending to one as $n$ tends to infinity, the sampled graph satisfies both families of inequalities simultaneously.
 
 Let $m_i$ count size-$i$ matchings, and let $K_i$ be the corresponding count in the complete graph on $2n$ vertices. Put
@@ -438,6 +440,14 @@ u_i=-\log(i!\,m_i),\qquad \Delta f_i=f_{i+1}-f_i .
 $$
 
 All defined forward differences of $d$ are nonnegative, including order zero. For every $k ≥ 2$ and $i+k ≤ n$, the differences of both $d$ and $u$ are strictly positive. The second conclusion controls relative error simultaneously over this entire triangle, including $k=n$. The reference differences use the unconditional pairing mean in place of each matching count. The Lean reference sequences omit affine terms, which disappear at order two and above. For every positive tolerance, the fraction of graphs satisfying [both relative bounds](Virial/RandomComparison.lean) tends to one.
+
+### Quantitative approximation by observed cycles
+
+For $q=r-1$, let $m=\lfloor c\log n\rfloor$ with $0<c<1/\log q$. The [coefficient estimate](Virial/RandomLogCoupling.lean) `logarithmic_inventory` bounds the sum of absolute errors through order $m$ by $O_{\mathbb P}(m^4/n)$ when the logarithmic Newton coefficients are approximated by the transformed, centered circuit counts **of that same graph**. Length counts edges. The length-two count vanishes in a simple graph, while the centering still uses the unconditioned pairing model.
+
+- [`graph_inventory_approximation`](Virial/RandomGraphInventory.lean) gives error $O_{\mathbb P}(m^5/n)$ through order $m$ and retains a separate tail for the higher orders.
+- [`virial_prefix_approximation`](Virial/RandomVirialWeights.lean) approximates the full scaled virial maximum by a function of these counts with error tending to zero in probability.
+- [`Inventory.logarithmic_poisson_of_counts` and `Inventory.logarithmic_poisson_of_pairing`](Virial/RandomPoissonTransfer.lean) construct couplings under explicit hypotheses on count distributions. The required distribution estimates and a full joint fluctuation law remain open in this formalization.
 
 ### Uniform second moments
 
