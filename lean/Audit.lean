@@ -15,6 +15,10 @@ open Lean
 #check Virial.RandomMatching.Stein.tv_geometric_bound
 #check Virial.RandomMatching.Stein.Smoothing.survival_smoothing
 #check Virial.RandomMatching.Inventory.couple
+#check Virial.RandomMatching.Inventory.logarithmic_poisson_of_counts
+#check Virial.RandomMatching.virial_prefix_approximation
+#check Virial.RandomMatching.Inventory.virial_poisson_transfer
+#check Virial.RandomMatching.Stein.Smoothing.smooth_integral_order
 #check Virial.RandomMatching.scaled_graph_sandwich
 #check Virial.RandomMatching.scaled_graph_limit
 #check Virial.RandomMatching.scaled_virial_limit
@@ -45,6 +49,9 @@ open Lean
 #check Virial.RandomMatching.virialSup_four
 #check Virial.RandomMatching.Inventory.poisson_total
 #check Virial.RandomMatching.Inventory.extend_observed
+#check Virial.RandomMatching.virialWeight_uniform
+#check Virial.RandomMatching.virialPrefix_eventually_eq
+#check Virial.RandomMatching.Inventory.poisson_of_countBound
 #print Virial.RandomMatching.maxError
 #print Virial.RandomMatching.relativeAt
 #print Virial.RandomMatching.orderError
@@ -58,6 +65,11 @@ open Lean
 #print Virial.RandomMatching.Stein.Solutions
 #print Virial.RandomMatching.Stein.Discrepancies
 #print Virial.RandomMatching.Inventory.parameter
+#print Virial.RandomMatching.Inventory.CountBound
+#print Virial.RandomMatching.Inventory.Marginals
+#print Virial.RandomMatching.Inventory.onMatch
+#print Virial.RandomMatching.Inventory.goodMass
+#print Virial.RandomMatching.virialPrefix
 #print axioms Virial.RandomMatching.matching_maxima
 #print axioms Virial.RandomMatching.scaled_margins
 #print axioms Virial.RandomMatching.graph_window_comparison
@@ -69,6 +81,10 @@ open Lean
 #print axioms Virial.RandomMatching.Stein.tv_geometric_bound
 #print axioms Virial.RandomMatching.Stein.Smoothing.survival_smoothing
 #print axioms Virial.RandomMatching.Inventory.couple
+#print axioms Virial.RandomMatching.Inventory.logarithmic_poisson_of_counts
+#print axioms Virial.RandomMatching.virial_prefix_approximation
+#print axioms Virial.RandomMatching.Inventory.virial_poisson_transfer
+#print axioms Virial.RandomMatching.Stein.Smoothing.smooth_integral_order
 
 #check Virial.RandomMatching.pairAvg_le_iff
 #check Virial.RandomMatching.simple_log_majorant

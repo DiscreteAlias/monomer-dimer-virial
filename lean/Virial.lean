@@ -210,6 +210,7 @@ import Virial.RandomPointLogRay
 import Virial.RandomPointLogSign
 import Virial.RandomPointTotal
 import Virial.RandomPoissonInventory
+import Virial.RandomPoissonTransfer
 import Virial.RandomPositivity
 import Virial.RandomProduct
 import Virial.RandomProjection
@@ -237,6 +238,7 @@ import Virial.RandomSeriesQuotient
 import Virial.RandomShift
 import Virial.RandomSquare
 import Virial.RandomStein
+import Virial.RandomSteinIntegral
 import Virial.RandomSteinSmooth
 import Virial.RandomStub
 import Virial.RandomSwitch
@@ -245,6 +247,7 @@ import Virial.RandomTruncation
 import Virial.RandomUniform
 import Virial.RandomUniformColumns
 import Virial.RandomVirialLimit
+import Virial.RandomVirialWeights
 import Virial.RandomWalk
 import Virial.RealActivity
 import Virial.RealExpansion

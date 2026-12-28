@@ -102,7 +102,6 @@ theorem couple (f : α → β) (p : α → ℝ) (ν : β → ℝ)
       _ = ∑ z ∈ S, (q z - a z) := by
         refine sum_congr rfl fun z hz => ?_
         rw [show a z = ν z from min_eq_right (mem_filter.mp hz).2.le]
-        rfl
       _ = _ := by
         refine sum_subset (filter_subset _ _) fun z hz hn => ?_
         have h : q z ≤ ν z := le_of_not_gt (fun h => hn (mem_filter.mpr ⟨hz,h⟩))

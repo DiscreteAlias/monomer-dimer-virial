@@ -71,7 +71,7 @@ def observed (m : ℕ) (p : Pairing n r) : Vector m :=
   fun i => (circuits p i.val).card
 
 def extend (v : Vector m) (i : ℕ) : ℝ :=
-  if h : i ≤ m then (v ⟨i,h.lt_succ⟩ : ℝ) else 0
+  if h : i ≤ m then (v ⟨i,Nat.lt_succ_of_le h⟩ : ℝ) else 0
 
 theorem extend_observed (p : Pairing n r) (i : ℕ) (hi : i ≤ m) :
     extend (observed m p) i = circuitCount p i := by
