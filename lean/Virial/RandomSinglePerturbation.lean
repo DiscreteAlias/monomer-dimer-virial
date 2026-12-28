@@ -119,7 +119,7 @@ theorem no_cycles_loop {p : Pairing n r} {T : ℕ} (hp : Clean p T)
   apply sum_eq_zero
   intro i hi
   have := mem_range.mp hi
-  rw [he (i+1) (by omega), zero_mul]
+  rw [he (i+1) (by omega), zero_mul, mul_zero]
 
 def Quiet (p : Pairing n r) (k T : ℕ) (S C : ℝ) :=
   SimplePair p ∧ Clean p T ∧ (∀ i, i ≤ T → circuitCount p i = 0) ∧

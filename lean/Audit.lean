@@ -30,6 +30,9 @@ open Lean
 #check Virial.RandomMatching.Inverse.reverse_prefix
 #check Virial.RandomMatching.Inverse.observation_tail
 #check Virial.RandomMatching.Inverse.quiet_bound
+#check Virial.RandomMatching.Inverse.limited_grows
+#check Virial.RandomMatching.Inverse.good_report
+#check Virial.RandomMatching.Inverse.recover_perturbed
 
 -- Cycle laws and the full graph and virial comparisons.
 #check Virial.RandomMatching.Circuit.doubleRows
