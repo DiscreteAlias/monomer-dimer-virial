@@ -20,7 +20,8 @@ theorem code_injective : Function.Injective (code (r := r)) := by
   subst m
   have e : G = H := by
     apply SimpleGraph.ext
-    intro i j
+    funext i j
+    apply propext
     have hw := congrFun (congrFun (eq_of_heq hf) i) j
     have ht := congrArg (fun b : Bool => b = true) hw
     simpa using Iff.of_eq ht

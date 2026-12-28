@@ -73,6 +73,9 @@ open Lean
 #check Virial.RandomMatching.Inverse.Lift.precision_lower
 #check Virial.RandomMatching.Inverse.Lift.count_choices
 #check Virial.RandomMatching.Inverse.Lift.Uniform.independent
+#check Virial.RandomMatching.Inverse.Bass.Incidence.reduce_det
+#check Virial.RandomMatching.Inverse.Bass.reversal_charpoly
+#check Virial.RandomMatching.Inverse.Bass.ihara_bass
 
 -- Inverse results for matching counts.
 #check Virial.RandomMatching.Inverse.central_zero

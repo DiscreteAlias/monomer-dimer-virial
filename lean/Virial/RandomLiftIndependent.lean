@@ -28,7 +28,7 @@ theorem output_type (f : Choices u v) (x : Stub n r) : v (output f x) = u x :=
 
 theorem output_inj (f : Choices u v) : Function.Injective (output f) := by
   intro x y h
-  have he : u y = u x := (output_type f y).symm.trans (by rw [← h,output_type])
+  have he : u y = u x := (output_type f y).symm.trans (by rw [← h]; exact output_type f x)
   let z : {a // u a = u x} := ⟨y,he⟩
   have ht : f _ ⟨x,rfl⟩ = f (u x) z :=
     Subtype.ext (h.trans (output_val f _ z))
@@ -67,7 +67,7 @@ theorem Uniform.independent (h : Uniform P u v N) (f : Choices u v) :
   rw [← sum_filter,sum_const,nsmul_eq_mul] at he
   change ((types u v).card:ℝ) * w = 1 at he
   rw [count_choices,Fintype.card_pi,Nat.cast_prod] at he
-  rw [hw,if_pos (show ∀ x, v (draw f x) = u x from output_type f),← prod_inv_distrib]
+  rw [hw,if_pos (show ∀ x, v (draw f x) = u x from output_type f),prod_inv_distrib]
   let a := ∏ i, ((Fintype.card (Piece u v i)):ℝ)
   change a*w = 1 at he
   change w = a⁻¹
