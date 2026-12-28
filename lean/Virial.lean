@@ -146,6 +146,7 @@ import Virial.RandomGridExp
 import Virial.RandomGridLog
 import Virial.RandomGridPower
 import Virial.RandomGridProduct
+import Virial.RandomGridStability
 import Virial.RandomGridTaylor
 import Virial.RandomHit
 import Virial.RandomHitUniform

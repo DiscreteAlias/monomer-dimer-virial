@@ -60,7 +60,7 @@ theorem truncMass_conv (m : ℕ) (A B : ℕ → ℝ) :
       rw [h j (mem_range_succ_iff.mp hj)]
       exact abs_sum_le_sum_abs _ _
     _ ≤ _ := by
-      rw [sum_comm, truncMass m A, sum_mul]
+      rw [sum_comm, truncMass, sum_mul]
       refine sum_le_sum fun a ha => ?_
       have ham := mem_range_succ_iff.mp ha
       have hz : ∑ j ∈ range a, |T j a| = 0 := by
