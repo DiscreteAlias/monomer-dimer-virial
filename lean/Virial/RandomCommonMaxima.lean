@@ -35,7 +35,8 @@ theorem streamPrefix_sup (hr : 3 ≤ r) {δ : ℝ} (hd : 0 < δ) :
   intro z hz
   change virialPrefix r (k+2) (extend (streamPrefix (k+2) z)) = streamSup r z
   rw [← streamMax_eq r z (le_refl k)]
-  exact (streamMax_eq_sup r z (b := k) (Set.mem_iInter.mp hz)).symm
+  rw [Set.mem_iInter] at hz
+  exact (streamMax_eq_sup r z (b := k) hz).symm
 
 theorem graphPrefix_stream (n r m : ℕ) (z : ℕ → ℕ) :
     graphPrefix n r m (extend (streamPrefix m z)) = graphPrefix n r m (fun i => z i) := by
