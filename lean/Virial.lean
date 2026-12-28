@@ -427,3 +427,4 @@ import Virial.RandomSingleLower
 import Virial.RandomSingleMass
 import Virial.RandomSingleTesting
 import Virial.RandomSingleWindow
+import Virial.RandomSingleLocal
