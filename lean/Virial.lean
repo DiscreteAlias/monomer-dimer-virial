@@ -434,3 +434,5 @@ import Virial.RandomBassTrace
 import Virial.RandomBassDarts
 import Virial.RandomBassRoots
 import Virial.RandomBassPerron
+import Virial.RandomBassModes
+import Virial.RandomBassBipartite

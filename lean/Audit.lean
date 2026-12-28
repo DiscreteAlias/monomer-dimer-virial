@@ -10,6 +10,8 @@ open Lean
 #check Virial.RandomMatching.Inverse.Bass.Pair.hits
 #check Virial.RandomMatching.Inverse.Bass.Pair.smaller
 #check Virial.RandomMatching.Inverse.Bass.ev_unique
+#check Virial.RandomMatching.Inverse.Bass.Modes.ihara
+#check Virial.RandomMatching.Inverse.Bass.count_extreme
 
 -- Inverse results for matching counts.
 #check Virial.RandomMatching.Inverse.central_zero
