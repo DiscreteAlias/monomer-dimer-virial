@@ -423,3 +423,65 @@ For the two circles the bound is $PBW$. On the boundary, $B$ maximizes the **sum
 The three sign theorems concern the specified periodic graphs. They leave open the first negative indices and relative frequencies of the signs. The fixed-size results cover all densities below one on growing period quotients. They leave close packing and convergence of the pressure on free boxes outside the graph-level statements.
 
 The larger prescribed-neighborhood constructions and earlier first-negative indices are separate results in [the archive](../audit/README.md). They are outside this formalization.
+
+## Finite random bipartite graphs
+
+The results in `Virial.RandomMatching` address the simultaneous questions III.5 and IV.5 in [Federbush, *Four Amazing Positivities*](https://arxiv.org/abs/2105.10772v5). Their scope differs from the three infinite periodic graphs discussed above.
+
+[**Joint theorem**](Virial/RandomPositivity.lean) `Virial.RandomMatching.federbush` assumes only $3 ≤ r$. Fix this degree and choose uniformly among simple regular bipartite graphs on two specified labelled sets of $n$ vertices each. With probability tending to one as $n$ tends to infinity, the sampled graph satisfies both families of inequalities simultaneously.
+
+Let $m_i$ count size-$i$ matchings, and let $K_i$ be the corresponding count in the complete graph on $2n$ vertices. Put
+
+$$
+d_i=\log(m_i/r^i)-\log(K_i/(2n-1)^i),\qquad
+u_i=-\log(i!\,m_i),\qquad \Delta f_i=f_{i+1}-f_i .
+$$
+
+All defined forward differences of $d$ are nonnegative, including order zero. For every $k ≥ 2$ and $i+k ≤ n$, the differences of both $d$ and $u$ are strictly positive. The second conclusion controls relative error simultaneously over this entire triangle, including $k=n$. The reference differences use the unconditional pairing mean in place of each matching count. The Lean reference sequences omit affine terms, which disappear at order two and above. For every positive tolerance, the fraction of graphs satisfying [both relative bounds](Virial/RandomComparison.lean) tends to one.
+
+### Uniform second moments
+
+Write $X_j$ for the [triangular coordinate](Virial/RandomCoordinates.lean) of the matching counts divided by their pairing means, with level shape normalized at $i=n$. For $n ≥ 4r$ and $1 ≤ j ≤ n$, the finite theorem [`simple_coord_second`](Virial/RandomSquare.lean) proves
+
+$$
+\mathbb{E}_{\mathrm{simple}} X_j^2
+\le 4\exp(4+2r^2)\, j\left(\frac{2\sqrt{r-1}}r\right)^{2j}.
+$$
+
+The expectation is the arithmetic mean over labelled binary incidence matrices. Lean states the inequality after multiplying by their number. The zeroth coordinate equals one. The following steps give a direct proof for all levels, including $j=n$.
+
+1. [Stub choices](Virial/RandomStub.lean) count completions of partial matchings with parallel edges distinguished. On simple pairings this count agrees with the graph matching count.
+2. [Exchanging a point](Virial/RandomWalk.lean) in an $n$-set gives a three-term recurrence for intersection sizes. [The exchange operator](Virial/RandomExchange.lean) acts on level $j$ by the scalar $-j(rn-j+1)$.
+3. [Pair transitivity](Virial/RandomOrbit.lean) makes the [permutation average](Virial/RandomRadial.lean) depend only on the overlap. [Radial uniqueness](Virial/RandomRecurrence.lean) and [normalization](Virial/RandomCovariance.lean) yield the [addition formula](Virial/RandomAddition.lean). [Summing it](Virial/RandomAggregate.lean) gives the covariance for arbitrary families of $n$-sets.
+4. [Radial inversion](Virial/RandomInvert.lean) computes the multiplicity and the identity-pairing coordinate. The [coefficient shift](Virial/RandomShift.lean) uses positive factors and bounds finite weighted sums. The [pairing identity](Virial/RandomPairMoment.lean) gives an exact second moment, followed by geometric decay.
+5. A [switching argument](Virial/RandomSwitch.lean) bounds the simplicity probability below by $\exp(-2r^2)$ for $n ≥ 4r$. [Transfer along equal fibres](Virial/RandomCondition.lean) gives the stated simple-graph bound.
+
+### Logarithmic moments
+
+The proof of [`logMoments`](Virial/RandomPositivity.lean) uses the same normalization $F(i)=m_i/M_i$ on the two probability spaces, where $M_i$ is the unconditional pairing mean. For each fixed $j$ and all sufficiently large $n$,
+
+$$
+(51/50)^j\,\mathbb{E}_{\mathrm{simple}}
+\left|\binom nj\Delta^j\log F(0)\right|
+\le 9e^{2r^2}(51/55)^j.
+$$
+
+The size threshold may depend on $r,j$. Summability lets the [block argument](Virial/RandomBlocks.lean) choose a finite cutoff before taking the limit. The joint theorem covers orders that grow with $n$.
+
+1. [Loop identity](Virial/RandomLoopIdentity.lean). Average the product of two row scores over complete choices. Sets with a singleton row at either end have zero weight.
+2. [Occupancy moments](Virial/RandomOccupMoment.lean). Bounded products are controlled by counting their union. At fixed size the expected number of eligible unions with a row of degree at least three tends to zero.
+3. [Marked circuits](Virial/RandomPointTotal.lean). Mark an edge and remove the minimal eligible set containing it. An [exchange of two permutations](Virial/RandomRelabel.lean) gives a [finite disjoint-count estimate](Virial/RandomApartBound.lean). It yields the [centering](Virial/RandomCenter.lean) and [variance](Virial/RandomCircuitVariance.lean) without a distributional limit.
+4. [Recovery](Virial/RandomRecoverBridge.lean). Invert the mean columns at each fixed index. The [Newton product](Virial/RandomGridProduct.lean) and [Taylor remainder](Virial/RandomGridTaylor.lean) justify passage to the logarithm.
+5. [Cycle majorant](Virial/RandomLogCycles.lean). A binomial comparison gives $9(10/11)^j$ for the unweighted pairing coefficient. The [simplicity floor](Virial/RandomLogTransfer.lean) supplies the factor $e^{2r^2}$.
+
+### What the library checks
+
+- [Graph model](Virial/RandomAdjacency.lean) and [sampling law](Virial/RandomEnsemble.lean). Regular binary incidence matrices exist for $r ≤ n$. Hall's theorem gives positive matching counts at every size for positive degree. The two initial normalizations hold.
+- [Stub pairings](Virial/RandomPairing.lean). Conditioning a uniform pairing on simplicity gives the uniform graph law. The proof counts all pairings over each graph.
+- [Counting formulas](Virial/RandomCounts.lean), [baseline lower bounds](Virial/RandomBaseline.lean), [Newton bounds](Virial/RandomNewton.lean) and [uniform comparison](Virial/RandomUniform.lean). The estimates include $k=n$ and $i+k=n$.
+- [Weighted products](Virial/RandomProduct.lean), [exponential and logarithm](Virial/RandomFunctions.lean), [exact truncation](Virial/RandomTail.lean) and [finite logarithm estimate](Virial/RandomLog.lean). The [block argument](Virial/RandomBlocks.lean) chooses a single norm bound before fixing a finite cutoff, then lets the graph size grow.
+- [Level shapes](Virial/RandomLevels.lean), [entropy exponent](Virial/RandomExponent.lean) and [amplitude estimates](Virial/RandomAmplitude.lean) provide the deterministic estimates for the square bound.
+- [The abstract matrix identity](Virial/RandomProjection.lean) is an alternative algebraic result. The graph proof uses the direct exchange calculation above.
+- [The two-moment implication](Virial/RandomBound.lean) combines these estimates. The alternative [`simultaneous_of_tight`](Virial/RandomEnsemble.lean) accepts tightness of the logarithmic Newton norm directly.
+
+The established mean formula is [Friedland, Krop and Markström, Lemma 4.5](https://arxiv.org/abs/0801.2256). The formal comparison uses its explicit expression. For the original finite-graph conventions see [graph positivity](https://arxiv.org/abs/1409.4549) and [virial positivity](https://arxiv.org/abs/1502.06734).
