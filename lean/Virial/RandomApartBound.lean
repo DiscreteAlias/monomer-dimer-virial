@@ -26,7 +26,7 @@ theorem selMean_le (hg : ∀ p, G p ⊆ eligiblePairs p b) :
     selMean G ≤ occMean n r b :=
   pairAvg_mono fun p => Nat.cast_le.mpr (card_le_card (hg p))
 
-private theorem avoid_two (hn : 0 < n) (hr : 0 < r) (s : EdgeSet n r)
+theorem avoid_two (hn : 0 < n) (hr : 0 < r) (s : EdgeSet n r)
     (p : Pairing n r) (hg : ∀ q, G q ⊆ eligiblePairs q b) :
     selMean G - 2 * (loss n r s.card b * occMean n r b) ≤
     pairAvg (fun q => ∑ t ∈ G q, mark (Disjoint s t) *

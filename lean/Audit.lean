@@ -3,6 +3,80 @@ import Lean.Util.CollectAxioms
 
 open Lean
 
+-- Cycle laws and the full graph and virial comparisons.
+#check Virial.RandomMatching.Circuit.doubleRows
+#check Virial.RandomMatching.Inventory.mem_graphCycles_iff_connected
+#check Virial.RandomMatching.Inventory.graphObserved_event
+#check Virial.RandomMatching.Inventory.countBound_of_half
+#check Virial.RandomMatching.Stein.Scalar.solve_bound
+#check Virial.RandomMatching.Stein.Scalar.telescope
+#check Virial.RandomMatching.Stein.Scalar.rawBound_of_flux
+#check Virial.RandomMatching.Stein.circuitPatterns_counts
+#check Virial.RandomMatching.Stein.circuit_size_bias
+#check Virial.RandomMatching.Stein.averaged_circuit_bound
+#check Virial.RandomMatching.Stein.averaged_circuit_limit
+#check Virial.RandomMatching.Inventory.fixed_raw_counts
+#check Virial.RandomMatching.Inventory.fixed_counts
+#check Virial.RandomMatching.Inventory.fixed_graph_events
+#check Virial.RandomMatching.subcritical_logMoments
+#check Virial.RandomMatching.cubic_window
+#check Virial.RandomMatching.cubicTVRate_tendsto
+#check Virial.RandomMatching.cubic_prefix_negligible
+#check Virial.RandomMatching.cubic_tail_negligible
+#check Virial.RandomMatching.cubic_graphBeyond
+#check Virial.RandomMatching.cubic_full_graph
+#check Virial.RandomMatching.cubic_joint_inventory
+#check Virial.RandomMatching.Inventory.cubic_poisson_of_half
+#check Virial.RandomMatching.subcritical_logBlock
+#check Virial.RandomMatching.Stein.meanChange_rate
+#check Virial.RandomMatching.Stein.cMean_patterns_mul
+#check Virial.RandomMatching.Stein.Scalar.circuitPatterns_card
+#check Virial.RandomMatching.Stein.cMean_exact
+#check Virial.RandomMatching.Stein.means_error
+#check Virial.RandomMatching.graphBeyond_small
+#check Virial.RandomMatching.full_graph_inventory
+#check Virial.RandomMatching.full_joint_inventory
+#check Virial.RandomMatching.Inventory.growing_raw_counts
+#check Virial.RandomMatching.Inventory.growing_count_bound
+#check Virial.RandomMatching.Inventory.growing_poisson
+#check Virial.RandomMatching.Inventory.cubic_joint_poisson
+#print axioms Virial.RandomMatching.Circuit.doubleRows
+#print axioms Virial.RandomMatching.Inventory.mem_graphCycles_iff_connected
+#print axioms Virial.RandomMatching.Inventory.graphObserved_event
+#print axioms Virial.RandomMatching.Inventory.countBound_of_half
+#print axioms Virial.RandomMatching.Stein.Scalar.solve_bound
+#print axioms Virial.RandomMatching.Stein.Scalar.telescope
+#print axioms Virial.RandomMatching.Stein.Scalar.rawBound_of_flux
+#print axioms Virial.RandomMatching.Stein.circuitPatterns_counts
+#print axioms Virial.RandomMatching.Stein.circuit_size_bias
+#print axioms Virial.RandomMatching.Stein.averaged_circuit_bound
+#print axioms Virial.RandomMatching.Stein.averaged_circuit_limit
+#print axioms Virial.RandomMatching.Inventory.fixed_raw_counts
+#print axioms Virial.RandomMatching.Inventory.fixed_counts
+#print axioms Virial.RandomMatching.Inventory.fixed_graph_events
+#print axioms Virial.RandomMatching.subcritical_logMoments
+#print axioms Virial.RandomMatching.cubic_window
+#print axioms Virial.RandomMatching.cubicTVRate_tendsto
+#print axioms Virial.RandomMatching.cubic_prefix_negligible
+#print axioms Virial.RandomMatching.cubic_tail_negligible
+#print axioms Virial.RandomMatching.cubic_graphBeyond
+#print axioms Virial.RandomMatching.cubic_full_graph
+#print axioms Virial.RandomMatching.cubic_joint_inventory
+#print axioms Virial.RandomMatching.Inventory.cubic_poisson_of_half
+#print axioms Virial.RandomMatching.subcritical_logBlock
+#print axioms Virial.RandomMatching.Stein.meanChange_rate
+#print axioms Virial.RandomMatching.Stein.cMean_patterns_mul
+#print axioms Virial.RandomMatching.Stein.Scalar.circuitPatterns_card
+#print axioms Virial.RandomMatching.Stein.cMean_exact
+#print axioms Virial.RandomMatching.Stein.means_error
+#print axioms Virial.RandomMatching.graphBeyond_small
+#print axioms Virial.RandomMatching.full_graph_inventory
+#print axioms Virial.RandomMatching.full_joint_inventory
+#print axioms Virial.RandomMatching.Inventory.growing_raw_counts
+#print axioms Virial.RandomMatching.Inventory.growing_count_bound
+#print axioms Virial.RandomMatching.Inventory.growing_poisson
+#print axioms Virial.RandomMatching.Inventory.cubic_joint_poisson
+
 -- Full-triangle maxima, growing-order estimates and the scope of the count comparison.
 #check Virial.RandomMatching.matching_maxima
 #check Virial.RandomMatching.scaled_margins
