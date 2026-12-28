@@ -470,3 +470,6 @@ import Virial.RandomLiftRealize
 import Virial.RandomLiftModel
 import Virial.RandomLiftBalanced
 import Virial.RandomLiftCanonical
+import Virial.RandomLiftCatalogue
+import Virial.RandomLiftPrecision
+import Virial.RandomLiftLower

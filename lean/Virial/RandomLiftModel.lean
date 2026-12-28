@@ -79,7 +79,8 @@ theorem source_inj {x y : Stub n r} (he : C.source x = C.source y)
   obtain ⟨i,a⟩ := x
   obtain ⟨j,b⟩ := y
   have h := (label F).injective he
-  have hh : i = j := Sum.inl.inj (C.coords.injective (Prod.ext (congrArg Prod.fst h) hs))
+  have h₁ := congrArg Prod.fst h
+  have hh : i = j := Sum.inl.inj (C.coords.injective (Prod.ext h₁ hs))
   subst j
   exact Prod.ext rfl (C.inj _ (congrArg Prod.snd h))
 
@@ -112,7 +113,7 @@ theorem fiber_card (y : Stub n r) :
   let x := p.symm y
   have he : C.target y = C.source x := by
     simpa only [x, p.apply_symm_apply] using (typed.mp hp (p.symm y))
-  rw [← Fintype.card_fin N,← card_univ]
+  conv_rhs => rw [← Fintype.card_fin N,← card_univ]
   refine card_bij (fun z _ => C.sheet (.inr z.1)) (fun _ _ => mem_univ _) ?_ ?_
   · exact fun _ ha _ hb h => C.target_inj ((mem_filter.mp ha).2.trans (mem_filter.mp hb).2.symm) h
   · intro i _

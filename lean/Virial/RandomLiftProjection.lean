@@ -63,7 +63,7 @@ theorem project (hb : B.legal b) :
   have ht : a ∈ tours F.graph k := by
     refine mem_filter.mpr ⟨mem_univ _,fun i => ⟨rfl,?_⟩⟩
     intro h
-    exact hb.2.2 i (congrArg SimpleGraph.Dart.snd h.symm)
+    exact hb.2.2 i (congrArg (fun e : F.graph.Dart => e.snd) h.symm)
   have he : B.marked a z = b := by
     funext i
     exact B.chart.symm_apply_apply (b i)
@@ -72,7 +72,7 @@ theorem project (hb : B.legal b) :
 theorem mark_unique {a' : Fin k → F.graph.Dart} {z' : Fin k → Fin N}
     (ha : a ∈ tours F.graph k) (ha' : a' ∈ tours F.graph k)
     (h : B.marked a z = B.marked a' z') : a = a' ∧ z = z' := by
-  have he (i) : (a i).fst = (a' i).fst := congrArg Prod.fst (B.chart.symm.injective (congrFun h i))
+  have he (i) : (a i).fst = (a' i).fst := (Prod.mk.inj (B.chart.symm.injective (congrFun h i))).1
   constructor
   · funext i
     apply SimpleGraph.Dart.ext

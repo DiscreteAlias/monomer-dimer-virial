@@ -66,6 +66,11 @@ open Lean
 #check Virial.RandomMatching.Inverse.Lift.chart_exists
 #check Virial.RandomMatching.Inverse.Lift.canonical_lift
 #check Virial.RandomMatching.Inverse.Lift.canonical_recovery
+#check Virial.RandomMatching.Inverse.Lift.code_injective
+#check Virial.RandomMatching.Inverse.Lift.universal
+#check Virial.RandomMatching.Inverse.Lift.label_iff
+#check Virial.RandomMatching.Inverse.Lift.precision_upper
+#check Virial.RandomMatching.Inverse.Lift.precision_lower
 
 -- Inverse results for matching counts.
 #check Virial.RandomMatching.Inverse.central_zero
