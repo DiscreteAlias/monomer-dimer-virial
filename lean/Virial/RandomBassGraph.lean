@@ -43,7 +43,7 @@ theorem trace_all (hr : G.IsRegularOfDegree d) (hd : 3 ≤ d)
       (Fintype.card G.Dart:ℂ) - 2 * (Fintype.card V:ℂ) + 2 := by
     simp only [modes,Nat.cast_add,Nat.cast_sub hcard,Nat.cast_mul,Nat.cast_ofNat]
   rw [trace_formula G hr, Modes.moment_eq,hx]
-  push_cast
+  conv_lhs => push_cast
   have hadd := sum_filter_add_sum_filter_not univ b f
   rw [hh] at hadd
   change (Fintype.card G.Dart:ℂ) - 2 * (Fintype.card V:ℂ) + (∑ i, f i) =
@@ -84,7 +84,13 @@ theorem count_inside (hr : G.IsRegularOfDegree d) (hs : Signs G) {x : ℝ}
     have hh : |f i| = (d:ℝ) := by
       by_contra h
       exact hn (mem_filter.mpr ⟨hi,h⟩)
-    exact if_neg fun he => ht ((sq_eq_sq_iff_abs_eq_abs.mp he).symm.trans hh)
+    apply if_neg
+    intro he'
+    change f i ^ 2 = x ^ 2 at he'
+    rcases sq_eq_sq_iff_eq_or_eq_neg.mp he' with h|h
+    · exact ht (h ▸ hh)
+    · rw [h, abs_neg] at hh
+      exact ht hh
   rw [he]
   by_cases hx : x = 0
   · subst x

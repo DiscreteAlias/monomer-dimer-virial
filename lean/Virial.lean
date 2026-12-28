@@ -441,3 +441,4 @@ import Virial.RandomBassGraph
 import Virial.RandomBassRecovery
 import Virial.RandomLiftForce
 import Virial.RandomLiftApprox
+import Virial.RandomLiftRare

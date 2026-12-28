@@ -24,10 +24,10 @@ theorem total {X : Type} [Fintype X] (P : Law X) : ∑ x, P.mass x = 1 := by
   rw [tsum_fintype] at ht
   exact ht
 
-def types {K : Type} (u v : Stub n r → K) : Finset (Pairing n r) :=
+def types {K : Type} [DecidableEq K] (u v : Stub n r → K) : Finset (Pairing n r) :=
   univ.filter fun p => ∀ x, v (p x) = u x
 
-variable {K : Type} {u v : Stub n r → K}
+variable {K : Type} [DecidableEq K] {u v : Stub n r → K}
 
 theorem typed {p : Pairing n r} : p ∈ types u v ↔ ∀ x, v (p x) = u x := by simp [types]
 
