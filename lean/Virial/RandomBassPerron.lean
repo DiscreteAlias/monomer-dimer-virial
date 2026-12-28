@@ -43,7 +43,7 @@ theorem ev_exists (hr : G.IsRegularOfDegree d) [Nonempty V] :
     simpa only [Matrix.mul_assoc, Function.comp_def, RCLike.ofReal_real_eq_id, id_eq] using ha
   have hu : U * star U = 1 := h.eigenvectorUnitary.property.2
   have he := congrArg (fun M : Matrix V V ℝ => M *ᵥ (star U *ᵥ v)) hd
-  change (star U * G.adjMatrix ℝ * U) *ᵥ _ = _ at he
+  change (star U * G.adjMatrix ℝ * U) *ᵥ (star U *ᵥ v) = diagonal h.eigenvalues *ᵥ (star U *ᵥ v) at he
   rw [Matrix.mulVec_mulVec, Matrix.mul_assoc _ U, hu, Matrix.mul_one,
     ← Matrix.mulVec_mulVec, hv, Matrix.mulVec_smul] at he
   by_contra! hh

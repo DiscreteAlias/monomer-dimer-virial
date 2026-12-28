@@ -86,10 +86,14 @@ theorem hits (hq : 1 < q) {t : ℝ} {z : ℂ} (hl : q ≤ ‖z‖)
     rcases p.split he with hx|hy
     · have heq : z^2 = (q:ℂ)^2 ↔ z = p.y^2 := by
         rw [← hm, ← hx, sq z, mul_right_inj' hn]
-      by_cases hh : z = p.y^2 <;> simp [heq,hx,hh]
+      by_cases hh : z = p.y^2
+      · rw [if_pos hx,if_pos hh,if_pos (heq.mpr hh)]
+      · rw [if_pos hx,if_neg hh,if_neg (mt heq.mp hh)]
     · have heq : z^2 = (q:ℂ)^2 ↔ z = p.x^2 := by
         rw [← hm, ← hy, sq z, mul_left_inj' hn]
-      by_cases hh : z = p.x^2 <;> simp [heq,hy,hh]
+      by_cases hh : z = p.x^2
+      · rw [if_pos hh,if_pos hy,if_pos (heq.mpr hh)]
+      · rw [if_neg hh,if_pos hy,if_neg (mt heq.mp hh)]
   · have hn' : z ≠ p.y^2 := mt (h0 _ p.swap.squared) hu
     rw [if_neg hu,if_neg (mt (h0 _ p.squared) hu),if_neg hn',zero_add]
 

@@ -14,6 +14,10 @@ open Lean
 #check Virial.RandomMatching.Inverse.Bass.count_extreme
 #check Virial.RandomMatching.Inverse.Bass.Traces.profile
 #check Virial.RandomMatching.Inverse.Bass.Traces.comparable
+#check Virial.RandomMatching.Inverse.Bass.trace_all
+#check Virial.RandomMatching.Inverse.Bass.graph_rates
+#check Virial.RandomMatching.Inverse.Bass.Base.characteristic_eq
+#check Virial.RandomMatching.Inverse.Bass.recover_polynomial
 
 -- Inverse results for matching counts.
 #check Virial.RandomMatching.Inverse.central_zero
