@@ -78,7 +78,7 @@ theorem mark_incident (hb : B.legal b) (i : Fin k) :
 
 theorem left_inj (hb : B.legal b) : Function.Injective (fun i => B.L (markEdge b i)) := by
   intro i j he
-  have hx : (markEdge b i).1 = (markEdge b j).1 := congrArg Prod.fst he
+  have hx : (markEdge b i).1 = (markEdge b j).1 := by exact congrArg (fun x : Stub n r => x.1) he
   have hi := mark_incident hb i
   have ht := congrArg Prod.snd he
   change B.port (.inl (markEdge b i).1) _ = B.port (.inl (markEdge b j).1) _ at ht

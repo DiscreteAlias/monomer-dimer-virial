@@ -45,11 +45,12 @@ theorem RingWord.backward (ha : RingWord a) (j : Fin k) :
       exact (ha.prev _).1
     · intro i
       have hh := (ha.skip (j-(i+1+1))).symm
-      rw [show j-(i+1+1)+1+1 = j by abel] at hh
+      rw [show j-(i+1+1)+1+1 = j-i by abel] at hh
       exact hh
   refine ⟨hb,eq_of_subset_of_card_le ?_ (by rw [hb.card,ha.card])⟩
   intro e he
   obtain ⟨i,_,rfl⟩ := mem_image.mp he
+  dsimp only
   rw [← sub_sub]
   exact (ha.prev _).2
 
@@ -68,7 +69,7 @@ theorem rooted_count (s : Edges n) (hs : Circuit (transposePair n) s) (hk : s.ca
     if p.2 then (.inl p.1.1,.inr p.1.2) else (.inr p.1.2,.inl p.1.1)
   have hi : Function.Injective g := by
     rintro ⟨⟨x,y⟩,a⟩ ⟨⟨w,z⟩,b⟩ h
-    cases a <;> cases b <;> simp [g] at h ⊢ <;> exact h
+    cases a <;> cases b <;> simp [g] at h ⊢ <;> tauto
   let E := (s ×ˢ (univ : Finset Bool)).image g
   have hm (x y : Row n) : (x,y) ∈ E ↔ link s x y := by
     constructor
@@ -117,7 +118,7 @@ theorem reading_count {r : ℕ} (p : Pairing n r) (hs : SimplePair p) :
       exact hb i
     · rintro ⟨_,he,ha,rfl⟩
       exact ⟨ha,fun i => (mem_graphCycles.mp he).2 _ (ha.edge i).2⟩
-  have hd : Set.PairwiseDisjoint (↑(graphCycles A k)) (fun s => ringWords s k) := by
+  have hd : Set.PairwiseDisjoint (↑(graphCycles A k) : Set (EdgeSet n n)) (fun s => ringWords s k) := by
     intro s _ t _ hn
     exact disjoint_left.mpr fun _ hs ht => hn ((mem_filter.mp hs).2.2.symm.trans (mem_filter.mp ht).2.2)
   have hc (s) (he : s ∈ graphCycles A k) : (ringWords s k).card = 2*k :=

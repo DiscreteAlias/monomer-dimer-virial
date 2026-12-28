@@ -468,3 +468,5 @@ import Virial.RandomLiftMarking
 import Virial.RandomLiftProjection
 import Virial.RandomLiftRealize
 import Virial.RandomLiftModel
+import Virial.RandomLiftBalanced
+import Virial.RandomLiftCanonical
