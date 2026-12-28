@@ -66,7 +66,7 @@ theorem graph_inventory_comparison (hr : 3 ≤ r) {p : Pairing n r} (hp : Simple
     rw [graphAtZero_eq hr hp (h₂.trans hi.le) hin]
     unfold graphBeyond
     exact (graph_order_bound h₀ (h₂.trans hi.le) hin (sampleLog p)).trans
-      (single_le_sum (f := fun j => 2 * (j:ℝ) * |coeff n (sampleLog p) j|)
+      (single_le_sum (f := fun j : ℕ => 2 * (j:ℝ) * |coeff n (sampleLog p) j|)
         (fun _ _ => by positivity) (mem_Icc.mpr ⟨hi,hin⟩))
   obtain ⟨j,hj,hjn,ha,h⟩ := orderMax_attained (h₂.trans hm)
     (orderError n (sampleLog p) (dRef n r))

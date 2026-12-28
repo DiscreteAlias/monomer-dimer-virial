@@ -68,7 +68,10 @@ theorem poisson_of_countBound (hr : 3 ≤ r) (hrn : r ≤ n) {ε : ℝ}
   obtain ⟨J,h₀,h₁,h₂,h₃⟩ := couple (ε := ε) (@observed n r m) simpleMass (poisson r m)
     simpleMass_nonneg (simpleMass_total hrn) (poisson_nonneg hr) (poisson_total hr m)
     (fun S hs => by
-      refine le_trans (le_of_eq ?_) (ht S hs)
+      have hs' : S ⊆ univ.image (@observed n r m) := by
+        intro z hz
+        simpa only [Finset.mem_image] using hs hz
+      refine le_trans (le_of_eq ?_) (ht S hs')
       rw [← simpleMass_event]
       refine congrArg (fun a : ℝ => a - ∑ z ∈ S, poisson r m z) ?_
       refine sum_congr rfl fun p _ => ?_
