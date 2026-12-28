@@ -409,3 +409,5 @@ import Virial.RandomVirialStability
 import Virial.RandomVirialSupport
 import Virial.RandomWeightedTransfer
 import Virial.RandomSingleCount
+import Virial.RandomSingleWeights
+import Virial.RandomSpectralEstimator

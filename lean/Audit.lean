@@ -6,6 +6,9 @@ open Lean
 -- Inverse results for matching counts.
 #check Virial.RandomMatching.Inverse.central_zero
 #check Virial.RandomMatching.Inverse.extract_count
+#check Virial.RandomMatching.Inverse.weight_step
+#check Virial.RandomMatching.Inverse.Estimation.pointwise_consistency
+#check Virial.RandomMatching.Inverse.Estimation.decoded_consistency
 
 -- Cycle laws and the full graph and virial comparisons.
 #check Virial.RandomMatching.Circuit.doubleRows
