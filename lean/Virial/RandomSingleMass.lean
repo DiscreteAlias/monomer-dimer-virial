@@ -84,7 +84,20 @@ theorem eligible_card_sum (p : Pairing n r) (j : ℕ) :
   rw [sum_product, eligiblePairs, ← sum_boole]
   refine sum_congr rfl fun s hs => ?_
   have ht := (mem_eligibleSets.mp hs).1
-  simp [imageEvent, sum_ite_eq, mem_eligibleSets, card_image_of_injective _ p.injective, ht]
+  simp only [imageEvent, Set.mem_setOf_eq]
+  have he : s.image p ∈ eligibleSets n r j ↔ Eligible (s.image p) := by
+    rw [mem_eligibleSets, card_image_of_injective _ p.injective, ht, and_iff_right rfl]
+  by_cases h : Eligible (s.image p)
+  · rw [if_pos h, sum_eq_single (s.image p)]
+    · rw [if_pos rfl]
+    · intro t _ hne
+      exact if_neg (Ne.symm hne)
+    · exact fun hx => (hx (he.mpr h)).elim
+  · rw [if_neg h]
+    symm
+    refine sum_eq_zero fun t ht' => if_neg ?_
+    intro hh
+    exact h (he.mp (hh.symm ▸ ht'))
 
 def Sparse (P : Law (Pairing n r)) (A : ℝ) (k : ℕ) : Prop :=
   ∀ j ≤ k, ∀ t ∈ eligibleSets n r j ×ˢ eligibleSets n r j,

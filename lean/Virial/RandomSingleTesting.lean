@@ -74,7 +74,7 @@ theorem ShortInput.cost_zero (hp : ShortInput P μ k' l S δ)
   · refine squeeze_zero' (Eventually.of_forall fun _ => event_nonneg _ _) ?_ hp.clean
     refine Eventually.of_forall fun n => eventMass_mono _ ?_
     intro p h hn
-    exact h ⟨hn.1, fun d hd => hn.2 d (by omega)⟩
+    exact h ⟨hn.1, fun d hd => hn.2 d (by change d ≤ 2*(k' n / 2) at hd; omega)⟩
 
 
 /-- The two directions use different deterministic maps. A vanishing sum
