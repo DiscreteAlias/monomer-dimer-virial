@@ -3,6 +3,9 @@ import Lean.Util.CollectAxioms
 
 open Lean
 
+-- Finite spectra and random lifts.
+#check Virial.RandomMatching.Inverse.Bass.Incidence.even_trace
+
 -- Inverse results for matching counts.
 #check Virial.RandomMatching.Inverse.central_zero
 #check Virial.RandomMatching.Inverse.extract_count

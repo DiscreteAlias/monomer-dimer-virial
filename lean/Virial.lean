@@ -430,3 +430,4 @@ import Virial.RandomSingleWindow
 import Virial.RandomSingleLocal
 import Virial.RandomSingleSymmetry
 import Virial.RandomSingleLift
+import Virial.RandomBassTrace
