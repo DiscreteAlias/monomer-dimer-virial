@@ -53,7 +53,7 @@ theorem pull_mass (hr : 3 ≤ r) (m : ℕ) (F : PowerSeries ℝ) :
       psVector (recoverSub (recoverW_zero r) F) j = ∑ i ∈ range (m+1), P i j := by
     rw [psVector, composed_coeff]
     refine sum_subset (range_mono (Nat.succ_le_succ hj)) fun i _ hi => ?_
-    simp only [P, psVector, recoverW, mul_pow, PowerSeries.coeff_X_pow_mul',
+    simp only [recoverW, mul_pow, PowerSeries.coeff_X_pow_mul',
       if_neg (show ¬i ≤ j from fun h => hi (mem_range_succ_iff.mpr h)), mul_zero]
   calc
     _ = truncMass m (fun j => ∑ i ∈ range (m+1), P i j) :=

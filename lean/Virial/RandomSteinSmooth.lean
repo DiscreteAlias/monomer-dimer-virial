@@ -36,7 +36,7 @@ theorem mass_step (a : ℝ) (k : ℕ) :
   rw [Nat.factorial_succ, Nat.cast_mul, Nat.cast_succ, pow_succ]
   have hk : (k.factorial : ℝ) ≠ 0 := (Nat.cast_pos.mpr (Nat.factorial_pos k)).ne'
   have hp : (k : ℝ) + 1 ≠ 0 := by positivity
-  field_simp <;> ring
+  field_simp
 
 private theorem mass_prefix {a : ℝ} (ha : 0 ≤ a) (m : ℕ) :
     (∑ k ∈ range m, mass a k) ≤ 1 := by
@@ -249,7 +249,7 @@ private theorem insert_left (x : Counts ι) (k i : ι) (u v : ℕ) :
   funext j
   by_cases hj : j = k
   · subst j
-    simp [insertTwo, birth, putAt] <;> omega
+    simp [insertTwo, birth, putAt]; omega
   · simp [insertTwo, birth, putAt, hj]
 
 private theorem insert_right (x : Counts ι) (k i : ι) (u v : ℕ) :
@@ -257,7 +257,7 @@ private theorem insert_right (x : Counts ι) (k i : ι) (u v : ℕ) :
   funext j
   by_cases hi : j = i
   · subst j
-    simp [insertTwo, birth, putAt] <;> omega
+    simp [insertTwo, birth, putAt]; omega
   · simp [insertTwo, birth, putAt, hi]
 
 def averagedMixed (a b : ℝ) (g : Counts ι → ℝ) (x : Counts ι) (i k : ι) : ℝ :=

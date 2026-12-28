@@ -75,7 +75,7 @@ theorem scaledGraphOrder_eq (hr : 3 ≤ r) (hk : 2 ≤ k) (hkn : k ≤ n) (h : �
       show (3 : ℝ)/4 + 1/4 = 1 by norm_num, Real.rpow_one]
   unfold scaledGraphOrder orderError graphScale graphAmplitude graphCorrection graphPhase latticeProfile
   rw [hq, Real.rpow_sub ht]
-  field_simp <;> ring
+  field_simp
 
 private theorem graph_margin_offset (hr : 3 ≤ r) (hk : 2 ≤ k) (n : ℕ) :
     2 * (k : ℝ) * (1 / (2*(k : ℝ)) + (n : ℝ) / ((r : ℝ)^(k-1)*k*((k : ℝ)-1))) =
@@ -90,7 +90,7 @@ private theorem graph_margin_offset (hr : 3 ≤ r) (hk : 2 ≤ k) (n : ℕ) :
       rw [Nat.cast_sub (by omega : 1 ≤ k), Nat.cast_one]; ring,
       Real.rpow_neg hr₀.le, Real.rpow_natCast, one_div]
   rw [← graphCenter_shift hr' n (k : ℝ), he]
-  field_simp <;> ring
+  field_simp
 
 private theorem window_ratio_bound {x z t u c Q : ℝ} (hz : 0 ≤ z)
     (ht : 0 < t) (hu : 0 < u) (hc : 1 ≤ c) (htc : t ≤ c*x) (hq : 0 < Q)
@@ -225,7 +225,7 @@ theorem graphWindow_peak (hr : 3 ≤ r) (hb : |latticeOffset r| + 1 ≤ b)
   have hj : z ≤ (m : ℤ) := by exact_mod_cast hz₂
   have hcast : (z.toNat : ℝ) = z := by
     have h := congrArg (fun i : ℤ => (i : ℝ)) (show (z.toNat : ℤ) = z by omega)
-    simpa using h
+    simpa only [Int.cast_natCast] using h
   refine ⟨z.toNat, mem_filter.mpr ⟨mem_Icc.mpr ⟨by omega, by omega⟩, ?_⟩, ?_⟩
   · rw [hcast, abs_le]
     constructor <;> linarith
