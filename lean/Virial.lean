@@ -422,3 +422,5 @@ import Virial.RandomLiftSpectrum
 import Virial.RandomSingleRecovery
 import Virial.RandomSinglePerturbation
 import Virial.RandomSinglePrecision
+import Virial.RandomSingleBits
+import Virial.RandomSingleLower
