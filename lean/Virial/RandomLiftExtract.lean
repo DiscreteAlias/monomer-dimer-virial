@@ -17,12 +17,12 @@ theorem infinite_path (hc : ClosedRows (transposePair n) s) (he : s.Nonempty) :
   have ext (p : B) : ∃ z, link s p.val.2 z ∧ z ≠ p.val.1 := closed_link.mp hc _ _ p.property
   let step := fun p : B => (⟨(p.val.2,(ext p).choose),(ext p).choose_spec.1⟩ : B)
   let start : B := ⟨(.inl x,.inr y),trivial,hxy⟩
-  let f := fun i : ℕ => Nat.rec start (fun _ p => step p) i
+  let f := fun i : ℕ => Nat.rec (motive := fun _ => B) start (fun _ p => step p) i
   exact ⟨fun i => (f i).val.1,fun i => ⟨(f i).property,(ext (f i)).choose_spec.2⟩⟩
 
 theorem repeat_gap (a : ℕ → Row n) :
     ∃ k : ℕ, 0 < k ∧ ∃ i, a (i+k) = a i := by
-  have hn : ¬Function.Injective a := fun h => (Infinite.not_finite ℕ) (Finite.of_injective a h)
+  have hn : ¬Function.Injective a := fun h => Infinite.not_finite (Finite.of_injective a h)
   rw [Function.Injective] at hn
   push Not at hn
   obtain ⟨i,j,hij,hn⟩ := hn

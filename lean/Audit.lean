@@ -55,6 +55,12 @@ open Lean
 #check Virial.RandomMatching.Inverse.Lift.rooted_count
 #check Virial.RandomMatching.Inverse.Lift.reading_count
 #check Virial.RandomMatching.Inverse.Lift.Ports.realizes
+#check Virial.RandomMatching.Inverse.Lift.Ports.legal_mark
+#check Virial.RandomMatching.Inverse.Lift.Ports.projected_count
+#check Virial.RandomMatching.Inverse.Lift.Ports.certified
+#check Virial.RandomMatching.Inverse.Lift.lift_cover
+#check Virial.RandomMatching.Inverse.Lift.random_lift_recovery
+#check Virial.RandomMatching.Inverse.Lift.flatLaw
 
 -- Inverse results for matching counts.
 #check Virial.RandomMatching.Inverse.central_zero

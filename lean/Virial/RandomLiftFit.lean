@@ -27,7 +27,10 @@ theorem rate_tours (hd : 3 ≤ r) (F : Base r) (i : ℕ) :
       ((tours F.graph (2*(i+1))).card:ℝ) / (2*((2*(i+1):ℕ):ℝ)) := by
   rw [model_formula,trace_tours]
   split
-  · next h => subst i; norm_num [length_two]
+  · next h =>
+      subst i
+      change (0:ℝ) = ((tours F.graph 2).card:ℝ) / _
+      rw [length_two,Nat.cast_zero,zero_div]
   · push_cast
     ring
 
