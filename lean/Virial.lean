@@ -450,3 +450,7 @@ import Virial.RandomLiftDisjoint
 import Virial.RandomLiftFirst
 import Virial.RandomLiftOverlap
 import Virial.RandomLiftVariance
+import Virial.RandomLiftBudget
+import Virial.RandomLiftEstimate
+import Virial.RandomLiftWindow
+import Virial.RandomLiftTraceInput

@@ -1,5 +1,5 @@
 import Virial.RandomLiftFree
-import Virial.RandomLiftMoments
+import Virial.RandomLiftLoss
 
 /-! A uniform relative bound for two disjoint prescriptions. -/
 noncomputable section

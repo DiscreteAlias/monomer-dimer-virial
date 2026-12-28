@@ -35,10 +35,11 @@ theorem forced_bound (hA : 0 ≤ A) (hb : ImageBound P A (2*m)) (hk : 2*m ≤ n)
   change s ∈ circuits p (lengthOf i) at hs
   let L := fun q => ∑ j : Fin m, loss p s q j
   have hh : 2 * expectation P L ≤ penalty n r m A := by
+    unfold penalty
+    apply mul_le_mul_of_nonneg_left _ (by norm_num : (0:ℝ) ≤ 2)
     unfold expectation L
     simp only [mul_sum]
-    conv_lhs => arg 2; rw [sum_comm]
-    apply mul_le_mul_of_nonneg_left _ (by norm_num : (0:ℝ) ≤ 2)
+    rw [sum_comm]
     simpa only [sum_const,nsmul_eq_mul,card_univ,Fintype.card_fin,expectation] using
       sum_le_sum (s := univ) (fun j _ => loss_bound hA hb hk hs j)
 
