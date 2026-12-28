@@ -3,7 +3,7 @@ import Virial.RandomLiftFit
 
 /-! Construct the census from the local definition of a lift. -/
 noncomputable section
-open Finset
+open Finset Filter Topology
 open scoped Classical
 namespace Virial.RandomMatching.Inverse.Lift
 open Estimation Bass Stein Forcing

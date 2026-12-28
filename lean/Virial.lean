@@ -473,3 +473,4 @@ import Virial.RandomLiftCanonical
 import Virial.RandomLiftCatalogue
 import Virial.RandomLiftPrecision
 import Virial.RandomLiftLower
+import Virial.RandomLiftIndependent
