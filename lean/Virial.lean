@@ -458,3 +458,6 @@ import Virial.RandomLiftUniform
 import Virial.RandomLiftWalks
 import Virial.RandomLiftCensus
 import Virial.RandomLiftRate
+import Virial.RandomLiftLink
+import Virial.RandomLiftRing
+import Virial.RandomLiftFit

@@ -46,6 +46,10 @@ open Lean
 #check Virial.RandomMatching.Inverse.Lift.trace_tours
 #check Virial.RandomMatching.Inverse.Lift.Census.sandwich
 #check Virial.RandomMatching.Inverse.Lift.mean_error
+#check Virial.RandomMatching.Inverse.Lift.closed_link
+#check Virial.RandomMatching.Inverse.Lift.RingWord.circuit
+#check Virial.RandomMatching.Inverse.Lift.Certified.approximation
+#check Virial.RandomMatching.Inverse.Lift.certified_cover
 
 -- Inverse results for matching counts.
 #check Virial.RandomMatching.Inverse.central_zero

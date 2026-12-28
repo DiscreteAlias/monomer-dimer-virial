@@ -1,10 +1,11 @@
 import Virial.RandomBassDarts
+import Mathlib.Algebra.Group.Fin.Basic
 import Mathlib.Algebra.BigOperators.Fin
 
 /-! Trace as a count of rooted directed closed nonbacktracking words. -/
 noncomputable section
 open Matrix Finset
-open scoped Classical
+open scoped Classical Fin.NatCast
 namespace Virial.RandomMatching.Inverse.Lift
 
 variable {X : Type} [Fintype X] [DecidableEq X]

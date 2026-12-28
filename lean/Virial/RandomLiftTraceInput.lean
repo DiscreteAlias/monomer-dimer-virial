@@ -11,7 +11,7 @@ variable {r : ℕ} {l : Filter ℕ} {A : ℝ} {law : (n : ℕ) → Law (Pairing 
 
 def MeansFit (law : (n : ℕ) → Law (Pairing n r)) (μ : Means) (l : Filter ℕ) :=
   ∃ c : ℝ, 0 < c ∧ ∃ δ : ℕ → ℝ, Tendsto δ l (𝓝 0) ∧
-    ∀ᶠ n in l, ∀ m : ℕ, 2*(m:ℝ) ≤ c*Real.log n →
+    ∀ᶠ (n : ℕ) in l, ∀ m : ℕ, 2*(m:ℝ) ≤ c*Real.log n →
       ∑ i : Fin m, |μ.rate i - (exactRates (law n)).rate i| ≤ δ n
 
 theorem cover_of_means {μ : Means} (hl : l ≤ atTop) (hA : 0 ≤ A)
