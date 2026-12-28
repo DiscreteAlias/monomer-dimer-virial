@@ -165,6 +165,7 @@ import Virial.RandomGridStability
 import Virial.RandomGridTaylor
 import Virial.RandomHit
 import Virial.RandomHitUniform
+import Virial.RandomInventoryCoupling
 import Virial.RandomInvert
 import Virial.RandomLattice
 import Virial.RandomLevels
@@ -208,6 +209,7 @@ import Virial.RandomPointLogCycle
 import Virial.RandomPointLogRay
 import Virial.RandomPointLogSign
 import Virial.RandomPointTotal
+import Virial.RandomPoissonInventory
 import Virial.RandomPositivity
 import Virial.RandomProduct
 import Virial.RandomProjection

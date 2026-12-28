@@ -318,7 +318,6 @@ theorem weighted_cutoff_small (hr : 3 ≤ r) (hc : 0 < c)
         unfold X prefixRate
         rw [mul_pow,Real.sq_sqrt hn'.le, ← pow_mul, Nat.mul_comm 2, pow_mul]
         field_simp
-        <;> ring
       _ ≤ _ := by gcongr
   have hx : X < ε := by nlinarith only [hs.trans_lt hh, he]
   exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left ((weightedPrefix_le hr m p z).trans
@@ -377,7 +376,7 @@ theorem virial_substitution (hr : 3 ≤ r) (p : Pairing n r) (hm : m ≤ n)
     (abs_le_truncMass hkm G) (abs_nonneg _) (by positivity)
 
 theorem inventory_maximum_bound (hr : 3 ≤ r) {p : Pairing n r} (hp : SimplePair p)
-    (h₂ : 2 ≤ m) (hm : m ≤ n) {ε : ℝ} (he : 0 < ε)
+    (h₂ : 2 ≤ m) (hm : m ≤ n) {ε : ℝ}
     (hd : (m:ℝ)^3 * inventoryDistance m p < ε)
     (ht : ∀ j, m < j → j ≤ n → scaledVirial n r (sampleLog p) j < ε) :
     |fullVirial p - inventoryMaximum m p| < ε := by
@@ -428,7 +427,7 @@ theorem virial_inventory_approximation (hr : 3 ≤ r) (hc : 0 < c)
   let T := fun p : Pairing n r => |fullVirial p - inventoryMaximum m p| < ε
   have hh := simpleProb_inter_le hn P (fun p => Q (pairGraph p)) T (by
     intro p hp hP hQ
-    apply inventory_maximum_bound hr hp (hb.trans hm) hmn he
+    apply inventory_maximum_bound hr hp (hb.trans hm) hmn
     · refine lt_of_le_of_lt (mul_le_mul_of_nonneg_left hP (by positivity : 0 ≤ (m:ℝ)^3)) ?_
       change (m:ℝ)^3 * (K * prefixRate n m) < ε
       rw [show (m:ℝ)^3 * (K * prefixRate n m) = K * ((m:ℝ)^7/n) by unfold prefixRate; ring]

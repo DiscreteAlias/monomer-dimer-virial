@@ -160,9 +160,12 @@ theorem virialSup_mem (hr : 3 ≤ r) (ht : Tendsto (virialTerm r c) atTop (𝓝 
     virialSup r c ∈ virialAtoms r := by
   obtain ⟨j,_,he,_⟩ := virialSup_attained hr ht
   refine Set.mem_iUnion.mpr ⟨j, fun i => c i.val, ?_⟩
-  rw [he, virialTerm,virialTerm]
-  exact congrArg (fun x => virialWeight r j * |x|)
-    (cycleTarget_congr r fun i hi => by simp [hi])
+  rw [he]
+  simp only [virialTerm]
+  refine congrArg (fun x : ℝ => virialWeight r j * |x|) ?_
+  apply cycleTarget_congr
+  intro i hi
+  simp [hi]
 
 /-- For any upper threshold, large enough four-cycle counts force a larger
 supremum for every decaying inventory with no cycles of length below four. -/
