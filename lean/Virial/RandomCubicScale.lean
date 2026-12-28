@@ -8,8 +8,8 @@ namespace Virial.RandomMatching
 private theorem cubic_theta_pow : (1:ℝ) < 3 * latticeTheta 3 ^ 5 := by
   have h : (804:ℝ)/1000 ≤ latticeTheta 3 := by
     rw [latticeTheta, le_div_iff₀ (by norm_num : (0:ℝ) < 3)]
-    have hs := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 3-1)
-    nlinarith [Real.sqrt_nonneg ((3:ℝ)-1)]
+    have hs : (1414:ℝ)/1000 < Real.sqrt (3-1) := Real.lt_sqrt_of_sq_lt (by norm_num)
+    linarith
   have hh := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 804/1000) h 5
   linarith
 
@@ -67,7 +67,8 @@ theorem cubic_weight_bounds :
     (1:ℝ)/5 < cubicSlope * Real.log (31/25) := by
   refine ⟨by norm_num,?_,?_⟩
   · unfold latticeTheta
-    nlinarith [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 3-1),Real.sqrt_nonneg ((3:ℝ)-1)]
+    have hs : Real.sqrt ((3:ℝ)-1) ≤ 1415/1000 := Real.sqrt_le_iff.mpr (by norm_num)
+    linarith
   · have hl := Real.log_lt_log (by norm_num : (0:ℝ)<2^4)
       (by norm_num : (2:ℝ)^4 < (31/25:ℝ)^13)
     rw [Real.log_pow,Real.log_pow] at hl

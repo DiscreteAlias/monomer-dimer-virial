@@ -22,8 +22,7 @@ theorem word_completions (p : Pairing n r) (s : EdgeSet n r) :
       apply hx
       exact (congrArg p.symm (h x hxs)).trans (p.symm_apply_apply _)
     · intro q _ u _ he
-      ext x
-      exact p.symm.injective (Equiv.ext_iff.mp he x)
+      exact Equiv.ext (fun x => p.symm.injective (Equiv.ext_iff.mp he x))
     · intro σ hσ
       refine ⟨σ.trans p,mem_eventSet.mpr ⟨mem_univ _,(word_fits_iff _ _ _).mpr ?_⟩,?_⟩
       · intro x hx

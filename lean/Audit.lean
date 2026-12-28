@@ -40,6 +40,14 @@ open Lean
 #check Virial.RandomMatching.Inventory.growing_count_bound
 #check Virial.RandomMatching.Inventory.growing_poisson
 #check Virial.RandomMatching.Inventory.cubic_joint_poisson
+#check Virial.RandomMatching.Inventory.virialPrefix_floor_simple
+#check Virial.RandomMatching.Inventory.virialPrefix_unbounded
+#check Virial.RandomMatching.Inventory.virial_distribution
+#check Virial.RandomMatching.Inventory.virialLaw_limit
+#check Virial.RandomMatching.Inventory.virialLaw_probability
+#check Virial.RandomMatching.Inventory.virialMass_total
+#check Virial.RandomMatching.Inventory.virialMass_support
+#check Virial.RandomMatching.Inventory.virialMass_cdf
 #print axioms Virial.RandomMatching.Circuit.doubleRows
 #print axioms Virial.RandomMatching.Inventory.mem_graphCycles_iff_connected
 #print axioms Virial.RandomMatching.Inventory.graphObserved_event
@@ -76,6 +84,14 @@ open Lean
 #print axioms Virial.RandomMatching.Inventory.growing_count_bound
 #print axioms Virial.RandomMatching.Inventory.growing_poisson
 #print axioms Virial.RandomMatching.Inventory.cubic_joint_poisson
+#print axioms Virial.RandomMatching.Inventory.virialPrefix_floor_simple
+#print axioms Virial.RandomMatching.Inventory.virialPrefix_unbounded
+#print axioms Virial.RandomMatching.Inventory.virial_distribution
+#print axioms Virial.RandomMatching.Inventory.virialLaw_limit
+#print axioms Virial.RandomMatching.Inventory.virialLaw_probability
+#print axioms Virial.RandomMatching.Inventory.virialMass_total
+#print axioms Virial.RandomMatching.Inventory.virialMass_support
+#print axioms Virial.RandomMatching.Inventory.virialMass_cdf
 
 -- Full-triangle maxima, growing-order estimates and the scope of the count comparison.
 #check Virial.RandomMatching.matching_maxima

@@ -71,13 +71,15 @@ theorem closedRows_edgeLabel (hp : SimplePair p) (s : EdgeSet n r) :
   have hl (i : Fin n) :
       ((s.image (edgeLabel p)).filter (fun x => x.1 = i)).card =
       (s.filter (fun x => x.1 = i)).card := by
-    rw [filter_image, card_image_of_injective _ hinj] <;> rfl
+    rw [filter_image, card_image_of_injective _ hinj]
+    rfl
   have hr (i : Fin n) :
       (((s.image (edgeLabel p)).image (transposePair n)).filter (fun x => x.1 = i)).card =
       ((s.image p).filter (fun x => x.1 = i)).card := by
     rw [filter_image, card_image_of_injective _ (transposePair n).injective,
       filter_image, card_image_of_injective _ hinj,
-      filter_image, card_image_of_injective _ p.injective] <;> rfl
+      filter_image, card_image_of_injective _ p.injective]
+    rfl
   simp only [ClosedRows, Eligible, hl, hr]
 
 private theorem edge_subset {s t : EdgeSet n r} (hp : SimplePair p)

@@ -33,7 +33,8 @@ private theorem twoRegular_iff :
   have h (i : Fin n) :
       ((s.image (transposePair n)).filter (fun e => e.1 = i)).card =
         (s.filter (fun e => e.2 = i)).card := by
-    rw [filter_image, card_image_of_injective _ (transposePair n).injective] <;> rfl
+    rw [filter_image, card_image_of_injective _ (transposePair n).injective]
+    rfl
   simp only [twoRegular, twiceOn, DoubleRows, h]
 
 private theorem closedRows_iff :
@@ -43,7 +44,8 @@ private theorem closedRows_iff :
   have h (i : Fin n) :
       ((s.image (transposePair n)).filter (fun e => e.1 = i)).card =
         (s.filter (fun e => e.2 = i)).card := by
-    rw [filter_image, card_image_of_injective _ (transposePair n).injective] <;> rfl
+    rw [filter_image, card_image_of_injective _ (transposePair n).injective]
+    rfl
   simp only [ClosedRows, Eligible, h]
 
 private theorem closed_on_component (f : Fin n × Fin n → Fin n) (ht : t ⊆ s)

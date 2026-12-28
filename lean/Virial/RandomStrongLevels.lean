@@ -16,7 +16,7 @@ namespace Virial.RandomMatching
 
 variable {n j : ℕ}
 
-theorem cubic_saddle_ratio {x : ℝ} (hx : 0 ≤ x) (hu : x ≤ 1/1000000) :
+theorem cubic_saddle_ratio {x : ℝ} (hu : x ≤ 1/1000000) :
     (1 + 2 * saddle 2 x) / (Real.sqrt 2 * (1 + saddle 2 x)) ≤ 708/1000 := by
   have hv : 0 ≤ saddle 2 x := Real.sqrt_nonneg _
   have hl : saddle 2 x ≤ 1/2000 := by
@@ -42,7 +42,7 @@ theorem cubic_exp_phi_le (hn : 0 < n) (hj : j ≤ n / 1000000) :
     linarith
   have h := mul_le_mul_of_nonneg_left
     (phi_le_of_ratio le_rfl (by positivity) (by linarith)
-      (cubic_saddle_ratio (by positivity) hu)) hn₀.le
+      (cubic_saddle_ratio hu)) hn₀.le
   rw [← mul_assoc, mul_div_cancel₀ _ hn₀.ne'] at h
   apply (Real.exp_le_exp.mpr h).trans
   rw [Real.exp_nat_mul, Real.exp_log (by norm_num : (0:ℝ) < 708/1000)]

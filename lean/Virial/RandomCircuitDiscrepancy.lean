@@ -128,7 +128,7 @@ theorem meanChange_bound (hn : 0 < n) (hr : 0 < r) (i j : Fin (m+1)) :
     meanChange n r i j ≤ crossError n r i.val j.val := by
   let G := circuitPatterns n r m
   let a := fun w => pairingFraction n r (Fits w)
-  let u := fun w => pairAvg (fun q => circuitCount (force w q) j.val)
+  let u := fun w : Prescription n r => pairAvg (fun q : Pairing n r => circuitCount (force w q) j.val)
   let b := (if i.val = j.val then (1:ℝ) else 0) + cMean n r j.val -
     2 * forcedLoss n r i.val j.val
   have ha : ∑ w ∈ G i, a w = cMean n r i.val := circuitPatterns_mean n r i

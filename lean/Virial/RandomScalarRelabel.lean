@@ -22,7 +22,9 @@ def stub (u : Fin a ↪ Fin n) (x : Stub a r) : Stub n r := (u x.1, x.2)
 
 theorem stub_injective (u : Fin a ↪ Fin n) : Function.Injective (stub (r := r) u) := by
   intro x y h
-  exact Prod.ext (u.injective (congrArg Prod.fst h)) (congrArg Prod.snd h)
+  have h₁ := congrArg Prod.fst h
+  have h₂ := congrArg Prod.snd h
+  exact Prod.ext (u.injective h₁) h₂
 
 theorem eligible_stub (u : Fin a ↪ Fin n) (s : EdgeSet a r) :
     Eligible (s.image (stub u)) ↔ Eligible s := by

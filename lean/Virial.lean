@@ -372,3 +372,8 @@ import Virial.RandomUniversalMaxima
 import Virial.RandomUniversalRate
 import Virial.RandomUniversalScale
 import Virial.RandomUniversalTail
+import Virial.RandomVirialAtoms
+import Virial.RandomVirialCDF
+import Virial.RandomVirialDistribution
+import Virial.RandomVirialMass
+import Virial.RandomVirialStability

@@ -92,8 +92,9 @@ def rename (u v : Fin a ↪ Fin n) (x : Stub a r × Stub a r) : Stub n r × Stub
 theorem rename_injective (u v : Fin a ↪ Fin n) :
     Function.Injective (rename (r := r) u v) := by
   intro x y h
-  exact Prod.ext (stub_injective u (congrArg Prod.fst h))
-    (stub_injective v (congrArg Prod.snd h))
+  have h₁ := congrArg Prod.fst h
+  have h₂ := congrArg Prod.snd h
+  exact Prod.ext (stub_injective u h₁) (stub_injective v h₂)
 
 theorem encode_transport {u v : Fin a ↪ Fin n} {s : EdgeSet a r}
     {p : Pairing a r} {q : Pairing n r}
