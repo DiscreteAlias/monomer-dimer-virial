@@ -39,12 +39,12 @@ theorem ev_exists (hr : G.IsRegularOfDegree d) [Nonempty V] :
     exact G.adjMatrix_mulVec_const_apply_of_regular hr
   have hd : star U * G.adjMatrix ℝ * U = diagonal h.eigenvalues := by
     have ha := h.conjStarAlgAut_star_eigenvectorUnitary
-    rw [Matrix.conjStarAlgAut_star_apply] at ha
+    rw [Unitary.conjStarAlgAut_star_apply] at ha
     simpa only [Matrix.mul_assoc, Function.comp_def, RCLike.ofReal_real_eq_id, id_eq] using ha
   have hu : U * star U = 1 := h.eigenvectorUnitary.property.2
   have he := congrArg (fun M : Matrix V V ℝ => M *ᵥ (star U *ᵥ v)) hd
   change (star U * G.adjMatrix ℝ * U) *ᵥ _ = _ at he
-  rw [Matrix.mulVec_mulVec _ (star U), Matrix.mul_assoc, Matrix.mul_assoc, hu, Matrix.mul_one,
+  rw [Matrix.mulVec_mulVec, Matrix.mul_assoc _ U, hu, Matrix.mul_one,
     ← Matrix.mulVec_mulVec, hv, Matrix.mulVec_smul] at he
   by_contra! hh
   have hz : star U *ᵥ v = 0 := by

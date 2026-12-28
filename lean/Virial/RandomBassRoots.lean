@@ -62,7 +62,7 @@ theorem smaller (hq : 1 < q) (hu : |u| < q+1) : ‖p.x‖ < q := by
     rw [ht] at he
     have hr : t^2 + q = u*t := by exact_mod_cast he
     rw [ht, Complex.norm_real, Real.norm_eq_abs] at hl
-    have ha : |u|*|t| = |t|^2 + q := by
+    have ha : |u| * |t| = |t|^2 + q := by
       rw [← abs_mul, ← hr, sq_abs, abs_of_pos (by positivity)]
     nlinarith [mul_nonneg (sub_nonneg.mpr hl) (sub_nonneg.mpr (hq.le.trans hl)),
       mul_lt_mul_of_pos_right hu (hq'.trans_le hl)]
@@ -86,13 +86,12 @@ theorem hits (hq : 1 < q) {t : ℝ} {z : ℂ} (hl : q ≤ ‖z‖)
     rcases p.split he with hx|hy
     · have heq : z^2 = (q:ℂ)^2 ↔ z = p.y^2 := by
         rw [← hm, ← hx, sq z, mul_right_inj' hn]
-      rw [if_pos hx,heq]
-      split <;> decide
+      by_cases hh : z = p.y^2 <;> simp [heq,hx,hh]
     · have heq : z^2 = (q:ℂ)^2 ↔ z = p.x^2 := by
         rw [← hm, ← hy, sq z, mul_left_inj' hn]
-      rw [if_pos hy,heq]
-      split <;> decide
-  · rw [if_neg hu,if_neg (mt (h0 _ p.squared) hu),if_neg (mt (h0 _ p.swap.squared) hu)]
+      by_cases hh : z = p.x^2 <;> simp [heq,hy,hh]
+  · have hn' : z ≠ p.y^2 := mt (h0 _ p.swap.squared) hu
+    rw [if_neg hu,if_neg (mt (h0 _ p.squared) hu),if_neg hn',zero_add]
 
 end Pair
 

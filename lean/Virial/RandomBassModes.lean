@@ -50,5 +50,54 @@ theorem ihara (hq : 1 < q) (u : ℝ) (z : ℂ) (hl : q ≤ ‖z‖)
     split <;> norm_num
   · rfl
 
+theorem root_lt (hq : 1 < q) (z : ℂ) (hz : z ∈ M.roots) : ‖z‖ < q^2 := by
+  rw [roots,mem_insert,mem_union] at hz
+  rcases hz with rfl|h|h
+  · rw [norm_one]; nlinarith
+  · obtain ⟨i,hi,rfl⟩ := mem_image.mp h
+    rw [fst,norm_pow]
+    exact pow_lt_pow_left₀ ((pair q (M.eig i)).smaller hq (M.strict i hi)) (norm_nonneg _) (by decide)
+  · obtain ⟨i,hi,rfl⟩ := mem_image.mp h
+    rw [snd,norm_pow]
+    exact pow_lt_pow_left₀ ((pair q (M.eig i)).swap.smaller hq (M.strict i hi)) (norm_nonneg _) (by decide)
+
+def moment (m : ℕ) := ∑ z ∈ M.roots, (M.mult z:ℂ)*z^m
+
+theorem point_sum {a : ℂ} (ha : a ∈ M.roots) (k m : ℕ) :
+    (∑ z ∈ M.roots, ((if z = a then k else 0 : ℕ) : ℂ)*z^m) = k*a^m := by
+  rw [sum_eq_single a]
+  · simp
+  · intro z _ hz; rw [if_neg hz,Nat.cast_zero,zero_mul]
+  · exact fun h => (h ha).elim
+
+theorem moment_eq (m : ℕ) : M.moment m = M.extra +
+    ∑ i ∈ M.inside, (powerSum q (M.eig i) (2*m):ℂ) := by
+  unfold moment mult
+  simp only [Nat.cast_add,Nat.cast_sum,add_mul,sum_mul]
+  rw [sum_add_distrib,M.point_sum (mem_insert_self _ _) M.extra m,one_pow,mul_one,sum_comm]
+  congr 1
+  refine sum_congr rfl fun i hi => ?_
+  rw [sum_add_distrib, M.point_sum (M.mem_fst hi),M.point_sum (M.mem_snd hi),
+    Nat.cast_one,one_mul,one_mul,(pair q (M.eig i)).even]
+  rfl
+
+def relative (a : ℝ) (n : ℕ) := ∑ z ∈ M.roots, (M.mult z:ℂ) *
+  (((a:ℂ)^2*z)/(q:ℂ)^2)^(n+1)
+
+theorem relative_zero (hq : 1 < q) {a : ℝ} (ha : 0 ≤ a) (hu : a ≤ 1) :
+    Tendsto (M.relative a) atTop (𝓝 0) := by
+  unfold relative
+  have h (z : ℂ) (hz : z ∈ M.roots) : Tendsto
+      (fun n : ℕ => (M.mult z:ℂ)*(((a:ℂ)^2*z)/(q:ℂ)^2)^(n+1)) atTop (𝓝 0) := by
+    have ht : ‖(a:ℂ)^2 * z / (q:ℂ)^2‖ < 1 := by
+      rw [norm_div,norm_mul,norm_pow,norm_pow,Complex.norm_real,Complex.norm_real,
+        Real.norm_eq_abs,Real.norm_eq_abs,abs_of_nonneg ha,abs_of_pos (by linarith : 0 < q),
+        div_lt_one (by nlinarith : 0 < q^2)]
+      exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ ha hu)).trans_lt (M.root_lt hq z hz)
+    have he := (tendsto_pow_atTop_nhds_zero_of_norm_lt_one ht).comp (tendsto_add_atTop_nat 1)
+    simpa only [mul_zero,Function.comp_def] using he.const_mul (M.mult z:ℂ)
+  simpa using tendsto_finsetSum M.roots h
+
 end Modes
+
 end Virial.RandomMatching.Inverse.Bass

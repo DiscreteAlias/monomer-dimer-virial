@@ -52,13 +52,13 @@ theorem count_neg (hs : Signs G) (t : ℝ) :
     count h.eigenvalues (-t) = count h.eigenvalues t := by
   let f := fun i => -h.eigenvalues i
   have he : (-(G.adjMatrix ℝ)).charpoly = ∏ i, (X - C (f i)) := by
-    have ha : -(G.adjMatrix ℝ) = Matrix.conjStarAlgAut ℝ _ h.eigenvectorUnitary (diagonal f) := by
+    have ha : -(G.adjMatrix ℝ) = Unitary.conjStarAlgAut ℝ _ h.eigenvectorUnitary (diagonal f) := by
       conv_lhs => rw [h.spectral_theorem]
       rw [← map_neg]
       congr 1
       ext i j
       simp [Matrix.diagonal_apply,f]
-    rw [ha,Matrix.conjStarAlgAut_apply,Matrix.charpoly_mul_comm,← Matrix.mul_assoc]
+    rw [ha,Unitary.conjStarAlgAut_apply,Matrix.charpoly_mul_comm,← Matrix.mul_assoc]
     simp [Matrix.charpoly_diagonal]
   rw [hs.charpoly] at he
   have hr : (G.adjMatrix ℝ).charpoly.roots = univ.val.map f := by

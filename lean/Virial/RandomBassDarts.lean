@@ -52,7 +52,7 @@ theorem adjacency : (origin G)ᵀ * target G = G.adjMatrix ℝ := by
     · simp [origin,target,a]
     · intro e _ he
       by_cases hi : e.fst = i
-      · have hj : e.snd ≠ j := fun hj => he (Dart.ext (Prod.ext hi hj))
+      · have hj : e.snd ≠ j := fun hj => he (Dart.ext _ _ (Prod.ext hi hj))
         simp [target,hj]
       · simp [origin,hi]
     · simp
@@ -69,9 +69,9 @@ theorem origin_sq (hr : G.IsRegularOfDegree d) :
   rw [Matrix.mul_apply, sub_add_cancel, Matrix.smul_apply, Matrix.one_apply]
   by_cases h : i = j
   · subst j
-    simp only [origin,Matrix.transpose_apply,Matrix.of_apply,ite_mul,one_mul,zero_mul,
-      ite_self,if_true,if_pos rfl, smul_eq_mul, mul_one]
-    simp [← Finset.sum_filter, source_count, hr.degree_eq]
+    rw [if_pos rfl,smul_eq_mul,mul_one,← hr.degree_eq i,← source_count G i,← sum_boole]
+    refine sum_congr rfl fun e _ => ?_
+    by_cases he : e.fst = i <;> simp [origin,he]
   · rw [if_neg h,smul_zero]
     refine sum_eq_zero fun e _ => ?_
     by_cases hi : e.fst = i
