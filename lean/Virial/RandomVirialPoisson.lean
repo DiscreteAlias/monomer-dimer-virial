@@ -35,7 +35,7 @@ theorem virial_poisson_transfer (hr : 3 ≤ r) (hc : 0 < c)
   have h₄ := onMatch_lower hn h₁.1
     (fun p => |fullVirial p - virialPrefix r (logCut c n) (circuitCount p)| < a)
     (fun p v => |fullVirial p - virialPrefix r (logCut c n) (extend v)| < a)
-    (fun p => by rw [virialPrefix_extend])
+    (fun p => by simp only [virialPrefix_extend])
   linarith only [h₁.2,h₂,h₃,h₄]
 
 end Virial.RandomMatching.Inventory
