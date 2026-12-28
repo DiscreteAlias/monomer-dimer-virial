@@ -415,3 +415,4 @@ import Virial.RandomSingleDecoder
 import Virial.RandomSpectralThreshold
 import Virial.RandomSpectralPrecision
 import Virial.RandomSpectralAffinity
+import Virial.RandomSingleExperiment

@@ -61,8 +61,7 @@ theorem product_affinity (a b : Means) (m : ℕ) :
       Real.sqrt_prod _ (fun i _ => mass_nonneg (b.nonneg i.val) _), ← prod_mul_distrib]
     simp only [root_mass (a.nonneg _) (b.nonneg _), prod_mul_distrib,
       ← Real.exp_sum, ← Finset.sum_div, ← Finset.sum_neg_distrib]
-    rw [← Fin.sum_univ_eq_sum_range (energy a b) m]
-    rfl
+    rw [← Fin.sum_univ_eq_sum_range (fun i => -energy a b i) m] <;> rfl
   have t := ((productLaw (geometricMean a b) m).total.mul_left
     (Real.exp (-(∑ i ∈ range m, energy a b i)/2))).tsum_eq
   simp only [affinity, h]
@@ -134,7 +133,8 @@ theorem subcritical_test_bound (μ ν : Means) (hs : Summable (energy μ ν)) :
   apply pow_le_pow_left₀ ha.le _ 2
   rw [product_affinity]
   apply Real.exp_le_exp.mpr
-  have h := hs.sum_le_tsum (range m) (fun j _ => sq_nonneg _)
+  have h : (∑ j ∈ range m, energy μ ν j) ≤ ∑' j, energy μ ν j :=
+    hs.sum_le_tsum (range m) (fun j _ => sq_nonneg _)
   linarith
 
 end Virial.RandomMatching.Inverse.Estimation
