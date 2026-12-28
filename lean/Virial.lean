@@ -425,3 +425,5 @@ import Virial.RandomSinglePrecision
 import Virial.RandomSingleBits
 import Virial.RandomSingleLower
 import Virial.RandomSingleMass
+import Virial.RandomSingleTesting
+import Virial.RandomSingleWindow

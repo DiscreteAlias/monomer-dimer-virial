@@ -84,7 +84,7 @@ theorem eligible_card_sum (p : Pairing n r) (j : ℕ) :
   rw [sum_product, eligiblePairs, ← sum_boole]
   refine sum_congr rfl fun s hs => ?_
   have ht := (mem_eligibleSets.mp hs).1
-  simp [imageEvent, mem_eligibleSets, card_image_of_injective _ p.injective, ht]
+  simp [imageEvent, sum_ite_eq, mem_eligibleSets, card_image_of_injective _ p.injective, ht]
 
 def Sparse (P : Law (Pairing n r)) (A : ℝ) (k : ℕ) : Prop :=
   ∀ j ≤ k, ∀ t ∈ eligibleSets n r j ×ˢ eligibleSets n r j,
@@ -131,6 +131,7 @@ theorem sparse_sum {P : Law (Pairing n r)} (hA : 0 ≤ A) (hk : k ≤ n)
   rw [sum_comm]
   have hsum : ∑ j ∈ range (k+1), (1/2:ℝ)^j ≤ 2 := by
     rw [geom_sum_eq (by norm_num : (1/2:ℝ) ≠ 1)]
+    rw [show (1/2 : ℝ) - 1 = -(1/2) by norm_num, div_neg, div_div_eq_mul_div, div_one]
     linarith [show 0 < (1/2:ℝ)^(k+1) by positivity]
   refine le_trans (sum_le_sum ?_) hsum
   intro j hj
@@ -156,7 +157,7 @@ theorem sparse_tight {l : Filter ℕ} {P : (n : ℕ) → Law (Pairing n r)} {k :
   apply sum_le_sum
   intro p _
   by_cases h : 3/ε < Inverse.mass (loopCoeff p) (k n) S
-  · rw [Set.indicator_of_mem (Set.mem_setOf.mpr h), mul_comm]
+  · rw [Set.indicator_of_mem (show p ∈ {u | 3/ε < Inverse.mass (loopCoeff u) (k n) S} from h), mul_comm]
     exact mul_le_mul_of_nonneg_left h.le ((P n).nonneg p)
   · rw [Set.indicator_of_notMem (show p ∉ {u | 3/ε < Inverse.mass (loopCoeff u) (k n) S} from h),
         mul_zero]
