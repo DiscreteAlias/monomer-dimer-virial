@@ -5,6 +5,8 @@ open Lean
 
 -- Finite spectra and random lifts.
 #check Virial.RandomMatching.Inverse.Bass.Incidence.even_trace
+#check Virial.RandomMatching.Inverse.Bass.trace_formula
+#check Virial.RandomMatching.Inverse.Bass.trace_nonneg
 
 -- Inverse results for matching counts.
 #check Virial.RandomMatching.Inverse.central_zero
