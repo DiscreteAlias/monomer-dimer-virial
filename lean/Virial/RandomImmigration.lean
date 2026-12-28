@@ -152,9 +152,7 @@ private theorem prev_sum (f : ℕ → ℝ) (m : ℕ) :
   | zero => simp
   | succ m =>
     rw [sum_range_succ' (fun j => |prev f j|),sum_range_succ (fun j => |f j|)]
-    have h : (∑ j ∈ range m, |f j|) ≤ (∑ j ∈ range m, |f j|) + |f m| :=
-      le_add_of_nonneg_right (abs_nonneg _)
-    simpa [prev] using h
+    simp [prev]
 
 private theorem diff_sum (f : ℕ → ℝ) (m : ℕ) :
     (∑ j ∈ range m, |D f j|) ≤ 2 * ∑ j ∈ range m, |f j| := by
@@ -225,7 +223,8 @@ theorem D_smooth {a u : ℝ} (ha : 0 < a) (hu : 0 < u) (hv : u ≤ 1) (n : ℕ) 
   refine finite_sum s fun m =>
     iterate_sum (v := fun k => D (K a u k)) hu.le hv (D_succ a u) ?_ n m
   intro l
-  rw [K,D_mass]
+  change (∑ j ∈ range l, |D (mass (u*a)) j|) ≤ 1 / Real.sqrt (u*a)
+  rw [D_mass]
   exact shift_prefix (mul_pos hu ha) l
 
 theorem DD_mass_mul (a : ℝ) (y : ℕ) :
@@ -260,7 +259,7 @@ private theorem DD_prefix {a : ℝ} (ha : 0 < a) (m : ℕ) :
       rw [← abs_of_nonneg (sq_nonneg a),← abs_mul,DD_mass_mul,abs_mul,
         abs_of_nonneg (mass_nonneg ha.le j)]
       have ht := abs_sub (((j:ℝ)-a)^2) (j:ℝ)
-      rw [abs_of_nonneg (sq_nonneg _),abs_of_nonneg (Nat.cast_nonneg _)] at ht
+      rw [abs_of_nonneg (sq_nonneg ((j:ℝ)-a)),abs_of_nonneg (Nat.cast_nonneg (α := ℝ) j)] at ht
       exact (mul_le_mul_of_nonneg_right ht (mass_nonneg ha.le _)).trans_eq (by ring)
     _ ≤ a + a := by
       rw [sum_add_distrib]
@@ -272,7 +271,6 @@ theorem DD_smooth {a u : ℝ} (ha : 0 < a) (hu : 0 < u) (hv : u ≤ 1) (n : ℕ)
   refine finite_sum s fun m =>
     iterate_sum (v := fun k => D (D (K a u k))) hu.le hv (DD_succ a u) ?_ n m
   intro l
-  rw [K]
   exact DD_prefix (mul_pos hu ha) l
 
 end Virial.RandomMatching.Stein.Flow

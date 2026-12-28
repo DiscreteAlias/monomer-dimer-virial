@@ -182,10 +182,14 @@ theorem virial_distribution (hr : 3 ≤ r) {x : ℝ} (hx : ContinuousAt (virialC
   obtain ⟨d,hd,h⟩ := Metric.continuousAt_iff.mp hx (ε/2) he'
   let a := d/2
   have ha : 0 < a := by unfold a; positivity
-  have hl := h (y := x-a) (by rw [Real.dist_eq,sub_right_comm,sub_self,zero_sub,
-    abs_neg,abs_of_pos ha]; unfold a; linarith)
-  have hu := h (y := x+a) (by rw [Real.dist_eq,add_sub_cancel_left,
-    abs_of_pos ha]; unfold a; linarith)
+  have hl := h (show dist (x-a) x < d by
+    rw [Real.dist_eq, show x-a-x = -a by ring, abs_neg, abs_of_pos ha]
+    unfold a
+    linarith)
+  have hu := h (show dist (x+a) x < d by
+    rw [Real.dist_eq, show x+a-x = a by ring, abs_of_pos ha]
+    unfold a
+    linarith)
   rw [Real.dist_eq,abs_lt] at hl hu
   filter_upwards [virialCDF_bounds hr x ha he'] with n hn
   rw [Real.dist_eq,abs_lt]

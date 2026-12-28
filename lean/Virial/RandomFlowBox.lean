@@ -50,10 +50,8 @@ theorem box_one (S : Finset (Counts (Fin k))) (f : Fin k → ℕ → ℝ) (i : F
   intro l s
   by_cases he : l = i
   · subst l
-    rw [if_pos rfl]
-    exact hi s
-  · rw [if_neg he]
-    exact h l he s
+    simpa only [if_pos rfl] using hi s
+  · simpa only [if_neg he] using h l he s
 
 theorem box_two (S : Finset (Counts (Fin k))) (f : Fin k → ℕ → ℝ)
     (i j : Fin k) (hij : i ≠ j) {A B : ℝ}

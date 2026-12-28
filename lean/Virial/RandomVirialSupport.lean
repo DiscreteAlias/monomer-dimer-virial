@@ -1,4 +1,5 @@
 import Virial.RandomVirialMass
+import Virial.RandomVirialCDF
 
 /-!
 # The limiting virial law has unbounded support and a positive lower bound
@@ -16,14 +17,6 @@ namespace Virial.RandomMatching.Inventory
 
 variable {r : ℕ}
 
-theorem virialCDF_le_prefix (hr : 3 ≤ r) (x : ℝ) (b : ℕ) :
-    virialCDF r x ≤ finiteVirialCDF r (b+2) x := by
-  have h : BddBelow (Set.range (fun a : ℕ => finiteVirialCDF r (a+2) x)) := by
-    refine ⟨0,?_⟩
-    rintro _ ⟨a,rfl⟩
-    exact (poissonEvent_bounds hr _).1
-  exact ciInf_le h b
-
 theorem virialCDF_zero_below (hr : 3 ≤ r) {x : ℝ} (hx : x < virialFloor r) :
     virialCDF r x = 0 := by
   have hz (v : Vector 2) : (if virialPrefix r 2 (extend v) ≤ x then poisson r 2 v else 0) = 0 := by
@@ -34,7 +27,7 @@ theorem virialCDF_zero_below (hr : 3 ≤ r) {x : ℝ} (hx : x < virialFloor r) :
     · rfl
   have h : finiteVirialCDF r 2 x = 0 := by
     simp only [finiteVirialCDF,poissonEvent,hz,tsum_zero]
-  refine le_antisymm ((virialCDF_le_prefix hr x 0).trans_eq h) ?_
+  refine le_antisymm ((virialCDF_le_prefix hr 0 x).trans_eq h) ?_
   rw [← virialEvent_cdf hr x]
   exact (virialEvent_bounds hr _).1
 
@@ -54,7 +47,7 @@ theorem virialCDF_lt_one (hr : 3 ≤ r) (x : ℝ) : virialCDF r x < 1 := by
   have h₀ : finiteVirialEvent r 4 (fun _ => True) = 1 := by
     simp only [finiteVirialEvent,poissonEvent,if_true,(poisson_total hr 4).tsum_eq]
   rw [hf,h₀] at he
-  refine lt_of_le_of_lt (virialCDF_le_prefix hr x 2) ?_
+  refine lt_of_le_of_lt (virialCDF_le_prefix hr 2 x) ?_
   change finiteVirialEvent r 4 (fun y => y ≤ x) < 1
   linarith only [ht,he]
 

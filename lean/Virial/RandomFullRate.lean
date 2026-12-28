@@ -83,7 +83,7 @@ private theorem kernel_bound {q M a b R X : ℝ} (hq : 1 ≤ q) (hm : 1 ≤ m)
   have hl' := Real.log_nonneg (show 1 ≤ 2*q by linarith)
   refine (mul_le_mul_of_nonneg_left hx (show 0 ≤ 6*Real.log (1+M)/M by positivity)).trans ?_
   calc
-    _ = 6 * Real.log (1+M) * R * M * a * b := by field_simp <;> ring
+    _ = 6 * Real.log (1+M) * R * M * a * b := by field_simp
     _ ≤ 6 * ((m:ℝ)*Real.log (2*q)) * R * q^m * (m:ℝ) * (m:ℝ) := by gcongr
     _ = _ := by ring
 

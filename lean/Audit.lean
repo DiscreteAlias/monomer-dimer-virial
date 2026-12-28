@@ -63,6 +63,25 @@ open Lean
 #check Virial.RandomMatching.Inventory.logarithmic_count_bound
 #check Virial.RandomMatching.Inventory.logarithmic_poisson
 #check Virial.RandomMatching.Inventory.full_joint_poisson
+#check Virial.RandomMatching.graphCenter_asymptotic
+#check Virial.RandomMatching.graphScale_asymptotic
+#check Virial.RandomMatching.Inventory.graphTable_marginals
+#check Virial.RandomMatching.Inventory.graph_logarithmic_coupling
+#check Virial.RandomMatching.Inventory.graph_joint_poisson
+#check Virial.RandomMatching.Inventory.graph_slope_exists
+#check Virial.RandomMatching.Profile.binomialMass_total
+#check Virial.RandomMatching.Profile.critical_cycleTarget
+#check Virial.RandomMatching.Profile.scaled_cycleTarget
+#check Virial.RandomMatching.Profile.poisson_remainder_le
+#check Virial.RandomMatching.Profile.scaled_remainder_le
+#check Virial.RandomMatching.graphCenter_step_zero
+#check Virial.RandomMatching.latticePeak_subsequence
+#check Virial.RandomMatching.latticeProfile_half_step
+#check Virial.RandomMatching.graphPowerScale_subsequence
+#check Virial.RandomMatching.graphPowerScale_oscillates
+#check Virial.RandomMatching.Profile.scaledWeight_tendsto
+#check Virial.RandomMatching.Profile.weight_variance
+#check Virial.RandomMatching.Profile.scaled_variance
 #print axioms Virial.RandomMatching.Circuit.doubleRows
 #print axioms Virial.RandomMatching.Inventory.mem_graphCycles_iff_connected
 #print axioms Virial.RandomMatching.Inventory.graphObserved_event
@@ -122,6 +141,25 @@ open Lean
 #print axioms Virial.RandomMatching.Inventory.logarithmic_count_bound
 #print axioms Virial.RandomMatching.Inventory.logarithmic_poisson
 #print axioms Virial.RandomMatching.Inventory.full_joint_poisson
+#print axioms Virial.RandomMatching.graphCenter_asymptotic
+#print axioms Virial.RandomMatching.graphScale_asymptotic
+#print axioms Virial.RandomMatching.Inventory.graphTable_marginals
+#print axioms Virial.RandomMatching.Inventory.graph_logarithmic_coupling
+#print axioms Virial.RandomMatching.Inventory.graph_joint_poisson
+#print axioms Virial.RandomMatching.Inventory.graph_slope_exists
+#print axioms Virial.RandomMatching.Profile.binomialMass_total
+#print axioms Virial.RandomMatching.Profile.critical_cycleTarget
+#print axioms Virial.RandomMatching.Profile.scaled_cycleTarget
+#print axioms Virial.RandomMatching.Profile.poisson_remainder_le
+#print axioms Virial.RandomMatching.Profile.scaled_remainder_le
+#print axioms Virial.RandomMatching.graphCenter_step_zero
+#print axioms Virial.RandomMatching.latticePeak_subsequence
+#print axioms Virial.RandomMatching.latticeProfile_half_step
+#print axioms Virial.RandomMatching.graphPowerScale_subsequence
+#print axioms Virial.RandomMatching.graphPowerScale_oscillates
+#print axioms Virial.RandomMatching.Profile.scaledWeight_tendsto
+#print axioms Virial.RandomMatching.Profile.weight_variance
+#print axioms Virial.RandomMatching.Profile.scaled_variance
 
 -- Full-triangle maxima, growing-order estimates and the scope of the count comparison.
 #check Virial.RandomMatching.matching_maxima
