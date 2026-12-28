@@ -20,7 +20,9 @@ def expectation {X : Type} [Fintype X] (P : Law X) (f : X → ℝ) : ℝ :=
   ∑ x, P.mass x * f x
 
 theorem total {X : Type} [Fintype X] (P : Law X) : ∑ x, P.mass x = 1 := by
-  rw [← tsum_fintype, P.total.tsum_eq]
+  have ht := P.total.tsum_eq
+  rw [tsum_fintype] at ht
+  exact ht
 
 def types {K : Type} (u v : Stub n r → K) : Finset (Pairing n r) :=
   univ.filter fun p => ∀ x, v (p x) = u x
@@ -114,14 +116,15 @@ theorem force_condition (hP : Blocks P A) (s : Prescription n r) (f : Pairing n 
     expectation P (fun p => if Fits s p then f p else 0) =
       prob P s * expectation P (fun p => f (force s p)) := by
   obtain ⟨D,u,v,w,_,he⟩ := hP
-  rw [prob, expectation_types he, expectation_types he, expectation_types he,
+  have et := expectation_types (P := P) (u := u) (v := v) (w := w) he
+  rw [prob, et, et, et,
     ← sum_filter,← sum_filter]
   by_cases h : ((types u v).filter (Fits s)).Nonempty
   · obtain ⟨a,ha⟩ := h
     obtain ⟨hat,haf⟩ := mem_filter.mp ha
     have h₁ := force_sum hat haf (fun _ => 1)
     have h₂ : w * (∑ _p ∈ types u v, (1:ℝ)) = 1 := by
-      rw [← expectation_types he (fun _ => 1)]
+      rw [← et (fun _ => 1)]
       simp [expectation,total]
     rw [h₁] at h₂
     rw [force_sum hat haf f]
@@ -129,6 +132,6 @@ theorem force_condition (hP : Blocks P A) (s : Prescription n r) (f : Pairing n 
   · rw [not_nonempty_iff_eq_empty.mp h,sum_empty,sum_empty,mul_zero,zero_mul]
 
 theorem nonneg (P : Law (Pairing n r)) (s : Prescription n r) : 0 ≤ prob P s := by
-  exact sum_nonneg (fun p _ => mul_nonneg (P.nonneg p) (by split <;> norm_num))
+  exact sum_nonneg (fun p _ => mul_nonneg (P.nonneg p) (by dsimp only; split <;> norm_num))
 
 end Virial.RandomMatching.Inverse.Lift

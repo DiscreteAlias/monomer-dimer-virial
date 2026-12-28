@@ -66,7 +66,7 @@ theorem comparable (hq : 1 < q) (ha : 0 ≤ a) (hu : a ≤ 1) :
   have hb : 0 ≤ Spectrum.baseline q n := by unfold Spectrum.baseline; positivity
   have he := congrArg norm (T.rates_ratio hq ha hu n (by omega))
   rw [norm_mul, norm_mul, Complex.norm_real, Complex.norm_real, Real.norm_eq_abs,
-    Real.norm_eq_abs, abs_of_nonneg hb, norm_ofNat] at he
+    Real.norm_eq_abs, abs_of_nonneg hb, show ‖(2:ℂ)‖ = 2 by norm_num] at he
   have hh := mul_le_of_le_one_right hb (le_of_lt hs)
   constructor <;> linarith [le_abs_self ((T.rates ha hu).rate n - Spectrum.baseline q n),
     neg_le_abs ((T.rates ha hu).rate n - Spectrum.baseline q n)]

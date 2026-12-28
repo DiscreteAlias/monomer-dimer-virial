@@ -20,6 +20,8 @@ open Lean
 #check Virial.RandomMatching.Inverse.Bass.recover_polynomial
 #check Virial.RandomMatching.Inverse.Lift.force_condition
 #check Virial.RandomMatching.Inverse.Lift.force_typed
+#check Virial.RandomMatching.Inverse.Lift.size_bias
+#check Virial.RandomMatching.Inverse.Lift.poisson_bound
 
 -- Inverse results for matching counts.
 #check Virial.RandomMatching.Inverse.central_zero
