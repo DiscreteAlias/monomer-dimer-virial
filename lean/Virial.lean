@@ -439,3 +439,4 @@ import Virial.RandomBassBipartite
 import Virial.RandomBassProfile
 import Virial.RandomBassGraph
 import Virial.RandomBassRecovery
+import Virial.RandomLiftForce

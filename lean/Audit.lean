@@ -18,6 +18,8 @@ open Lean
 #check Virial.RandomMatching.Inverse.Bass.graph_rates
 #check Virial.RandomMatching.Inverse.Bass.Base.characteristic_eq
 #check Virial.RandomMatching.Inverse.Bass.recover_polynomial
+#check Virial.RandomMatching.Inverse.Lift.force_condition
+#check Virial.RandomMatching.Inverse.Lift.force_typed
 
 -- Inverse results for matching counts.
 #check Virial.RandomMatching.Inverse.central_zero

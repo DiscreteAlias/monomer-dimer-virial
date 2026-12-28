@@ -96,7 +96,7 @@ theorem relative_zero (hq : 1 < q) {a : ℝ} (ha : 0 ≤ a) (hu : a ≤ 1) :
       exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ ha hu)).trans_lt (M.root_lt hq z hz)
     have he := (tendsto_pow_atTop_nhds_zero_of_norm_lt_one ht).comp (tendsto_add_atTop_nat 1)
     simpa only [mul_zero,Function.comp_def] using he.const_mul (M.mult z:ℂ)
-  simpa using tendsto_finsetSum M.roots h
+  simpa using tendsto_finset_sum M.roots h
 
 end Modes
 

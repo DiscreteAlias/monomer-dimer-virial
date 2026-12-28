@@ -57,7 +57,7 @@ theorem count_neg (hs : Signs G) (t : ℝ) :
       rw [← map_neg]
       congr 1
       ext i j
-      simp [Matrix.diagonal_apply,f]
+      by_cases hx : i = j <;> simp [Matrix.diagonal_apply,f,hx]
     rw [ha,Unitary.conjStarAlgAut_apply,Matrix.charpoly_mul_comm,← Matrix.mul_assoc]
     simp [Matrix.charpoly_diagonal]
   rw [hs.charpoly] at he
@@ -83,14 +83,15 @@ theorem count_extreme (hr : G.IsRegularOfDegree d) (hc : G.Connected) (hs : Sign
     (univ.filter fun i => |h.eigenvalues i| = (d:ℝ)).card = 2 := by
   have he : (univ.filter fun i => |h.eigenvalues i| = (d:ℝ)).card =
       count h.eigenvalues d + count h.eigenvalues (-d) := by
-    rw [← Finset.sum_boole, count,count,← sum_add_distrib]
+    have hh (s : Finset V) : s.card = ∑ _i ∈ s, (1:ℕ) := by simp
+    rw [hh, sum_filter, count,count,← sum_add_distrib]
     apply sum_congr rfl
     intro i _
     have hp : 0 < (d:ℝ) := by exact_mod_cast hd
     rcases le_total 0 (h.eigenvalues i) with hu|hu
     · rw [abs_of_nonneg hu,if_neg (show h.eigenvalues i ≠ -(d:ℝ) by linarith),add_zero]
-    · rw [abs_of_nonpos hu,if_neg (show h.eigenvalues i ≠ (d:ℝ) by linarith),zero_add,
-        neg_eq_iff_eq_neg]
+    · rw [abs_of_nonpos hu,if_neg (show h.eigenvalues i ≠ (d:ℝ) by linarith),zero_add]
+      simp [neg_eq_iff_eq_neg]
   rw [he, count_neg h hs,count_top h hr hc]
 
 end Virial.RandomMatching.Inverse.Bass
