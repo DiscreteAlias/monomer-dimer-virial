@@ -22,6 +22,8 @@ open Lean
 #check Virial.RandomMatching.Inverse.depth_price
 #check Virial.RandomMatching.Inverse.fromCycles_correct
 #check Virial.RandomMatching.Inverse.matching_obstruction
+#check Virial.RandomMatching.Inverse.Profile.noiseless_separation
+#check Virial.RandomMatching.Inverse.Profile.separated_of_visible
 
 -- Cycle laws and the full graph and virial comparisons.
 #check Virial.RandomMatching.Circuit.doubleRows
