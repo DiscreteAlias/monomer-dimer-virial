@@ -203,4 +203,69 @@ theorem ref_lower {n r i k : ℕ} (hr : 2 ≤ r) (hk : 2 ≤ k) (hik : i + k ≤
     rw [hu']
     constructor <;> linarith only [hU, hN, hmono]
 
+private theorem scaled_ker_pair (n m : ℕ) (hm : m+2 ≤ n) :
+    (n.choose (m+2) : ℝ) * logKernel m 0 n =
+      ((n:ℝ) - (m+1 : ℝ)) / (((m:ℝ)+2) * (m+1)) ∧
+    (n.choose (m+2) : ℝ) * (logKernel (m+1) 0 n * (1/2)) =
+      1 / (2 * ((m:ℝ)+2)) := by
+  have hd := desc_cast_pos hm
+  have hd' := desc_cast_pos (show m+1 ≤ n by omega)
+  have he : (n.descFactorial (m+2) : ℝ) =
+      ((n:ℝ) - (m+1:ℝ)) * (n.descFactorial (m+1) : ℝ) := by
+    rw [Nat.descFactorial_succ n (m+1), Nat.cast_mul, Nat.cast_sub (by omega)]
+    norm_num
+  have hf : (n.descFactorial (m+2) : ℝ) =
+      ((m:ℝ)+2) * (↑(m+1).factorial * (n.choose (m+2) : ℝ)) := by
+    rw [Nat.descFactorial_eq_factorial_mul_choose, Nat.factorial_succ (m+1)]
+    push_cast
+    ring
+  rw [logKernel_nat m 0 n (Nat.zero_le _), logKernel_nat (m+1) 0 n (Nat.zero_le _),
+    Nat.sub_zero]
+  constructor
+  · have hh := he.symm.trans hf
+    rw [Nat.factorial_succ m, Nat.cast_mul, Nat.cast_add_one] at hh
+    field_simp
+    linarith only [hh]
+  · field_simp
+    linarith only [hf]
+
+/-- Sharp lower margins on the two scales, including the last possible order. -/
+theorem scaled_margins {n r k : ℕ} (hr : 2 ≤ r) (hk : 2 ≤ k) (hkn : k ≤ n) :
+    ((n:ℝ) - k + 1) / ((k:ℝ) * (k-1)) ≤ coeff n (uRef n r) k ∧
+    1 / (2 * (k:ℝ)) +
+      n.choose k * (((k-2).factorial : ℝ) / ((r:ℝ)*n)^(k-1)) ≤ coeff n (dRef n r) k := by
+  obtain ⟨m,rfl⟩ : ∃ m, k = m+2 := ⟨k-2,by omega⟩
+  have hn : n < r*n := by have := Nat.mul_le_mul_right n hr; omega
+  have hnr : (n:ℝ) < (r:ℝ)*n := by exact_mod_cast hn
+  have hmn : (m:ℝ) + 2 ≤ n := by exact_mod_cast hkn
+  have hN := logKernel_power m 0 (r*n) (by omega)
+  rw [Nat.cast_mul] at hN
+  have hN' := hN.trans (logStep_neg_bound m 0 (by push_cast; linarith))
+  have hmono : logStep (m+1) 0 n ≤ logStep (m+1) 0 ((r:ℝ)*n) := by
+    have h := logStep_bound (m+1) 0 (by push_cast; linarith) hnr
+    have h₀ := logKernel_nonneg (m+1) 0 (a := (r:ℝ)*n) (by push_cast; linarith)
+    exact sub_nonneg.mp ((mul_nonneg h₀ (sub_nonneg.mpr hnr.le)).trans h)
+  have hu := logStep_neg_bound m 0 (a := (n:ℝ)) (by push_cast; linarith)
+  have hd := logStep_bound (m+1) 0 (a := (n:ℝ)) (b := (n:ℝ)-1/2)
+    (by push_cast; linarith) (by linarith)
+  rw [sub_sub_cancel] at hd
+  obtain ⟨h₁,h₂⟩ := scaled_ker_pair n m hkn
+  have hc : 0 ≤ (n.choose (m+2) : ℝ) := by positivity
+  constructor
+  · have he : diff (m+2) (uRef n r) 0 =
+        -2 * logStep (m+1) 0 n + logStep (m+1) 0 ((r:ℝ)*n) := by
+      unfold uRef logStep
+      simp only [diff_add, diff_mul]
+    rw [coeff, he, show (↑(m+2):ℝ) = (m:ℝ)+2 by norm_num,
+      show (m:ℝ)+2-1 = (m:ℝ)+1 by ring,
+      show (n:ℝ)-((m:ℝ)+2)+1 = (n:ℝ)-((m:ℝ)+1) by ring, ← h₁]
+    exact mul_le_mul_of_nonneg_left (by linarith only [hu,hmono]) hc
+  · have he : diff (m+2) (dRef n r) 0 =
+        logStep (m+1) 0 n - logStep (m+1) 0 ((n:ℝ)-1/2) - logStep (m+1) 0 ((r:ℝ)*n) := by
+      unfold dRef logStep
+      simp only [diff_sub]
+    rw [coeff, he, show (↑(m+2):ℝ) = (m:ℝ)+2 by norm_num, ← h₂,
+      show m+2-1 = m+1 by omega, show m+2-2 = m by omega, ← mul_add]
+    exact mul_le_mul_of_nonneg_left (by linarith only [hd,hN']) hc
+
 end Virial.RandomMatching

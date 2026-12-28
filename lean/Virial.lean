@@ -208,6 +208,7 @@ import Virial.RandomSquare
 import Virial.RandomStub
 import Virial.RandomSwitch
 import Virial.RandomTail
+import Virial.RandomTruncation
 import Virial.RandomUniform
 import Virial.RandomWalk
 import Virial.RealActivity

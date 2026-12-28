@@ -23,7 +23,8 @@ theorem margin_pos (hr : 2 ≤ r) (hk : 2 ≤ k) (hi : i+k ≤ n)
     (hg : g = dRef n r ∨ g = uRef n r) : 0 < diff k g i := by
   have hp : 0 < ((n-i).choose k : ℝ) := by
     exact_mod_cast Nat.choose_pos (by omega : k ≤ n-i)
-  exact lt_of_lt_of_le (by have : 0 < k := by omega; positivity)
+  have : 0 < k := by omega
+  exact lt_of_lt_of_le (by positivity)
     (ref_lower hr hk hi g hg).2
 
 theorem relativeAt_le_iff {M : ℝ} (h : 0 < diff k g i) :
@@ -43,7 +44,7 @@ theorem relativeAt_le_origin {M : ℝ}
       (ih (k := k+1) (by omega) (by omega))
     rw [relativeAt_le_iff (hg _ _ hk hi)]
     have hs (p : ℕ → ℝ) : diff k p (i+1) = diff k p i + diff (k+1) p i := by
-      rw [diff (k+1)]
+      rw [diff]
       ring
     rw [hs f, hs g, add_sub_add_comm, mul_add]
     exact (abs_add_le _ _).trans (add_le_add h₁ h₂)
