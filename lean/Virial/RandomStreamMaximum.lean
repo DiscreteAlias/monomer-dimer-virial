@@ -92,7 +92,8 @@ theorem streamMax_stable (hr : 3 ≤ r) {δ : ℝ} (hd : 0 < δ) :
     intro p hp
     obtain ⟨a,d,e⟩ := mem_eventSet.mp hp
     refine mem_eventSet.mpr ⟨a,d,?_⟩
-    unfold P
+    change virialPrefix r (m+2) (extend (observed (m+2) p)) ≤
+      virialPrefix r (b+2) (extend (observed (m+2) p))
     rw [virialPrefix_extend,virialPrefix_congr (z' := circuitCount p) r (b+2)
       (fun i hi => extend_observed p i (by omega))]
     exact e.ge

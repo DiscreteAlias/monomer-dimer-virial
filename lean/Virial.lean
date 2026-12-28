@@ -339,6 +339,7 @@ import Virial.WordTruncation
 import Virial.ZeroExtraction
 import Virial.RandomBinomialProfile
 import Virial.RandomBinomialRemainder
+import Virial.RandomBinomialStream
 import Virial.RandomBinomialTail
 import Virial.RandomBinomialWeights
 import Virial.RandomCircuitCross
@@ -349,6 +350,8 @@ import Virial.RandomCircuitOverlap
 import Virial.RandomCircuitOverlapMean
 import Virial.RandomCircuitPatterns
 import Virial.RandomCircuitRate
+import Virial.RandomCommonCoupling
+import Virial.RandomCommonMaxima
 import Virial.RandomCriticalMoments
 import Virial.RandomCubicCutoff
 import Virial.RandomCubicMaxima
@@ -362,7 +365,9 @@ import Virial.RandomFlowIntegral
 import Virial.RandomFlowProduct
 import Virial.RandomFullCoupling
 import Virial.RandomFullRate
+import Virial.RandomGraphKernel
 import Virial.RandomGraphPoisson
+import Virial.RandomGraphStream
 import Virial.RandomGraphTable
 import Virial.RandomGrowingCounts
 import Virial.RandomHalfLengths

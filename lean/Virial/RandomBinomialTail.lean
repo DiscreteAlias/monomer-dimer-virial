@@ -52,7 +52,7 @@ theorem coordinate_deviation_le (hr : 3 ≤ r) (T : Finset (Inventory.Vector m))
   simp only [he]
   refine (le_abs_self _).trans (Flow.box_one T f i ?_ ?_)
   · intro s
-    simpa only [f,if_pos rfl] using absolute_deviation (parameter_nonneg hr i.val) s
+    simpa only [f,if_true] using absolute_deviation (parameter_nonneg hr i.val) s
   · intro l hl s
     have h := mass_nonneg (parameter_nonneg hr l.val)
     simp only [f,if_neg hl,mul_one,abs_of_nonneg (h _)]

@@ -27,7 +27,7 @@ private theorem birth_factor (r : ℕ) (i : Fin (m+1)) (v : Inventory.Vector m)
     refine prod_congr rfl fun l hl => ?_
     simp only [f,g,death,putAt,if_neg (mem_erase.mp hl).1]
   have hi : (v i:ℝ) * f i = parameter r i.val * g i := by
-    simp only [f,g,death,putAt,if_pos rfl]
+    simp only [f,g,death,putAt,if_true]
     obtain ⟨j,hj⟩ := Nat.exists_eq_succ_of_ne_zero hv.ne'
     rw [hj,Nat.cast_succ,Nat.succ_sub_one,mass_step]
   change (∏ l, f l) * (v i : ℝ) = parameter r i.val * ∏ l, g l
@@ -48,7 +48,7 @@ theorem poisson_coordinate_le (hr : 3 ≤ r) (S : Finset (Inventory.Vector m))
     have he := congrFun h l
     by_cases hl : l = i
     · subst l
-      simp only [f,death,putAt,if_pos rfl] at he
+      simp only [f,death,putAt,if_true] at he
       omega
     · simpa only [f,death,putAt,if_neg hl] using he
   calc
@@ -76,7 +76,6 @@ theorem poisson_length_le (hr : 3 ≤ r) (S : Finset (Inventory.Vector m)) (d : 
         rw [mul_sum]
         refine sum_congr rfl fun v _ => ?_
         rw [extend,dif_pos hd,Nat.abs_cast,mul_left_comm]
-        rfl
       _ ≤ (d:ℝ) * parameter r d :=
         mul_le_mul_of_nonneg_left (poisson_coordinate_le hr S i) (by positivity)
       _ ≤ _ := by
@@ -117,7 +116,7 @@ theorem centering_le (hr : 3 ≤ r) (j : ℕ) :
         rw [h₂,parameter,if_neg (by norm_num),hc,zero_sub,abs_neg,
           abs_of_nonneg (by positivity),a_sq hr]
         norm_num
-        <;> nlinarith
+        nlinarith
   · have hj : j = 2*(j/2)+1 := by
       by_contra h
       exact he ⟨j/2,by omega⟩

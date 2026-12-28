@@ -35,7 +35,7 @@ private theorem mixed_same (ha : ∀ i, 0 ≤ a i) (hu : 0 < u) (hv : u ≤ 1)
   refine box_one S (changed i (changed i (row a x u))) i ?_ ?_
   · intro s
     simp [changed, row]
-    exact le_min (DD_sum (ha i) hu.le hv (x i) s) (DD_smooth hi hu hv (x i) s)
+    exact ⟨DD_sum (ha i) hu.le hv (x i) s, DD_smooth hi hu hv (x i) s⟩
   · intro l hl s
     simp only [changed, if_neg hl, row]
     exact K_sum (ha l) hu.le hv (x l) s

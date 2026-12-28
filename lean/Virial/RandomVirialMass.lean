@@ -20,9 +20,9 @@ theorem poisson_event_summable (hr : 3 ≤ r) (P : Vector m → Prop) :
     Summable (fun v => if P v then poisson r m v else 0) := by
   refine Summable.of_nonneg_of_le ?_ ?_ (poisson_total hr m).summable
   · intro v
-    split <;> exacts [poisson_nonneg hr v,le_rfl]
+    split; exacts [poisson_nonneg hr v,le_rfl]
   · intro v
-    split <;> exacts [le_rfl,poisson_nonneg hr v]
+    split; exacts [le_rfl,poisson_nonneg hr v]
 
 theorem finite_event_add (hr : 3 ≤ r) (m : ℕ) (P Q : ℝ → Prop)
     (hd : ∀ x, P x → Q x → False) :
@@ -35,11 +35,9 @@ theorem finite_event_add (hr : 3 ≤ r) (m : ℕ) (P Q : ℝ → Prop)
   rw [← hp.tsum_add hq]
   apply tsum_congr
   intro v
-  change (if P (f v) ∨ Q (f v) then poisson r m v else 0) =
-    (if P (f v) then poisson r m v else 0) + (if Q (f v) then poisson r m v else 0)
-  by_cases h : P (f v)
-  · simp [h,hd _ h]
-  · simp [h]
+  by_cases h : P (virialPrefix r m (extend v))
+  · simp [f,h,hd _ h]
+  · by_cases h' : Q (virialPrefix r m (extend v)) <;> simp [f,h,h']
 
 theorem virialEvent_add (hr : 3 ≤ r) (P Q : ℝ → Prop)
     (hd : ∀ x, P x → Q x → False) :
@@ -117,7 +115,7 @@ theorem virialEvent_finite (hr : 3 ≤ r) {ε : ℝ} (he : 0 < ε) :
     · exact le_of_eq (sum_congr rfl fun v hv => (if_pos (show P (f v) from
         mem_image_of_mem f hv)).symm)
     · intro v _
-      split <;> exacts [poisson_nonneg hr v,le_rfl]
+      split; exacts [poisson_nonneg hr v,le_rfl]
   refine ⟨S,?_⟩
   change 1-ε < virialEvent r P
   linarith only [hx,hT,(abs_le.mp (hb P)).1]

@@ -32,9 +32,9 @@ private theorem raw_summable (hr : 3 ≤ r) (P : Vector m → Prop) :
     Summable (fun y => if P y then rawPoisson r m y else 0) := by
   refine Summable.of_nonneg_of_le ?_ ?_ (raw_total hr m).summable
   · intro y
-    split <;> exacts [raw_nonneg hr y,le_rfl]
+    split; exacts [raw_nonneg hr y,le_rfl]
   · intro y
-    split <;> exacts [le_rfl,raw_nonneg hr y]
+    split; exacts [le_rfl,raw_nonneg hr y]
 
 private theorem raw_upper (hr : 3 ≤ r) (n : ℕ) (P : Vector m → Prop) :
     pairingFraction n r (fun p => P (observed m p)) - rawEvent r P ≤ totalRate n r m := by
@@ -50,7 +50,7 @@ private theorem raw_upper (hr : 3 ≤ r) (n : ℕ) (P : Vector m → Prop) :
     refine le_trans ?_ ((raw_summable hr P).sum_le_tsum S ?_)
     · exact le_of_eq (sum_congr rfl fun v hv => (if_pos (hs v hv)).symm)
     · intro v _
-      split <;> exacts [raw_nonneg hr v,le_rfl]
+      split; exacts [raw_nonneg hr v,le_rfl]
   rw [he]
   exact (sub_le_sub_left hl _).trans (abs_le.mp (Flow.finite_comparison hr n S)).2
 

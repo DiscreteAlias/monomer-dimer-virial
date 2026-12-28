@@ -36,7 +36,10 @@ theorem virialCDF_lt_one (hr : 3 ≤ r) (x : ℝ) : virialCDF r x < 1 := by
   let P := fun z : Vector 4 => x < virialPrefix r 4 (extend z)
   have ht : 0 < finiteVirialEvent r 4 (fun y => x < y) := by
     have hh := (poisson_event_summable hr P).sum_le_tsum ({v} : Finset (Vector 4))
-      (fun w _ => by split <;> exacts [poisson_nonneg hr w,le_rfl])
+      (fun w _ => by
+        split
+        · exact poisson_nonneg hr w
+        · exact le_rfl)
     rw [sum_singleton,if_pos (show P v from hx)] at hh
     exact hv.trans_le hh
   have he := finite_event_add hr 4 (fun y => y ≤ x) (fun y => x < y)
@@ -55,7 +58,9 @@ theorem virialMass_zero_below (hr : 3 ≤ r) {x : ℝ} (hx : x < virialFloor r) 
     virialMass r x = 0 := by
   have h := virialMass_cdf hr x
   have hh := h.summable.sum_le_tsum ({x} : Finset ℝ) (fun y _ => by
-    split <;> exacts [virialMass_nonneg hr y,le_rfl])
+    split
+    · exact virialMass_nonneg hr y
+    · exact le_rfl)
   rw [sum_singleton,if_pos le_rfl,h.tsum_eq,virialCDF_zero_below hr hx] at hh
   exact le_antisymm hh (virialMass_nonneg hr x)
 

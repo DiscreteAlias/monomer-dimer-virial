@@ -97,6 +97,12 @@ open Lean
 #check Virial.RandomMatching.Profile.tail_probability_small
 #check Virial.RandomMatching.Inventory.stream_independent
 #check Virial.RandomMatching.Inventory.stream_marginal
+#check Virial.RandomMatching.Profile.stream_summable_all
+#check Virial.RandomMatching.Inventory.kernel_atom
+#check Virial.RandomMatching.Inventory.joint_marginal
+#check Virial.RandomMatching.Inventory.joint_event
+#check Virial.RandomMatching.Inventory.common_logarithmic_coupling
+#check Virial.RandomMatching.Inventory.common_joint_approximation
 #print axioms Virial.RandomMatching.Circuit.doubleRows
 #print axioms Virial.RandomMatching.Inventory.mem_graphCycles_iff_connected
 #print axioms Virial.RandomMatching.Inventory.graphObserved_event
@@ -190,6 +196,12 @@ open Lean
 #print axioms Virial.RandomMatching.Profile.tail_probability_small
 #print axioms Virial.RandomMatching.Inventory.stream_independent
 #print axioms Virial.RandomMatching.Inventory.stream_marginal
+#print axioms Virial.RandomMatching.Profile.stream_summable_all
+#print axioms Virial.RandomMatching.Inventory.kernel_atom
+#print axioms Virial.RandomMatching.Inventory.joint_marginal
+#print axioms Virial.RandomMatching.Inventory.joint_event
+#print axioms Virial.RandomMatching.Inventory.common_logarithmic_coupling
+#print axioms Virial.RandomMatching.Inventory.common_joint_approximation
 
 -- Full-triangle maxima, growing-order estimates and the scope of the count comparison.
 #check Virial.RandomMatching.matching_maxima
