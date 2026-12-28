@@ -119,6 +119,7 @@ theorem grid_log_transport (hn : 0 < n) (hm : m ≤ n) (h : ℕ → ℝ)
     refine le_trans (le_of_eq ?_) hd
     unfold truncMass
     refine sum_congr rfl fun j hj => ?_
+    dsimp only
     rw [seriesExp_congr hg (mem_range_succ_iff.mp hj),abs_sub_comm]
   have hc := (truncMass_triangle m (coeff n (fun i => Real.exp (h i))) (seriesExp A)
     (coeff n (fun i => Real.exp (g i)))).trans (add_le_add he hd')

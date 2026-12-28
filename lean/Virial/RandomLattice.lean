@@ -44,7 +44,7 @@ theorem latticeOffset_spec {r : ℝ} (hr : 2 < r) :
   have hlog := Real.log_pos (by linarith : 1 < r)
   have he : Real.log r * (-latticeOffset r) = Real.log (Real.sqrt (r - 1) - 1) := by
     unfold latticeOffset
-    field_simp [hlog.ne'] <;> ring
+    field_simp [hlog.ne']
   rw [Real.rpow_def_of_pos (by linarith : 0 < r), he,
       Real.exp_log (sub_pos.mpr (lattice_sqrt_gt_one hr))]
 
@@ -54,7 +54,7 @@ private lemma lattice_step_algebra {r z a : ℝ} (hr : 0 < r) (hz : 0 < z)
     (ha : a ^ 2 = r - 1) (u : ℝ) :
     u * ((1 + a) / r) / (1 + z / r) - u / (1 + z) =
       u * a / ((r + z) * (1 + z)) * (z - (a - 1)) := by
-  have hd : 1 + z / r = (r + z) / r := by field_simp <;> ring
+  have hd : 1 + z / r = (r + z) / r := by field_simp
   rw [hd]
   have h₁ : 0 < r + z := by positivity
   have h₂ : 0 < 1 + z := by positivity

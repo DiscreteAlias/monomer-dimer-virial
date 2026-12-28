@@ -54,8 +54,7 @@ private theorem basisProduct_top (h : a+b ≤ n) :
       have hc : (n.choose a : ℝ) ≠ 0 := by exact_mod_cast Nat.choose_ne_zero ha
       have hd : (n.choose b : ℝ) ≠ 0 := by exact_mod_cast Nat.choose_ne_zero hb
       simp only [Grid.gridKernel, grid_basis_coeff ha, grid_basis_coeff hb, hs, Nat.add_zero,
-        Nat.choose_zero_right, Nat.cast_one, if_pos (rfl : a = a), if_pos (rfl : b = b),
-        one_mul, mul_one, he]
+        Nat.choose_zero_right, Nat.cast_one, if_true, one_mul, mul_one, he]
       field_simp <;> ring
     · intro k _ hk
       rw [grid_basis_coeff hb, if_neg (by omega : b ≠ a+b-a+k), mul_zero, mul_zero]
@@ -72,7 +71,7 @@ private theorem choose_drop (ha : a ≤ n) (b : ℕ) :
     have h := ih (by omega)
     have hp : (n-a).choose (b+1) =
         (n-(a+1)).choose b + (n-(a+1)).choose (b+1) := by
-      rw [show n-a = n-(a+1)+1 by omega, Nat.choose_succ_succ] <;> omega
+      rw [show n-a = n-(a+1)+1 by omega, Nat.choose_succ_succ]
     have hu := Nat.choose_le_choose b (show n-(a+1) ≤ n-1 by omega)
     rw [Nat.succ_mul]
     omega
@@ -109,7 +108,7 @@ private theorem mass_minus_atom (hj : j ≤ n) (A : ℕ → ℝ)
       |A i| + (if i = j then 1 - 2*A j else 0) := by
     by_cases hi : i = j
     · subst i
-      simp only [if_pos (rfl : j = j), abs_of_nonpos (sub_nonpos.mpr hu), abs_of_nonneg hp]
+      simp only [if_true, abs_of_nonpos (sub_nonpos.mpr hu), abs_of_nonneg hp]
       ring
     · simp [hi]
   have hsum : (∑ i ∈ range (n+1), if i = j then 1 - 2*A j else 0) = 1 - 2*A j := by
@@ -256,7 +255,8 @@ theorem grid_mul_defect (hn : 0 < n) (hm : m ≤ n) (f g : ℕ → ℝ) :
       unfold truncMass
       refine sum_congr rfl fun j hj => ?_
       have hj' := mem_range_succ_iff.mp hj
-      rw [grid_expand hm hj', conv_expand hj']
+      dsimp only
+      rw [grid_expand hm hj' f g, conv_expand hj']
       simp only [basisDefect, mul_sub, sum_sub_distrib]
     _ ≤ _ := bilinear_mass m _ _ (basisDefect n) _ fun _ ha _ hb =>
       basisDefect_mass hn hm ha hb
