@@ -16,7 +16,7 @@ theorem power_loss {N k : ℕ} (hn : k ≤ N) :
   have hh : -1 ≤ -((k:ℝ)/N) := by
     rw [neg_le_neg_iff,div_le_iff₀ hp,one_mul]
     exact_mod_cast hn
-  have ht := one_add_mul_le_pow hh k
+  have ht := one_add_mul_le_pow (by linarith : -2 ≤ -((k:ℝ)/N)) k
   have he : 1 - (k:ℝ)^2 / N = 1 + k * (-((k:ℝ)/N)) := by ring
   rw [he]
   refine (mul_le_mul_of_nonneg_right ht (by positivity : 0 ≤ (N:ℝ)^k)).trans_eq ?_

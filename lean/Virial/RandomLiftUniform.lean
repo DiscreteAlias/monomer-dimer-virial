@@ -64,4 +64,46 @@ theorem Uniform.simplePair (h : Uniform P u v N) (hs : Separated u v)
   · exact (ht _).symm
 
 
+
+theorem Uniform.exists_perm (h : Uniform P u v N) :
+    ∃ p : Pairing n r, ∀ x, v (p x) = u x := by
+  by_contra hn
+  have hz (p) : P.mass p = 0 := by
+    by_contra he
+    exact hn ⟨p,h.support he⟩
+  have he := total P
+  simp [hz] at he
+
+theorem Uniform.complete {I : Type} [Fintype I] (h : Uniform P u v N)
+    (a b : I → Stub n r) (ha : Function.Injective a) (hb : Function.Injective b)
+    (hc : ∀ i, u (a i) = v (b i)) :
+    ∃ p : Pairing n r, (∀ x, v (p x) = u x) ∧ ∀ i, p (a i) = b i := by
+  suffices ht : ∀ s : Finset I, ∃ p : Pairing n r,
+      (∀ x, v (p x) = u x) ∧ ∀ i ∈ s, p (a i) = b i by
+    simpa using ht univ
+  intro s
+  induction s using Finset.induction_on with
+  | empty =>
+    obtain ⟨p,hp⟩ := h.exists_perm
+    exact ⟨p,hp,by simp⟩
+  | @insert i s hi ih =>
+    obtain ⟨p,hp,hf⟩ := ih
+    let τ := Equiv.swap (p (a i)) (b i)
+    have ht : v (p (a i)) = v (b i) := (hp _).trans (hc i)
+    have hv (y) : v (τ y) = v y := by
+      by_cases h₁ : y = p (a i)
+      · rw [h₁,Equiv.swap_apply_left,ht]
+      by_cases h₂ : y = b i
+      · rw [h₂,Equiv.swap_apply_right,ht]
+      rw [Equiv.swap_apply_of_ne_of_ne h₁ h₂]
+    refine ⟨p.trans τ,fun x => (hv _).trans (hp x),?_⟩
+    intro j hj
+    rcases mem_insert.mp hj with h|h
+    · subst j; exact Equiv.swap_apply_left ..
+    have hj' : j ≠ i := fun he => hi (he ▸ h)
+    change τ (p (a j)) = b j
+    rw [Equiv.swap_apply_of_ne_of_ne (fun e => hj' (ha (p.injective e)))
+      (fun e => hj' (hb ((hf _ h).symm.trans e))),hf _ h]
+
+
 end Virial.RandomMatching.Inverse.Lift

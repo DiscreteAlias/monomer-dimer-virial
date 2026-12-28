@@ -50,6 +50,11 @@ open Lean
 #check Virial.RandomMatching.Inverse.Lift.RingWord.circuit
 #check Virial.RandomMatching.Inverse.Lift.Certified.approximation
 #check Virial.RandomMatching.Inverse.Lift.certified_cover
+#check Virial.RandomMatching.Inverse.Lift.Uniform.complete
+#check Virial.RandomMatching.Inverse.Lift.extract_word
+#check Virial.RandomMatching.Inverse.Lift.rooted_count
+#check Virial.RandomMatching.Inverse.Lift.reading_count
+#check Virial.RandomMatching.Inverse.Lift.Ports.realizes
 
 -- Inverse results for matching counts.
 #check Virial.RandomMatching.Inverse.central_zero
