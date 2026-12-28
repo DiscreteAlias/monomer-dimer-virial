@@ -44,7 +44,7 @@ structure Profile (q a : ℝ) where
   mult : ℂ → ℕ
   supported : ∀ z, z ∉ roots → mult z = 0
   adj : ℝ → ℕ
-  ihara : ∀ u (z : ℂ), q ≤ ‖z‖ → (z+q)^2 = (u:ℂ)*z →
+  ihara : ∀ (u : ℝ) (z : ℂ), q ≤ ‖z‖ → (z+q)^2 = (u:ℂ)*z →
     mult z = if z^2 = (q:ℂ)^2 then 2 * adj u else adj u
   means : Means
   trace : ∀ᶠ n in atTop,
@@ -112,13 +112,13 @@ theorem normalized_trace {H G : Profile q a} {R : ℝ} (hR : 0 < R) :
     intro z _
     simp only [D, div_mul_cancel₀ _ hr]
     rw [mul_left_comm, ← mul_pow, mul_div_cancel₀ _ hr]
-  rw [← hs, ← mul_assoc, ← mul_pow] at hn
+  rw [← hs, ← mul_assoc _ _ (Spectrum.signal S D n), ← mul_pow] at hn
   have hnorm := congrArg norm hn
-  rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, norm_mul, norm_pow, norm_mul, norm_pow,
+  rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, norm_mul _ (Spectrum.signal S D n), norm_pow, norm_mul _ (R:ℂ), norm_pow,
     Complex.norm_real, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs,
     abs_of_pos hR, sq_abs] at hnorm
   have hc : ‖4 * ((n:ℂ)+1)‖ = 4 * ((n:ℝ)+1) := by
-    have e : (4 * ((n:ℂ)+1)) = ((4 * ((n:ℝ)+1) : ℝ) : ℂ) := by push_cast; rfl
+    have e : (4 * ((n:ℂ)+1)) = ((4 * ((n:ℝ)+1) : ℝ) : ℂ) := by push_cast <;> rfl
     rw [e, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by positivity)]
   rw [hc] at hnorm
   rw [eq_div_iff (by positivity : (4:ℝ)*((n:ℝ)+1) ≠ 0), mul_pow a, Real.sq_sqrt hR.le]

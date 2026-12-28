@@ -24,6 +24,9 @@ open Lean
 #check Virial.RandomMatching.Inverse.matching_obstruction
 #check Virial.RandomMatching.Inverse.Profile.noiseless_separation
 #check Virial.RandomMatching.Inverse.Profile.separated_of_visible
+#check Virial.RandomMatching.Inverse.recover_base
+#check Virial.RandomMatching.Inverse.Profile.phase_transition
+#check Virial.RandomMatching.Inverse.Profile.summable_of_hidden
 
 -- Cycle laws and the full graph and virial comparisons.
 #check Virial.RandomMatching.Circuit.doubleRows
