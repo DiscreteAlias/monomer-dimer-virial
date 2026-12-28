@@ -60,7 +60,8 @@ theorem rstep (n : ℕ) : G.R (n+2) = G.R (n+1) * G.A - q • G.R n := by
   have h : G.N (n+2) = G.N (n+1) * G.A - q • G.N n := by
     rw [G.nstep, G.nstep, G.mstep, smul_sub, Matrix.smul_mul]
   rw [R, G.mstep (n+2), h, R, R, Matrix.sub_mul, smul_sub, G.mstep (n+1)]
-  rw [G.nstep n, Matrix.smul_mul, smul_sub]
+  rw [G.nstep n, Matrix.smul_mul]
+  conv_rhs => rhs; lhs; rw [G.mstep, smul_sub]
   abel
 
 theorem trace_step (n : ℕ) : (G.B^(n+2)).trace - (G.B^n).trace = (G.R n).trace := by
@@ -99,7 +100,7 @@ def diff (q x : ℝ) (n : ℕ) := powerSum q x (n+2) - powerSum q x n
 theorem diff_rec (q x : ℝ) (n : ℕ) :
     diff q x (n+2) = diff q x (n+1) * x - q * diff q x n := by
   unfold diff
-  rw [powerSum q x (n+2+2)]
+  conv_lhs => lhs; rw [powerSum]
   conv_lhs => rhs; rw [powerSum]
   ring
 
@@ -131,10 +132,10 @@ theorem trace_r (n : ℕ) : (G.R n).trace = ∑ i, diff q (h.eigenvalues i) n :=
   let U := (h.eigenvectorUnitary : Matrix V V ℝ)
   have e : (G.R n * U * star U).trace = (G.R n).trace := by
     unfold U
-    rw [Matrix.mul_assoc, Unitary.coe_mul_star_self, Matrix.mul_one]
+    rw [Matrix.mul_assoc, h.eigenvectorUnitary.property.2, Matrix.mul_one]
   rw [← e]
   unfold U
-  rw [G.ru h, Matrix.trace_mul_comm, ← Matrix.mul_assoc, Unitary.coe_star_mul_self, Matrix.one_mul, Matrix.trace_diagonal]
+  rw [G.ru h, Matrix.trace_mul_comm, ← Matrix.mul_assoc, h.eigenvectorUnitary.property.1, Matrix.one_mul, Matrix.trace_diagonal]
 
 theorem even_trace (m : ℕ) :
     (G.B^(2*m)).trace = Fintype.card D - 2*(Fintype.card V:ℝ) +

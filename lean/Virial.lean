@@ -432,3 +432,5 @@ import Virial.RandomSingleSymmetry
 import Virial.RandomSingleLift
 import Virial.RandomBassTrace
 import Virial.RandomBassDarts
+import Virial.RandomBassRoots
+import Virial.RandomBassPerron
