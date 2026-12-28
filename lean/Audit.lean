@@ -38,6 +38,9 @@ open Lean
 #check Virial.RandomMatching.Inverse.bit_cap
 #check Virial.RandomMatching.Inverse.bits_lower
 #check Virial.RandomMatching.Inverse.bits_upper
+#check Virial.RandomMatching.Inverse.support_pairs
+#check Virial.RandomMatching.Inverse.sparse_moment
+#check Virial.RandomMatching.Inverse.sparse_tight
 
 -- Cycle laws and the full graph and virial comparisons.
 #check Virial.RandomMatching.Circuit.doubleRows

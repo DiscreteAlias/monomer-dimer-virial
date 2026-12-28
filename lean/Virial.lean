@@ -424,3 +424,4 @@ import Virial.RandomSinglePerturbation
 import Virial.RandomSinglePrecision
 import Virial.RandomSingleBits
 import Virial.RandomSingleLower
+import Virial.RandomSingleMass
