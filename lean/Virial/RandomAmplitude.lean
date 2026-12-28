@@ -178,15 +178,16 @@ private lemma exponent_identity {q n j x : ℝ} (hx : n * x = j) :
   rw [← hx]
   ring
 
-/-- Three real majorants imply a uniform geometric bound with constant 2 exp(2). -/
-theorem amplitude_le {q : ℝ} {n j : ℕ} (hq : 2 ≤ q) (hj : 1 ≤ j) (hjn : j ≤ n)
-    {D S C : ℝ}
+/-- Retain an arbitrary upper bound on the exponential factor. -/
+theorem amplitude_le_of_exp {q : ℝ} {n j : ℕ} (hq : 2 ≤ q) (hj : 1 ≤ j) (hjn : j ≤ n)
+    {D S C R : ℝ}
+    (hR : Real.exp ((n : ℝ) * Phi q ((j : ℝ) / n)) ≤ R)
     (hD : D ≤ Real.exp ((q + 1) * n * binEntropy ((j : ℝ) / n / (q + 1))))
     (hC : Real.exp (q * n * binEntropy ((j : ℝ) / n / q)) /
       (Real.exp 2 * Real.sqrt j) ≤ C)
     (hS : S ≤ amplitudeEval q n j (saddle q ((j : ℝ) / n))) :
     Real.sqrt D * S / C ≤
-      2 * Real.exp 2 * Real.sqrt j * (2 * Real.sqrt q / (q + 1))^j := by
+      2 * Real.exp 2 * Real.sqrt j * R := by
   have hn : 0 < n := by omega
   have hn₀ : 0 < (n : ℝ) := by exact_mod_cast hn
   have hj₀ : 0 < (j : ℝ) := by exact_mod_cast (show 0 < j by omega)
@@ -196,7 +197,36 @@ theorem amplitude_le {q : ℝ} {n j : ℕ} (hq : 2 ≤ q) (hj : 1 ≤ j) (hjn : 
     (hS.trans (amplitudeEval_le hq hv hu hjn))
   have hx : (n : ℝ) * ((j : ℝ) / n) = j := mul_div_cancel₀ _ hn₀.ne'
   rw [exponent_identity (q := q) hx, ← mul_assoc 2 (Real.exp 2) _] at h
-  exact h.trans (mul_le_mul_of_nonneg_left (exp_phi_le hq hn hjn) (by positivity))
+  exact h.trans (mul_le_mul_of_nonneg_left hR (by positivity))
+
+/-- Three real majorants imply a uniform geometric bound with constant 2 exp(2). -/
+theorem amplitude_le {q : ℝ} {n j : ℕ} (hq : 2 ≤ q) (hj : 1 ≤ j) (hjn : j ≤ n)
+    {D S C : ℝ}
+    (hD : D ≤ Real.exp ((q + 1) * n * binEntropy ((j : ℝ) / n / (q + 1))))
+    (hC : Real.exp (q * n * binEntropy ((j : ℝ) / n / q)) /
+      (Real.exp 2 * Real.sqrt j) ≤ C)
+    (hS : S ≤ amplitudeEval q n j (saddle q ((j : ℝ) / n))) :
+    Real.sqrt D * S / C ≤
+      2 * Real.exp 2 * Real.sqrt j * (2 * Real.sqrt q / (q + 1))^j :=
+  amplitude_le_of_exp hq hj hjn (exp_phi_le hq (by omega) hjn) hD hC hS
+
+/-- The same estimate with the actual level dimension and binomial denominator. -/
+theorem amplitude_nat_le_of_exp {q n j : ℕ} (hq : 2 ≤ q) (hj : 1 ≤ j) (hjn : j ≤ n)
+    {S R : ℝ} (hR : Real.exp ((n : ℝ) * Phi q ((j : ℝ) / n)) ≤ R)
+    (hS : S ≤ amplitudeEval q n j (saddle q ((j : ℝ) / n))) :
+    Real.sqrt ((((q + 1) * n).choose j : ℝ) - (((q + 1) * n).choose (j - 1) : ℝ)) *
+      S / ((q * n).choose j : ℝ) ≤
+      2 * Real.exp 2 * Real.sqrt j * R := by
+  have hqn : j < q * n := by
+    have hmul := Nat.mul_le_mul_right n hq
+    omega
+  have hrn : j < (q + 1) * n := by rw [Nat.add_mul, one_mul]; omega
+  refine amplitude_le_of_exp (q := (q : ℝ)) (by exact_mod_cast hq) hj hjn hR ?_ ?_ hS
+  · refine (sub_le_self _ (by positivity : 0 ≤ (((q+1) * n).choose (j-1) : ℝ))).trans ?_
+    simpa only [Nat.cast_mul, Nat.cast_add, Nat.cast_one, div_mul_eq_div_div_swap] using
+      choose_entropy_upper (by omega : 0 < j) hrn
+  · simpa only [Nat.cast_mul, div_mul_eq_div_div_swap] using
+      choose_entropy_lower (by omega : 0 < j) hqn
 
 /-- For integral degree and the actual level dimension and binomial
 denominator only the evaluation bound on S remains to be supplied. -/
@@ -204,17 +234,9 @@ theorem amplitude_nat_le {q n j : ℕ} (hq : 2 ≤ q) (hj : 1 ≤ j) (hjn : j �
     {S : ℝ} (hS : S ≤ amplitudeEval q n j (saddle q ((j : ℝ) / n))) :
     Real.sqrt ((((q + 1) * n).choose j : ℝ) - (((q + 1) * n).choose (j - 1) : ℝ)) *
       S / ((q * n).choose j : ℝ) ≤
-      2 * Real.exp 2 * Real.sqrt j * (2 * Real.sqrt q / ((q : ℝ) + 1))^j := by
-  have hqn : j < q * n := by
-    have hmul := Nat.mul_le_mul_right n hq
-    omega
-  have hrn : j < (q + 1) * n := by rw [Nat.add_mul, one_mul]; omega
-  refine amplitude_le (q := (q : ℝ)) (by exact_mod_cast hq) hj hjn ?_ ?_ hS
-  · refine (sub_le_self _ (by positivity : 0 ≤ (((q+1) * n).choose (j-1) : ℝ))).trans ?_
-    simpa only [Nat.cast_mul, Nat.cast_add, Nat.cast_one, div_mul_eq_div_div_swap] using
-      choose_entropy_upper (by omega : 0 < j) hrn
-  · simpa only [Nat.cast_mul, div_mul_eq_div_div_swap] using
-      choose_entropy_lower (by omega : 0 < j) hqn
+      2 * Real.exp 2 * Real.sqrt j * (2 * Real.sqrt q / ((q : ℝ) + 1))^j :=
+  amplitude_nat_le_of_exp hq hj hjn
+    (exp_phi_le (q := (q : ℝ)) (by exact_mod_cast hq) (by omega) hjn) hS
 
 /-! ### The shifted logarithmic coefficients -/
 

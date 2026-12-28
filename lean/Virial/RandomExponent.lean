@@ -202,9 +202,10 @@ theorem saddle_ratio_le {q x : ℝ} (hq : 2 ≤ q) (hx : 0 < x) (hx₁ : x ≤ 1
     (by positivity : 0 < q + 1), hroot]
   nlinarith [mul_nonneg (show 0 ≤ q - 1 by linarith) (sub_nonneg.mpr hv)]
 
-/-- Entropy bound across the full closed interval. -/
-theorem phi_le {q x : ℝ} (hq : 2 ≤ q) (hx : 0 ≤ x) (hx₁ : x ≤ 1) :
-    Phi q x ≤ x * Real.log (2 * Real.sqrt q / (q + 1)) := by
+/-- Use a pointwise bound on the saddle ratio to retain decay on shorter intervals. -/
+theorem phi_le_of_ratio {q x b : ℝ} (hq : 2 ≤ q) (hx : 0 ≤ x) (hx₁ : x ≤ 1)
+    (hb : (1 + q * saddle q x) / (Real.sqrt q * (1 + saddle q x)) ≤ b) :
+    Phi q x ≤ x * Real.log b := by
   rcases hx.eq_or_lt with h | h
   · subst x
     simp [Phi, saddle, binEntropy]
@@ -213,7 +214,15 @@ theorem phi_le {q x : ℝ} (hq : 2 ≤ q) (hx : 0 ≤ x) (hx₁ : x ≤ 1) :
   have hp := (saddle_data hq h hxq).1
   rw [phi_split hq h hxq, slopeLog_eq hq₀ hp.le]
   exact (add_le_of_nonpos_right (correction_nonpos hq hp)).trans
-    (mul_le_mul_of_nonneg_left (Real.log_le_log (by positivity) (saddle_ratio_le hq h hx₁)) h.le)
+    (mul_le_mul_of_nonneg_left (Real.log_le_log (by positivity) hb) h.le)
+
+/-- Entropy bound across the full closed interval. -/
+theorem phi_le {q x : ℝ} (hq : 2 ≤ q) (hx : 0 ≤ x) (hx₁ : x ≤ 1) :
+    Phi q x ≤ x * Real.log (2 * Real.sqrt q / (q + 1)) := by
+  rcases hx.eq_or_lt with h | h
+  · subst x
+    simp [Phi, saddle, binEntropy]
+  exact phi_le_of_ratio hq h.le hx₁ (saddle_ratio_le hq h hx₁)
 
 /-- The exponential factor for a level j is bounded by a geometric sequence. -/
 theorem exp_phi_le {q : ℝ} (hq : 2 ≤ q) {n j : ℕ} (hn : 0 < n) (hj : j ≤ n) :
