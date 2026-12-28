@@ -445,3 +445,5 @@ import Virial.RandomLiftRare
 import Virial.RandomLiftClean
 import Virial.RandomLiftLoss
 import Virial.RandomLiftMoments
+import Virial.RandomLiftFree
+import Virial.RandomLiftDisjoint

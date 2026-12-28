@@ -39,7 +39,7 @@ theorem clean_bound (hn : 0 < n) (hA : 0 ≤ A) (hb : ImageBound P A k)
         exact (hv (by simp [hz,mem_doublePairs,DoubleRows])).elim
       | succ j =>
         refine le_mul_of_one_le_right (P.nonneg p) ?_
-        have hh : 1 ≤ E j p := by exact_mod_cast (show 1 ≤ _ from card_pos.mpr hne)
+        have hh : 1 ≤ E j p := by unfold E; exact_mod_cast (show 1 ≤ _ from card_pos.mpr hne)
         exact hh.trans (single_le_sum (f := fun j => E j p) hu (mem_range.mpr (by omega)))
     · rw [Set.indicator_of_notMem h]
       exact mul_nonneg (P.nonneg p) (sum_nonneg hu)

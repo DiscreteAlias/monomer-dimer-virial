@@ -58,4 +58,53 @@ theorem forced_bound (hA : 0 ≤ A) (hb : ImageBound P A (2*m)) (hk : 2*m ≤ n)
   exact sum_congr rfl fun _ _ => mul_left_comm _ _ _
 
 
+
+theorem bad_bound (hP : Blocks P A) (hA : 0 ≤ A) (hb : ImageBound P A (2*m)) (hk : 2*m ≤ n)
+    (i : Fin m) :
+    bad P i ≤ expectation P (fun p => (counts p m i:ℝ) * (size p m - 1)) -
+      mean P i * first P m + mean P i * penalty n r m A := by
+  rw [size_bias hP i (fun p => size p m - 1),first_exact hP,mean,sum_mul,sum_mul,
+      ← sum_sub_distrib,← sum_add_distrib]
+  refine sum_le_sum fun w hw => ?_
+  rw [← mul_sub,← mul_add]
+  exact mul_le_mul_of_nonneg_left (forced_bound hA hb hk hw) (nonneg P w)
+
+theorem aggregate (hP : Blocks P A) (hA : 0 ≤ A) (hb : ImageBound P A (2*m)) (hk : 2*m ≤ n) :
+    ∑ i : Fin m, bad P i ≤ second P m - first P m ^ 2 + first P m * penalty n r m A := by
+  have he : (∑ i : Fin m, expectation P (fun p =>
+      (counts p m i:ℝ) * (size p m - 1))) = second P m := by
+    unfold expectation second
+    rw [sum_comm]
+    simp only [← mul_sum, ← sum_mul]
+    rfl
+  refine (sum_le_sum (s := univ) (fun i _ => bad_bound hP hA hb hk i)).trans_eq ?_
+  rw [sum_add_distrib,sum_sub_distrib,he,← sum_mul,← sum_mul,sq]
+  rfl
+
+def drift (P : Law (Pairing n r)) (μ : Means) (m : ℕ) :=
+  ∑ i : Fin m, |μ.rate i - mean P i|
+
+def cost (P : Law (Pairing n r)) (μ : Means) (m : ℕ) (A : ℝ) :=
+  2 * drift P μ m + 4 * (second P m - first P m ^ 2 + first P m * penalty n r m A)
+
+theorem comparison_le (hP : Blocks P A) (hA : 0 ≤ A) (hb : ImageBound P A (2*m))
+    (hk : 2*m ≤ n) (μ : Means) : comparison P μ m ≤ cost P μ m A := by
+  rw [comparison,sum_add_distrib,← mul_sum,← mul_sum]
+  exact add_le_add le_rfl (mul_le_mul_of_nonneg_left (aggregate hP hA hb hk) (by norm_num))
+
+theorem inventory_bound (hP : Blocks P A) (hA : 0 ≤ A) (hb : ImageBound P A (2*m))
+    (hk : 2*m ≤ n) (hs : simple P) (μ : Means) :
+    NearLaw P (fun p => inventory p m) (productLaw μ m) (cost P μ m A) := by
+  intro E
+  have he : eventMass P ((fun p => inventory p m) ⁻¹' E) =
+      eventMass P ((fun p => counts p m) ⁻¹' E) := by
+    rw [eventMass,eventMass,tsum_fintype,tsum_fintype]
+    refine sum_congr rfl fun p _ => ?_
+    by_cases hp : P.mass p = 0
+    · simp [Set.indicator,hp]
+    · simp [Set.indicator,counts_eq (hs p hp)]
+  rw [he]
+  exact (poisson_bound hP μ m E).trans (comparison_le hP hA hb hk μ)
+
+
 end Virial.RandomMatching.Inverse.Lift

@@ -28,6 +28,9 @@ open Lean
 #check Virial.RandomMatching.Inverse.Lift.touches_bound
 #check Virial.RandomMatching.Inverse.Lift.survive
 #check Virial.RandomMatching.Inverse.Lift.forced_bound
+#check Virial.RandomMatching.Inverse.Lift.inventory_bound
+#check Virial.RandomMatching.Inverse.Lift.weight_step
+#check Virial.RandomMatching.Inverse.Lift.weight_low
 
 -- Inverse results for matching counts.
 #check Virial.RandomMatching.Inverse.central_zero
