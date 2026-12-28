@@ -104,14 +104,14 @@ theorem joint_le (hP : Blocks P A) (hn : 0 < (n:ℝ)) (hA : 0 ≤ A)
       unfold joint weight prob
       congr 1
       funext y
-      simp [both,keys_word,hd,word_fits_iff,Finset.forall_mem_union]
+      simp only [both,keys_word,hd,and_true,word_fits_iff,Finset.forall_mem_union]
     rw [he]
     exact weight_upper hP hn hA hp hd hs ht hk hsmall
   · have he : joint P a b = 0 := by
       refine sum_eq_zero fun q _ => ?_
       by_cases hq : P.mass q = 0
       · simp [hq]
-      · rw [if_neg (show ¬both a b q from fun hh => h ⟨q,hq,hh⟩),mul_zero]
+      · simp only [if_neg (show ¬both a b q from fun hh => h ⟨q,hq,hh⟩),mul_zero]
     rw [he]
     have hz : 0 ≤ factor n k A := by unfold factor; positivity
     exact mul_nonneg (by positivity) (mul_nonneg (nonneg _ _) (nonneg _ _))
@@ -126,7 +126,10 @@ theorem apart_sum (i j : Fin m) (p : Pairing n r) :
   have he (a) : (∑ b ∈ words n r j, if both a b p then (1:ℝ) else 0) =
       if Fits a p then (∑ b ∈ (words n r j).filter (fun b => Fits b p),
         if Disjoint (keys a) (keys b) then (1:ℝ) else 0) else 0 := by
-    by_cases h : Fits a p <;> simp [h,both,sum_filter,ite_and]
+    by_cases h : Fits a p
+    · rw [if_pos h,sum_filter]
+      simp only [both,h,true_and,ite_and]
+    · simp [h,both]
   rw [sum_congr rfl (fun a _ => he a),← sum_filter,apart,← sum_boole,sum_product]
   simp only [words, realized_patterns,sum_image (word_injective p).injOn, keys_word]
   rfl

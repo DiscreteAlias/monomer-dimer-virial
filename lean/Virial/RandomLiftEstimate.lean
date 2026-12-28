@@ -1,4 +1,5 @@
 import Virial.RandomLiftBudget
+import Virial.RandomLiftVariance
 
 /-! Explicit approximation by independent Poisson variables. -/
 noncomputable section

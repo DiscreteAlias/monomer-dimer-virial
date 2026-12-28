@@ -454,3 +454,4 @@ import Virial.RandomLiftBudget
 import Virial.RandomLiftEstimate
 import Virial.RandomLiftWindow
 import Virial.RandomLiftTraceInput
+import Virial.RandomLiftUniform

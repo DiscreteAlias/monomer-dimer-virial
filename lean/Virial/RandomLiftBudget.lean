@@ -1,4 +1,5 @@
-import Virial.RandomLiftVariance
+import Virial.RandomLiftOverlap
+import Virial.RandomLiftDisjoint
 import Virial.RandomLiftFirst
 
 /-! A single exponential majorant for the finite-sample error. -/
