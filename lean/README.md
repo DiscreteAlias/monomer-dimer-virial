@@ -445,9 +445,24 @@ All defined forward differences of $d$ are nonnegative, including order zero. Fo
 
 For $q=r-1$, let $m=\lfloor c\log n\rfloor$ with $0<c<1/\log q$. The [coefficient estimate](Virial/RandomLogCoupling.lean) `logarithmic_inventory` bounds the sum of absolute errors through order $m$ by $O_{\mathbb P}(m^4/n)$ when the logarithmic Newton coefficients are approximated by the transformed, centered circuit counts **of that same graph**. Length counts edges. The length-two count vanishes in a simple graph, while the centering still uses the unconditioned pairing model.
 
-- [`graph_inventory_approximation`](Virial/RandomGraphInventory.lean) gives error $O_{\mathbb P}(m^5/n)$ through order $m$ and retains a separate tail for the higher orders.
-- [`virial_prefix_approximation`](Virial/RandomVirialWeights.lean) approximates the full scaled virial maximum by a function of these counts with error tending to zero in probability.
-- [`Inventory.logarithmic_poisson_of_counts` and `Inventory.logarithmic_poisson_of_pairing`](Virial/RandomPoissonTransfer.lean) construct couplings under explicit hypotheses on count distributions. The required distribution estimates and a full joint fluctuation law remain open in this formalization.
+### From graph cycles to Poisson counts
+
+The [prescribed-part coupling](Virial/RandomGraphPoisson.lean) `Inventory.graph_logarithmic_coupling` proves the same $O_{\mathbb P}(m^4/n)$ coefficient estimate with a vector of independent Poisson counts. For even lengths $4\le \ell\le m$ the means are $q^\ell/\ell$. All other counts are zero. At each sufficiently large $n$ the [joint table](Virial/RandomGraphTable.lean) has the exact graph and Poisson marginals. With probability tending to one, the whole vector agrees with the cycle counts of the sampled graph.
+
+The [fixed-prefix result](Virial/RandomPrefixLaw.lean) recovers a consequence of Vine's process limit. For growing prefixes, [`Inventory.common_logarithmic_coupling`](Virial/RandomCommonCoupling.lean) takes one [infinite sequence](Virial/RandomPoissonStream.lean) of independent counts and realizes the graphs for all sufficiently large sizes on the same space. The [weighted comparison](Virial/RandomWeightedTransfer.lean) controls both the critical absolute sum through $m$ and the rescaled coefficients simultaneously. After multiplication by $\sqrt n$ the two discrepancies tend to zero in probability.
+
+- The [pairing estimate](Virial/RandomFullCoupling.lean) bounds the error uniformly over count events by $O_r(m^9 q^m/n)$. The proof [forces a circuit](Virial/RandomScalarSwitch.lean), [bounds overlaps](Virial/RandomCircuitOverlapMean.lean) and [integrates a finite-event comparison](Virial/RandomFlowComparison.lean). Conditioning on simplicity gives the stated range of $c$.
+- A separate [one-coordinate proof](Virial/RandomGrowingCounts.lean) works for $c<2/(3\log q)$, which suffices for the cubic case. For comparison, [Dumitriu and Zhu, Theorem 2.10](https://arxiv.org/pdf/2008.11760#page=12) use **half** the cycle length as their index. The [conversion](Virial/RandomHalfLengths.lean) takes a half-length estimate as a hypothesis. Neither of our two count proofs requires this input.
+
+### Full maxima and the virial limit
+
+Choose $1/\log r<c<1/\log q$. Then [one coupling](Virial/RandomCommonMaxima.lean) approximates both full maxima of relative errors by functions of the same Poisson sequence. The error is $o_{\mathbb P}(s_{n,r})$ for the graph maximum, where $s_{n,r}$ is the [lattice scale](Virial/RandomUniversalAsymptotic.lean), and $o_{\mathbb P}(1)$ for $n$ times the virial maximum. The [tail estimate](Virial/RandomUniversalBeyond.lean) accounts for all orders above $m$.
+
+For the scaled virial maximum, [convergence of distribution functions](Virial/RandomVirialDistribution.lean) holds at each continuity point of the limiting law. Its distribution function is the decreasing limit of those of the finite Poisson maxima. The [point masses](Virial/RandomVirialLaw.lean) sum to one and the [support](Virial/RandomVirialSupport.lean) is unbounded above. The [maximum on the infinite sequence](Virial/RandomStreamMaximum.lean) is attained almost surely. Its [law](Virial/RandomStreamLimit.lean) is exactly this limit.
+
+The [binomial formula](Virial/RandomBinomialProfile.lean) separates a centered linear term from the higher powers and the deterministic correction. The [variance of the normalized linear term](Virial/RandomLinearVariance.lean) tends to $(r-1)^{1/4}/(4\sqrt{\pi})$. The [proof](Virial/RandomVarianceScale.lean) computes the probability that two binomial counts agree, then uses the recurrence for consecutive masses to retain the even lengths. The [absolute series](Virial/RandomBinomialStream.lean) converges almost surely at every nonnegative weight below $\rho_r=r/(1+\sqrt{r-1})$. The [graph norm](Virial/RandomUniversalTail.lean) is bounded in probability at each such weight from one upwards through a positive fraction of the orders.
+
+The comparison for the graph maximum still has an $n$-dependent target. A Gaussian limit for the signed amplitude, localization of the maximizing graph order and a joint limiting law with independence remain outside these theorems.
 
 ### Uniform second moments
 

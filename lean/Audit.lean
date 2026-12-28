@@ -114,6 +114,7 @@ open Lean
 #check Virial.RandomMatching.Profile.variance_scale_limit
 #check Virial.RandomMatching.Inventory.stream_variance
 #check Virial.RandomMatching.Profile.linear_variance_limit
+#check Virial.RandomMatching.Inventory.coupledMaxima_measurable
 #print axioms Virial.RandomMatching.Circuit.doubleRows
 #print axioms Virial.RandomMatching.Inventory.mem_graphCycles_iff_connected
 #print axioms Virial.RandomMatching.Inventory.graphObserved_event
@@ -224,6 +225,7 @@ open Lean
 #print axioms Virial.RandomMatching.Profile.variance_scale_limit
 #print axioms Virial.RandomMatching.Inventory.stream_variance
 #print axioms Virial.RandomMatching.Profile.linear_variance_limit
+#print axioms Virial.RandomMatching.Inventory.coupledMaxima_measurable
 
 -- Full-triangle maxima, growing-order estimates and the scope of the count comparison.
 #check Virial.RandomMatching.matching_maxima

@@ -30,7 +30,7 @@ For each graph the virial and entropy-correction series have a common radius $R$
 
 [Emma Vine](https://doi.org/10.5281/zenodo.25579974) previously proved the simultaneous graph and virial positivity inequalities for fixed degree at least three, including a stronger factorial correction. Her [Lean proof](https://github.com/emmavine/asymptotic-combinatorics/tree/8610a22750e626fe540f43208404cb6873ce92a4/matching-positivity/lean) covers the labelled bipartite case. Her article also gives a weighted Poisson limit.
 
-Our [finite-graph development](lean/README.md#finite-random-bipartite-graphs) proves simultaneous relative-error bounds for two prescribed labelled parts. It also [compares the logarithmic Newton coefficients](lean/Virial/RandomLogCoupling.lean) with the cycles observed in the same graph through orders proportional to $\log n$. The transfer to independent Poisson counts assumes a count-distribution estimate.
+Our [finite-graph development](lean/README.md#finite-random-bipartite-graphs) proves simultaneous relative-error bounds for two prescribed labelled parts. It also [compares the logarithmic Newton coefficients](lean/Virial/RandomLogCoupling.lean) with the cycles observed in the same graph through orders proportional to $\log n$. The [coupling theorem](lean/Virial/RandomCommonCoupling.lean) realizes the graphs for all sufficiently large sizes together with one sequence of independent Poisson counts. Lean [compares both full maxima](lean/Virial/RandomCommonMaxima.lean) on this probability space and proves that $n$ times the virial maximum [converges in distribution](lean/Virial/RandomStreamLimit.lean) to an [atomic law with unbounded support](lean/Virial/RandomVirialLaw.lean).
 
 ## Reproduce
 

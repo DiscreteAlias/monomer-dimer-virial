@@ -65,10 +65,19 @@ theorem full_raw_bound (hr : 3 ≤ r) (n m : ℕ) : RawBound n r m (totalRate n 
     by_cases h : P v <;> simp [Q,h]
   have hp : pairingFraction n r (fun p => P (observed m p)) +
       pairingFraction n r (fun p => Q (observed m p)) = 1 := by
-    have hc := card_filter_add_card_filter_not (s := (univ : Finset (Pairing n r)))
-      (fun p => P (observed m p))
-    unfold pairingFraction eventSet Q
-    rw [← add_div, ← Nat.cast_add, hc, card_univ,div_self (pairCard_pos n r).ne']
+    let F := fun p : Pairing n r => P (observed m p)
+    have hx : eventSet univ (fun p => ¬ F p) = univ.filter (fun p => ¬ F p) := by
+      ext p
+      simp only [mem_eventSet, mem_filter]
+    have hc : (eventSet univ F).card + (eventSet univ (fun p => ¬ F p)).card =
+        Fintype.card (Pairing n r) := by
+      rw [hx]
+      unfold eventSet
+      exact (card_filter_add_card_filter_not (s := univ) F).trans card_univ
+    unfold pairingFraction
+    rw [← add_div, ← Nat.cast_add]
+    exact (congrArg (fun x : ℕ => (x:ℝ) / Fintype.card (Pairing n r)) hc).trans
+      (div_self (pairCard_pos n r).ne')
   change |pairingFraction n r (fun p => P (observed m p)) - rawEvent r P| ≤ _
   rw [abs_le]
   exact ⟨by linarith only [he,hp,raw_upper hr n Q],raw_upper hr n P⟩

@@ -514,7 +514,7 @@ private theorem deviation_sum (hr : 3 ≤ r) (k : ℕ) :
   have hp := prob_bounds hr
   have hc : 0 ≤ collision r k := sum_nonneg fun _ _ => sq_nonneg _
   let f := fun j => binomialMass r k j * ((j:ℝ) - k*prob r)^2
-  let u := fun j => |(j:ℝ) - k*prob r| * binomialMass r k j
+  let u := fun j : ℕ => |(j:ℝ) - k*prob r| * binomialMass r k j
   have hf : (∑ j ∈ range (k+1), f j) ≤ (k:ℝ) := by
     have hm := mix_variance (prob r) k
     simp only [mix_eq_mass] at hm

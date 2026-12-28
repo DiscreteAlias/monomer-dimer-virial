@@ -53,6 +53,20 @@ def coupledMaxima (r n : ℕ) (a : ℝ) (w : JointSpace c) : Prop :=
     graphPrefix n r (logCut c n) (fun i => w.1 i)| / graphScale r n < a ∧
   |(n:ℝ) * maxError n (virialSeq (matchingCount A)) (uRef n r) - streamSup r w.1| < a
 
+theorem coupledMaxima_measurable (c : ℝ) (r n : ℕ) (a : ℝ) :
+    MeasurableSet {w : JointSpace c | coupledMaxima r n a w} := by
+  let f := fun A : Adj n => (n:ℝ) * maxError n (virialSeq (matchingCount A)) (uRef n r)
+  have hf : Measurable (fun w : JointSpace c => f (sampleGraph n w)) := by
+    intro s _
+    exact joint_event_measurable (c := c) n (fun A _ => f A ∈ s)
+  have hg := joint_event_measurable (c := c) n (fun A v =>
+    |maxError n (graphSeq n r (matchingCount A)) (dRef n r) -
+      graphPrefix n r (logCut c n) (extend v)| / graphScale r n < a)
+  simp only [graphPrefix_stream] at hg
+  have hh : Measurable (fun w : JointSpace c => streamSup r w.1) :=
+    (streamSup_measurable r).comp measurable_fst
+  exact hg.inter (measurableSet_lt (hf.sub hh).abs (measurable_const : Measurable (fun _ : JointSpace c => a)))
+
 theorem common_joint_approximation (hr : 3 ≤ r) (hc : 1 < c * Real.log r)
     (hu : c < 1 / Real.log ((r:ℝ)-1)) :
     ∃ μ : Measure (JointSpace c), CommonLaw hr μ ∧
