@@ -31,13 +31,15 @@ theorem uniform_deletions (hm : m ≤ n*d) (f : EdgeSet n d → ℝ) :
     expectation (deletions n d m hm) f =
       ((n*d).choose m : ℝ)⁻¹ * ∑ D ∈ univ.powersetCard m, f D := by
   let T : Finset (EdgeSet n d) := univ.powersetCard m
-  have he : T.card = (n*d).choose m := by simp [T,card_powersetCard,Stub]
+  have he : T.card = (n*d).choose m := by simp [T,card_powersetCard]
   unfold expectation
   rw [← he,mul_sum]
   refine (sum_subset (subset_univ T) (f := fun D =>
     (deletions n d m hm).mass D * f D) (fun D _ hD => ?_)).symm.trans ?_
   · simp only [deletions,uniform,if_neg (show D ∉ univ.powersetCard m from hD),zero_mul]
-  · exact sum_congr rfl fun D hD => by simp only [deletions,uniform,if_pos hD,T]
+  · refine sum_congr rfl fun D hD => ?_
+    change (if D ∈ T then (T.card:ℝ)⁻¹ else 0) * f D = (T.card:ℝ)⁻¹ * f D
+    rw [if_pos hD]
 
 def designated (m : ℕ) (p q : Pairing n d) (s R D : EdgeSet n d) :=
   if s ∩ D = R ∧ maskOK D p q s then (m.descFactorial R.card : ℝ)⁻¹ else 0

@@ -31,7 +31,7 @@ theorem masks_card {G H : EdgeSet n d} (hd : Disjoint G H) (m : ℕ) :
     have ht : T.card = n*d - (G.card + H.card) := by
       rw [show T = univ \ (G ∪ H) by rfl,card_sdiff_of_subset (subset_univ _),
         card_union_of_disjoint hd]
-      simp [Inverse.Stub]
+      simp
     rw [← ht,← card_powersetCard]
     refine card_bij (fun D _ => D \ H) ?_ ?_ ?_
     · intro D hD
@@ -42,6 +42,7 @@ theorem masks_card {G H : EdgeSet n d} (hd : Disjoint G H) (m : ℕ) :
       exact mem_sdiff.mpr ⟨mem_univ _,fun hu =>
         disjoint_left.mp hg ((mem_union.mp hu).resolve_right hb) ha⟩
     · intro D hD E hE he
+      change D \ H = E \ H at he
       rw [← sdiff_union_of_subset (mem_masks.mp hD).2.2,he,
         sdiff_union_of_subset (mem_masks.mp hE).2.2]
     · intro B hB
@@ -54,7 +55,8 @@ theorem masks_card {G H : EdgeSet n d} (hd : Disjoint G H) (m : ℕ) :
         rcases mem_union.mp hy with h1|h1
         · exact (mem_sdiff.mp (hb h1)).2 (mem_union_left _ hx)
         · exact disjoint_left.mp hd hx h1
-      · rw [union_sdiff_right,sdiff_eq_self_iff_disjoint.mpr hbh]
+      · change (B ∪ H) \ H = B
+        rw [union_sdiff_right,sdiff_eq_self_iff_disjoint.mpr hbh]
   · rw [if_neg h,card_eq_zero]
     exact not_nonempty_iff_eq_empty.mp fun ⟨D,hD⟩ =>
       h ((card_le_card (mem_masks.mp hD).2.2).trans_eq (mem_masks.mp hD).1)
