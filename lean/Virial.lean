@@ -530,3 +530,5 @@ import Virial.RandomBicycleProduct
 import Virial.RandomBicycleRepeat
 import Virial.RandomBicycleOverlap
 import Virial.RandomBicycleCycles
+import Virial.RandomBicycleWeight
+import Virial.RandomBicyclePairs
