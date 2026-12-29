@@ -877,13 +877,17 @@ open Lean
 run_cmd do
   let env ← getEnv
   let allowed : List Name := [`propext, `Classical.choice, `Quot.sound]
+  -- Use Lean's collectAxioms traversal on every root. Sharing the visited set
+  -- skips only constants whose dependencies have already been checked.
+  let mut seen : CollectAxioms.State := {}
   let mut total := 0
   for (name, info) in env.constants.toList do
     unless (`Virial).isPrefixOf name do continue
     match info with
     | .thmInfo _ | .axiomInfo _ =>
-      let deps ← collectAxioms name
-      for dep in deps do
+      let (_, visited) := ((CollectAxioms.collect name).run env).run seen
+      seen := visited
+      for dep in seen.axioms do
         unless allowed.contains dep do
           throwError m!"{name} depends on {dep}"
       total := total + 1
