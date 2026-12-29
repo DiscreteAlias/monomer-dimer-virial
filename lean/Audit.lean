@@ -109,6 +109,15 @@ open Lean
 #print axioms Virial.RandomMatching.Bicycle.slotMass_expansion
 #print axioms Virial.RandomMatching.Bicycle.local_estimate
 #print axioms Virial.RandomMatching.Bicycle.nine_local_estimate
+#print axioms Virial.RandomMatching.Bicycle.apart_local
+#print axioms Virial.RandomMatching.Bicycle.critical_local
+#print axioms Virial.RandomMatching.Bicycle.high_local
+#print axioms Virial.RandomMatching.Bicycle.joint_size
+#print axioms Virial.RandomMatching.Bicycle.table_sum
+#print axioms Virial.RandomMatching.Bicycle.single_exact
+#print axioms Virial.RandomMatching.Bicycle.pair_exact
+#print axioms Virial.RandomMatching.Bicycle.count_exact
+#print axioms Virial.RandomMatching.Bicycle.Near.signed
 
 -- Optimal testing error and the sublinear decoder.
 #check Virial.RandomMatching.Inverse.Noise.overlap_opt
