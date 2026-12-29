@@ -31,7 +31,10 @@ theorem sum_split (f : Datum n → ℝ) :
     (∑ a ∈ twoTable t apart, bothMass N u v a * (f (splitData a).1 * f (splitData a).2)) =
     ∑ z ∈ apartTable n t, (baseMass N u v z.1 * f z.1) * (baseMass N u v z.2 * f z.2) := by
   refine sum_bij (fun a _ => splitData a) (fun _ ha => split_mem ha)
-    (fun _ ha _ hb h => split_inj ha hb h) (fun _ ha => split_surj ha) ?_
+    (fun _ ha _ hb h => split_inj ha hb h) (by
+      intro y hy
+      obtain ⟨z,hz,he⟩ := split_surj hy
+      exact ⟨z,hz,he⟩) ?_
   intro a ha
   rw [split_mass ha]
   ring

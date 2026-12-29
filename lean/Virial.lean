@@ -573,3 +573,6 @@ import Virial.RandomBicycleSlotRows
 import Virial.RandomBicycleStencil
 import Virial.RandomBicycleStable
 import Virial.RandomBicycleDecay
+import Virial.RandomBicycleParity
+import Virial.RandomBicycleConnected
+import Virial.RandomBicycleUnionTable
