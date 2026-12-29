@@ -109,7 +109,9 @@ theorem second_moment (ha : 0 ≤ a) (hu : a ≤ 1) (hr : 3 ≤ r) (hn : 4 ≤ n
       ∑ i ∈ s, ∑ j ∈ s, B i j := by
     simp only [expectation,deviation,B,sq,sum_mul,mul_sum]
     rw [sum_comm]
-    exact sum_congr rfl fun _ _ => sum_comm
+    refine sum_congr rfl fun i _ => ?_
+    rw [sum_comm]
+    exact sum_congr rfl fun j _ => sum_congr rfl fun x _ => by rw [mul_comm (fluct _ _ _) (fluct _ _ _)]
   rw [he]
   have hn' : 0 < (n:ℝ) := by exact_mod_cast (by omega : 0 < n)
   have h (i : I) (hi : i ∈ s) : ∑ j ∈ s, B i j ≤ 41*C := by
@@ -210,14 +212,14 @@ theorem turn_family (ht : separated u) (hn : 0 < n) (σ : Pairing n r) (i j : Fi
     intro x y h
     obtain ⟨z,hz,hw⟩ := not_disjoint_iff.mp h
     simp only [markedTurn,mem_insert,mem_singleton] at hz hw
-    rcases hz with rfl|rfl <;> rcases hw with e|e <;> exact congrArg Prod.fst (σ.injective e)
+    rcases hz with rfl|rfl <;> rcases hw with e|e <;> exact congrArg (fun z : Stub n r => z.1) (σ.injective e)
   case inj =>
     intro x hx y hy he
     obtain ⟨ha,hb⟩ := (mem_filter.mp hx).2
     obtain ⟨hc,hd⟩ := (mem_filter.mp hy).2
     have h₁ := ht (enter x) (enter y) he (ha.trans hc.symm)
     have h₂ := ht (leave x) (leave y) he (hb.trans hd.symm)
-    exact Prod.ext he (Subtype.ext (Prod.ext (congrArg Prod.snd h₁) (congrArg Prod.snd h₂)))
+    exact Prod.ext he (Subtype.ext (Prod.ext (congrArg (fun z : Stub n r => z.2) h₁) (congrArg (fun z : Stub n r => z.2) h₂)))
 
 end Virial.RandomMatching.Inverse.Noise
 end
@@ -248,7 +250,7 @@ theorem port_error (u : Stub n r → Fin d) (σ : Pairing n r) (D : EdgeSet n r)
   have he : (group u i).filter (fun x => Disjoint D (markedPort σ x)) =
       group (markLabel u σ D) i.succ := by
     ext x
-    by_cases h : σ x ∈ D <;> simp [group,markedPort,markLabel,h]
+    by_cases h : σ x ∈ D <;> simp [group,markedPort,markLabel,Fin.zero_ne_succ,h]
   rw [deviation]
   simp only [fluct,bit,show ∀ x, (markedPort σ x).card = 1 by intro; simp [markedPort],
     pow_one,sum_sub_distrib,← sum_filter,he,sum_const,nsmul_eq_mul,mul_one]
@@ -263,7 +265,7 @@ theorem turn_error (u : Stub n r → Fin d) (σ : Pairing n r) (D : EdgeSet n r)
       jointGroup (markLabel u σ D) i.succ j.succ := by
     ext x
     by_cases h : σ (enter x) ∈ D <;> by_cases g : σ (leave x) ∈ D <;>
-      simp [jointGroup,markedTurn,markLabel,h,g]
+      simp [jointGroup,markedTurn,markLabel,Fin.zero_ne_succ,h,g]
   rw [deviation]
   have hc (x) : (markedTurn σ x).card = 2 := by simp [markedTurn,enter_ne x]
   simp only [fluct,bit,hc,sum_sub_distrib,← sum_filter,he,sum_const,nsmul_eq_mul,mul_one]
@@ -338,14 +340,14 @@ theorem pop_mark_zero (u : Stub n r → Fin d) (σ : Pairing n r) (D : EdgeSet n
   have he : (univ.filter fun x => markLabel u σ D x = 0).image σ = D := by
     ext y
     obtain ⟨x,rfl⟩ := σ.surjective y
-    by_cases hx : σ x ∈ D <;> simp [σ.injective.eq_iff,markLabel,hx]
+    by_cases hx : σ x ∈ D <;> simp [σ.injective.eq_iff,markLabel,Fin.zero_ne_succ,hx]
   rw [pop,← card_image_of_injective _ σ.injective,he]
 
 theorem pop_mark_le (u : Stub n r → Fin d) (σ : Pairing n r) (D : EdgeSet n r)
     (i : Fin d) : pop (markLabel u σ D) i.succ ≤ pop u i := by
   apply Nat.cast_le.mpr
   refine card_le_card fun x hx => ?_
-  by_cases hh : σ x ∈ D <;> simp [markLabel,hh] at hx ⊢
+  by_cases hh : σ x ∈ D <;> simp [markLabel,Fin.zero_ne_succ,hh] at hx ⊢
   exact hx
 
 structure Margin (u : Stub n r → Fin d) (a A z : ℝ) : Prop where

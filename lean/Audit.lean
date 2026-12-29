@@ -44,6 +44,8 @@ open Lean
 #check Virial.RandomMatching.Inverse.Noise.regular
 #check Virial.RandomMatching.Inverse.Noise.trace_ideal
 #check Virial.RandomMatching.Inverse.Noise.ideal_value
+#check Virial.RandomMatching.Inverse.Noise.Stable.classes
+#check Virial.RandomMatching.Inverse.Noise.Stable.close
 
 -- Finite spectra and random lifts.
 #check Virial.RandomMatching.Inverse.Bass.Incidence.even_trace

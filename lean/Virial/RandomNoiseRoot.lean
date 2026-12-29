@@ -120,8 +120,10 @@ theorem available_card (n r k : ℕ) :
   let e : {s : Side n r k // fresh s} ≃ (Fin k ↪ Fin n) × (Fin k → Slots r) :=
     ⟨fun s => (⟨fun i => (s.val i).1,s.property⟩,fun i => (s.val i).2),
       fun t => ⟨fun i => (t.1 i,t.2 i),t.1.injective⟩,fun _ => rfl,fun _ => rfl⟩
-  simpa only [available,Fintype.card_subtype,Fintype.card_prod,Fintype.card_fun,
-    Fintype.card_embedding_eq,Fintype.card_fin,slots_total] using Fintype.card_congr e
+  have h := Fintype.card_congr e
+  simp only [Fintype.card_prod,Fintype.card_fun,Fintype.card_embedding_eq,Fintype.card_fin,slots_total] at h
+  rw [Fintype.card_subtype] at h
+  exact h
 
 def paths (n r k : ℕ) := available n r k ×ˢ available n r k
 def patterns (n r k : ℕ) := circuitPatterns n r (2*k) (Fin.last (2*k))
@@ -185,6 +187,7 @@ theorem rooted_sum (hr : 3 ≤ r) (g : Prescription n r → ℝ) :
     _ = _ := by
       rw [root_image hr,roots,sum_sigma,mul_sum]
       refine sum_congr rfl fun a ha => ?_
+      change (∑ _ ∈ keys a, g a) = _
       rw [sum_const,nsmul_eq_mul,key_card ha]
 
 end Virial.RandomMatching.Inverse.Noise
@@ -340,9 +343,10 @@ theorem missing_card (hn : 0 < n) (hk : k ≤ n) :
   unfold W
   rw [card_sdiff_of_subset (subset_univ _),Nat.cast_sub hh,hv,paths,card_product,available_card]
   simp only [Nat.cast_mul,Nat.cast_pow]
+  rw [← Nat.cast_mul (α := ℝ) r (r-1)]
   change ((n:ℝ)*turns r)^k * ((n:ℝ)*turns r)^k -
     ((n.descFactorial k:ℝ)*turns r^k)*((n.descFactorial k:ℝ)*turns r^k) ≤ _
-  rw [mul_pow,mul_pow,mul_comm 2 k,pow_mul,pow_mul]
+  rw [mul_comm 2 k,pow_mul,mul_pow]
   linarith [mul_le_mul_of_nonneg_right hq (sq_nonneg ((turns r)^k))]
 
 variable [NeZero k]
@@ -458,7 +462,8 @@ theorem trace_full (ha : ∀ i, pop u i = pop v i) :
     simp only [Matrix.mul_assoc]
   rw [h,trace_words,full]
   refine sum_congr rfl fun s _ => ?_
-  simp only [Matrix.mul_apply (A*B) (C*D)]
+  have hm (i j) : (A*B*(C*D)) i j = ∑ z, (A*B) i z * (C*D) z j := Matrix.mul_apply
+  simp only [hm]
   rw [Fintype.prod_sum]
   refine sum_congr rfl fun t _ => prod_congr rfl fun i _ => ?_
   exact congrArg₂ (· * ·) (turn_step enter (s i) (t i)) (turn_return ha (s (i+1)) (t i))

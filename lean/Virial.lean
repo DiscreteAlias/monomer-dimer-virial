@@ -508,3 +508,5 @@ import Virial.RandomNoisePoolMatrix
 import Virial.RandomNoiseIdeal
 import Virial.RandomNoiseSizes
 import Virial.RandomNoiseNorm
+import Virial.RandomNoiseResidual
+import Virial.RandomNoiseFlat

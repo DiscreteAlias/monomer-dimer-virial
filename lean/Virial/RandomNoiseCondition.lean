@@ -128,7 +128,8 @@ theorem image_transfer (hA : 0 ≤ A) (hb : 0 < b) (hb' : b ≤ 1)
   have hv := hb.trans_le hp
   rw [simpleLaw,dif_pos hv]
   refine (condition_le _ _ _ _).trans ?_
-  refine (div_le_div₀ (hi s t he hk) (by positivity) hb hp).trans ?_
+  refine (div_le_div_of_nonneg_right (hi s t he hk) hv.le).trans
+    ((div_le_div_of_nonneg_left (by positivity) hb hp).trans ?_)
   rw [show A/b/n = (A/n)/b by ring,div_pow,← mul_div_assoc]
   exact div_le_div_of_nonneg_left (by positivity) (by positivity)
     ((pow_le_pow_of_le_one hb.le hb' (show 1 ≤ s.card by omega)).trans_eq (pow_one _))
@@ -144,6 +145,7 @@ theorem clean_small (hA : 0 ≤ A) (hs : simple P) (hi : ImageBound P A (2*k))
     exact hp ⟨hh.1,fun j hj => hh.2 j (by omega)⟩
   rw [← mul_div_assoc]
   apply div_le_div_of_nonneg_right _ hn.le
+  have hbase := zero_le_one.trans (one_base r hA)
   refine (mul_le_mul (h.size_le _ hk) ((pow_le_pow_right₀ (one_base r hA) hk).trans h.grow)
      (by positivity) hu.le).trans ?_
   rw [← sq]
