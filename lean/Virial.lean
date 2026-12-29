@@ -516,3 +516,5 @@ import Virial.RandomNoiseAmplify
 import Virial.RandomNoiseDrift
 import Virial.RandomNoiseInterior
 import Virial.RandomNoiseTest
+import Virial.RandomNoiseOverlap
+import Virial.RandomNoiseTail
