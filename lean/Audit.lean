@@ -57,6 +57,11 @@ open Lean
 #check Virial.RandomMatching.Inverse.Noise.forward_interior
 #check Virial.RandomMatching.Inverse.Noise.threshold
 
+#print axioms Virial.RandomMatching.Inverse.Noise.threshold
+#print Virial.RandomMatching.Inverse.Noise.experiment
+#print Virial.RandomMatching.Inverse.Noise.rematch
+#print Virial.RandomMatching.Inverse.Noise.removed
+
 -- Finite spectra and random lifts.
 #check Virial.RandomMatching.Inverse.Bass.Incidence.even_trace
 #check Virial.RandomMatching.Inverse.Bass.trace_formula
