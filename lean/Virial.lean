@@ -520,3 +520,5 @@ import Virial.RandomNoiseOverlap
 import Virial.RandomNoiseTail
 import Virial.RandomNoiseRisk
 import Virial.RandomNoiseDecode
+import Virial.RandomNoiseSublinear
+import Virial.RandomNoiseOptimal

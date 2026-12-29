@@ -28,10 +28,13 @@ theorem optimal_attained (P Q : Law (Pairing n r)) (k : ℕ) :
   let obs := fun p : Pairing n r => observation p k
   let f := fun A : Set ℝ => obs ⁻¹' A
   let g := fun E : Set (Pairing n r) => eventMass P Eᶜ + eventMass Q E
-  obtain ⟨E,⟨A,rfl⟩,h⟩ := (Set.toFinite (Set.range f)).exists_min_image g
-    (Set.range_nonempty f)
+  let t := (Set.toFinite (Set.range f)).toFinset
+  have mem (E) : E ∈ t ↔ E ∈ Set.range f := by simp [t]
+  have ht : t.Nonempty := ⟨f ∅,(mem _).mpr (Set.mem_range_self _)⟩
+  obtain ⟨E,hE,h⟩ := exists_min_image t g ht
+  obtain ⟨A,rfl⟩ := (mem E).mp hE
   refine ⟨A,le_antisymm ?_ (optimal_le _ _ _ _)⟩
-  exact le_ciInf (fun B => h _ (Set.mem_range_self B))
+  exact le_ciInf (fun B => h (f B) ((mem _).mpr (Set.mem_range_self _)))
 
 theorem partition_mass {X : Type*} (P : Law X) (E : Set X) :
     eventMass P Eᶜ + eventMass P E = 1 := by
