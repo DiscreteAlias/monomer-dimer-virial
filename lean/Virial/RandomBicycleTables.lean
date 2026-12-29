@@ -7,7 +7,7 @@ noncomputable section
 open Finset
 open scoped Classical
 namespace Virial.RandomMatching.Bicycle
-open Inverse.Estimation
+open Inverse.Estimation Inverse.Lift
 
 variable {n t : ℕ}
 
