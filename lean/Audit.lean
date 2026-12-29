@@ -34,6 +34,9 @@ open Lean
 #print axioms Virial.RandomMatching.Bicycle.odd_order
 #print axioms Virial.RandomMatching.Bicycle.order_window
 #print axioms Virial.RandomMatching.Bicycle.sparse_rates
+#print axioms Virial.RandomMatching.Bicycle.whole_cycle
+#print axioms Virial.RandomMatching.Bicycle.Whole.lower
+#print axioms Virial.RandomMatching.Bicycle.split_chains
 
 -- Optimal testing error and the sublinear decoder.
 #check Virial.RandomMatching.Inverse.Noise.overlap_opt
