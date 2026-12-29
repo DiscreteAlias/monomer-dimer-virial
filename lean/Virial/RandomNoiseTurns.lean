@@ -122,7 +122,7 @@ theorem runs_circuit (hs : fresh s) (ht : fresh t) (h : runs p s t) :
   intro U hu he hn
   have hb := both_or_neither hs hu he.1
   have hr := both_or_neither ht (show U.image p ⊆ slots t by
-    rw [← runs_image h]; exact Finset.image_mono hu) he.2
+    rw [← runs_image h]; exact Finset.image_mono p hu) he.2
   have next (i) (hi : enter (s i) ∈ U) : enter (s (i+1)) ∈ U := by
     have hw := (hr i).mp (mem_image.mpr ⟨_,hi,(h i).1⟩)
     rw [← (h i).2] at hw

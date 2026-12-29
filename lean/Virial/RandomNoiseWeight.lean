@@ -66,7 +66,7 @@ theorem product_weight (hA : 0 ≤ A) (hn : 0 < n)
     have hw' : pop v (v (p x)) * independent u v p (insert x s) = independent u v p s := by
       rw [independent,prod_insert hx,edge,if_pos (hp x).symm,← mul_assoc,mul_inv_cancel₀ hb.ne',
         one_mul,independent]
-    have he := weight_step hw hp hx
+    have he := Lift.weight_step hw hp hx
     have hn' : 0 < (n:ℝ) := by positivity
     have hu' : (k:ℝ) ≤ pop v (v (p x)) * (A/n*k) := by
       rw [← mul_assoc,← mul_div_assoc]

@@ -28,6 +28,7 @@ theorem zero_product (hm : 0 < m) (hz : μ.rate 0 = 0) (hl : 0 ≤ mu2) (z : Fin
     have ne : j.val ≠ 0 := fun hv => (mem_erase.mp hj).1 (Fin.ext hv)
     simp only [f,g,withPairs,if_neg ne]
   rw [Set.indicator_apply]
+  simp only [emptyPairs,Set.mem_setOf_eq]
   change (if z i = 0 then ∏ j, f j else 0) = Real.exp (-mu2) * ∏ j, g j
   rw [← mul_prod_erase univ f (mem_univ i),← mul_prod_erase univ g (mem_univ i),h]
   have hi : i.val = 0 := rfl

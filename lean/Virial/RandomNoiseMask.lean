@@ -28,9 +28,8 @@ theorem safe_probability (ht : t ≤ n*r) (s : EdgeSet n r) :
     conv_rhs => lhs; rw [hQ]
     rw [filter_filter,sum_filter]
     refine sum_congr rfl fun D _ => ?_
-    by_cases h : D ∈ safe s <;> by_cases hd : D ∈ Q <;>
-      simp only [deletions,uniform,Set.indicator,show univ.powersetCard t = Q from rfl] <;>
-      split_ifs <;> simp_all
+    simp only [deletions,uniform,Set.indicator_apply,show univ.powersetCard t = Q from rfl]
+    split_ifs <;> first | rfl | tauto
   rw [hx,he,sum_const,nsmul_eq_mul,card_powersetCard,card_sdiff_of_subset (subset_univ _),
     card_univ,Fintype.card_prod,Fintype.card_fin,Fintype.card_fin]
   unfold Q

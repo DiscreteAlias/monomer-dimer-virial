@@ -73,7 +73,7 @@ theorem pool_invariant (h : Uniform P u v N) (D : EdgeSet n r) (p q : Pairing n 
       exact (he y (mem_compl.mp hy)).symm.trans (H y (mem_compl.mp hy))
     · intro H x hx
       exact (he x hx).trans (H _ (hd x hx))
-  rw [hw,hw,hu,rematch_mass,rematch_mass,hn]
+  simp only [hw,hu,rematch_mass,hn]
 
 theorem pool_refines {p q : Pairing n r} (h : (rematch D p).mass q ≠ 0)
     (u : Stub n r → Fin b) : q ∈ fiber (pooled u D) p := by
@@ -98,7 +98,7 @@ theorem pool_identity (h : Uniform P u v N) (D : EdgeSet n r) :
       refine sum_congr rfl fun q _ => ?_
       by_cases he : (rematch D p).mass q = 0
       · simp [he]
-      rw [scatter_eq (pool_refines he u)]
+      simp only [scatter_eq (pool_refines he u)]
     _ = _ := by rw [← sum_mul,Lift.total,one_mul]
 
 end Virial.RandomMatching.Inverse.Noise
