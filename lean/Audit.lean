@@ -250,6 +250,12 @@ open Lean
 #print axioms Virial.RandomMatching.Bicycle.Explore.Routing.identity
 #print axioms Virial.RandomMatching.Bicycle.Explore.Routing.grouped
 #print axioms Virial.RandomMatching.Bicycle.Explore.routed_concentration
+#print axioms Virial.RandomMatching.Bicycle.Slide.transposition
+#print axioms Virial.RandomMatching.Bicycle.Slide.extend
+#print axioms Virial.RandomMatching.Bicycle.Slide.join_paint
+#print axioms Virial.RandomMatching.Bicycle.Slide.rigid
+#print axioms Virial.RandomMatching.Bicycle.Slide.valid_record
+#print axioms Virial.RandomMatching.Bicycle.Slide.realize
 
 -- Optimal testing error and the sublinear decoder.
 #check Virial.RandomMatching.Inverse.Noise.overlap_opt

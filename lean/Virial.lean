@@ -603,3 +603,6 @@ import Virial.RandomBicycleCoreBound
 import Virial.RandomBicycleRouteData
 import Virial.RandomBicycleCells
 import Virial.RandomBicycleConclude
+import Virial.RandomBicycleSlides
+import Virial.RandomBicycleRigid
+import Virial.RandomBicycleAssign
