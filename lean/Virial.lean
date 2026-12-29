@@ -539,3 +539,6 @@ import Virial.RandomBicycleRoutes
 import Virial.RandomBicycleExpansion
 import Virial.RandomBicyclePeel
 import Virial.RandomBicycleCompletion
+import Virial.RandomBicycleEncoding
+import Virial.RandomBicyclePatterns
+import Virial.RandomBicycleLimit

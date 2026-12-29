@@ -51,6 +51,12 @@ open Lean
 #print axioms Virial.RandomMatching.Bicycle.realizes_two
 #print axioms Virial.RandomMatching.Bicycle.piece_expansion
 #print axioms Virial.RandomMatching.Bicycle.completion_identity
+#print axioms Virial.RandomMatching.Bicycle.critical_encoding
+#print axioms Virial.RandomMatching.Bicycle.Paths.exact_sum
+#print axioms Virial.RandomMatching.Bicycle.Patterns.bounds
+#print axioms Virial.RandomMatching.Bicycle.variance_estimate
+#print axioms Virial.RandomMatching.Bicycle.normalized
+#print axioms Virial.RandomMatching.Bicycle.relative_variance
 
 -- Optimal testing error and the sublinear decoder.
 #check Virial.RandomMatching.Inverse.Noise.overlap_opt
