@@ -596,3 +596,6 @@ import Virial.RandomBicycleBill
 import Virial.RandomBicycleReduction
 import Virial.RandomBicycleResidualLimit
 import Virial.RandomBicycleGrouping
+import Virial.RandomBicycleAnchor
+import Virial.RandomBicycleCore
+import Virial.RandomBicycleCoreFee

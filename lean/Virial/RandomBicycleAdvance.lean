@@ -15,7 +15,13 @@ theorem State.next (h : State a Z D A (m+1)) (hx : x ∈ A) (he : peer a.2 x = y
     ext i
     simp only [mem_sdiff,mem_insert,mem_erase]
     tauto
-  refine ⟨h.rep,h.closed,h.conn,insert_subset (mem_sdiff.mp hl).1 h.sub,?_,?_,
+  have hcl : Supported a.2 a.1 (insert y.1 D) :=
+    fun w hw h0 => h.closed w hw (fun he' => h0 (mem_insert_of_mem he'))
+  have hcn : Reached a.2 a.1 (insert y.1 D) := by
+    intro u hu hu'
+    obtain ⟨w,hw,hd'⟩ := h.conn u hu hu'
+    exact ⟨w,hw,hd'.imp_left (fun t => mem_insert_of_mem t)⟩
+  refine ⟨h.rep,hcl,hcn,insert_subset (mem_sdiff.mp hl).1 h.sub,?_,?_,
     insert_nonempty _ _,by rw [hs]; exact h.update hx he,?_⟩
   · intro w hw
     obtain ⟨j,hj⟩ := vertex_live hw

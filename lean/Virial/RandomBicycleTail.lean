@@ -23,8 +23,9 @@ theorem tilted_tail (hu : Uniform P u v N) (hn : 0 < N) (hr : 0 < r)
       refine sum_le_sum fun a ha => ?_
       obtain ⟨w,hw⟩ := occupied ha hr
       rw [← network_cost hu hn]
-      exact (root_tail K hr h ha w).trans (single_le_sum
-        (fun i _ => mul_nonneg (by positivity) (bill_pos _ _ _ _ _ _)) hw)
+      have hx (i : Vertex (sheets N)) (_ : i ∈ vertices a.2 a.1) : 0 ≤ f a i :=
+        mul_nonneg (show (0:ℝ) ≤ 4096^r by positivity) (bill_pos _ _ _ _ _ _)
+      exact (root_tail K hr h ha w).trans (single_le_sum hx hw)
     _ = ∑ w, ∑ a ∈ (strips (sheets N) k r).filter (fun a => w ∈ vertices a.2 a.1), f a w := by
       simp only [sum_filter]
       conv_rhs => rw [sum_comm]

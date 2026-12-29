@@ -65,7 +65,7 @@ theorem new_fee (ih : Estimate K k m) (hn : 0 < N)
     (hp : ∀ a ∈ s, peer a.2 x = y) (hy : y.1 ∉ D) :
     ∑ a ∈ s, bill K k a Z D A ≤ K.W x y * (8+512*(bend k)⁻¹) * pace k m := by
   have hopt (a : Datum n) (ha : a ∈ s) : rest a y ∈ options y.2 := by
-    refine mem_filter.mpr ⟨mem_powerset.mpr ?_,(hs a ha).rest_size hx (hp a ha)⟩
+    refine mem_filter.mpr ⟨mem_powerset.mpr ?_,(hs a ha).rest_size hx (hp a ha) hy⟩
     exact fun j hj => mem_erase.mpr ⟨(mem_erase.mp hj).1,mem_univ _⟩
   rw [collect (fun a => rest a y) _ _ _ hopt]
   refine le_trans ?_ (mul_le_mul_of_nonneg_right

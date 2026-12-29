@@ -48,7 +48,7 @@ theorem State.bill_step (K : Kernel n N) (k : ℕ) (hn : 0 < N)
     exact le_of_eq (by ring)
   next hy =>
     rw [card_insert_of_notMem hy]
-    have hh := step_new k _ _ _ (card_pos.mpr ⟨x,hx⟩) (h.rest_size hx he)
+    have hh := step_new k _ _ _ (card_pos.mpr ⟨x,hx⟩) (h.rest_size hx he hy)
       (h.grow hx hy (rest a y))
     refine (mul_le_mul_of_nonneg_left hh (by positivity)).trans ?_
     simp only [pow_add,pow_one]

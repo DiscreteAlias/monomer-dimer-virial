@@ -14,7 +14,13 @@ variable {n k N r b : ℕ} {a : Datum n} {w : Vertex n}
 theorem start (ha : a ∈ strips n k r) (hw : w ∈ vertices a.2 a.1) :
     State a ∅ {w} (pack w (slots a.2 a.1 w)) k := by
   obtain ⟨_,hp,hc,hl,he,_⟩ := mem_filter.mp ha
-  refine ⟨hp,hc,hl,empty_subset _,?_,singleton_subset_iff.mpr hw,
+  have hcn : Reached a.2 a.1 {w} := by
+    intro u hu hu'
+    by_cases hh : u = a.1
+    · exact ⟨w,by rw [hh]; exact hw,Or.inl (mem_singleton_self _)⟩
+    obtain ⟨z,hz,hz'⟩ := hl u hu hu' hh
+    exact ⟨z,hz,Or.inr hz'⟩
+  refine ⟨hp,(fun _ hh _ => deg_ge hc hh),hcn,empty_subset _,?_,singleton_subset_iff.mpr hw,
     singleton_nonempty _,?_,by simpa using he⟩
   · intro z hz
     obtain ⟨i,hi⟩ := vertex_live hz

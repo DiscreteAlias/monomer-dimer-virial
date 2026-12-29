@@ -11,11 +11,17 @@ open Inverse.Lift
 variable {n m : ℕ} {a : Datum n} {x y : Port n} {Z : EdgeSet n 9}
   {D : Finset (Vertex n)} {A : Finset (Port n)}
 
+def Supported (p : Pairing n 9) (s : EdgeSet n 9) (D : Finset (Vertex n)) :=
+  ∀ w ∈ vertices p s, w ∉ D → 2 ≤ deg p s w
+
+def Reached (p : Pairing n 9) (s : EdgeSet n 9) (D : Finset (Vertex n)) :=
+  ∀ u ⊆ s, u.Nonempty → ∃ w ∈ vertices p u, w ∈ D ∨ w ∈ vertices p (s \ u)
+
 structure State (a : Datum n) (Z : EdgeSet n 9) (D : Finset (Vertex n))
     (A : Finset (Port n)) (m : ℕ) : Prop where
   rep : a.2 ∈ reps a.1
-  closed : ClosedRows a.2 a.1
-  conn : linked a.2 a.1
+  closed : Supported a.2 a.1 D
+  conn : Reached a.2 a.1 D
   sub : Z ⊆ a.1
   seen : vertices a.2 Z ⊆ D
   good : D ⊆ vertices a.2 a.1
@@ -30,11 +36,15 @@ theorem State.stop (h : State a Z D ∅ m) : a.1 = Z := by
     rw [h.pending] at hx
     exact notMem_empty _ hx
   by_contra he
-  rcases Z.eq_empty_or_nonempty with hh|hh
-  · obtain ⟨w,hw⟩ := h.root
-    exact bad hw (by rw [hh,sdiff_empty]; exact h.good hw)
-  · obtain ⟨w,hw,hv⟩ := h.conn Z h.sub hh (Ne.symm he)
-    exact bad (h.seen hw) hv
+  have hn : (a.1 \ Z).Nonempty := nonempty_iff_ne_empty.mpr fun h0 =>
+    he (Subset.antisymm (sdiff_eq_empty_iff_subset.mp h0) h.sub)
+  obtain ⟨w,hw,hd|hd⟩ := h.conn _ sdiff_subset hn
+  · exact bad hd hw
+  · have hu : a.1 \ (a.1 \ Z) ⊆ Z := by
+      intro i hi
+      obtain ⟨h1,h2⟩ := mem_sdiff.mp hi
+      exact Classical.byContradiction fun h3 => h2 (mem_sdiff.mpr ⟨h1,h3⟩)
+    exact bad (h.seen (vertices_mono _ hu hd)) hw
 
 theorem State.at_port (h : State a Z D A m) (hx : x ∈ A) :
     lead a.2 x ∈ a.1 \ Z ∧ x.1 ∈ D := by
@@ -49,11 +59,12 @@ theorem State.width (h : State a Z D A m) : A.card ≤ 2*m := by
 def rest (a : Datum n) (y : Port n) := (slots a.2 a.1 y.1).erase y.2
 
 theorem State.rest_size (h : State a Z D A m) (hx : x ∈ A) (he : peer a.2 x = y) :
-    1 ≤ (rest a y).card := by
+    y.1 ∉ D → 1 ≤ (rest a y).card := by
+  intro hy
   have hh : lead a.2 y ∈ a.1 := by
     rw [← he,peer_lead]
     exact (mem_sdiff.mp (h.at_port hx).1).1
-  have hd := deg_ge h.closed (live_vertex (x := y) hh)
+  have hd := h.closed _ (live_vertex (x := y) hh) hy
   rw [rest,card_erase_of_mem (slots_iff.mpr hh : y.2 ∈ slots a.2 a.1 y.1),slots_count]
   omega
 
