@@ -38,7 +38,7 @@ theorem mix_good {X : Type} [Fintype X] (R : Law X) (K : X → Law (Pairing n r)
   intro E
   refine (mix_abs R K _ _).trans ?_
   refine le_trans ?_ (add_le_add hb (le_refl ε))
-  rw [exp_eq,expectation,expectation]
+  rw [exp_eq R bad,expectation,expectation]
   conv_rhs => rhs; rw [← one_mul ε,← Lift.total R,sum_mul]
   rw [← sum_add_distrib]
   refine sum_le_sum fun x _ => ?_
@@ -46,9 +46,10 @@ theorem mix_good {X : Type} [Fintype X] (R : Law X) (K : X → Law (Pairing n r)
   apply mul_le_mul_of_nonneg_left _ (R.nonneg _)
   split
   · apply le_trans _ (le_add_of_nonneg_right hε)
-    exact abs_le.mpr ⟨by linarith [event_nonneg (K x) ((fun p => counts p m) ⁻¹' E),
-        prob_le (productLaw ρ m) E],
-      (sub_le_self _ (event_nonneg _ _)).trans (prob_le _ _)⟩
+    rw [abs_le]
+    constructor
+    · linarith [event_nonneg (K x) ((fun p => counts p m) ⁻¹' E), prob_le (productLaw ρ m) E]
+    · exact (sub_le_self _ (event_nonneg _ _)).trans (prob_le _ _)
   · next hx => rw [zero_add]; exact h x hx E
 
 variable {X : Type} [Fintype X] [DecidableEq X]
