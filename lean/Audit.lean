@@ -3,6 +3,39 @@ import Lean.Util.CollectAxioms
 
 open Lean
 
+-- Optimal testing error and the sublinear decoder.
+#check Virial.RandomMatching.Inverse.Noise.overlap_opt
+#check Virial.RandomMatching.Inverse.Noise.prefix_limit
+#check Virial.RandomMatching.Inverse.Noise.optimal_attained
+#check Virial.RandomMatching.Inverse.Noise.risk_lower
+#check Virial.RandomMatching.Inverse.Noise.tight_sublinear
+#check Virial.RandomMatching.Inverse.Noise.decoded_sublinear
+#check Virial.RandomMatching.Inverse.Noise.sublinear_error
+#check Virial.RandomMatching.Inverse.Noise.sublinear_recovery
+#check Virial.RandomMatching.Inverse.Noise.optimal_error
+#check Virial.RandomMatching.Inverse.Noise.sublinear_upper
+#check Virial.RandomMatching.Inverse.Noise.sublinear_optimal_zero
+#print axioms Virial.RandomMatching.Inverse.Noise.sublinear_upper
+#print axioms Virial.RandomMatching.Inverse.Noise.sublinear_optimal_zero
+#check Virial.RandomMatching.Inverse.Noise.zero_iff
+#print axioms Virial.RandomMatching.Inverse.Noise.zero_iff
+#check Virial.RandomMatching.Inverse.Noise.unit_iff
+#check Virial.RandomMatching.Inverse.Noise.truncation_exp
+#print axioms Virial.RandomMatching.Inverse.Noise.truncation_exp
+#check Virial.RandomMatching.Inverse.Noise.truncation
+#print axioms Virial.RandomMatching.Inverse.Noise.truncation
+#check Virial.RandomMatching.Inverse.Noise.intermediate
+#print axioms Virial.RandomMatching.Inverse.Noise.unit_iff
+#print axioms Virial.RandomMatching.Inverse.Noise.intermediate
+#print axioms Virial.RandomMatching.Inverse.Noise.sublinear_error
+#print axioms Virial.RandomMatching.Inverse.Noise.sublinear_recovery
+#print axioms Virial.RandomMatching.Inverse.Noise.optimal_error
+#print Virial.RandomMatching.Inverse.Noise.countError
+#print Virial.RandomMatching.Inverse.Noise.optimalError
+#print Virial.RandomMatching.Inverse.Noise.limitRisk
+#print Virial.RandomMatching.Inverse.Noise.prefixRisk
+#print Virial.RandomMatching.Inverse.Noise.overlap
+
 -- Deletion and uniform rematching in random lifts.
 #check Virial.RandomMatching.Inverse.Noise.rematch_support
 #check Virial.RandomMatching.Inverse.Noise.deletion_size

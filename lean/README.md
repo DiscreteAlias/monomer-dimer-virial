@@ -453,11 +453,55 @@ $$
 \exists z\in\mathrm{changed},\quad a\sqrt{|z|}\ge\sqrt{d-1}.
 $$
 
-Here `Profile.changed` selects squared nonbacktracking roots with unequal multiplicities. The tests may depend on the two bases and the retention. Consistency means the sum of the two error probabilities tends to zero. The converse rules out consistency below threshold in this order range. The larger sublinear range in `Lift.universal` is for ordinary lifts.
+Here `Profile.changed` selects squared nonbacktracking roots with unequal multiplicities. The tests may depend on the two bases and the retention. Consistency means the sum of the two error probabilities tends to zero. The converse rules out consistency below threshold in this order range. The positive direction also holds at every growing sublinear order.
 
 **Sampling.** [`Noise.experiment` and `Noise.sample`](Virial/RandomNoiseThreshold.lean) start from the canonical independent lift. A uniform subset of $\lfloor(1-a)dn\rfloor$ labelled left stubs specifies the deleted edges. [Uniform rematching](Virial/RandomNoiseSampling.lean) redraws the bijection on the exposed stubs, allowing the original partners. Condition on simplicity once, after averaging the entire experiment. This can change the probabilities of different exposures.
 
-**Proof map.** [Yu, Theorem 3.6](https://arxiv.org/abs/2608.28539) gives prior work on logarithmic short-cycle approximation for noisy lifts. The Lean proof derives the needed bipartite case here. [`pool_identity`](Virial/RandomNoisePool.lean) gives a mixture of block matchings. [Mask concentration](Virial/RandomNoiseExposure.lean), [cycle mean comparison](Virial/RandomNoiseMean.lean) and [trace interpolation](Virial/RandomNoiseIdeal.lean) control the drift. [`forward_interior`](Virial/RandomNoiseInterior.lean) gives the joint Poisson window for $0<a<1$. The first coordinate counts pairs of parallel edges and has limiting mean $(1-a^2)(d-1)^2/2$. [Conditioning](Virial/RandomNoiseCondition.lean) removes this coordinate. [Transfer](Virial/RandomNoiseWindow.lean) supplies both inputs to [`spectral_test_iff`](Virial/RandomSingleTesting.lean). [Endpoint arguments](Virial/RandomNoiseEnds.lean) cover full retention and complete deletion separately.
+**Proof map.** [Yu, Theorem 3.6](https://arxiv.org/abs/2608.28539) gives prior work on logarithmic short-cycle approximation for noisy lifts. The Lean proof derives the needed bipartite case here. [`pool_identity`](Virial/RandomNoisePool.lean) gives a mixture of block matchings. [Mask concentration](Virial/RandomNoiseExposure.lean), [cycle mean comparison](Virial/RandomNoiseMean.lean) and [trace interpolation](Virial/RandomNoiseIdeal.lean) control the drift. [`forward_interior`](Virial/RandomNoiseInterior.lean) gives the joint Poisson window for $0<a<1$. The first coordinate counts pairs of parallel edges and has limiting Poisson parameter $(1-a^2)(d-1)^2/2$. [Conditioning](Virial/RandomNoiseCondition.lean) removes this coordinate. [Transfer](Virial/RandomNoiseWindow.lean) supplies both inputs to [`spectral_test_iff`](Virial/RandomSingleTesting.lean). [Endpoint arguments](Virial/RandomNoiseEnds.lean) cover full retention and complete deletion separately.
+
+### Exact error and sublinear recovery
+
+Let $P_n,Q_n$ be the two conditioned lift laws. A deterministic rule chooses the first base when $M_k\in A$. The [finite optimum](Virial/RandomNoiseRisk.lean) is attained over all $A\subseteq\mathbb R$,
+
+$$
+R_n(k)=\min_A\bigl[P_n(M_k\notin A)+Q_n(M_k\in A)\bigr].
+$$
+
+This is twice the error probability with equal prior weights. For base $H$, let $p_{H,m}$ denote the independent Poisson mass on cycle counts of lengths $2,4,\ldots,2m$ after conditioning. The first coordinate is identically zero. Write $q=d-1$ and let $B_H$ denote the nonbacktracking matrix. At length $2j$ for $j\ge2$, the [mean](Virial/RandomBassGraph.lean) is
+
+$$
+\mu_{H,j}=(1-a^{2j})\frac{q^{2j}}{2j}+
+             a^{2j}\frac{\operatorname{tr}(B_H^{2j})}{4j}.
+$$
+
+For all pairs of fixed bases, including cospectral pairs, [Noise.optimal_error](Virial/RandomNoiseOptimal.lean) gives a constant $c>0$ such that, for every growing $k\le c\log n$ on common admissible sizes,
+
+$$
+R_n(k)\longrightarrow R_*=\inf_{m\ge0} R_m^{\rm cyc},
+\qquad
+R_m^{\rm cyc}=\sum_{v\in\mathbb N^m}
+\min\{p_{F,m}(v),p_{G,m}(v)\}.
+$$
+
+The [prefix overlaps](Virial/RandomNoiseOverlap.lean) decrease weakly by projection. Their infimum is the exact value. The affinity supplies bounds on it. If $T$ bounds every finite partial sum of $(\sqrt{\mu_{F,j}}-\sqrt{\mu_{G,j}})^2$ over $j>m$, [Noise.truncation](Virial/RandomNoiseTruncation.lean) gives
+
+$$
+R_m^{\rm cyc}(1-\sqrt T)\le R_*\le R_m^{\rm cyc}.
+$$
+
+The stronger bound in [truncation_exp](Virial/RandomNoiseTruncation.lean) replaces $\sqrt T$ by $\sqrt{1-e^{-T}}$. This controls the error of cutting off the Poisson sequence. The convergence in graph size is a separate limit.
+
+| Regime | Limit of the optimal sum in the logarithmic range |
+|---|---|
+| Complete deletion or identical adjacency characteristic polynomials | $1$ by [unit_iff](Virial/RandomNoiseRegimes.lean) |
+| Distinct polynomials, positive retention, all changed roots strictly below cutoff | Strictly between $0$ and $1$ by [intermediate](Virial/RandomNoiseRegimes.lean) |
+| A changed root at or above cutoff | $0$ by [zero_iff](Virial/RandomNoiseRegimes.lean) |
+
+For **every** growing $k=o(n)$, [sublinear_error and sublinear_recovery](Virial/RandomNoiseSublinear.lean) give a particular one-count test with error sum tending to $R_*$. Consequently [the optimal sum](Virial/RandomNoiseOptimal.lean) is eventually below $R_*+\varepsilon$ for every $\varepsilon>0$, and converges to zero at and above the cutoff. This is a binary test for two specified noisy bases. The universal polynomial estimator above concerns ordinary lifts.
+
+The rule decodes the [public depth](Virial/RandomSingleDepth.lean) and chooses the higher Poisson likelihood, breaking ties in favor of the first base. At positive retention the [decoded law](Virial/RandomNoiseDecode.lean) approximates the whole product on this prefix. Its proof needs local cycle structure only through twice the depth, which eventually fits in every positive logarithmic window. The [remainder estimate](Virial/RandomNoiseTail.lean) controls loop terms through the observed order $k$ by transferring image bounds through conditioning. The decoder takes no earlier matching counts as input.
+
+The [lower bound](Virial/RandomNoiseRisk.lean) uses [reconstruction from cycles](Virial/RandomSingleConverse.lean) and needs the absence of exceptional supports through all of $k$, including odd $k$. This confines the optimality assertion below the cutoff to the small logarithmic range. Neither argument gives an impossibility theorem for observing the entire noisy graph.
 
 ## Finite random bipartite graphs
 

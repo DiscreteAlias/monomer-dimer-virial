@@ -48,7 +48,11 @@ Fix two such bases with different adjacency characteristic polynomials and a com
 
 [**The testing threshold**](lean/Virial/RandomNoiseTest.lean) compares the nonbacktracking spectra. For some $c>0$, whenever $k\to\infty$ and $k\le c\log n$ on common admissible sizes, one exact $M_k$ distinguishes the two bases with vanishing error **if and only if** some squared nonbacktracking eigenvalue $z$ has different multiplicities and $a\sqrt{|z|}\ge\sqrt{d-1}$. Equality suffices. A large eigenvalue shared with equal multiplicity cannot witness the threshold.
 
-The [proof guide](lean/README.md#the-noisy-two-base-test) separates the short-cycle approximation, the conditioning step and the testing argument.
+[**Exact optimal error**](lean/Virial/RandomNoiseOptimal.lean) in this logarithmic range is expressed using the overlaps of the two Poisson laws for even cycles. The minimum sum of the two error probabilities tends to the infimum of those overlaps over finite prefixes. This also covers cospectral bases. [Below threshold](lean/Virial/RandomNoiseRegimes.lean), different characteristic polynomials and positive retention give a limit strictly between zero and one.
+
+[**Recovery for every growing sublinear order**](lean/Virial/RandomNoiseSublinear.lean) holds under the same spectral inequality, including equality. A specific rule attains the Poisson limit whenever $k\to\infty$ and $k/n\to0$. Beyond the logarithmic range, optimality of that rule below threshold remains open.
+
+The [proof guide](lean/README.md#the-noisy-two-base-test) gives the sampling model, error formula, truncation bound and the different roles of the two order ranges.
 
 ## Reproduce
 
