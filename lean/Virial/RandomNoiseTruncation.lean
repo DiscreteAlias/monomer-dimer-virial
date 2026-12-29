@@ -48,7 +48,7 @@ theorem affinity_overlap (p q : Law X) :
 
 def offset (μ : Means) (m : ℕ) : Means where
   rate i := μ.rate (m+i)
-  nonneg i := μ.nonneg _
+  nonneg i := μ.nonneg (m+i)
 
 def joinVec (m t : ℕ) :
     ((Fin m → ℕ) × (Fin t → ℕ)) ≃ (Fin (m+t) → ℕ) where

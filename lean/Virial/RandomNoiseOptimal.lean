@@ -53,4 +53,31 @@ theorem optimal_error {a : ℝ} {F G : Base r} (hd : 3 ≤ r) (hl : l ≤ atTop)
     (fun n => region n r (k n) (depth n r (k n)) (F.profile hd ha hu).means
       (G.profile hd ha hu).means) (sublinear_error hd hl ha hu hF hG hg hk')
 
+/-- At larger orders the prefix rule still gives an asymptotic upper
+bound on the optimum. The data need not reduce to a cycle vector. -/
+theorem sublinear_upper {a : ℝ} {F G : Base r} (hd : 3 ≤ r) (hl : l ≤ atTop)
+    (ha : 0 ≤ a) (hu : a ≤ 1) (hF : ∀ᶠ n in l, admissible F n)
+    (hG : ∀ᶠ n in l, admissible G n) (hg : Tendsto k l atTop)
+    (hk : Tendsto (fun n => (k n:ℝ)/n) l (𝓝 0)) {ε : ℝ} (he : 0 < ε) :
+    ∀ᶠ n in l, optimalError (experiment F hd ha n) (experiment G hd ha n) (k n) <
+      limitRisk (F.profile hd ha hu).means (G.profile hd ha hu).means + ε := by
+  have h := sublinear_error hd hl ha hu hF hG hg hk
+  filter_upwards [h.eventually (gt_mem_nhds (lt_add_of_pos_right _ he))] with n hn
+  exact lt_of_le_of_lt (optimal_le _ _ _ (region n r (k n) (depth n r (k n))
+    (F.profile hd ha hu).means (G.profile hd ha hu).means)) hn
+
+/-- At and above the cutoff the optimum itself converges to zero at
+every growing sublinear order. -/
+theorem sublinear_optimal_zero {a : ℝ} {F G : Base r} (hd : 3 ≤ r) (hl : l ≤ atTop)
+    (ha : 0 ≤ a) (hu : a ≤ 1) (hF : ∀ᶠ n in l, admissible F n)
+    (hG : ∀ᶠ n in l, admissible G n) (hg : Tendsto k l atTop)
+    (hk : Tendsto (fun n => (k n:ℝ)/n) l (𝓝 0))
+    (hv : ∃ z ∈ Profile.changed (F.profile hd ha hu) (G.profile hd ha hu),
+      Real.sqrt ((r:ℝ)-1) ≤ a * Real.sqrt ‖z‖) :
+    Tendsto (fun n => optimalError (experiment F hd ha n) (experiment G hd ha n) (k n))
+      l (𝓝 0) := by
+  obtain ⟨A,hA⟩ := sublinear_recovery hd hl ha hu hF hG hg hk hv
+  refine squeeze_zero (fun n => ?_) (fun n => optimal_le _ _ _ (A n)) hA
+  exact le_ciInf fun _ => add_nonneg (event_nonneg _ _) (event_nonneg _ _)
+
 end Virial.RandomMatching.Inverse.Noise

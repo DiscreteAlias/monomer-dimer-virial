@@ -13,6 +13,10 @@ open Lean
 #check Virial.RandomMatching.Inverse.Noise.sublinear_error
 #check Virial.RandomMatching.Inverse.Noise.sublinear_recovery
 #check Virial.RandomMatching.Inverse.Noise.optimal_error
+#check Virial.RandomMatching.Inverse.Noise.sublinear_upper
+#check Virial.RandomMatching.Inverse.Noise.sublinear_optimal_zero
+#print axioms Virial.RandomMatching.Inverse.Noise.sublinear_upper
+#print axioms Virial.RandomMatching.Inverse.Noise.sublinear_optimal_zero
 #check Virial.RandomMatching.Inverse.Noise.zero_iff
 #print axioms Virial.RandomMatching.Inverse.Noise.zero_iff
 #check Virial.RandomMatching.Inverse.Noise.unit_iff

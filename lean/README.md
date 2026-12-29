@@ -497,7 +497,7 @@ The stronger bound in [truncation_exp](Virial/RandomNoiseTruncation.lean) replac
 | Distinct polynomials, positive retention, all changed roots strictly below cutoff | Strictly between $0$ and $1$ by [intermediate](Virial/RandomNoiseRegimes.lean) |
 | A changed root at or above cutoff | $0$ by [zero_iff](Virial/RandomNoiseRegimes.lean) |
 
-For **every** growing $k=o(n)$, [sublinear_error and sublinear_recovery](Virial/RandomNoiseSublinear.lean) give a particular one-count test with error sum tending to $R_*$. In particular the test is consistent at and above the cutoff. This is a binary test for two specified noisy bases. The universal polynomial estimator above concerns ordinary lifts.
+For **every** growing $k=o(n)$, [sublinear_error and sublinear_recovery](Virial/RandomNoiseSublinear.lean) give a particular one-count test with error sum tending to $R_*$. Consequently [the optimal sum](Virial/RandomNoiseOptimal.lean) is eventually below $R_*+\varepsilon$ for every $\varepsilon>0$, and converges to zero at and above the cutoff. This is a binary test for two specified noisy bases. The universal polynomial estimator above concerns ordinary lifts.
 
 The rule decodes the [public depth](Virial/RandomSingleDepth.lean) and chooses the higher Poisson likelihood, breaking ties in favor of the first base. At positive retention the [decoded law](Virial/RandomNoiseDecode.lean) approximates the whole product on this prefix. Its proof needs local cycle structure only through twice the depth, which eventually fits in every positive logarithmic window. The [remainder estimate](Virial/RandomNoiseTail.lean) controls loop terms through the observed order $k$ by transferring image bounds through conditioning. The decoder takes no earlier matching counts as input.
 
