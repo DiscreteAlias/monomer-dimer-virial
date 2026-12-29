@@ -81,6 +81,7 @@ def apartTable (n t : ℕ) :=
   (oneTable n t ×ˢ oneTable n t).filter fun z => separate z.1 z.2
 
 theorem cut_family (hs : s ∈ family p t) : (s,cut s p) ∈ oneTable n t := by
+  unfold oneTable scan
   refine mem_filter.mpr ⟨mem_univ _,cut_mem _ _,?_⟩
   rw [mem_family]
   exact ⟨(same_support (cut_eq s p)).mpr (mem_family.mp hs).1,(mem_family.mp hs).2⟩
@@ -128,7 +129,8 @@ theorem split_surj {a : Datum n × Datum n} (ha : a ∈ apartTable n t) :
     rw [h0',card_empty] at hpos
     exact (by simpa using hpos)
   refine ⟨((s,u),w),?_,?_⟩
-  · refine mem_filter.mpr ⟨mem_univ _,cut_mem _ _,mem_filter.mpr ⟨mem_product.mpr ⟨?_,?_⟩,?_⟩⟩
+  · unfold twoTable scan
+    refine mem_filter.mpr ⟨mem_univ _,cut_mem _ _,mem_filter.mpr ⟨mem_product.mpr ⟨?_,?_⟩,?_⟩⟩
     · exact mem_family.mpr ⟨(same_support h3).mpr (mem_family.mp hs).1,(mem_family.mp hs).2⟩
     · exact mem_family.mpr ⟨(same_support h4).mpr (mem_family.mp hu).1,(mem_family.mp hu).2⟩
     · refine ⟨hne,?_⟩

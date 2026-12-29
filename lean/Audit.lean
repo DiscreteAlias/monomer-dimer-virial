@@ -142,6 +142,13 @@ open Lean
 #print axioms Virial.RandomMatching.Bicycle.rename_support
 #print axioms Virial.RandomMatching.Bicycle.move_mem
 #print axioms Virial.RandomMatching.Bicycle.move_inj
+#print axioms Virial.RandomMatching.Bicycle.common_side
+#print axioms Virial.RandomMatching.Bicycle.chart_swap
+#print axioms Virial.RandomMatching.Bicycle.sameFiber_card
+#print axioms Virial.RandomMatching.Bicycle.chart_move
+#print axioms Virial.RandomMatching.Bicycle.totalAt_bound
+#print axioms Virial.RandomMatching.Bicycle.meet_bound
+#print axioms Virial.RandomMatching.Bicycle.lost_bound
 
 -- Optimal testing error and the sublinear decoder.
 #check Virial.RandomMatching.Inverse.Noise.overlap_opt

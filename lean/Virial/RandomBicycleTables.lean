@@ -15,11 +15,15 @@ abbrev Datum (n : ℕ) := EdgeSet n 9 × Pairing n 9
 abbrev Joint (n : ℕ) := Pair n 9 × Pairing n 9
 abbrev Kind (n : ℕ) := Pairing n 9 → Pair n 9 → Prop
 
+def scan {ι : Type} [Fintype ι] (edges : ι → EdgeSet n 9)
+    (test : Pairing n 9 → Finset ι) : Finset (ι × Pairing n 9) :=
+  univ.filter fun a => a.2 ∈ reps (edges a.1) ∧ a.1 ∈ test a.2
+
 def oneTable (n t : ℕ) : Finset (Datum n) :=
-  univ.filter fun a => a.2 ∈ reps a.1 ∧ a.1 ∈ family a.2 t
+  scan id (fun p : Pairing n 9 => family p t)
 
 def twoTable (t : ℕ) (K : Kind n) : Finset (Joint n) :=
-  univ.filter fun a => a.2 ∈ reps (a.1.1 ∪ a.1.2) ∧ a.1 ∈ selected t a.2 (K a.2)
+  scan (fun z : Pair n 9 => z.1 ∪ z.2) (fun p => selected t p (K p))
 
 def localKind (K : Kind n) :=
   ∀ (z : Pair n 9) (p q : Pairing n 9), (∀ x ∈ z.1 ∪ z.2, p x = q x) → (K p z ↔ K q z)
@@ -46,7 +50,7 @@ theorem one_row {a : Datum n} (ha : a ∈ oneTable n t) :
 theorem two_row {a : Joint n} {K : Kind n} (ha : a ∈ twoTable t K) :
     a.2 ∈ reps (a.1.1 ∪ a.1.2) ∧ a.1.1 ∈ family a.2 t ∧
     a.1.2 ∈ family a.2 t ∧ K a.2 a.1 := by
-  simpa only [twoTable,mem_filter,mem_univ,true_and,selected,mem_product,and_assoc] using ha
+  simpa only [twoTable,scan,mem_filter,mem_univ,true_and,selected,mem_product,and_assoc] using ha
 
 theorem joint_size {a : Joint n} {K : Kind n} (ha : a ∈ twoTable t K) :
     (a.1.1 ∪ a.1.2).card ≤ 2*t := by
@@ -63,8 +67,7 @@ theorem table_sum {ι : Type} [Fintype ι] (P : Law (Pairing n 9))
     (f : ι × Pairing n 9 → ℝ)
     (h : ∀ i, Reads (edges i) (fun p => if i ∈ test p then f (i,p) else 0)) :
     expectation P (fun p => ∑ i ∈ test p, f (i,p)) =
-      ∑ a ∈ (univ : Finset (ι × Pairing n 9)).filter
-        (fun a => a.2 ∈ reps (edges a.1) ∧ a.1 ∈ test a.2),
+      ∑ a ∈ scan edges test,
           Inverse.Lift.weight P a.2 (edges a.1) * f a := by
   have he : expectation P (fun p => ∑ i ∈ test p, f (i,p)) =
       ∑ i, expectation P (fun p => if i ∈ test p then f (i,p) else 0) := by
@@ -74,7 +77,7 @@ theorem table_sum {ι : Type} [Fintype ι] (P : Law (Pairing n 9))
       exact sum_congr (by ext; simp) fun _ _ => rfl
     simp only [expectation,hm,mul_sum]
     rw [sum_comm]
-  rw [he,sum_filter,Fintype.sum_prod_type]
+  rw [he,scan,sum_filter,Fintype.sum_prod_type]
   refine sum_congr rfl fun i _ => ?_
   rw [restrict_expectation P (h i)]
   have he' : reps (edges i) = univ.filter (fun p => p ∈ reps (edges i)) := by ext; simp
@@ -83,6 +86,7 @@ theorem table_sum {ι : Type} [Fintype ι] (P : Law (Pairing n 9))
   refine sum_congr rfl fun p _ => ?_
   by_cases hm : p ∈ reps (edges i) <;> by_cases ht : i ∈ test p <;> simp [hm,ht]
 
+set_option maxHeartbeats 600000 in
 theorem one_sum (P : Law (Pairing n 9)) (t : ℕ) (f : Datum n → ℝ)
     (hf : ∀ s, Reads s (fun p => f (s,p))) :
     expectation P (fun p => ∑ s ∈ family p t, f (s,p)) =
@@ -92,8 +96,9 @@ theorem one_sum (P : Law (Pairing n 9)) (t : ℕ) (f : Datum n → ℝ)
     change ∀ x ∈ i, p x = q x at he
     have h1 : f (i,p) = f (i,q) := hf i p q he
     simp only [mem_family,same_support he,h1])
-  simpa only [oneTable,twoTable,wordMass,jointMass,id_eq] using h
+  exact h
 
+set_option maxHeartbeats 600000 in
 theorem two_sum (P : Law (Pairing n 9)) (t : ℕ) {K : Kind n} (hk : localKind K)
     (f : Joint n → ℝ) (hf : ∀ z : Pair n 9, Reads (z.1 ∪ z.2) (fun p => f (z,p))) :
     expectation P (fun p => ∑ z ∈ selected t p (K p), f (z,p)) =
@@ -106,7 +111,7 @@ theorem two_sum (P : Law (Pairing n 9)) (t : ℕ) {K : Kind n} (hk : localKind K
       have h1 : f (i,p) = f (i,q) := hf i p q he
       simp only [selected,mem_filter,mem_product,mem_family,same_support hl,same_support hr,
         h1,hk i p q he])
-  simpa only [oneTable,twoTable,wordMass,jointMass,id_eq] using h
+  exact h
 
 def value (t : ℕ) (a : Datum n) := weight t a.2 a.1
 def jointValue (t : ℕ) (a : Joint n) := weight t a.2 a.1.1 * weight t a.2 a.1.2
