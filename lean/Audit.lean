@@ -3,6 +3,127 @@ import Lean.Util.CollectAxioms
 
 open Lean
 
+-- Finite spectra and random lifts.
+#check Virial.RandomMatching.Inverse.Bass.Incidence.even_trace
+#check Virial.RandomMatching.Inverse.Bass.trace_formula
+#check Virial.RandomMatching.Inverse.Bass.trace_nonneg
+#check Virial.RandomMatching.Inverse.Bass.Pair.hits
+#check Virial.RandomMatching.Inverse.Bass.Pair.smaller
+#check Virial.RandomMatching.Inverse.Bass.ev_unique
+#check Virial.RandomMatching.Inverse.Bass.Modes.ihara
+#check Virial.RandomMatching.Inverse.Bass.count_extreme
+#check Virial.RandomMatching.Inverse.Bass.Traces.profile
+#check Virial.RandomMatching.Inverse.Bass.Traces.comparable
+#check Virial.RandomMatching.Inverse.Bass.trace_all
+#check Virial.RandomMatching.Inverse.Bass.graph_rates
+#check Virial.RandomMatching.Inverse.Bass.Base.characteristic_eq
+#check Virial.RandomMatching.Inverse.Bass.recover_polynomial
+#check Virial.RandomMatching.Inverse.Lift.force_condition
+#check Virial.RandomMatching.Inverse.Lift.force_typed
+#check Virial.RandomMatching.Inverse.Lift.size_bias
+#check Virial.RandomMatching.Inverse.Lift.poisson_bound
+#check Virial.RandomMatching.Inverse.Lift.rare_expect
+#check Virial.RandomMatching.Inverse.Lift.exceptional_rare
+#check Virial.RandomMatching.Inverse.Lift.clean_bound
+#check Virial.RandomMatching.Inverse.Lift.touches_bound
+#check Virial.RandomMatching.Inverse.Lift.survive
+#check Virial.RandomMatching.Inverse.Lift.forced_bound
+#check Virial.RandomMatching.Inverse.Lift.inventory_bound
+#check Virial.RandomMatching.Inverse.Lift.weight_step
+#check Virial.RandomMatching.Inverse.Lift.weight_low
+#check Virial.RandomMatching.Inverse.Lift.weight_upper
+#check Virial.RandomMatching.Inverse.Lift.apart_mean
+#check Virial.RandomMatching.Inverse.Lift.first_bound
+#check Virial.RandomMatching.Inverse.Lift.overlap_bound
+#check Virial.RandomMatching.Inverse.Lift.second_bound
+#check Virial.RandomMatching.Inverse.Lift.finite_clean_poisson
+#check Virial.RandomMatching.Inverse.Lift.growing_approximation
+#check Virial.RandomMatching.Inverse.Lift.window
+#check Virial.RandomMatching.Inverse.Lift.cover_of_means
+#check Virial.RandomMatching.Inverse.Lift.recover_from_means
+#check Virial.RandomMatching.Inverse.Lift.Uniform.bounds
+#check Virial.RandomMatching.Inverse.Lift.Uniform.simplePair
+#check Virial.RandomMatching.Inverse.Lift.trace_tours
+#check Virial.RandomMatching.Inverse.Lift.Census.sandwich
+#check Virial.RandomMatching.Inverse.Lift.mean_error
+#check Virial.RandomMatching.Inverse.Lift.closed_link
+#check Virial.RandomMatching.Inverse.Lift.RingWord.circuit
+#check Virial.RandomMatching.Inverse.Lift.Certified.approximation
+#check Virial.RandomMatching.Inverse.Lift.certified_cover
+#check Virial.RandomMatching.Inverse.Lift.Uniform.complete
+#check Virial.RandomMatching.Inverse.Lift.extract_word
+#check Virial.RandomMatching.Inverse.Lift.rooted_count
+#check Virial.RandomMatching.Inverse.Lift.reading_count
+#check Virial.RandomMatching.Inverse.Lift.Ports.realizes
+#check Virial.RandomMatching.Inverse.Lift.Ports.legal_mark
+#check Virial.RandomMatching.Inverse.Lift.Ports.projected_count
+#check Virial.RandomMatching.Inverse.Lift.Ports.certified
+#check Virial.RandomMatching.Inverse.Lift.lift_cover
+#check Virial.RandomMatching.Inverse.Lift.random_lift_recovery
+#check Virial.RandomMatching.Inverse.Lift.flatLaw
+#check Virial.RandomMatching.Inverse.Lift.Chart.uniform
+#check Virial.RandomMatching.Inverse.Lift.Chart.ports
+#check Virial.RandomMatching.Inverse.Lift.chart_exists
+#check Virial.RandomMatching.Inverse.Lift.canonical_lift
+#check Virial.RandomMatching.Inverse.Lift.canonical_recovery
+#check Virial.RandomMatching.Inverse.Lift.code_injective
+#check Virial.RandomMatching.Inverse.Lift.universal
+#check Virial.RandomMatching.Inverse.Lift.label_iff
+#check Virial.RandomMatching.Inverse.Lift.precision_upper
+#check Virial.RandomMatching.Inverse.Lift.precision_lower
+#check Virial.RandomMatching.Inverse.Lift.count_choices
+#check Virial.RandomMatching.Inverse.Lift.Uniform.independent
+#check Virial.RandomMatching.Inverse.Bass.Incidence.reduce_det
+#check Virial.RandomMatching.Inverse.Bass.reversal_charpoly
+#check Virial.RandomMatching.Inverse.Bass.ihara_bass
+
+-- Inverse results for matching counts.
+#check Virial.RandomMatching.Inverse.central_zero
+#check Virial.RandomMatching.Inverse.extract_count
+#check Virial.RandomMatching.Inverse.weight_step
+#check Virial.RandomMatching.Inverse.Estimation.pointwise_consistency
+#check Virial.RandomMatching.Inverse.Estimation.decoded_consistency
+#check Virial.RandomMatching.Inverse.decode_matching
+#check Virial.RandomMatching.Inverse.Spectrum.spectral_threshold
+#check Virial.RandomMatching.Inverse.Estimation.precision_consistency
+#check Virial.RandomMatching.Inverse.Estimation.relative_error_obstruction
+#check Virial.RandomMatching.Inverse.Estimation.product_affinity
+#check Virial.RandomMatching.Inverse.Estimation.spectral_separation
+#check Virial.RandomMatching.Inverse.Estimation.subcritical_test_bound
+#check Virial.RandomMatching.Inverse.readCount_eq
+#check Virial.RandomMatching.Inverse.inverse_consistency
+#check Virial.RandomMatching.Inverse.depth_grows
+#check Virial.RandomMatching.Inverse.depth_price
+#check Virial.RandomMatching.Inverse.fromCycles_correct
+#check Virial.RandomMatching.Inverse.matching_obstruction
+#check Virial.RandomMatching.Inverse.Profile.noiseless_separation
+#check Virial.RandomMatching.Inverse.Profile.separated_of_visible
+#check Virial.RandomMatching.Inverse.recover_base
+#check Virial.RandomMatching.Inverse.Profile.phase_transition
+#check Virial.RandomMatching.Inverse.Profile.summable_of_hidden
+#check Virial.RandomMatching.Inverse.reverse_prefix
+#check Virial.RandomMatching.Inverse.observation_tail
+#check Virial.RandomMatching.Inverse.quiet_bound
+#check Virial.RandomMatching.Inverse.limited_grows
+#check Virial.RandomMatching.Inverse.good_report
+#check Virial.RandomMatching.Inverse.recover_perturbed
+#check Virial.RandomMatching.Inverse.precision_impossible
+#check Virial.RandomMatching.Inverse.report_valid
+#check Virial.RandomMatching.Inverse.bit_cap
+#check Virial.RandomMatching.Inverse.bits_lower
+#check Virial.RandomMatching.Inverse.bits_upper
+#check Virial.RandomMatching.Inverse.support_pairs
+#check Virial.RandomMatching.Inverse.sparse_moment
+#check Virial.RandomMatching.Inverse.sparse_tight
+#check Virial.RandomMatching.Inverse.test_iff
+#check Virial.RandomMatching.Inverse.spectral_test_iff
+#check Virial.RandomMatching.Inverse.depth_window
+#check Virial.RandomMatching.Inverse.ImageBound.sparse
+#check Virial.RandomMatching.Inverse.local_recovery
+#check Virial.RandomMatching.Inverse.RightSymmetry.image_bound
+#check Virial.RandomMatching.Inverse.cover_recovery
+#check Virial.RandomMatching.Inverse.cover_recovery_bits
+
 -- Cycle laws and the full graph and virial comparisons.
 #check Virial.RandomMatching.Circuit.doubleRows
 #check Virial.RandomMatching.Inventory.mem_graphCycles_iff_connected
@@ -756,13 +877,17 @@ open Lean
 run_cmd do
   let env ← getEnv
   let allowed : List Name := [`propext, `Classical.choice, `Quot.sound]
+  -- Use Lean's collectAxioms traversal on every root. Sharing the visited set
+  -- skips only constants whose dependencies have already been checked.
+  let mut seen : CollectAxioms.State := {}
   let mut total := 0
   for (name, info) in env.constants.toList do
     unless (`Virial).isPrefixOf name do continue
     match info with
     | .thmInfo _ | .axiomInfo _ =>
-      let deps ← collectAxioms name
-      for dep in deps do
+      let (_, visited) := ((CollectAxioms.collect name).run env).run seen
+      seen := visited
+      for dep in seen.axioms do
         unless allowed.contains dep do
           throwError m!"{name} depends on {dep}"
       total := total + 1

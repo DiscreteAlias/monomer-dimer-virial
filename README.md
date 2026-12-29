@@ -1,6 +1,8 @@
-# Sign changes of monomer–dimer virial and entropy coefficients
+# Monomer–dimer signs, random graphs and spectral recovery
 
 **Lunars Research**
+
+[Periodic graphs](#the-three-results) · [Random bipartite graphs](#finite-random-bipartite-graphs) · [Inverse problem](#recovering-a-base-spectrum-from-one-matching-count)
 
 [Manuscript (PDF, 16 pages)](paper/Monomer-Dimer-Signs.pdf) · [Source package](paper/Monomer-Dimer-Signs-source.zip) · [LaTeX](paper/Monomer-Dimer-Signs.tex) · [Standalone checker](paper/supplement/check.py) · [Build instructions](paper/README.md)
 
@@ -31,6 +33,14 @@ For each graph the virial and entropy-correction series have a common radius $R$
 [Emma Vine](https://doi.org/10.5281/zenodo.25579974) previously proved the simultaneous graph and virial positivity inequalities for fixed degree at least three, including a stronger factorial correction. Her [Lean proof](https://github.com/emmavine/asymptotic-combinatorics/tree/8610a22750e626fe540f43208404cb6873ce92a4/matching-positivity/lean) covers the labelled bipartite case. Her article also gives a weighted Poisson limit.
 
 Our [finite-graph development](lean/README.md#finite-random-bipartite-graphs) proves simultaneous relative-error bounds for two prescribed labelled parts. It also [compares the logarithmic Newton coefficients](lean/Virial/RandomLogCoupling.lean) with the cycles observed in the same graph through orders proportional to $\log n$. The [coupling theorem](lean/Virial/RandomCommonCoupling.lean) realizes the graphs for all sufficiently large sizes together with one sequence of independent Poisson counts. Lean [compares both full maxima](lean/Virial/RandomCommonMaxima.lean) on this probability space and proves that $n$ times the virial maximum [converges in distribution](lean/Virial/RandomStreamLimit.lean) to an [atomic law with unbounded support](lean/Virial/RandomVirialLaw.lean).
+
+## Recovering a base spectrum from one matching count
+
+Fix a known degree $d \ge 3$. Start with any fixed finite connected simple $d$-regular bipartite base and independently choose a uniform bijection of the two fibres over each base edge. In the resulting lift, let $n$ be the number of vertices per side and $M_k$ the number of matchings of size $k$.
+
+[**One estimator for each degree**](lean/Virial/RandomLiftCatalogue.lean) recovers the base adjacency characteristic polynomial from $n,k,M_k$ with probability tending to one whenever $k \to \infty$ and $k/n \to 0$ along admissible sizes. This recovers all eigenvalue multiplicities. Cospectral bases share the same target.
+
+The guarantee is pointwise in the fixed base. It assumes the count is supplied and makes no runtime claim. See the [proof guide](lean/README.md#one-count-spectral-recovery) for the sampling law, precision bounds and the precise hypotheses of the separate testing criterion.
 
 ## Reproduce
 

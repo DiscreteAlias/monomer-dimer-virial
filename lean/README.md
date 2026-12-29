@@ -1,8 +1,10 @@
-# Lean verification of monomer–dimer sign arguments
+# Lean proofs for monomer–dimer signs and spectral recovery
 
 [Research audit](../docs/Lunars-Dimension-Audit.pdf) · [Main implications](Virial/PhysicalSigns.lean) · [Axiom check](Audit.lean) · [Computational replay](../docs/verification.md)
 
 **Lean proves the infinite periodic geometry, path-tree spectral representation and thermodynamic pressure for all three graphs.** Both Euclidean placements of each graph give the same pressure and [fixed-size matching entropy](#fixed-size-matching-entropy). Lean proves their [normalization and continuation](#positive-axis-continuation-and-entropy). Lean also proves the [first-return estimates and per-exit weights](#first-returns-and-turn-weights) on the actual path trees. The [return tables and infinite remainder](#certified-return-tables-and-half-walk-tail) give explicit bounds for the three graphs. Lean verifies the [reference solutions and turn inputs](#reference-equations-on-parameter-disks) and the [density-image disks](#density-image-disks), including the finite access segments. The [four-dimensional](#four-dimensional-sign-theorem) and [six-dimensional](#six-dimensional-sign-theorems) sign theorems have no remaining hypotheses.
+
+The finite-graph results cover [random bipartite graphs](#finite-random-bipartite-graphs) and [one-count spectral recovery](#one-count-spectral-recovery) for uniform random lifts.
 
 ## Check this revision
 
@@ -423,6 +425,25 @@ For the two circles the bound is $PBW$. On the boundary, $B$ maximizes the **sum
 The three sign theorems concern the specified periodic graphs. They leave open the first negative indices and relative frequencies of the signs. The fixed-size results cover all densities below one on growing period quotients. They leave close packing and convergence of the pressure on free boxes outside the graph-level statements.
 
 The larger prescribed-neighborhood constructions and earlier first-negative indices are separate results in [the archive](../audit/README.md). They are outside this formalization.
+
+## One-count spectral recovery
+
+Start with [`Lift.universal`](Virial/RandomLiftCatalogue.lean) in the namespace `Virial.RandomMatching.Inverse`. For each known $d \ge 3$ the rule takes the part size $n$, the matching order $k$ and one exact count $M_k$. Its output is the adjacency characteristic polynomial of the hidden base. The error probability tends to zero for each fixed finite connected simple $d$-regular bipartite base when $k\to\infty$ and $k/n\to 0$.
+
+A base with $s$ vertices per side admits $n=sN$. An ordinary $N$-lift samples a uniform permutation independently for each base edge. The theorem permits subsequences of admissible sizes. The same rule works for every fixed base of that degree. There is no claim of uniform convergence over growing bases, identification within a cospectral class, or efficient evaluation of the count or estimator.
+
+| Proof step | Where to check it |
+|---|---|
+| Construct the sampling law and identify the independent fibre permutations | [Canonical lift](Virial/RandomLiftCanonical.lean) and [independence](Virial/RandomLiftIndependent.lean) |
+| Derive nonbacktracking traces, multiplicities and the base polynomial | [Graph profiles](Virial/RandomBassGraph.lean) and the separate [Ihara–Bass identity](Virial/RandomBassCharpoly.lean) |
+| Approximate a growing vector of even cycle counts by a Poisson product | [Window](Virial/RandomLiftWindow.lean), [trace comparison](Virial/RandomLiftFit.lean) and [lift law](Virial/RandomLiftRealize.lean) |
+| Read short-cycle information from the count and compare candidate bases | [Decoder](Virial/RandomSingleDecoder.lean), [recovery](Virial/RandomSingleRecovery.lean) and [universal catalogue](Virial/RandomLiftCatalogue.lean) |
+
+### Precision and the scope of testing
+
+For adversarial relative error at most $2^{-B}$, [`Lift.precision_upper`](Virial/RandomLiftPrecision.lean) uses divergence of $B/\log_2(n/k)$ against each spectrally distinct competitor on common admissible sizes. [`Lift.precision_lower`](Virial/RandomLiftLower.lean) gives an allowed reporting rule that prevents simultaneous consistency for a pair on a common subsequence with bounded ratio.
+
+[`spectral_test_iff`](Virial/RandomSingleTesting.lean) assumes `ShortInput` for **both** laws. It relates consistent distinction to a nonbacktracking root with different multiplicities satisfying $a\sqrt{|z|}\ge\sqrt{d-1}$, where $z$ denotes a squared root and $a$ the common retention parameter. The ordinary lift theorem above needs no external cycle estimate. Applying the testing criterion after deletion, uniform rematching and conditioning on simplicity requires separate estimates for that experiment.
 
 ## Finite random bipartite graphs
 
