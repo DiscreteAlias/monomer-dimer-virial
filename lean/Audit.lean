@@ -3,6 +3,13 @@ import Lean.Util.CollectAxioms
 
 open Lean
 
+-- Excess-one supports and overlap estimates.
+#print axioms Virial.RandomMatching.Bicycle.proper
+#print axioms Virial.RandomMatching.Bicycle.common_le
+#print axioms Virial.RandomMatching.Bicycle.union_size
+#print axioms Virial.RandomMatching.Bicycle.common_exact
+#print axioms Virial.RandomMatching.Bicycle.two_cases
+
 -- Optimal testing error and the sublinear decoder.
 #check Virial.RandomMatching.Inverse.Noise.overlap_opt
 #check Virial.RandomMatching.Inverse.Noise.prefix_limit
