@@ -553,3 +553,6 @@ import Virial.RandomBicycleRestrictions
 import Virial.RandomBicycleRawCritical
 import Virial.RandomBicycleWindow
 import Virial.RandomBicycleFalling
+import Virial.RandomBicycleRelative
+import Virial.RandomBicycleMaskEstimate
+import Virial.RandomBicycleRetained

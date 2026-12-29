@@ -94,6 +94,15 @@ open Lean
 #print axioms Virial.RandomMatching.Bicycle.mask_cross
 #print axioms Virial.RandomMatching.Bicycle.chance_eq
 #print axioms Virial.RandomMatching.Bicycle.fall_bound
+#print axioms Virial.RandomMatching.Bicycle.Near.compose
+#print axioms Virial.RandomMatching.Bicycle.Near.times
+#print axioms Virial.RandomMatching.Bicycle.Near.inverse
+#print axioms Virial.RandomMatching.Bicycle.Near.sum
+#print axioms Virial.RandomMatching.Bicycle.deleted_round
+#print axioms Virial.RandomMatching.Bicycle.chance_estimate
+#print axioms Virial.RandomMatching.Bicycle.dry_forbidden
+#print axioms Virial.RandomMatching.Bicycle.dry_bounds
+#print axioms Virial.RandomMatching.Bicycle.dry_estimate
 
 -- Optimal testing error and the sublinear decoder.
 #check Virial.RandomMatching.Inverse.Noise.overlap_opt
