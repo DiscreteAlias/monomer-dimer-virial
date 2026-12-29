@@ -56,7 +56,7 @@ theorem masks_card {G H : EdgeSet n d} (hd : Disjoint G H) (m : ℕ) :
         · exact (mem_sdiff.mp (hb h1)).2 (mem_union_left _ hx)
         · exact disjoint_left.mp hd hx h1
       · change (B ∪ H) \ H = B
-        rw [union_sdiff_right,sdiff_eq_self_iff_disjoint.mpr hbh]
+        rw [union_sdiff_right,Finset.sdiff_eq_self_iff_disjoint.mpr hbh]
   · rw [if_neg h,card_eq_zero]
     exact not_nonempty_iff_eq_empty.mp fun ⟨D,hD⟩ =>
       h ((card_le_card (mem_masks.mp hD).2.2).trans_eq (mem_masks.mp hD).1)

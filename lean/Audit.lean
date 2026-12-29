@@ -82,6 +82,15 @@ open Lean
 #print axioms Virial.RandomMatching.Bicycle.moment_error
 #print axioms Virial.RandomMatching.Bicycle.collision_cost
 #print axioms Virial.RandomMatching.Bicycle.collision_error
+#print axioms Virial.RandomMatching.Bicycle.restrict_expectation
+#print axioms Virial.RandomMatching.Bicycle.same_support
+#print axioms Virial.RandomMatching.Bicycle.same_inside
+#print axioms Virial.RandomMatching.Bicycle.critical_reads
+#print axioms Virial.RandomMatching.Bicycle.critical_restriction
+#print axioms Virial.RandomMatching.Bicycle.raw_critical
+#print axioms Virial.RandomMatching.Bicycle.nine_critical
+#print axioms Virial.RandomMatching.Bicycle.window_small
+#print axioms Virial.RandomMatching.Bicycle.window_collision
 
 -- Optimal testing error and the sublinear decoder.
 #check Virial.RandomMatching.Inverse.Noise.overlap_opt
