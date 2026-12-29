@@ -41,7 +41,7 @@ theorem all_removed (P : Law (Pairing n r)) : before P (le_refl (0:ℝ)) =
   intro D hD
   have hx := deletion_size hD
   have he : D = univ := eq_of_subset_of_card_le (subset_univ _) (by
-    rw [hx,removed,sub_zero,one_mul,Nat.floor_natCast]; simp [Stub])
+    rw [hx,removed,sub_zero,one_mul,Nat.floor_natCast]; simp)
   subst D
   apply mix_const
   intro p _

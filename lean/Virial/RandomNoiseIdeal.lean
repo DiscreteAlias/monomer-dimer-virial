@@ -52,6 +52,7 @@ theorem ideal_value (hr : 3 ≤ r) (u : Stub n r → Fin d) (a : ℝ) :
     sub_zero,zero_add]
   simp only [reflect (withDummy u) _ 0,row_zero _ hr (pop_dummy u),zero_div,mul_zero,
     zero_add,true_and]
-  ring_nf <;> simp
+  ring_nf
+  simp
 
 end Virial.RandomMatching.Inverse.Noise

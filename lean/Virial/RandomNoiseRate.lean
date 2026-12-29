@@ -19,12 +19,11 @@ theorem target_rate (F : Base r) (hd : 3 ≤ r) (ha : 0 ≤ a) (hu : a ≤ 1) (i
   by_cases hi : i = 0
   · subst i
     norm_num [pairRate,extra]
-    <;> ring
+    ring
   · simp only [if_neg hi,Spectrum.baseline,extra,pow_mul]
     push_cast
     have hx : 0 < (i:ℝ)+1 := by positivity
     field_simp
-    <;> ring
 
 theorem compare_rate {p q x y t u w b e f : ℝ}
     (hw : 1 ≤ w) (ha : 0 ≤ a) (hu : a ≤ 1)

@@ -73,6 +73,5 @@ theorem sum_cost (b : Budget n r m A U) (ha : 0 ≤ A) (hg : U^7 ≤ root8 n) :
     _ = _ := by
       rw [allowance,tolerance,← root_eight n]
       field_simp
-      <;> ring
 
 end Virial.RandomMatching.Inverse.Noise

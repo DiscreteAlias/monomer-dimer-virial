@@ -9,7 +9,7 @@ namespace Virial.RandomMatching.Inverse.Noise
 open Estimation Lift
 
 open Matrix
-variable {X : Type} [Fintype X] [DecidableEq X] {C δ : ℝ}
+variable {X : Type} [Fintype X] {C δ : ℝ}
   {A B E F : Matrix X X ℝ}
 
 structure Close (δ C : ℝ) (A B : Matrix X X ℝ) : Prop where
@@ -36,12 +36,14 @@ theorem Close.product {D η : ℝ} (h : Close δ C A B) (g : Close η D E F)
   exact (abs_add_le _ _).trans (add_le_add
     (entry_le (A := A-B) h.diff g.left hδ _ _) (entry_le (E := E-F) h.right g.diff hC _ _))
 
+variable [DecidableEq X]
+
 theorem Close.power (h : Close δ C A B) (hc : 1 ≤ C) (hd : 0 ≤ δ) (k : ℕ) :
     Close (k * ((Fintype.card X:ℝ)*C)^k * δ) (((Fintype.card X:ℝ)*C)^k) (A^k) (B^k) := by
   have hp := zero_le_one.trans hc
   induction k with
   | zero =>
-    constructor <;> intro i j <;> by_cases he : i = j <;> simp [Matrix.one_apply,he]
+    constructor <;> intro i j <;> by_cases he : i = j <;> simp [he]
   | succ k ih =>
     rw [pow_succ' A,pow_succ' B]
     have hz := h.product ih hp hd
@@ -69,7 +71,6 @@ theorem Close.trace_pair (h : Close δ C A B) (g : Close δ C E F) (hc : 1 ≤ C
   have he := sum_le_sum (s := (univ : Finset X)) (fun i _ => hz.diff i i)
   rw [sum_const,card_univ,nsmul_eq_mul] at he
   refine he.trans_eq ?_
-  push_cast
   ring
 
 end Virial.RandomMatching.Inverse.Noise

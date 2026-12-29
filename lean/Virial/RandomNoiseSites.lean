@@ -25,7 +25,7 @@ def markedTurn (σ : Pairing n r) (x : Turn n r) : EdgeSet n r :=
   {σ (enter x), σ (leave x)}
 
 theorem isolated {I : Type} {s : Finset I} {f : I → Fin n} {U : I → EdgeSet n r}
-    (hf : Set.InjOn f s) (hn : 0 < n) (hu : ∀ i ∈ s, (U i).card ≤ 2)
+    (hf : Set.InjOn f s) (hu : ∀ i ∈ s, (U i).card ≤ 2)
     (h : ∀ i j, ¬Disjoint (U i) (U j) → f i = f j) :
     LocalFamily s U 1 := by
   constructor
@@ -42,9 +42,9 @@ theorem isolated {I : Type} {s : Finset I} {f : I → Fin n} {U : I → EdgeSet 
     exact hf hj hi (h _ _ hx).symm
   exact_mod_cast (card_le_card ht).trans_eq (card_singleton i)
 
-theorem site_family (ht : separated u) (hn : 0 < n) (σ : Pairing n r) (i : Fin d) :
+theorem site_family (ht : separated u) (σ : Pairing n r) (i : Fin d) :
     LocalFamily (group u i) (markedPort σ) 1 := by
-  refine isolated (f := Prod.fst) ?inj hn ?size ?contact
+  refine isolated (f := Prod.fst) ?inj ?size ?contact
   case size => intro x _; simp [markedPort]
   case contact =>
     intro x y h
@@ -54,9 +54,9 @@ theorem site_family (ht : separated u) (hn : 0 < n) (σ : Pairing n r) (i : Fin 
     intro x hx y hy he
     exact ht x y he ((mem_filter.mp hx).2.trans (mem_filter.mp hy).2.symm)
 
-theorem turn_family (ht : separated u) (hn : 0 < n) (σ : Pairing n r) (i j : Fin d) :
+theorem turn_family (ht : separated u) (σ : Pairing n r) (i j : Fin d) :
     LocalFamily (jointGroup u i j) (markedTurn σ) 1 := by
-  refine isolated (f := Prod.fst) ?inj hn ?size ?contact
+  refine isolated (f := Prod.fst) ?inj ?size ?contact
   case size =>
     intro x _
     simp [markedTurn,enter_ne x]

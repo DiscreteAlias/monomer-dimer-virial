@@ -84,7 +84,7 @@ theorem raw_pool {D N : ℕ} {u v : Stub n r → Fin D} (h : Uniform P u v N)
   simp_rw [pool_identity h]
   apply law_ext
   intro q
-  simp only [mix,mul_sum, mul_assoc]
+  simp only [mix,mul_sum]
   rw [sum_comm]
   exact sum_congr rfl fun p _ => sum_congr rfl fun S _ => mul_left_comm _ _ _
 

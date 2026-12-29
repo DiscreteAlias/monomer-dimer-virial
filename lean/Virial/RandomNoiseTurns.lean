@@ -11,7 +11,7 @@ open Estimation Lift
 
 open Stein Forcing
 open scoped Fin.NatCast
-variable {n r k : ℕ} [NeZero k]
+variable {n r k : ℕ}
 
 abbrev Slots (r : ℕ) := {x : Fin r × Fin r // x.1 ≠ x.2}
 abbrev Turn (n r : ℕ) := Fin n × Slots r
@@ -96,6 +96,8 @@ theorem eligible_slots (s : Side n r k) : Eligible (slots s) := by
     mem_filter.mpr ⟨mem_slots.mpr ⟨i,Or.inr rfl⟩,hh⟩
   rw [he,mem_singleton] at ha hb
   exact enter_ne _ (ha.trans hb.symm)
+
+variable [NeZero k]
 
 def runs (p : Pairing n r) (s t : Side n r k) :=
   ∀ i, p (enter (s i)) = enter (t i) ∧ p (leave (s (i+1))) = leave (t i)

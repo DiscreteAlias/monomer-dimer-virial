@@ -23,7 +23,7 @@ theorem pop_mark_zero (u : Stub n r → Fin d) (σ : Pairing n r) (D : EdgeSet n
   have he : (univ.filter fun x => markLabel u σ D x = 0).image σ = D := by
     ext y
     obtain ⟨x,rfl⟩ := σ.surjective y
-    by_cases hx : σ x ∈ D <;> simp [σ.injective.eq_iff,markLabel,zero_ne_next,hx]
+    by_cases hx : σ x ∈ D <;> simp [σ.injective.eq_iff,markLabel,hx]
   rw [pop,← card_image_of_injective _ σ.injective,he]
 
 theorem pop_mark_le (u : Stub n r → Fin d) (σ : Pairing n r) (D : EdgeSet n r)

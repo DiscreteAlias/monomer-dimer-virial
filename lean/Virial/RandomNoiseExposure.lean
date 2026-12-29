@@ -77,9 +77,9 @@ theorem accuracy (ha : 0 ≤ a) (hu : a ≤ 1) (hr : 3 ≤ r) (hn : 4 ≤ n) (hz
   let turn := fun p : Fin d × Fin d => {D |
     z < |deviation (jointGroup u p.1 p.2) (markedTurn σ) a D|}
   have h₁ := union_bound (marks n r ha) site (fun i => deviation_probability ha hu hr hn
-    (by norm_num : (0:ℝ) ≤ 1) (site_family ht (by omega) σ i) hz)
+    (by norm_num : (0:ℝ) ≤ 1) (site_family ht σ i) hz)
   have h₂ := union_bound (marks n r ha) turn (fun p => deviation_probability ha hu hr hn
-    (by norm_num : (0:ℝ) ≤ 1) (turn_family ht (by omega) σ p.1 p.2) hz)
+    (by norm_num : (0:ℝ) ≤ 1) (turn_family ht σ p.1 p.2) hz)
   refine (error_union _ ?_).trans ((add_le_add h₁ h₂).trans_eq ?_)
   · intro D hd
     by_contra h

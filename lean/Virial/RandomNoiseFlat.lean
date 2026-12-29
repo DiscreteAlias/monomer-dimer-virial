@@ -13,7 +13,7 @@ variable {n r d : ℕ} {u v : Stub n r → Fin d} {p : Pairing n r} {A : ℝ}
 
 theorem marked_right (h : ∀ x, v (p x) = u x) (D : EdgeSet n r) (x : Stub n r) :
     markLabel v p.symm D (p x) = markLabel u (Equiv.refl _) D x := by
-  simp [markLabel,zero_ne_next,h]
+  simp [markLabel,h]
 
 theorem mark_iff (D : EdgeSet n r) (x y : Stub n r) :
     markLabel u (Equiv.refl _) D x = markLabel u (Equiv.refl _) D y ↔

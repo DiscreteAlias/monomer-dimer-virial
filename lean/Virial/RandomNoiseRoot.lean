@@ -10,7 +10,7 @@ open Estimation Lift
 
 open Stein Forcing
 open scoped Fin.NatCast
-variable {n r k : ℕ} [NeZero k]
+variable {n r k : ℕ}
 
 variable {s t u v : Side n r k} {p : Pairing n r}
 
@@ -29,6 +29,8 @@ theorem same_back {i : Fin k} (hs : fresh s) (he : slots s = slots t)
     rw [he]; exact mem_slots.mpr ⟨i,Or.inl rfl⟩
   exact ((row_unique hs hh (i := i) (congrArg (fun x : Stub n r => x.1) hx.symm)).resolve_right
     (fun h => enter_ne _ (h.trans hx))).symm
+
+variable [NeZero k]
 
 theorem rooted (hs : fresh s) (ht : fresh t) (h : runs p s t) (h' : runs p u v)
     (he : slots s = slots u) (hx : enter (s 0) = enter (u 0)) : s = u ∧ t = v := by

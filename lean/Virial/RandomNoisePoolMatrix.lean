@@ -84,7 +84,7 @@ theorem delta_orthogonal (hr : 3 ≤ r) (u : Stub n r → Fin d) (a : ℝ) :
       simp [pop,Stub] at h
     rw [freq_total _ h₁ hr]
     simp only [active,if_neg h]
-    field_simp <;> simp
+    field_simp; simp
   have hh : ∀ j, ∑ i, freq f i * delta u i j = 0 := by
     intro j
     have he' : ∑ i, pop f i * delta u i j = 0 := by
@@ -101,7 +101,7 @@ theorem delta_orthogonal (hr : 3 ≤ r) (u : Stub n r → Fin d) (a : ℝ) :
       · subst n; simp [pop,Stub]
       have : 0 < r := by omega
       unfold freq
-      field_simp <;> simp
+      field_simp; simp
     simp only [freq,div_mul_eq_mul_div,← sum_div,he',zero_div]
   constructor
   · ext i j

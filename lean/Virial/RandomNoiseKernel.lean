@@ -30,6 +30,7 @@ def uniform (s : Finset X) (hs : s.Nonempty) : Law X where
       sum_const,nsmul_eq_mul,mul_inv_cancel₀ hc.ne'] at h
     exact h
 
+omit [Fintype X] in
 theorem law_ext {P Q : Law X} (h : ∀ x, P.mass x = Q.mass x) : P = Q := by
   cases P
   cases Q
@@ -45,12 +46,13 @@ theorem mix_event (P : Law X) (K : X → Law Y) (E : Set Y) :
     eventMass (mix P K) E = expectation P (fun x => eventMass (K x) E) := by
   simp only [exp_eq, mix_sum]
 
+omit [Fintype X] in
 theorem one (P : Law X) : eventMass P Set.univ = 1 := by
   simpa only [eventMass, Set.indicator_univ] using P.total.tsum_eq
 
 theorem prob_le {X : Type} (P : Law X) (E : Set X) : eventMass P E ≤ 1 := by
   refine (eventMass_mono P (Set.subset_univ E)).trans_eq ?_
-  simpa only [eventMass,Set.indicator_univ] using P.total.tsum_eq
+  exact one P
 
 theorem avg_le (P : Law X) {f : X → ℝ} {u : ℝ} (h : ∀ x, P.mass x ≠ 0 → f x ≤ u) :
     expectation P f ≤ u := by
@@ -77,7 +79,7 @@ theorem condition_event (P : Law X) (A : Set X) (h : 0 < eventMass P A) (E : Set
   rw [eventMass,eventMass,tsum_fintype,tsum_fintype,Finset.sum_div]
   refine sum_congr rfl fun x _ => ?_
   simp [condition,Set.indicator,Set.mem_inter_iff]
-  <;> split_ifs <;> simp_all
+  split_ifs <;> simp_all
 
 theorem condition_le (P : Law X) (A : Set X) (h : 0 < eventMass P A) (E : Set X) :
     eventMass (condition P A h) E ≤ eventMass P E / eventMass P A := by

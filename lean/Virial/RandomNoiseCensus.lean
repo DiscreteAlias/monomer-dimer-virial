@@ -37,6 +37,7 @@ def paths (n r k : ℕ) := available n r k ×ˢ available n r k
 def patterns (n r k : ℕ) := circuitPatterns n r (2*k) (Fin.last (2*k))
 def roots (n r k : ℕ) := (patterns n r k).sigma keys
 
+omit [NeZero k] in
 theorem key_card {a : Prescription n r} (ha : a ∈ patterns n r k) : (keys a).card = 2*k := by
   obtain ⟨p,s,hs,rfl⟩ := mem_circuitPatterns.mp ha
   rw [keys_word]
@@ -56,11 +57,11 @@ theorem roots_card (hr : 3 ≤ r) :
   push_cast [Nat.cast_sub (by omega : 1 ≤ r)]
   rw [mul_pow, show 2*k = k*2 by omega,pow_mul,pow_mul]
   field_simp
-  <;> ring
 
 def root (w : Side n r k × Side n r k) :
     Σ _ : Prescription n r, Stub n r := ⟨spec w.1 w.2,enter (w.1 0)⟩
 
+omit [NeZero k] in
 theorem mem_paths {s t : Side n r k} : (s,t) ∈ paths n r k ↔ fresh s ∧ fresh t := by
   simp [paths,available]
 

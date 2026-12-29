@@ -20,6 +20,7 @@ structure Regular (q : ℝ) (P M : Matrix X X ℝ) : Prop where
   left : P * M = q • P
   right : M * P = q • P
 
+omit [DecidableEq X] in
 theorem Regular.compose {s : ℝ} (h : Regular q P L) (g : Regular s P R) :
     Regular (q*s) P (L*R) := by
   constructor
@@ -34,6 +35,7 @@ theorem Regular.power (h : Regular q P M) (k : ℕ) :
     rw [pow_succ,pow_succ]
     exact ih.compose h
 
+omit [DecidableEq X] in
 theorem centered_product {s : ℝ} (hP : Projector P)
     (h : Regular q P L) (g : Regular s P R) :
     (L - q • P)*(R - s • P) = L*R - (q*s) • P := by

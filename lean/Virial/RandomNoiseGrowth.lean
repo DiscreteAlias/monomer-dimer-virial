@@ -86,6 +86,5 @@ theorem omission_zero (d : ℕ) : Tendsto (omission d) atTop (𝓝 0) := by
   change _ = 2*(((d:ℝ)+d*d)*(41*n/(root8 n^6)^2))
   rw [← root_eight n]
   field_simp
-  <;> ring
 
 end Virial.RandomMatching.Inverse.Noise
