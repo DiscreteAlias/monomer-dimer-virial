@@ -20,7 +20,8 @@ theorem optimal_of_short {S T : ℝ} {δ η : ℕ → ℝ} (hd : 3 ≤ r) (hl : 
     Tendsto (fun n => optimalError (P n) (Q n) (k n)) l (𝓝 (limitRisk μ ν)) := by
   have he := ((hp.clean.add hq.clean).add hp.small).add hq.small
   simp only [zero_add] at he
-  have hb := he.const_sub (limitRisk μ ν)
+  have hconst : Tendsto (fun _ : ℕ => limitRisk μ ν) l (𝓝 (limitRisk μ ν)) := tendsto_const_nhds
+  have hb := hconst.sub he
   rw [sub_zero] at hb
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hb ha ?_
     (Eventually.of_forall fun _ => optimal_le _ _ _ _)

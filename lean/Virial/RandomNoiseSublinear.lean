@@ -57,9 +57,9 @@ theorem sublinear_error (hd : 3 ≤ r) (hl : l ≤ atTop) (ha : 0 ≤ a) (hu : a
   rw [add_zero] at h₂
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' h₁ h₂ ?_ ?_
   · filter_upwards [hp,hq] with n hp' hq'
-    exact sub_le_iff_le_add.mpr (by
-      have hh := (abs_le.mp (decoded_risk hp' hq')).1
-      linarith only [hh])
+    have hh := decoded_risk hp' hq'
+    rw [abs_sub_comm] at hh
+    exact sub_le_iff_le_add'.mpr (sub_le_iff_le_add.mp (abs_le.mp hh).2)
   · filter_upwards [hp,hq] with n hp' hq'
     exact sub_le_iff_le_add'.mp (abs_le.mp (decoded_risk hp' hq')).2
 

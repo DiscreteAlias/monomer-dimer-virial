@@ -522,3 +522,4 @@ import Virial.RandomNoiseRisk
 import Virial.RandomNoiseDecode
 import Virial.RandomNoiseSublinear
 import Virial.RandomNoiseOptimal
+import Virial.RandomNoiseRegimes
