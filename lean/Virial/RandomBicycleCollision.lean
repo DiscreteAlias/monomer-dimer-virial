@@ -14,7 +14,7 @@ open scoped Classical
 namespace Virial.RandomMatching.Bicycle
 open Inverse.Estimation Inverse.Lift Inverse.Noise Stein Forcing
 
-variable {n d b N k : ℕ} {u v : Stub n d → Fin b} {P : Law (Pairing n d)}
+variable {n d b N k : ℕ} {u v : Inverse.Stub n d → Fin b} {P : Law (Pairing n d)}
   {G R : EdgeSet n d}
 
 def hits (W R : EdgeSet n d) (p : Pairing n d) := (R.filter fun x => p x ∈ W).card
@@ -35,7 +35,7 @@ theorem tilted_reads (q : Pairing n d) (G W R : EdgeSet n d) :
 theorem tilted_nonneg (q : Pairing n d) (G W R : EdgeSet n d) (p : Pairing n d) :
     0 ≤ tilted q G W R p := by unfold tilted; split <;> positivity
 
-theorem tilted_step (q : Pairing n d) (G W : EdgeSet n d) {x : Stub n d} (hx : x ∉ R)
+theorem tilted_step (q : Pairing n d) (G W : EdgeSet n d) {x : Inverse.Stub n d} (hx : x ∉ R)
     (p : Pairing n d) :
     tilted q G W (insert x R) p = tilted q G W R p + 49 * markedHit (tilted q G W R) W x p := by
   have hn : x ∉ R.filter (fun i => p i ∈ W) := fun h => hx (mem_filter.mp h).1
@@ -82,10 +82,10 @@ theorem hits_eq (q p : Pairing n d) (R : EdgeSet n d) :
 theorem moment_error {x : ℝ} (hx : 0 ≤ x) (k : ℕ) (hk : (k:ℝ)*x ≤ 1/2) :
     (1+x)^k ≤ 1 + 2*k*x := by
   have h0 : 0 < 1+x := by positivity
-  have h₁ : 0 ≤ x/(1+x) := by positivity
+  have h₁ : x/(1+x) ≤ 1 := (div_le_iff₀ h0).mpr (by linarith)
   have h₂ : x/(1+x) ≤ x := (div_le_self hx (by linarith))
   have h₃ := one_add_mul_le_pow (by linarith : (-2:ℝ) ≤ -(x/(1+x))) k
-  rw [show 1 + -(x/(1+x)) = (1+x)⁻¹ by field_simp; ring,inv_pow] at h₃
+  rw [show 1 + -(x/(1+x)) = (1+x)⁻¹ by field_simp <;> ring,inv_pow] at h₃
   have h₄ : 1 - (k:ℝ)*x ≤ ((1+x)^k)⁻¹ := by
     linarith [mul_le_mul_of_nonneg_left h₂ (Nat.cast_nonneg k)]
   have h₅ : (1 - (k:ℝ)*x) * (1+x)^k ≤ 1 :=
