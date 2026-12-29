@@ -3,6 +3,65 @@ import Lean.Util.CollectAxioms
 
 open Lean
 
+-- Deletion and uniform rematching in random lifts.
+#check Virial.RandomMatching.Inverse.Noise.rematch_support
+#check Virial.RandomMatching.Inverse.Noise.deletion_size
+#check Virial.RandomMatching.Inverse.Noise.raw_symmetry
+#check Virial.RandomMatching.Inverse.Noise.pool_identity
+#check Virial.RandomMatching.Inverse.Noise.survival
+#check Virial.RandomMatching.Inverse.Noise.conditioned
+#check Virial.RandomMatching.Inverse.Noise.image_transfer
+#check Virial.RandomMatching.Inverse.Noise.transfer
+#check Virial.RandomMatching.Inverse.Noise.positive
+#check Virial.RandomMatching.Inverse.Noise.sample
+#check Virial.RandomMatching.Inverse.Noise.threshold_of_forward
+#check Virial.RandomMatching.Inverse.Noise.block_bound
+#check Virial.RandomMatching.Inverse.Noise.pooled_bound
+#check Virial.RandomMatching.Inverse.Noise.forward_of_means
+#check Virial.RandomMatching.Inverse.Noise.threshold_of_means
+#check Virial.RandomMatching.Inverse.Noise.all_removed
+#check Virial.RandomMatching.Inverse.Noise.threshold_zero
+#check Virial.RandomMatching.Inverse.Noise.forward_one
+#check Virial.RandomMatching.Inverse.Noise.threshold_one
+#check Virial.RandomMatching.Inverse.Noise.runs_circuit
+#check Virial.RandomMatching.Inverse.Noise.rooted_sum
+#check Virial.RandomMatching.Inverse.Noise.product_bound
+#check Virial.RandomMatching.Inverse.Noise.remove_repeats
+#check Virial.RandomMatching.Inverse.Noise.trace_full
+#check Virial.RandomMatching.Inverse.Noise.mean_trace
+#check Virial.RandomMatching.Inverse.Noise.interpolation
+#check Virial.RandomMatching.Inverse.Noise.Close.trace_pair
+#check Virial.RandomMatching.Inverse.Noise.safe_probability
+#check Virial.RandomMatching.Inverse.Noise.chance_error
+#check Virial.RandomMatching.Inverse.Noise.disjoint_mean
+#check Virial.RandomMatching.Inverse.Noise.second_moment
+#check Virial.RandomMatching.Inverse.Noise.deviation_probability
+#check Virial.RandomMatching.Inverse.Noise.site_family
+#check Virial.RandomMatching.Inverse.Noise.turn_family
+#check Virial.RandomMatching.Inverse.Noise.accuracy
+#check Virial.RandomMatching.Inverse.Noise.row_sum
+#check Virial.RandomMatching.Inverse.Noise.stationary
+#check Virial.RandomMatching.Inverse.Noise.regular
+#check Virial.RandomMatching.Inverse.Noise.trace_ideal
+#check Virial.RandomMatching.Inverse.Noise.ideal_value
+#check Virial.RandomMatching.Inverse.Noise.Stable.classes
+#check Virial.RandomMatching.Inverse.Noise.Stable.close
+#check Virial.RandomMatching.Inverse.Noise.window
+#check Virial.RandomMatching.Inverse.Noise.omission_zero
+#check Virial.RandomMatching.Inverse.Noise.target_rate
+#check Virial.RandomMatching.Inverse.Noise.trace_error
+#check Virial.RandomMatching.Inverse.Noise.sum_cost
+#check Virial.RandomMatching.Inverse.Noise.reliable_of_stable
+#check Virial.RandomMatching.Inverse.Noise.masks_bound
+#check Virial.RandomMatching.Inverse.Noise.interior_means
+#check Virial.RandomMatching.Inverse.Noise.forward_interior
+#check Virial.RandomMatching.Inverse.Noise.threshold
+
+#print axioms Virial.RandomMatching.Inverse.Noise.threshold
+#print Virial.RandomMatching.Inverse.Noise.experiment
+#print Virial.RandomMatching.Inverse.Noise.rematch
+#print Virial.RandomMatching.Inverse.Noise.removed
+
 -- Finite spectra and random lifts.
 #check Virial.RandomMatching.Inverse.Bass.Incidence.even_trace
 #check Virial.RandomMatching.Inverse.Bass.trace_formula

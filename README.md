@@ -42,6 +42,14 @@ Fix a known degree $d \ge 3$. Start with any fixed finite connected simple $d$-r
 
 The guarantee is pointwise in the fixed base. It assumes the count is supplied and makes no runtime claim. See the [proof guide](lean/README.md#one-count-spectral-recovery) for the sampling law, precision bounds and the precise hypotheses of the separate testing criterion.
 
+### Testing two bases after deletion
+
+Fix two such bases with different adjacency characteristic polynomials and a common retention parameter $0 \le a \le 1$. Delete $\lfloor(1-a)dn\rfloor$ uniformly chosen edges, rematch the exposed stubs uniformly across the bipartition, then condition on simplicity.
+
+[**The testing threshold**](lean/Virial/RandomNoiseTest.lean) compares the nonbacktracking spectra. For some $c>0$, whenever $k\to\infty$ and $k\le c\log n$ on common admissible sizes, one exact $M_k$ distinguishes the two bases with vanishing error **if and only if** some squared nonbacktracking eigenvalue $z$ has different multiplicities and $a\sqrt{|z|}\ge\sqrt{d-1}$. Equality suffices. A large eigenvalue shared with equal multiplicity cannot witness the threshold.
+
+The [proof guide](lean/README.md#the-noisy-two-base-test) separates the short-cycle approximation, the conditioning step and the testing argument.
+
 ## Reproduce
 
 ### Manuscript and standalone certificates

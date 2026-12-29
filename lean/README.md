@@ -443,7 +443,21 @@ A base with $s$ vertices per side admits $n=sN$. An ordinary $N$-lift samples a 
 
 For adversarial relative error at most $2^{-B}$, [`Lift.precision_upper`](Virial/RandomLiftPrecision.lean) uses divergence of $B/\log_2(n/k)$ against each spectrally distinct competitor on common admissible sizes. [`Lift.precision_lower`](Virial/RandomLiftLower.lean) gives an allowed reporting rule that prevents simultaneous consistency for a pair on a common subsequence with bounded ratio.
 
-[`spectral_test_iff`](Virial/RandomSingleTesting.lean) assumes `ShortInput` for **both** laws. It relates consistent distinction to a nonbacktracking root with different multiplicities satisfying $a\sqrt{|z|}\ge\sqrt{d-1}$, where $z$ denotes a squared root and $a$ the common retention parameter. The ordinary lift theorem above needs no external cycle estimate. Applying the testing criterion after deletion, uniform rematching and conditioning on simplicity requires separate estimates for that experiment.
+### The noisy two-base test
+
+[`Noise.threshold`](Virial/RandomNoiseTest.lean) in `Virial.RandomMatching.Inverse` compares two fixed bases of the same degree $d\ge 3$ with distinct adjacency characteristic polynomials. Fix $a\in[0,1]$. On any common admissible sequence tending to infinity, there exists $c>0$ such that for all $k\to\infty$ eventually satisfying $k\le c\log n$,
+
+$$
+\text{consistent tests based on } M_k
+\quad\Longleftrightarrow\quad
+\exists z\in\mathrm{changed},\quad a\sqrt{|z|}\ge\sqrt{d-1}.
+$$
+
+Here `Profile.changed` selects squared nonbacktracking roots with unequal multiplicities. The tests may depend on the two bases and the retention. Consistency means the sum of the two error probabilities tends to zero. The converse rules out consistency below threshold in this order range. The larger sublinear range in `Lift.universal` is for ordinary lifts.
+
+**Sampling.** [`Noise.experiment` and `Noise.sample`](Virial/RandomNoiseThreshold.lean) start from the canonical independent lift. A uniform subset of $\lfloor(1-a)dn\rfloor$ labelled left stubs specifies the deleted edges. [Uniform rematching](Virial/RandomNoiseSampling.lean) redraws the bijection on the exposed stubs, allowing the original partners. Condition on simplicity once, after averaging the entire experiment. This can change the probabilities of different exposures.
+
+**Proof map.** [Yu, Theorem 3.6](https://arxiv.org/abs/2608.28539) gives prior work on logarithmic short-cycle approximation for noisy lifts. The Lean proof derives the needed bipartite case here. [`pool_identity`](Virial/RandomNoisePool.lean) gives a mixture of block matchings. [Mask concentration](Virial/RandomNoiseExposure.lean), [cycle mean comparison](Virial/RandomNoiseMean.lean) and [trace interpolation](Virial/RandomNoiseIdeal.lean) control the drift. [`forward_interior`](Virial/RandomNoiseInterior.lean) gives the joint Poisson window for $0<a<1$. The first coordinate counts pairs of parallel edges and has limiting mean $(1-a^2)(d-1)^2/2$. [Conditioning](Virial/RandomNoiseCondition.lean) removes this coordinate. [Transfer](Virial/RandomNoiseWindow.lean) supplies both inputs to [`spectral_test_iff`](Virial/RandomSingleTesting.lean). [Endpoint arguments](Virial/RandomNoiseEnds.lean) cover full retention and complete deletion separately.
 
 ## Finite random bipartite graphs
 
