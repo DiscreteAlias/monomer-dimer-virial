@@ -51,6 +51,11 @@ open Lean
 #check Virial.RandomMatching.Inverse.Noise.target_rate
 #check Virial.RandomMatching.Inverse.Noise.trace_error
 #check Virial.RandomMatching.Inverse.Noise.sum_cost
+#check Virial.RandomMatching.Inverse.Noise.reliable_of_stable
+#check Virial.RandomMatching.Inverse.Noise.masks_bound
+#check Virial.RandomMatching.Inverse.Noise.interior_means
+#check Virial.RandomMatching.Inverse.Noise.forward_interior
+#check Virial.RandomMatching.Inverse.Noise.threshold
 
 -- Finite spectra and random lifts.
 #check Virial.RandomMatching.Inverse.Bass.Incidence.even_trace

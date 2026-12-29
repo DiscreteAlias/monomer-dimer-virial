@@ -736,3 +736,205 @@ theorem compare_rate {p q x y t u w b e f : ℝ}
 
 end Virial.RandomMatching.Inverse.Noise
 end
+
+/-! The drift of the conditional Poisson means on one accurate exposure, including the coordinate for parallel pairs. -/
+noncomputable section
+open Finset Filter Topology
+open scoped Classical
+namespace Virial.RandomMatching.Inverse.Noise
+open Estimation Lift
+
+open Bass
+variable {r n m d N : ℕ} {A U a : ℝ} {u v : Stub n r → Fin d}
+  {P : Law (Pairing n r)} {D : EdgeSet n r} {p : Pairing n r} {F : Base r}
+
+theorem reliable_of_stable (hd : 3 ≤ r) (ha : 0 ≤ a) (hu : a ≤ 1)
+    (b : Budget n r m A U) (hg : U^7 ≤ root8 n) (ht : ((d:ℝ)+1)*r ≤ A)
+    (law : Uniform P u v N) (hp : P.mass p ≠ 0)
+    (hs : 2*(n:ℝ) ≤ A*N) (hc : (Fintype.card F.graph.Dart:ℝ) ≤ A) (tr : Traced F u v N)
+    (left : Stable u (Equiv.refl _) D a A (tolerance n))
+    (right : Stable v p.symm D a A (tolerance n)) :
+    reliable u p A (target F hd ha hu) m (allowance d r A n) D := by
+  have hA := left.big.le
+  have h := law.support hp
+  have bal := pop_balance h
+  have marked := pop_balance (marked_right h D)
+  obtain ⟨hv,w,hw⟩ := dummy_flat law hs
+  obtain ⟨q,hq⟩ := marked_flat h D
+  let Q := scatter (pooled u D) p
+  let cost := 2*U^6/n + 2*U^6/n + amplification d r A * U^2 * tolerance n/n
+  have he (i : Fin m) : |(target F hd ha hu).rate i - mean Q i| ≤
+      |(model hd F).rate i - mean P i| + cost := by
+    have hx := mean_trace b hd hA hq right.classes marked i
+    have hy := mean_trace b hd hA hw hv (dummy_balance bal) i
+    have hz := trace_error b ht left right (show i.val+1 ≤ m by omega)
+    rw [trace_ideal b.hn hd bal a _ (by omega)] at hz
+    exact compare_rate (Nat.one_le_cast.mpr (by omega : 1 ≤ 2*(i.val+1)))
+      (pow_nonneg ha _) (pow_le_one₀ ha hu) (target_rate F hd ha hu i) hx hy hz
+  refine ⟨pooled_large _ left.classes,?_⟩
+  have hh := sum_le_sum (s := univ) (fun i _ => he i)
+  rw [sum_add_distrib,sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul] at hh
+  exact hh.trans ((add_le_add (fit_drift hd b law hA hs hc tr) le_rfl).trans (sum_cost b hA hg))
+
+theorem supported_mono {X : Type} [Fintype X] {S T : Set X} (P : Law X)
+    (h : ∀ x, P.mass x ≠ 0 → x ∈ S → x ∈ T) : eventMass P S ≤ eventMass P T := by
+  rw [eventMass,eventMass,tsum_fintype,tsum_fintype]
+  refine sum_le_sum fun x _ => ?_
+  by_cases hx : P.mass x = 0
+  · simp [Set.indicator,hx]
+  by_cases hs : x ∈ S
+  · rw [Set.indicator_of_mem hs,Set.indicator_of_mem (h x hx hs)]
+  rw [Set.indicator_of_notMem hs]
+  by_cases ht : x ∈ T <;> simp [Set.indicator,ht,P.nonneg]
+
+theorem masks_bound (hd : 3 ≤ r) (ha : 0 ≤ a) (hu : a ≤ 1)
+    (hn : 4 ≤ n) (b : Budget n r m A U) (hg : U^7 ≤ root8 n) (ht : ((d:ℝ)+1)*r ≤ A)
+    (law : Uniform P u v N) (hp : P.mass p ≠ 0)
+    (hs : 2*(n:ℝ) ≤ A*N) (hc : (Fintype.card F.graph.Dart:ℝ) ≤ A) (tr : Traced F u v N)
+    (lu : separated u) (lv : separated v)
+    (left : Margin u a A (tolerance n)) (right : Margin v a A (tolerance n)) :
+    eventMass (marks n r ha) {S | ¬reliable u p A (target F hd ha hu) m (allowance d r A n) S}
+      ≤ omission d n := by
+  have hz := zero_lt_one.trans_le left.unit
+  have hx := accuracy ha hu hd hn hz lu (Equiv.refl _)
+  have hy := accuracy ha hu hd hn hz lv p.symm
+  rw [omission,two_mul]
+  refine le_trans ?_ (add_le_add hx hy)
+  refine (supported_mono _ ?_).trans (error_union _ (Set.Subset.refl _))
+  intro S hS hbad
+  by_contra he
+  have h₁ : Accurate u (Equiv.refl _) S a (tolerance n) :=
+    Classical.byContradiction fun H => he (Or.inl H)
+  have h₂ : Accurate v p.symm S a (tolerance n) :=
+    Classical.byContradiction fun H => he (Or.inr H)
+  have hs' : S.card = removed n r a := deletion_size hS
+  exact hbad (reliable_of_stable hd ha hu b hg ht law hp hs hc tr
+    ⟨h₁,left,hs'⟩ ⟨h₂,right,hs'⟩)
+
+end Virial.RandomMatching.Inverse.Noise
+end
+
+/-! Unconditional Poisson approximation for the canonical noisy lift with fixed retention strictly between zero and one. -/
+noncomputable section
+open Finset Filter Topology
+open scoped Classical
+namespace Virial.RandomMatching.Inverse.Noise
+open Estimation Lift
+
+open Bass
+variable {r n d N : ℕ} {a A : ℝ} {F : Base r} {l : Filter ℕ}
+
+theorem margins {P : Law (Pairing n r)} {u v : Stub n r → Fin d}
+    (hd : 3 ≤ r) (ha : 0 ≤ a) (hu : a ≤ 1) (hA : 0 < A) (hn : 0 < n)
+    (hz : 1 ≤ tolerance n) (ht : A*tolerance n ≤ n) (hp : 4 ≤ A*(1-a))
+    (hm : 4*(n:ℝ) ≤ A*(a*N)) (law : Uniform P u v N) :
+    Margin u a A (tolerance n) ∧ Margin v a A (tolerance n) := by
+  have hv (i : Fin d) (hi : 0 < pop v i) : 4*(n:ℝ) ≤ A*(a*pop v i) := by
+    obtain ⟨y,hy⟩ := card_pos.mp (Nat.cast_pos.mp hi)
+    rw [← (mem_filter.mp hy).2,pop,law.card]
+    exact hm
+  obtain ⟨p,h⟩ := atom P
+  have he := pop_balance (law.support h.ne')
+  refine ⟨⟨ha,hu,hA,hn,hd,hz,ht,hp,?_⟩,⟨ha,hu,hA,hn,hd,hz,ht,hp,hv⟩⟩
+  intro i
+  rw [he]
+  exact hv i
+
+def typesCount (F : Base r) := Fintype.card (Fin F.order × Fin F.order)
+
+theorem scale_exists (F : Base r) (ha : 0 < a) (hu : a < 1) :
+    ∃ A : ℝ, 0 < A ∧ 4 ≤ A*(1-a) ∧ 2*F.order ≤ A*a ∧
+      (Fintype.card F.graph.Dart:ℝ) ≤ A ∧ ((typesCount F:ℝ)+1)*r ≤ A := by
+  let b := (4:ℝ)/(1-a)
+  let c := 2*(F.order:ℝ)/a
+  let d := (Fintype.card F.graph.Dart:ℝ)
+  let e := ((typesCount F:ℝ)+1)*r
+  let A := 1+b+c+d+e
+  have ht := sub_pos.mpr hu
+  have hb : 0 ≤ b := by unfold b; positivity
+  have hc : 0 ≤ c := by unfold c; positivity
+  have hd : 0 ≤ d := by unfold d; positivity
+  have he : 0 ≤ e := by unfold e; positivity
+  refine ⟨A,by unfold A; positivity,(div_le_iff₀ ht).mp ?_,(div_le_iff₀ ha).mp ?_,?_,?_⟩
+  · change b ≤ A
+    unfold A; linarith
+  · change c ≤ A
+    unfold A; linarith
+  · change d ≤ A
+    unfold A; linarith
+  · change e ≤ A
+    unfold A; linarith
+
+theorem interior_means (hd : 3 ≤ r) (hl : l ≤ atTop) (ha : 0 < a) (hu : a < 1)
+    (hF : ∀ᶠ n in l, admissible F n) :
+    MeanControl F hd ha.le hu.le l := by
+  haveI : NeZero r := ⟨by omega⟩
+  obtain ⟨A,hA,hp,hN,hc,hdim⟩ := scale_exists F ha hu
+  let d := typesCount F
+  refine ⟨A,width r A,hA.le,width_pos r hA.le,allowance d r A,omission d,
+    (allowance_zero _ _ _).mono_left hl,(omission_zero _).mono_left hl,?_⟩
+  have he : ∀ᶠ n : ℕ in l, envelope r A ^ 168 ≤ (n:ℝ) :=
+    (cast_top.mono_left hl).eventually (eventually_ge_atTop _)
+  filter_upwards [hF,he,(eventually_ge_atTop 4).filter_mono hl] with n hn hsize hn'
+  let C := chartAt F hd hn
+  let N := hn.choose
+  have ht : 2*(n:ℝ) = F.order*(N:ℝ) := by exact_mod_cast hn.choose_spec
+  have hm : 4*(n:ℝ) ≤ A*(a*N) := by
+    linarith only [ht,mul_le_mul_of_nonneg_right hN (Nat.cast_nonneg N)]
+  have hs : 2*(n:ℝ) ≤ A*N := by
+    have hx := mul_le_mul_of_nonneg_left
+      (mul_le_of_le_one_left (Nat.cast_nonneg N) hu.le) hA.le
+    linarith [Nat.cast_nonneg (α := ℝ) n]
+  rw [canonical,dif_pos hn]
+  have hq := amp_nonneg d r hA.le
+  have hr : 0 ≤ root8 n := Real.sqrt_nonneg _
+  refine ⟨d,N,C.source,C.target,C.uniform,by unfold allowance; positivity,?_⟩
+  intro m _ hw p hmass
+  obtain ⟨b,hg,hz,hz'⟩ := window hA.le rfl hsize hw
+  obtain ⟨h₁,h₂⟩ := margins hd ha.le hu.le hA (by omega) hz' hz hp hm C.uniform
+  apply masks_bound hd ha.le hu.le hn' b hg hdim C.uniform hmass hs hc
+    (fun i => ⟨C.ports.census C.uniform _⟩) _ _ h₁ h₂
+  · intro x y he ht'
+    exact C.source_inj ht' (by rw [he])
+  · intro x y he ht'
+    exact C.target_inj ht' (by rw [he])
+
+theorem forward_interior (hd : 3 ≤ r) (hl : l ≤ atTop) (ha : 0 < a) (hu : a < 1)
+    (hF : ∀ᶠ n in l, admissible F n) :
+    Forward F hd ha.le hu.le l :=
+  forward_of_means hd hl ha.le hu.le (interior_means hd hl ha hu hF)
+
+end Virial.RandomMatching.Inverse.Noise
+end
+
+/-! One-count testing for two fixed bases. Exact-size deletion is followed by uniform rematching of the exposed stubs and a single conditioning on simplicity. -/
+noncomputable section
+open Finset Filter Topology
+open scoped Classical
+namespace Virial.RandomMatching.Inverse.Noise
+open Estimation Lift
+
+open Bass
+variable {r : ℕ} {a : ℝ} {F G : Base r} {l : Filter ℕ}
+
+/-- For fixed nominal retention a, some positive logarithmic window works
+for every growing order in that window. Equality is on the consistent side.
+The event being observed and the experiment are both concrete. -/
+theorem threshold [l.NeBot] (hd : 3 ≤ r) (hl : l ≤ atTop)
+    (ha : 0 ≤ a) (hu : a ≤ 1) (hne : F.characteristic ≠ G.characteristic)
+    (hF : ∀ᶠ n in l, admissible F n) (hG : ∀ᶠ n in l, admissible G n) :
+    ∃ c : ℝ, 0 < c ∧ ∀ k : ℕ → ℕ, Tendsto k l atTop → logRange l k c →
+      (tests (experiment F hd ha) (experiment G hd ha) k l ↔
+        ∃ z ∈ Profile.changed (F.profile hd ha hu) (G.profile hd ha hu),
+          Real.sqrt ((r:ℝ)-1) ≤ a * Real.sqrt ‖z‖) := by
+  rcases ha.eq_or_lt with he|h₀
+  · subst a
+    exact ⟨1,zero_lt_one,fun k _ _ => threshold_zero F G hd k⟩
+  rcases hu.eq_or_lt with he|h₁
+  · subst a
+    exact threshold_one hd hl hne hF hG
+  exact threshold_of_forward hd hl ha hu hne hF hG (forward_interior hd hl h₀ h₁ hF)
+    (forward_interior hd hl h₀ h₁ hG)
+
+end Virial.RandomMatching.Inverse.Noise
+end

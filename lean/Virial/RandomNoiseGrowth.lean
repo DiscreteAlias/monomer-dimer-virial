@@ -73,8 +73,13 @@ theorem window (ha : 0 ≤ A) (he : C = envelope r A)
 def omission (d n : ℕ) := 2*(((d:ℝ)+d*d)*(41*n/tolerance n^2))
 
 theorem omission_zero (d : ℕ) : Tendsto (omission d) atTop (𝓝 0) := by
+  have hx : Tendsto (fun n => root8 n^4) atTop atTop := by
+    refine tendsto_atTop.2 fun b => ?_
+    filter_upwards [root_top.eventually (eventually_ge_atTop b),
+      root_top.eventually (eventually_ge_atTop 1)] with n hn ho
+    exact hn.trans ((pow_one _).symm.trans_le (pow_le_pow_right₀ ho (by decide : 1 ≤ 4)))
   have ht : Tendsto (fun n => 41/root8 n^4) atTop (𝓝 0) :=
-    tendsto_const_nhds.div_atTop (root_top.pow_atTop (by decide : (4:ℕ) ≠ 0))
+    tendsto_const_nhds.div_atTop hx
   refine Tendsto.congr' ?_ (show Tendsto (fun n => 2*(((d:ℝ)+d*d)*(41/root8 n^4))) atTop (𝓝 0)
     from by simpa using (ht.const_mul ((d:ℝ)+d*d)).const_mul 2)
   filter_upwards [root_top.eventually (eventually_gt_atTop 0)] with n hn

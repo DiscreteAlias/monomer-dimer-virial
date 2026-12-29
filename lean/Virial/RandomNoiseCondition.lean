@@ -584,7 +584,7 @@ theorem all_removed (P : Law (Pairing n r)) : before P (le_refl (0:ℝ)) =
   intro D hD
   have hx := deletion_size hD
   have he : D = univ := eq_of_subset_of_card_le (subset_univ _) (by
-    rw [hx]; simp [removed, Stub])
+    rw [hx,removed,sub_zero,one_mul,Nat.floor_natCast]; simp [Stub])
   subst D
   apply mix_const
   intro p _
@@ -592,7 +592,7 @@ theorem all_removed (P : Law (Pairing n r)) : before P (le_refl (0:ℝ)) =
   intro q
   have hf : fiber (exposed (univ : EdgeSet n r)) p = univ := by
     ext w; simp [mem_fiber,exposed]
-  simp only [rematch,scatter,uniform,hf]
+  simp only [rematch,scatter,uniform,hf,mem_univ,if_true]
 
 theorem same_at_zero (F G : Base r) (hd : 3 ≤ r) :
     experiment F hd (le_refl (0:ℝ)) = experiment G hd (le_refl (0:ℝ)) := by
