@@ -91,6 +91,9 @@ open Lean
 #print axioms Virial.RandomMatching.Bicycle.nine_critical
 #print axioms Virial.RandomMatching.Bicycle.window_small
 #print axioms Virial.RandomMatching.Bicycle.window_collision
+#print axioms Virial.RandomMatching.Bicycle.mask_cross
+#print axioms Virial.RandomMatching.Bicycle.chance_eq
+#print axioms Virial.RandomMatching.Bicycle.fall_bound
 
 -- Optimal testing error and the sublinear decoder.
 #check Virial.RandomMatching.Inverse.Noise.overlap_opt
