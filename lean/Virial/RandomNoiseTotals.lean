@@ -3,6 +3,8 @@ import Virial.RandomNoiseRoot
 import Virial.RandomNoiseCenter
 import Virial.RandomNoisePerturb
 import Virial.RandomNoisePool
+import Virial.RandomNoiseGrowth
+import Virial.RandomNoiseCondition
 
 /-! Row sums and reversibility of the empirical turn counts. -/
 noncomputable section
@@ -569,12 +571,12 @@ variable {n r d : ℕ} {u v : Stub n r → Fin d} {p : Pairing n r} {A : ℝ}
 
 theorem marked_right (h : ∀ x, v (p x) = u x) (D : EdgeSet n r) (x : Stub n r) :
     markLabel v p.symm D (p x) = markLabel u (Equiv.refl _) D x := by
-  simp [markLabel,Fin.zero_ne_succ,h]
+  simp [markLabel,zero_ne_next,h]
 
 theorem mark_iff (D : EdgeSet n r) (x y : Stub n r) :
     markLabel u (Equiv.refl _) D x = markLabel u (Equiv.refl _) D y ↔
       pooled u D x = pooled u D y := by
-  by_cases hx : x ∈ D <;> by_cases hy : y ∈ D <;> simp [pooled,markLabel,Fin.zero_ne_succ,hx,hy]
+  by_cases hx : x ∈ D <;> by_cases hy : y ∈ D <;> simp [pooled,markLabel,zero_ne_next,hx,hy]
 
 theorem pooled_large (D : EdgeSet n r) (h : large (markLabel u (Equiv.refl _) D) A) :
     large (pooled u D) A := by
@@ -608,6 +610,129 @@ theorem dummy_flat {P : Law (Pairing n r)} {N : ℕ} (h : Uniform P u v N)
     rw [pop_succ,pop,h.card]
     exact hg
   · simpa only [withDummy,Fin.succ_inj] using h.flat
+
+end Virial.RandomMatching.Inverse.Noise
+end
+
+/-! An entrywise error of order z/n stays summable across the chosen logarithmic window. -/
+noncomputable section
+open Finset Filter Topology
+open scoped Classical
+namespace Virial.RandomMatching.Inverse.Noise
+open Estimation Lift
+
+variable {r n d m k : ℕ} {A U z a : ℝ} {u v : Stub n r → Fin d}
+  {D : EdgeSet n r} {p : Pairing n r}
+
+def amplification (d r : ℕ) (A : ℝ) :=
+  ((d:ℝ)+1) * (2*((d:ℝ)+1)*r*Stable.loss d r A)
+
+theorem amp_nonneg (d r : ℕ) (ha : 0 ≤ A) : 0 ≤ amplification d r A := by
+  unfold amplification Stable.loss Stable.coeff
+  positivity
+
+theorem trace_error (b : Budget n r m A U) (hd : ((d:ℝ)+1)*r ≤ A)
+    (l : Stable u (Equiv.refl _) D a A z) (h : Stable v p.symm D a A z)
+    (hk : k ≤ m) :
+    |((table (markLabel v p.symm D) * table (markLabel u (Equiv.refl _) D))^k).trace -
+      ((ideal v a * ideal u a)^k).trace| ≤ amplification d r A * U^2 * z/n := by
+  have ha := l.big.le
+  have hu := b.pos
+  have hz := zero_le_one.trans l.unit
+  have hr : 1 ≤ (r:ℝ) := Nat.one_le_cast.mpr (by have := h.deg; omega)
+  have he : 0 ≤ Stable.loss d r A := by unfold Stable.loss Stable.coeff; positivity
+  have ht := h.close.trace_pair l.close hr (by positivity) (by simp) k
+  rw [Fintype.card_fin,Nat.cast_add,Nat.cast_one] at ht
+  have hb : ((d:ℝ)+1)*r ≤ base r A := by
+    have hw : 1 ≤ (2:ℝ)^r := one_le_pow₀ (by norm_num)
+    have hh := le_mul_of_one_le_left ha (one_le_mul_of_one_le_of_one_le hw hw)
+    unfold base
+    linarith
+  have hp : ((((d:ℝ)+1)*r)^2)^k ≤ U := by
+    rw [← pow_mul]
+    exact (pow_le_pow_left₀ (by positivity) hb _).trans
+      ((pow_le_pow_right₀ (one_base r ha) (by omega : 2*k ≤ 4*m)).trans b.grow)
+  have hl := b.size_le k (by omega)
+  refine ht.trans ?_
+  calc
+    _ ≤ ((d:ℝ)+1) * (U * U * (2*((d:ℝ)+1)*r*(Stable.loss d r A * z / n))) := by
+        gcongr
+    _ = _ := by unfold amplification; ring
+
+def allowance (d r : ℕ) (A : ℝ) (n : ℕ) := (6 + amplification d r A)/root8 n
+
+theorem allowance_zero (d r : ℕ) (A : ℝ) : Tendsto (allowance d r A) atTop (𝓝 0) :=
+  tendsto_const_nhds.div_atTop root_top
+
+theorem sum_cost (b : Budget n r m A U) (ha : 0 ≤ A) (hg : U^7 ≤ root8 n) :
+    2*U^7/n + (m:ℝ)*(2*U^6/n + 2*U^6/n + amplification d r A * U^2 * tolerance n/n)
+      ≤ allowance d r A n := by
+  have hn : 0 < (n:ℝ) := Nat.cast_pos.mpr b.hn
+  have hu := b.pos
+  have ho := (one_le_pow₀ b.one (n := 7)).trans hg
+  have hx := zero_lt_one.trans_le ho
+  have hm := b.size_le m (by omega)
+  have ht := amp_nonneg d r ha
+  have hz : 0 ≤ tolerance n := by unfold tolerance; positivity
+  have hy := (pow_le_pow_right₀ b.one (by decide : 3 ≤ 7)).trans hg
+  calc
+    _ ≤ 2*U^7/n + U*(2*U^6/n + 2*U^6/n + amplification d r A * U^2 * tolerance n/n) := by gcongr
+    _ = (6*U^7 + amplification d r A * U^3 * tolerance n)/n := by ring
+    _ ≤ (6*root8 n + amplification d r A * root8 n * tolerance n)/n := by gcongr
+    _ ≤ (6*root8 n*tolerance n + amplification d r A * root8 n * tolerance n)/n := by
+        gcongr
+        exact le_mul_of_one_le_right (by positivity) (one_le_pow₀ ho)
+    _ = _ := by
+      rw [allowance,tolerance,← root_eight n]
+      field_simp
+      <;> ring
+
+end Virial.RandomMatching.Inverse.Noise
+end
+
+/-! The leading trace term has the same interpolation at every positive even length, including the parallel-pair coordinate. -/
+noncomputable section
+open Finset Filter Topology
+open scoped Classical
+namespace Virial.RandomMatching.Inverse.Noise
+open Estimation Lift
+
+open Bass
+variable {r : ℕ} {a : ℝ}
+
+theorem target_rate (F : Base r) (hd : 3 ≤ r) (ha : 0 ≤ a) (hu : a ≤ 1) (i : ℕ) :
+    ((2*(i+1):ℕ):ℝ) * (target F hd ha hu).rate i =
+      (1-a^(2*(i+1))) * (extra r)^(2*(i+1)) +
+      a^(2*(i+1))*(((2*(i+1):ℕ):ℝ)*(model hd F).rate i) := by
+  simp only [target,withPairs,Base.profile,graph_rates,model_formula]
+  by_cases hi : i = 0
+  · subst i
+    norm_num [pairRate,extra]
+    <;> ring
+  · simp only [if_neg hi,Spectrum.baseline,extra,pow_mul]
+    push_cast
+    have hx : 0 < (i:ℝ)+1 := by positivity
+    field_simp
+    <;> ring
+
+theorem compare_rate {p q x y t u w b e f : ℝ}
+    (hw : 1 ≤ w) (ha : 0 ≤ a) (hu : a ≤ 1)
+    (hp : w*p = b+a*(w*q)) (hx : |x-w*t| ≤ e) (hy : |y-w*u| ≤ e)
+    (hz : |x-(b+a*y)| ≤ f) :
+    |p-t| ≤ |q-u|+(e+e+f) := by
+  have h₁ : |a*(y-w*u)| ≤ e := by
+    rw [abs_mul,abs_of_nonneg ha]
+    exact (mul_le_of_le_one_left (abs_nonneg _) hu).trans hy
+  have h₂ : |a*(w*(q-u))| ≤ w*|q-u| := by
+    rw [abs_mul,abs_mul,abs_of_nonneg ha,abs_of_nonneg (zero_le_one.trans hw)]
+    exact mul_le_of_le_one_left (mul_nonneg (zero_le_one.trans hw) (abs_nonneg _)) hu
+  have he := (abs_nonneg _).trans hx
+  have hf := (abs_nonneg _).trans hz
+  apply le_of_mul_le_mul_left _ (zero_lt_one.trans hw)
+  rw [show w * |p-t| = |w * (p-t)| by rw [abs_mul,abs_of_nonneg (zero_le_one.trans hw)]]
+  have hg := le_mul_of_one_le_left (show 0 ≤ e+e+f by positivity) hw
+  rw [abs_le] at h₁ h₂ hx hz ⊢
+  constructor <;> linarith only [h₁.1,h₁.2,h₂.1,h₂.2,hx.1,hx.2,hz.1,hz.2,hg,hp]
 
 end Virial.RandomMatching.Inverse.Noise
 end

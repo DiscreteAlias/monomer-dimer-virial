@@ -510,3 +510,6 @@ import Virial.RandomNoiseSizes
 import Virial.RandomNoiseNorm
 import Virial.RandomNoiseResidual
 import Virial.RandomNoiseFlat
+import Virial.RandomNoiseGrowth
+import Virial.RandomNoiseRate
+import Virial.RandomNoiseAmplify

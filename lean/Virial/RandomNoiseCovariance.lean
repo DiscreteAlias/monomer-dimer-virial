@@ -234,6 +234,8 @@ open Estimation Lift
 
 variable {n r d : ℕ} {u : Stub n r → Fin d} {a z : ℝ}
 
+theorem zero_ne_next (i : Fin d) : (0 : Fin (d+1)) ≠ i.succ := (Fin.succ_ne_zero i).symm
+
 def incidence (u : Stub n r → Fin d) (i j : Fin d) : ℝ := (jointGroup u i j).card
 
 def markLabel (u : Stub n r → Fin d) (σ : Pairing n r) (D : EdgeSet n r) (x : Stub n r) :
@@ -250,7 +252,7 @@ theorem port_error (u : Stub n r → Fin d) (σ : Pairing n r) (D : EdgeSet n r)
   have he : (group u i).filter (fun x => Disjoint D (markedPort σ x)) =
       group (markLabel u σ D) i.succ := by
     ext x
-    by_cases h : σ x ∈ D <;> simp [group,markedPort,markLabel,Fin.zero_ne_succ,h]
+    by_cases h : σ x ∈ D <;> simp [group,markedPort,markLabel,zero_ne_next,h]
   rw [deviation]
   simp only [fluct,bit,show ∀ x, (markedPort σ x).card = 1 by intro; simp [markedPort],
     pow_one,sum_sub_distrib,← sum_filter,he,sum_const,nsmul_eq_mul,mul_one]
@@ -265,7 +267,7 @@ theorem turn_error (u : Stub n r → Fin d) (σ : Pairing n r) (D : EdgeSet n r)
       jointGroup (markLabel u σ D) i.succ j.succ := by
     ext x
     by_cases h : σ (enter x) ∈ D <;> by_cases g : σ (leave x) ∈ D <;>
-      simp [jointGroup,markedTurn,markLabel,Fin.zero_ne_succ,h,g]
+      simp [jointGroup,markedTurn,markLabel,zero_ne_next,h,g]
   rw [deviation]
   have hc (x) : (markedTurn σ x).card = 2 := by simp [markedTurn,enter_ne x]
   simp only [fluct,bit,hc,sum_sub_distrib,← sum_filter,he,sum_const,nsmul_eq_mul,mul_one]
@@ -340,14 +342,14 @@ theorem pop_mark_zero (u : Stub n r → Fin d) (σ : Pairing n r) (D : EdgeSet n
   have he : (univ.filter fun x => markLabel u σ D x = 0).image σ = D := by
     ext y
     obtain ⟨x,rfl⟩ := σ.surjective y
-    by_cases hx : σ x ∈ D <;> simp [σ.injective.eq_iff,markLabel,Fin.zero_ne_succ,hx]
+    by_cases hx : σ x ∈ D <;> simp [σ.injective.eq_iff,markLabel,zero_ne_next,hx]
   rw [pop,← card_image_of_injective _ σ.injective,he]
 
 theorem pop_mark_le (u : Stub n r → Fin d) (σ : Pairing n r) (D : EdgeSet n r)
     (i : Fin d) : pop (markLabel u σ D) i.succ ≤ pop u i := by
   apply Nat.cast_le.mpr
   refine card_le_card fun x hx => ?_
-  by_cases hh : σ x ∈ D <;> simp [markLabel,Fin.zero_ne_succ,hh] at hx ⊢
+  by_cases hh : σ x ∈ D <;> simp [markLabel,zero_ne_next,hh] at hx ⊢
   exact hx
 
 structure Margin (u : Stub n r → Fin d) (a A z : ℝ) : Prop where

@@ -1,3 +1,3 @@
-import Virial.RandomNoiseReduction
+import Virial.RandomNoiseCondition
 
-/-! Re-export the ends results proved with the reduction estimates. -/
+/-! Re-export the ends results proved with the condition estimates. -/
