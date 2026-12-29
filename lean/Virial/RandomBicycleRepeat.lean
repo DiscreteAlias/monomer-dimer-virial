@@ -84,6 +84,7 @@ theorem piece_bound (hr : 6 ≤ r) (hb : 1 ≤ B)
 
 private theorem half (n : ℕ) : ∑ i ∈ range n, (1/2:ℝ)^i ≤ 2 := by
   rw [geom_sum_eq (by norm_num : (1/2:ℝ) ≠ 1)]
+  rw [show (1/2 : ℝ) - 1 = -(1/2) by norm_num, div_neg, div_div_eq_mul_div, div_one]
   linarith [show 0 < (1/2:ℝ)^n by positivity]
 
 theorem repeat_sum {m : ℕ} {x : ℕ → ℝ} {A w : ℝ}
