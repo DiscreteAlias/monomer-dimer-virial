@@ -570,3 +570,6 @@ import Virial.RandomBicycleFibreMass
 import Virial.RandomBicycleTableVariance
 import Virial.RandomBicycleFresh
 import Virial.RandomBicycleSlotRows
+import Virial.RandomBicycleStencil
+import Virial.RandomBicycleStable
+import Virial.RandomBicycleDecay

@@ -94,8 +94,10 @@ theorem split_mem {a : Joint n} (ha : a ∈ twoTable t apart) :
   rw [same_vertices (cut_eq _ _),same_vertices (cut_eq _ _)]
   exact disjoint_iff_inter_eq_empty.mpr (card_eq_zero.mp hh)
 
-theorem split_inj {K : Kind n} : Set.InjOn splitData (↑(twoTable t K)) := by
+theorem split_inj {K : Kind n} : Set.InjOn (splitData (n := n)) {a | a ∈ twoTable t K} := by
   rintro ⟨⟨s,u⟩,p⟩ hp ⟨⟨s',u'⟩,q⟩ hq he
+  change ((s,u),p) ∈ twoTable t K at hp
+  change ((s',u'),q) ∈ twoTable t K at hq
   simp only [splitData,Prod.mk.injEq] at he
   obtain ⟨⟨rfl,hs⟩,rfl,hu⟩ := he
   have h : p = q := by
