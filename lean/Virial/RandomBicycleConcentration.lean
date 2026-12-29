@@ -19,7 +19,7 @@ variable {ι : Type*} {A B M ε : ℝ} {k e : ℕ} {F : Base 9}
 theorem raw_concentration {size : ℕ → ℕ} (P : ∀ N, Law (Pairing (size N) 9))
     (hε : 0 < ε)
     (hV : Tendsto (fun N => variance (P N) (order N) / signal N ^ 2) atTop (𝓝 0)) :
-    Tendsto (fun N => eventMass (P N) (bad (P N) (order N) (ε * signal N)))
+    Tendsto (fun N => eventMass (P N) (largeDeviation (P N) (order N) (ε * signal N)))
       atTop (𝓝 0) := by
   have h := hV.div_const (ε^2)
   rw [zero_div] at h
@@ -42,10 +42,10 @@ theorem noisy_concentration (hF : F.order = 48)
     (h : ∀ᶠ N in atTop, Nonempty (Enumeration ι (beforeNine F N) (order N)
       N (cost M k (order N)) rate A B e)) (hε : 0 < ε) :
     Tendsto (fun N => eventMass (afterNine F N)
-      (bad (beforeNine F N) (order N) (ε * signal N))) atTop (𝓝 0) := by
+      (largeDeviation (beforeNine F N) (order N) (ε * signal N))) atTop (𝓝 0) := by
   have hv := relative_variance (size := sheets) (beforeNine F) hm ha hb h
   exact conditional_transfer (size := sheets) (beforeNine F)
-    (fun N => bad (beforeNine F N) (order N) (ε * signal N)) (Real.exp_pos _)
+    (fun N => largeDeviation (beforeNine F N) (order N) (ε * signal N)) (Real.exp_pos _)
     (simplicity_limit hF keep_pos keep_le) (raw_concentration (size := sheets) _ hε hv)
 
 end Virial.RandomMatching.Bicycle

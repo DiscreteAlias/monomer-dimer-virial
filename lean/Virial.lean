@@ -544,3 +544,5 @@ import Virial.RandomBicyclePatterns
 import Virial.RandomBicycleLimit
 import Virial.RandomBicycleNoise
 import Virial.RandomBicycleConcentration
+import Virial.RandomBicycleRematch
+import Virial.RandomBicycleMasks

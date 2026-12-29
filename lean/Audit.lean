@@ -63,6 +63,15 @@ open Lean
 #print axioms Virial.RandomMatching.Bicycle.conditional_transfer
 #print axioms Virial.RandomMatching.Bicycle.raw_concentration
 #print axioms Virial.RandomMatching.Bicycle.noisy_concentration
+#print axioms Virial.RandomMatching.Bicycle.mask_iff
+#print axioms Virial.RandomMatching.Bicycle.mask_free
+#print axioms Virial.RandomMatching.Bicycle.exposed_prescription
+#print axioms Virial.RandomMatching.Bicycle.rematch_probability
+#print axioms Virial.RandomMatching.Bicycle.raw_probability
+#print axioms Virial.RandomMatching.Bicycle.masks_card
+#print axioms Virial.RandomMatching.Bicycle.forced_size
+#print axioms Virial.RandomMatching.Bicycle.disjoint_forced
+#print axioms Virial.RandomMatching.Bicycle.masks_iff
 
 -- Optimal testing error and the sublinear decoder.
 #check Virial.RandomMatching.Inverse.Noise.overlap_opt

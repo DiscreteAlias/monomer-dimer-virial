@@ -60,7 +60,8 @@ theorem upper_decay (M : ℝ) (k : ℕ) (C : ℝ) :
     Tendsto (upper M k C) atTop (𝓝 0) := by
   have hz : Tendsto (fun t : ℕ => 1/(t+1:ℝ)) atTop (𝓝 0) :=
     tendsto_one_div_add_atTop_nhds_zero_nat
-  simpa using (budget_decay M k).add ((hz.pow 2).const_mul C)
+  simpa only [show (0:ℝ)^2 = 0 by norm_num,mul_zero,add_zero] using (budget_decay M k).add ((hz.pow 2).const_mul C)
+
 theorem variance_nonneg (P : Law (Pairing n 9)) (t : ℕ) : 0 ≤ variance P t :=
   sum_nonneg fun p _ => mul_nonneg (P.nonneg p) (sq_nonneg _)
 

@@ -40,7 +40,7 @@ theorem simplicity_limit (hF : F.order = 48) (ha : 0 < a) (hu : a ≤ 1) :
   obtain ⟨c,hc,δ,hδ,hw⟩ := forward_pos hd hl ha hu hf
   have hg : Tendsto (fun n : ℕ => Real.log n) l atTop :=
     (Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop).mono_left hl
-  have hm : ∀ᶠ n in l, 2*((1:ℕ):ℝ) ≤ c * Real.log n := by
+  have hm : ∀ᶠ (n : ℕ) in l, 2*((1:ℕ):ℝ) ≤ c * Real.log n := by
     filter_upwards [hg.eventually (eventually_ge_atTop (2/c))] with n hn
     rw [Nat.cast_one,mul_one,mul_comm]
     exact (div_le_iff₀ hc).mp hn
@@ -56,14 +56,14 @@ theorem simplicity_limit (hF : F.order = 48) (ha : 0 < a) (hu : a ≤ 1) :
 
 theorem pair_rate_value : pairRate 9 (49/50) = 792/625 := by norm_num [pairRate]
 
-def bad (P : Law (Pairing n 9)) (t : ℕ) (z : ℝ) :=
-  {p | z ≤ |statistic t p - expectation P (statistic t)|}
+def largeDeviation (P : Law (Pairing n 9)) (t : ℕ) (z : ℝ) :=
+  {p : Pairing n 9 | z ≤ |statistic t p - expectation P (statistic t)|}
 
 theorem chebyshev (P : Law (Pairing n 9)) (t : ℕ) {z : ℝ} (hz : 0 < z) :
-    eventMass P (bad P t z) ≤ variance P t / z^2 := by
+    eventMass P (largeDeviation P t z) ≤ variance P t / z^2 := by
   rw [le_div_iff₀ (sq_pos_of_pos hz),eventMass,tsum_fintype,sum_mul]
   refine sum_le_sum fun p _ => ?_
-  by_cases h : p ∈ bad P t z
+  by_cases h : p ∈ largeDeviation P t z
   · rw [Set.indicator_of_mem h]
     apply mul_le_mul_of_nonneg_left _ (P.nonneg _)
     have hx : z ≤ |statistic t p - expectation P (statistic t)| := h
