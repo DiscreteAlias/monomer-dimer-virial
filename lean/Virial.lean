@@ -527,3 +527,5 @@ import Virial.RandomNoiseTruncation
 import Virial.RandomBicycleSupport
 import Virial.RandomBicycleFilter
 import Virial.RandomBicycleProduct
+import Virial.RandomBicycleRepeat
+import Virial.RandomBicycleOverlap
