@@ -567,3 +567,6 @@ import Virial.RandomBicycleTrace
 import Virial.RandomBicyclePermute
 import Virial.RandomBicycleSymmetry
 import Virial.RandomBicycleFibreMass
+import Virial.RandomBicycleTableVariance
+import Virial.RandomBicycleFresh
+import Virial.RandomBicycleSlotRows

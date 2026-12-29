@@ -15,7 +15,7 @@ abbrev Datum (n : ℕ) := EdgeSet n 9 × Pairing n 9
 abbrev Joint (n : ℕ) := Pair n 9 × Pairing n 9
 abbrev Kind (n : ℕ) := Pairing n 9 → Pair n 9 → Prop
 
-def scan {ι : Type} [Fintype ι] (edges : ι → EdgeSet n 9)
+def scan {ι : Type} [Fintype ι] [DecidableEq ι] (edges : ι → EdgeSet n 9)
     (test : Pairing n 9 → Finset ι) : Finset (ι × Pairing n 9) :=
   univ.filter fun a => a.2 ∈ reps (edges a.1) ∧ a.1 ∈ test a.2
 
@@ -62,7 +62,7 @@ def wordMass (P : Law (Pairing n 9)) (a : Datum n) := Inverse.Lift.weight P a.2 
 def jointMass (P : Law (Pairing n 9)) (a : Joint n) :=
   Inverse.Lift.weight P a.2 (a.1.1 ∪ a.1.2)
 
-theorem table_sum {ι : Type} [Fintype ι] (P : Law (Pairing n 9))
+theorem table_sum {ι : Type} [Fintype ι] [DecidableEq ι] (P : Law (Pairing n 9))
     (edges : ι → EdgeSet n 9) (test : Pairing n 9 → Finset ι)
     (f : ι × Pairing n 9 → ℝ)
     (h : ∀ i, Reads (edges i) (fun p => if i ∈ test p then f (i,p) else 0)) :
@@ -86,7 +86,6 @@ theorem table_sum {ι : Type} [Fintype ι] (P : Law (Pairing n 9))
   refine sum_congr rfl fun p _ => ?_
   by_cases hm : p ∈ reps (edges i) <;> by_cases ht : i ∈ test p <;> simp [hm,ht]
 
-set_option maxHeartbeats 600000 in
 theorem one_sum (P : Law (Pairing n 9)) (t : ℕ) (f : Datum n → ℝ)
     (hf : ∀ s, Reads s (fun p => f (s,p))) :
     expectation P (fun p => ∑ s ∈ family p t, f (s,p)) =
@@ -98,7 +97,6 @@ theorem one_sum (P : Law (Pairing n 9)) (t : ℕ) (f : Datum n → ℝ)
     simp only [mem_family,same_support he,h1])
   exact h
 
-set_option maxHeartbeats 600000 in
 theorem two_sum (P : Law (Pairing n 9)) (t : ℕ) {K : Kind n} (hk : localKind K)
     (f : Joint n → ℝ) (hf : ∀ z : Pair n 9, Reads (z.1 ∪ z.2) (fun p => f (z,p))) :
     expectation P (fun p => ∑ z ∈ selected t p (K p), f (z,p)) =
