@@ -563,3 +563,5 @@ import Virial.RandomBicycleLists
 import Virial.RandomBicycleMerge
 import Virial.RandomBicycleTransfer
 import Virial.RandomBicycleSeparate
+import Virial.RandomBicycleTrace
+import Virial.RandomBicyclePermute

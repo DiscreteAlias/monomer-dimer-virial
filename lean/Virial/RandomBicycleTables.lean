@@ -59,16 +59,20 @@ def jointMass (P : Law (Pairing n 9)) (a : Joint n) :=
   Inverse.Lift.weight P a.2 (a.1.1 ∪ a.1.2)
 
 theorem table_sum {ι : Type} [Fintype ι] (P : Law (Pairing n 9))
-    (edges : ι → EdgeSet n 9) (test : Pairing n 9 → ι → Prop)
+    (edges : ι → EdgeSet n 9) (test : Pairing n 9 → Finset ι)
     (f : ι × Pairing n 9 → ℝ)
-    (h : ∀ i, Reads (edges i) (fun p => if test p i then f (i,p) else 0)) :
-    expectation P (fun p => ∑ i ∈ univ.filter (test p), f (i,p)) =
+    (h : ∀ i, Reads (edges i) (fun p => if i ∈ test p then f (i,p) else 0)) :
+    expectation P (fun p => ∑ i ∈ test p, f (i,p)) =
       ∑ a ∈ (univ : Finset (ι × Pairing n 9)).filter
-        (fun a => a.2 ∈ reps (edges a.1) ∧ test a.2 a.1),
+        (fun a => a.2 ∈ reps (edges a.1) ∧ a.1 ∈ test a.2),
           Inverse.Lift.weight P a.2 (edges a.1) * f a := by
-  have he : expectation P (fun p => ∑ i ∈ univ.filter (test p), f (i,p)) =
-      ∑ i, expectation P (fun p => if test p i then f (i,p) else 0) := by
-    simp only [expectation,sum_filter,mul_sum]
+  have he : expectation P (fun p => ∑ i ∈ test p, f (i,p)) =
+      ∑ i, expectation P (fun p => if i ∈ test p then f (i,p) else 0) := by
+    have hm (p : Pairing n 9) : (∑ i ∈ test p, f (i,p)) =
+        ∑ i, if i ∈ test p then f (i,p) else 0 := by
+      rw [← sum_filter]
+      exact sum_congr (by ext; simp) fun _ _ => rfl
+    simp only [expectation,hm,mul_sum]
     rw [sum_comm]
   rw [he,sum_filter,Fintype.sum_prod_type]
   refine sum_congr rfl fun i _ => ?_
@@ -77,42 +81,32 @@ theorem table_sum {ι : Type} [Fintype ι] (P : Law (Pairing n 9))
   conv_lhs => rw [he']
   rw [sum_filter]
   refine sum_congr rfl fun p _ => ?_
-  by_cases hm : p ∈ reps (edges i) <;> by_cases ht : test p i <;> simp [hm,ht]
+  by_cases hm : p ∈ reps (edges i) <;> by_cases ht : i ∈ test p <;> simp [hm,ht]
 
 theorem one_sum (P : Law (Pairing n 9)) (t : ℕ) (f : Datum n → ℝ)
     (hf : ∀ s, Reads s (fun p => f (s,p))) :
     expectation P (fun p => ∑ s ∈ family p t, f (s,p)) =
       ∑ a ∈ oneTable n t, wordMass P a * f a := by
-  have h := table_sum P id (fun p s => s ∈ family p t) f (by
+  have h := table_sum P id (fun p => family p t) f (by
     intro i p q he
     change ∀ x ∈ i, p x = q x at he
     have h1 : f (i,p) = f (i,q) := hf i p q he
     simp only [mem_family,same_support he,h1])
-  refine Eq.trans ?_ h
-  apply congrArg (expectation P)
-  funext p
-  refine sum_congr ?_ fun _ _ => rfl
-  ext
-  simp
+  simpa only [oneTable,twoTable,wordMass,jointMass,id_eq] using h
 
 theorem two_sum (P : Law (Pairing n 9)) (t : ℕ) {K : Kind n} (hk : localKind K)
     (f : Joint n → ℝ) (hf : ∀ z : Pair n 9, Reads (z.1 ∪ z.2) (fun p => f (z,p))) :
     expectation P (fun p => ∑ z ∈ selected t p (K p), f (z,p)) =
       ∑ a ∈ twoTable t K, jointMass P a * f a := by
   have h := table_sum P (fun z : Pair n 9 => z.1 ∪ z.2)
-    (fun p z => z ∈ selected t p (K p)) f (by
+    (fun p => selected t p (K p)) f (by
       intro i p q he
       have hl : ∀ x ∈ i.1, p x = q x := fun x hx => he _ (mem_union_left _ hx)
       have hr : ∀ x ∈ i.2, p x = q x := fun x hx => he _ (mem_union_right _ hx)
       have h1 : f (i,p) = f (i,q) := hf i p q he
       simp only [selected,mem_filter,mem_product,mem_family,same_support hl,same_support hr,
         h1,hk i p q he])
-  refine Eq.trans ?_ h
-  apply congrArg (expectation P)
-  funext p
-  refine sum_congr ?_ fun _ _ => rfl
-  ext
-  simp
+  simpa only [oneTable,twoTable,wordMass,jointMass,id_eq] using h
 
 def value (t : ℕ) (a : Datum n) := weight t a.2 a.1
 def jointValue (t : ℕ) (a : Joint n) := weight t a.2 a.1.1 * weight t a.2 a.1.2
