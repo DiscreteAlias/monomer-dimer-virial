@@ -51,7 +51,7 @@ theorem exponential_moment (h : Uniform P u v N) (q : Pairing n d) (W : EdgeSet 
   have hpos : 0 < (N:ℝ)-k := sub_pos.mpr (by exact_mod_cast hk')
   induction R using Finset.induction_on with
   | empty =>
-    simp [tilted,hits,Inverse.Lift.weight,prob]
+    simp [expectation,tilted,hits,Inverse.Lift.weight,prob]
   | @insert x R hx ih =>
     have h1 : Disjoint G R := hd.mono_right (subset_insert _ _)
     have h2 : (G ∪ R).card ≤ k := (card_le_card
@@ -85,7 +85,7 @@ theorem moment_error {x : ℝ} (hx : 0 ≤ x) (k : ℕ) (hk : (k:ℝ)*x ≤ 1/2)
   have h₁ : x/(1+x) ≤ 1 := (div_le_iff₀ h0).mpr (by linarith)
   have h₂ : x/(1+x) ≤ x := (div_le_self hx (by linarith))
   have h₃ := one_add_mul_le_pow (by linarith : (-2:ℝ) ≤ -(x/(1+x))) k
-  rw [show 1 + -(x/(1+x)) = (1+x)⁻¹ by field_simp <;> ring,inv_pow] at h₃
+  rw [show 1 + -(x/(1+x)) = (1+x)⁻¹ by field_simp; ring,inv_pow] at h₃
   have h₄ : 1 - (k:ℝ)*x ≤ ((1+x)^k)⁻¹ := by
     linarith [mul_le_mul_of_nonneg_left h₂ (Nat.cast_nonneg k)]
   have h₅ : (1 - (k:ℝ)*x) * (1+x)^k ≤ 1 :=
