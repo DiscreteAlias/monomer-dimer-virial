@@ -88,8 +88,12 @@ theorem one_sum (P : Law (Pairing n 9)) (t : ℕ) (f : Datum n → ℝ)
     change ∀ x ∈ i, p x = q x at he
     have h1 : f (i,p) = f (i,q) := hf i p q he
     simp only [mem_family,same_support he,h1])
-  simpa only [show ∀ p : Pairing n 9, univ.filter (fun s => s ∈ family p t) =
-    family p t from fun p => by ext; simp,oneTable,wordMass,id_eq] using h
+  refine Eq.trans ?_ h
+  apply congrArg (expectation P)
+  funext p
+  refine sum_congr ?_ fun _ _ => rfl
+  ext
+  simp
 
 theorem two_sum (P : Law (Pairing n 9)) (t : ℕ) {K : Kind n} (hk : localKind K)
     (f : Joint n → ℝ) (hf : ∀ z : Pair n 9, Reads (z.1 ∪ z.2) (fun p => f (z,p))) :
@@ -103,8 +107,12 @@ theorem two_sum (P : Law (Pairing n 9)) (t : ℕ) {K : Kind n} (hk : localKind K
       have h1 : f (i,p) = f (i,q) := hf i p q he
       simp only [selected,mem_filter,mem_product,mem_family,same_support hl,same_support hr,
         h1,hk i p q he])
-  simpa only [show ∀ p : Pairing n 9, univ.filter (fun i => i ∈ selected t p (K p)) =
-    selected t p (K p) from fun p => by ext; simp,twoTable,jointMass] using h
+  refine Eq.trans ?_ h
+  apply congrArg (expectation P)
+  funext p
+  refine sum_congr ?_ fun _ _ => rfl
+  ext
+  simp
 
 def value (t : ℕ) (a : Datum n) := weight t a.2 a.1
 def jointValue (t : ℕ) (a : Joint n) := weight t a.2 a.1.1 * weight t a.2 a.1.2

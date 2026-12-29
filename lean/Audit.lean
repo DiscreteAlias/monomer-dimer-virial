@@ -124,6 +124,17 @@ open Lean
 #print axioms Virial.RandomMatching.Bicycle.split_mem
 #print axioms Virial.RandomMatching.Bicycle.split_inj
 #print axioms Virial.RandomMatching.Bicycle.split_surj
+#print axioms Virial.RandomMatching.Bicycle.eventual_pricing
+#print axioms Virial.RandomMatching.Bicycle.Pricing.single
+#print axioms Virial.RandomMatching.Bicycle.Pricing.pair
+#print axioms Virial.RandomMatching.Bicycle.Pricing.meanList
+#print axioms Virial.RandomMatching.Bicycle.Pricing.pairList
+#print axioms Virial.RandomMatching.Bicycle.Pricing.count_bound
+#print axioms Virial.RandomMatching.Bicycle.split_mass
+#print axioms Virial.RandomMatching.Bicycle.split_value
+#print axioms Virial.RandomMatching.Bicycle.sum_split
+#print axioms Virial.RandomMatching.Bicycle.separate_le
+#print axioms Virial.RandomMatching.Bicycle.separate_error
 
 -- Optimal testing error and the sublinear decoder.
 #check Virial.RandomMatching.Inverse.Noise.overlap_opt

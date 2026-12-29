@@ -39,7 +39,7 @@ private theorem ideal_portion (hn : 0 < N) (hf : f ≤ 2*h) (g : ℕ) :
     one_pow,he,
     Nat.mul_comm 2 h,pow_mul]
   field_simp
-  <;> ring
+  ring
   rw [show (10800:ℝ) = 50*216 by norm_num,mul_pow]
   simp only [mul_assoc]
 

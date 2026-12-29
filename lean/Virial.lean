@@ -561,3 +561,5 @@ import Virial.RandomBicycleProductLaw
 import Virial.RandomBicycleTables
 import Virial.RandomBicycleLists
 import Virial.RandomBicycleMerge
+import Virial.RandomBicycleTransfer
+import Virial.RandomBicycleSeparate
