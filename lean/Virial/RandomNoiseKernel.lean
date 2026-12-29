@@ -90,7 +90,7 @@ theorem atom {X : Type} [Fintype X] (P : Law X) : ∃ x, 0 < P.mass x := by
   rw [Lift.total] at ht
   exact one_pos.not_ge ht
 
-def large {n r : ℕ} (f : Stub n r → X) (A : ℝ) :=
+def large {n r : ℕ} [DecidableEq X] (f : Stub n r → X) (A : ℝ) :=
   ∀ x, 2*(n:ℝ) ≤ A * ((univ.filter fun z => f z = f x).card:ℝ)
 
 end Virial.RandomMatching.Inverse.Noise

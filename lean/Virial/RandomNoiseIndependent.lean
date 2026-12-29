@@ -8,7 +8,7 @@ open scoped Classical
 namespace Virial.RandomMatching.Inverse.Noise
 open Estimation Lift
 
-open Stein Stein.Forcing
+open Stein Forcing
 variable {n r d k : ℕ} {u v : Stub n r → Fin d} {P : Law (Pairing n r)}
   {s : EdgeSet n r} {A w : ℝ}
 
@@ -48,8 +48,8 @@ theorem product_bound (hA : 0 ≤ A) (hn : 0 < n)
     (hw : ∀ p, P.mass p = if ∀ x, v (p x) = u x then w else 0)
     (hv : large v A) (p : Pairing n r)
     (hk : s.card = k) (ha : A*k ≤ (n:ℝ)) (hf : factor n k A ≤ 1) :
-    (1 - factor n k A) * weight P p s ≤ independent u v p s ∧
-      independent u v p s ≤ weight P p s := by
+    (1 - factor n k A) * Lift.weight P p s ≤ independent u v p s ∧
+      independent u v p s ≤ Lift.weight P p s := by
   by_cases hc : ∀ x ∈ s, u x = v (p x)
   · obtain ⟨q,hq⟩ := atom P
     have ht : (types u v).Nonempty := by
@@ -60,8 +60,8 @@ theorem product_bound (hA : 0 ≤ A) (hn : 0 < n)
     obtain ⟨z,hz,he⟩ := realize_typed ht (fun i : ↥s => i.val) (fun i => p i.val)
       Subtype.val_injective (p.injective.comp Subtype.val_injective) (fun i => hc _ i.property)
     have h (x) (hx : x ∈ s) : z x = p x := he ⟨x,hx⟩
-    have e : weight P p s = weight P z s := by
-      rw [weight,weight,word_eq_of_fits ((word_fits_iff p z s).mpr h)]
+    have e : Lift.weight P p s = Lift.weight P z s := by
+      rw [Lift.weight,Lift.weight,word_eq_of_fits ((word_fits_iff p z s).mpr h)]
     have f : independent u v p s = independent u v z s :=
       prod_congr rfl fun x hx => by rw [h x hx]
     rw [e,f]
@@ -70,7 +70,7 @@ theorem product_bound (hA : 0 ≤ A) (hn : 0 < n)
     obtain ⟨x,hx,he⟩ := hc
     have hz : independent u v p s = 0 :=
       prod_eq_zero hx (by simp [edge,he])
-    have hh : weight P p s = 0 := by
+    have hh : Lift.weight P p s = 0 := by
       apply sum_eq_zero
       intro q _
       by_cases ht : ∀ a, v (q a) = u a

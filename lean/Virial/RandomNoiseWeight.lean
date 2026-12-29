@@ -8,7 +8,7 @@ open scoped Classical
 namespace Virial.RandomMatching.Inverse.Noise
 open Estimation Lift
 
-open Stein Stein.Forcing
+open Stein Forcing
 variable {n r d k : ℕ} {u v : Stub n r → Fin d} {P : Law (Pairing n r)}
   {s : EdgeSet n r} {A w : ℝ}
 
@@ -22,6 +22,7 @@ def independent (u v : Stub n r → Fin d) (p : Pairing n r) (s : EdgeSet n r) :
   ∏ x ∈ s, edge u v x (p x)
 
 theorem pop_pos (v : Stub n r → Fin d) (y : Stub n r) : 0 < pop v (v y) := by
+  unfold pop
   exact_mod_cast card_pos.mpr (show (univ.filter fun z => v z = v y).Nonempty from
     ⟨y,by simp⟩)
 
@@ -40,10 +41,10 @@ theorem product_weight (hA : 0 ≤ A) (hn : 0 < n)
     (hw : ∀ p, P.mass p = if ∀ x, v (p x) = u x then w else 0)
     (hv : large v A) (p : Pairing n r) (hp : ∀ x, v (p x) = u x)
     (hk : s.card ≤ k) (ha : A*k ≤ (n:ℝ)) (hf : factor n k A ≤ 1) :
-    (1 - s.card*((A/n)*k)) * weight P p s ≤ independent u v p s ∧
-      independent u v p s ≤ weight P p s := by
+    (1 - s.card*((A/n)*k)) * Lift.weight P p s ≤ independent u v p s ∧
+      independent u v p s ≤ Lift.weight P p s := by
   induction s using Finset.induction_on with
-  | empty => simp [independent,weight,prob,expectation,word_fits_iff,Lift.total]
+  | empty => simp [independent,Lift.weight,prob,expectation,word_fits_iff,Lift.total]
   | @insert x s hx ih =>
     rw [card_insert_of_notMem hx] at hk ⊢
     obtain ⟨hl,hu⟩ := ih (by omega)
@@ -75,7 +76,7 @@ theorem product_weight (hA : 0 ≤ A) (hn : 0 < n)
     have hz : 0 ≤ A/n*k := by positivity
     have hs' : s.card * (A/n*k) ≤ (1:ℝ) :=
       (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (show s.card ≤ k by omega)) hz).trans hf
-    have hnn : 0 ≤ weight P p (insert x s) := Lift.nonneg _ _
+    have hnn : 0 ≤ Lift.weight P p (insert x s) := Lift.nonneg _ _
     constructor
     · rw [Nat.cast_add,Nat.cast_one]
       apply step_ineq hb (Nat.cast_nonneg _) (Nat.cast_nonneg _) hz hu' h₂ hs' hnn

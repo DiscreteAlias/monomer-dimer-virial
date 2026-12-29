@@ -28,8 +28,9 @@ theorem safe_probability (ht : t ≤ n*r) (s : EdgeSet n r) :
     conv_rhs => lhs; rw [hQ]
     rw [filter_filter,sum_filter]
     refine sum_congr rfl fun D _ => ?_
-    change (safe s).indicator (fun x => if x ∈ Q then (Q.card:ℝ)⁻¹ else 0) D = _
-    by_cases h : D ∈ safe s <;> by_cases hd : D ∈ Q <;> simp [Set.indicator,h,hd]
+    by_cases h : D ∈ safe s <;> by_cases hd : D ∈ Q <;>
+      simp only [deletions,uniform,Set.indicator,show univ.powersetCard t = Q from rfl] <;>
+      split_ifs <;> simp_all
   rw [hx,he,sum_const,nsmul_eq_mul,card_powersetCard,card_sdiff_of_subset (subset_univ _),
     card_univ,Fintype.card_prod,Fintype.card_fin,Fintype.card_fin]
   unfold Q
@@ -100,7 +101,7 @@ theorem chance_error (ha : 0 ≤ a) (hu : a ≤ 1) (hr : 3 ≤ r) (hn : 4 ≤ n)
       congr 1
       linarith
     change |chance M t (j+1) - a^(j+1)| ≤ _
-    rw [pow_succ,Nat.cast_add,Nat.cast_one,add_mul,one_mul,add_comm]
+    rw [pow_succ,Nat.cast_add,Nat.cast_one,add_mul,one_mul,add_comm ((j:ℝ)*(5/n))]
     refine (abs_sub_le _ (chance M t j*a) _).trans (add_le_add hz ?_)
     rw [← sub_mul,abs_mul,abs_of_nonneg ha]
     exact (mul_le_of_le_one_right (abs_nonneg _) hu).trans (ih (by omega))

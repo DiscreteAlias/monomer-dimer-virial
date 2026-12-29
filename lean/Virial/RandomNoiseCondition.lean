@@ -8,27 +8,27 @@ open scoped Classical
 namespace Virial.RandomMatching.Inverse.Noise
 open Estimation Lift
 
-variable {n r m : ℕ} {P : Law (Pairing n r)} {μ : Means} {λ₀ δ : ℝ}
+variable {n r m : ℕ} {P : Law (Pairing n r)} {μ : Means} {mu2 δ : ℝ}
 
-def withPairs (μ : Means) (λ₀ : ℝ) (h : 0 ≤ λ₀) : Means where
-  rate i := if i = 0 then λ₀ else μ.rate i
+def withPairs (μ : Means) (mu2 : ℝ) (h : 0 ≤ mu2) : Means where
+  rate i := if i = 0 then mu2 else μ.rate i
   nonneg i := by split; exact h; exact μ.nonneg i
 
 def emptyPairs (hm : 0 < m) : Set (Fin m → ℕ) := {z | z ⟨0,hm⟩ = 0}
 def simples (n r : ℕ) := {p : Pairing n r | SimplePair p}
 
-theorem zero_product (hm : 0 < m) (hz : μ.rate 0 = 0) (hl : 0 ≤ λ₀) (z : Fin m → ℕ) :
-    (emptyPairs hm).indicator (productLaw (withPairs μ λ₀ hl) m).mass z =
-    Real.exp (-λ₀) * (productLaw μ m).mass z := by
+theorem zero_product (hm : 0 < m) (hz : μ.rate 0 = 0) (hl : 0 ≤ mu2) (z : Fin m → ℕ) :
+    (emptyPairs hm).indicator (productLaw (withPairs μ mu2 hl) m).mass z =
+    Real.exp (-mu2) * (productLaw μ m).mass z := by
   let i : Fin m := ⟨0,hm⟩
-  let f := fun j : Fin m => Stein.Smoothing.mass ((withPairs μ λ₀ hl).rate j) (z j)
+  let f := fun j : Fin m => Stein.Smoothing.mass ((withPairs μ mu2 hl).rate j) (z j)
   let g := fun j : Fin m => Stein.Smoothing.mass (μ.rate j) (z j)
   have h : (∏ j ∈ univ.erase i, f j) = ∏ j ∈ univ.erase i, g j := by
     refine prod_congr rfl fun j hj => ?_
     have ne : j.val ≠ 0 := fun hv => (mem_erase.mp hj).1 (Fin.ext hv)
     simp only [f,g,withPairs,if_neg ne]
   rw [Set.indicator_apply]
-  change (if z i = 0 then ∏ j, f j else 0) = Real.exp (-λ₀) * ∏ j, g j
+  change (if z i = 0 then ∏ j, f j else 0) = Real.exp (-mu2) * ∏ j, g j
   rw [← mul_prod_erase univ f (mem_univ i),← mul_prod_erase univ g (mem_univ i),h]
   have hi : i.val = 0 := rfl
   by_cases he : z i = 0
@@ -36,25 +36,25 @@ theorem zero_product (hm : 0 < m) (hz : μ.rate 0 = 0) (hl : 0 ≤ λ₀) (z : F
   · have hg : g i = 0 := by simp [g,hi,hz,Stein.Smoothing.mass,zero_pow he]
     rw [if_neg he,hg,zero_mul,mul_zero]
 
-theorem zero_event (hm : 0 < m) (hz : μ.rate 0 = 0) (hl : 0 ≤ λ₀) (E : Set (Fin m → ℕ)) :
-    eventMass (productLaw (withPairs μ λ₀ hl) m) (emptyPairs hm ∩ E) =
-      Real.exp (-λ₀) * eventMass (productLaw μ m) E := by
+theorem zero_event (hm : 0 < m) (hz : μ.rate 0 = 0) (hl : 0 ≤ mu2) (E : Set (Fin m → ℕ)) :
+    eventMass (productLaw (withPairs μ mu2 hl) m) (emptyPairs hm ∩ E) =
+      Real.exp (-mu2) * eventMass (productLaw μ m) E := by
   rw [eventMass,eventMass,← tsum_mul_left]
   apply tsum_congr
   intro z
   by_cases he : z ∈ E
   · rw [Set.indicator_of_mem he]
-    have hx : (emptyPairs hm ∩ E).indicator (productLaw (withPairs μ λ₀ hl) m).mass z =
-        (emptyPairs hm).indicator (productLaw (withPairs μ λ₀ hl) m).mass z := by
+    have hx : (emptyPairs hm ∩ E).indicator (productLaw (withPairs μ mu2 hl) m).mass z =
+        (emptyPairs hm).indicator (productLaw (withPairs μ mu2 hl) m).mass z := by
       simp [Set.indicator,he]
     exact hx.trans (zero_product hm hz hl z)
   · simp [Set.indicator,he]
 
-theorem joint (hm : 0 < m) (hz : μ.rate 0 = 0) (hl : 0 ≤ λ₀)
-    (ha : NearLaw P (fun p => counts p m) (productLaw (withPairs μ λ₀ hl) m) δ)
+theorem joint (hm : 0 < m) (hz : μ.rate 0 = 0) (hl : 0 ≤ mu2)
+    (ha : NearLaw P (fun p => counts p m) (productLaw (withPairs μ mu2 hl) m) δ)
     (E : Set (Fin m → ℕ)) :
     |eventMass P (simples n r ∩ ((fun p => inventory p m) ⁻¹' E)) -
-       Real.exp (-λ₀) * eventMass (productLaw μ m) E| ≤ δ := by
+       Real.exp (-mu2) * eventMass (productLaw μ m) E| ≤ δ := by
   have h := ha (emptyPairs hm ∩ E)
   rw [zero_event hm hz hl] at h
   have eq : ((fun p : Pairing n r => counts p m) ⁻¹' (emptyPairs hm ∩ E)) =
@@ -68,16 +68,16 @@ theorem joint (hm : 0 < m) (hz : μ.rate 0 = 0) (hl : 0 ≤ λ₀)
     · simp [hp]
   rwa [eq] at h
 
-theorem survival (hm : 0 < m) (hz : μ.rate 0 = 0) (hl : 0 ≤ λ₀)
-    (ha : NearLaw P (fun p => counts p m) (productLaw (withPairs μ λ₀ hl) m) δ) :
-    |eventMass P (simples n r) - Real.exp (-λ₀)| ≤ δ := by
+theorem survival (hm : 0 < m) (hz : μ.rate 0 = 0) (hl : 0 ≤ mu2)
+    (ha : NearLaw P (fun p => counts p m) (productLaw (withPairs μ mu2 hl) m) δ) :
+    |eventMass P (simples n r) - Real.exp (-mu2)| ≤ δ := by
   have h := joint hm hz hl ha Set.univ
   have hu : eventMass (productLaw μ m) Set.univ = 1 := by
     simpa only [eventMass,Set.indicator_univ] using (productLaw μ m).total.tsum_eq
   simpa only [Set.preimage_univ,Set.inter_univ,hu,mul_one] using h
 
-theorem conditioned (hm : 0 < m) (hz : μ.rate 0 = 0) (hl : 0 ≤ λ₀)
-    (ha : NearLaw P (fun p => counts p m) (productLaw (withPairs μ λ₀ hl) m) δ)
+theorem conditioned (hm : 0 < m) (hz : μ.rate 0 = 0) (hl : 0 ≤ mu2)
+    (ha : NearLaw P (fun p => counts p m) (productLaw (withPairs μ mu2 hl) m) δ)
     (hp : 0 < eventMass P (simples n r)) :
     NearLaw (condition P _ hp) (fun p => inventory p m) (productLaw μ m)
       (2*δ / eventMass P (simples n r)) := by

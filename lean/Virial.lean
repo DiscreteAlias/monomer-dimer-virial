@@ -503,3 +503,6 @@ import Virial.RandomNoiseVariance
 import Virial.RandomNoiseSites
 import Virial.RandomNoiseExposure
 import Virial.RandomNoiseTotals
+import Virial.RandomNoiseStationary
+import Virial.RandomNoisePoolMatrix
+import Virial.RandomNoiseIdeal

@@ -9,7 +9,7 @@ open scoped Classical
 namespace Virial.RandomMatching.Inverse.Noise
 open Estimation Lift
 
-open Stein Stein.Forcing
+open Stein Forcing
 open scoped Fin.NatCast
 variable {n r k : ℕ} [NeZero k]
 
@@ -33,12 +33,12 @@ variable {s t : Side n r k}
 
 theorem ends_inj (hs : fresh s) : Function.Injective (ends s) := by
   rintro (i|i) (j|j) he
-  · exact congrArg Sum.inl (hs (congrArg Prod.fst he))
-  · obtain rfl : i = j := hs (congrArg Prod.fst he)
+  · exact congrArg Sum.inl (hs (congrArg (fun x : Stub n r => x.1) he))
+  · obtain rfl : i = j := hs (congrArg (fun x : Stub n r => x.1) he)
     exact (enter_ne _ he).elim
-  · obtain rfl : i = j := hs (congrArg Prod.fst he)
+  · obtain rfl : i = j := hs (congrArg (fun x : Stub n r => x.1) he)
     exact (enter_ne _ he.symm).elim
-  · exact congrArg Sum.inr (hs (congrArg Prod.fst he))
+  · exact congrArg Sum.inr (hs (congrArg (fun x : Stub n r => x.1) he))
 
 theorem slots_card (hs : fresh s) : (slots s).card = 2*k := by
   rw [slots,card_image_of_injective _ (ends_inj hs),card_univ,Fintype.card_sum,
@@ -122,7 +122,7 @@ theorem runs_circuit (hs : fresh s) (ht : fresh t) (h : runs p s t) :
   intro U hu he hn
   have hb := both_or_neither hs hu he.1
   have hr := both_or_neither ht (show U.image p ⊆ slots t by
-    rw [← runs_image h]; exact image_mono hu) he.2
+    rw [← runs_image h]; exact Finset.image_mono hu) he.2
   have next (i) (hi : enter (s i) ∈ U) : enter (s (i+1)) ∈ U := by
     have hw := (hr i).mp (mem_image.mpr ⟨_,hi,(h i).1⟩)
     rw [← (h i).2] at hw

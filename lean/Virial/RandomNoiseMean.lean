@@ -8,7 +8,7 @@ open scoped Classical
 namespace Virial.RandomMatching.Inverse.Noise
 open Estimation Lift
 
-open Stein Stein.Forcing
+open Stein Forcing
 open scoped Fin.NatCast
 variable {n r m k d : ℕ} [NeZero k] {P : Law (Pairing n r)}
     {u v : Stub n r → Fin d} {A U w : ℝ}

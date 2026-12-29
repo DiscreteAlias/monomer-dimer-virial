@@ -9,7 +9,7 @@ namespace Virial.RandomMatching.Inverse.Noise
 open Estimation Lift
 
 variable {r : ℕ} {l : Filter ℕ} {k : ℕ → ℕ} {P : (n : ℕ) → Law (Pairing n r)}
-  {μ : Means} {λ₀ : ℝ}
+  {μ : Means} {mu2 : ℝ}
 
 def logRange (l : Filter ℕ) (k : ℕ → ℕ) (c : ℝ) :=
   ∀ᶠ n in l, (k n:ℝ) ≤ c * Real.log n
@@ -48,13 +48,13 @@ theorem sublinear (hl : l ≤ atTop) {A : ℝ} (hA : 0 ≤ A)
     (pow_one U).symm.trans_le (pow_le_pow_right₀ b.one (by decide : 1 ≤ 7)),
     show 0 ≤ U^7 by positivity]
 
-theorem transfer (hd : 3 ≤ r) (hl : l ≤ atTop) (hz : μ.rate 0 = 0) (hp : 0 ≤ λ₀)
+theorem transfer (hd : 3 ≤ r) (hl : l ≤ atTop) (hz : μ.rate 0 = 0) (hp : 0 ≤ mu2)
     (hs : ∃ A, 0 ≤ A ∧ ∀ᶠ n in l, RightSymmetry (P n) A)
-    (hw : RawWindow P (withPairs μ λ₀ hp) l) :
+    (hw : RawWindow P (withPairs μ mu2 hp) l) :
     Ready (fun n => simpleLaw (P n)) μ l := by
   obtain ⟨A,hA,hs⟩ := hs
   obtain ⟨c,hc,δ,hd',hw⟩ := hw
-  let b := Real.exp (-λ₀)/2
+  let b := Real.exp (-mu2)/2
   have hb : 0 < b := by unfold b; positivity
   have hb' : b ≤ 1 := by
     unfold b

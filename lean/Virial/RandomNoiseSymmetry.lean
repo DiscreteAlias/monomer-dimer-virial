@@ -43,7 +43,9 @@ theorem rematch_mass (D : EdgeSet n r) (p q : Pairing n r) :
 
 theorem rematch_post (D : EdgeSet n r) (σ p q : Pairing n r) :
     (rematch D (post σ p)).mass (post σ q) = (rematch D p).mass q := by
-  simp only [rematch_mass,post,Equiv.trans_apply,σ.injective.eq_iff]
+  have he : (∀ x, x ∉ D → post σ q x = post σ p x) ↔ ∀ x, x ∉ D → q x = p x :=
+    ⟨fun h x hx => σ.injective (h x hx),fun h x hx => congrArg σ (h x hx)⟩
+  rw [rematch_mass,rematch_mass,if_congr he rfl rfl]
 
 variable {P : Law (Pairing n r)} {A : ℝ}
 

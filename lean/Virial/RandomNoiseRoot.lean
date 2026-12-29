@@ -8,7 +8,7 @@ open scoped Classical
 namespace Virial.RandomMatching.Inverse.Noise
 open Estimation Lift
 
-open Stein Stein.Forcing
+open Stein Forcing
 open scoped Fin.NatCast
 variable {n r k : ℕ} [NeZero k]
 
@@ -18,16 +18,16 @@ theorem same_turn {i : Fin k} (hs : fresh s) (he : slots s = slots t)
     (hx : enter (s i) = enter (t i)) : s i = t i := by
   have hh : leave (t i) ∈ slots s := by
     rw [he]; exact mem_slots.mpr ⟨i,Or.inr rfl⟩
-  have hg := (row_unique hs hh (i := i) (congrArg Prod.fst hx.symm)).resolve_left
+  have hg := (row_unique hs hh (i := i) (congrArg (fun x : Stub n r => x.1) hx.symm)).resolve_left
     (fun h => enter_ne _ (hx.symm.trans h.symm))
-  exact Prod.ext (congrArg Prod.fst hx) (Subtype.ext (Prod.ext
+  exact Prod.ext (congrArg (fun x : Stub n r => x.1) hx) (Subtype.ext (Prod.ext
     (congrArg Prod.snd hx) (congrArg Prod.snd hg.symm)))
 
 theorem same_back {i : Fin k} (hs : fresh s) (he : slots s = slots t)
     (hx : leave (s i) = leave (t i)) : enter (s i) = enter (t i) := by
   have hh : enter (t i) ∈ slots s := by
     rw [he]; exact mem_slots.mpr ⟨i,Or.inl rfl⟩
-  exact ((row_unique hs hh (i := i) (congrArg Prod.fst hx.symm)).resolve_right
+  exact ((row_unique hs hh (i := i) (congrArg (fun x : Stub n r => x.1) hx.symm)).resolve_right
     (fun h => enter_ne _ (h.trans hx))).symm
 
 theorem rooted (hs : fresh s) (ht : fresh t) (h : runs p s t) (h' : runs p u v)
