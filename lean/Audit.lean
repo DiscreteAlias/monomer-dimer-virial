@@ -29,6 +29,11 @@ open Lean
 #print axioms Virial.RandomMatching.Bicycle.raw_moment
 #print axioms Virial.RandomMatching.Bicycle.variance_reduction
 #print axioms Virial.RandomMatching.Bicycle.relative_error
+#print axioms Virial.RandomMatching.Bicycle.rate_bounds
+#print axioms Virial.RandomMatching.Bicycle.threshold
+#print axioms Virial.RandomMatching.Bicycle.odd_order
+#print axioms Virial.RandomMatching.Bicycle.order_window
+#print axioms Virial.RandomMatching.Bicycle.sparse_rates
 
 -- Optimal testing error and the sublinear decoder.
 #check Virial.RandomMatching.Inverse.Noise.overlap_opt

@@ -48,6 +48,7 @@ theorem raw_moment (P : Law (Pairing n 9)) (t : ℕ) :
   refine sum_le_sum fun p _ => ?_
   rw [mul_assoc,← mul_add,← mul_add]
   refine mul_le_mul_of_nonneg_left ?_ (P.nonneg _)
+  dsimp only
   rw [square,count,add_mul]
   have hx := (le_abs_self _).trans (absolute_cross p t (high p))
   linarith only [diagonal_bound p t,hx]
@@ -80,11 +81,11 @@ theorem variance_reduction (P : Law (Pairing n 9)) (t : ℕ) (N m : ℝ)
     (hd : |expectation P (fun p => cross t p (apart p)) - m^2| ≤ ε₂)
     (ho : |expectation P (fun p => cross t p (critical p)) - G.leading t N| ≤ ε₃) :
     variance P t ≤ expectation P (count t) * polyWeight t ^ 2 +
-      (2*|m|*ε₁ + ε₂ + ε₃) +
+      (2*|m| *ε₁ + ε₂ + ε₃) +
       overlapConstant A B e * ((t+1:ℝ)*r^t/N)^2 := by
   have hx : |G.leading t N| ≤ overlapConstant A B e * ((t+1:ℝ)*r^t/N)^2 :=
     overlap_bound hr hb ha N t G.sizes G.marks G.w G.first G.second hc
-  have hy : -(m*(expectation P (statistic t)-m)) ≤ |m|*ε₁ := by
+  have hy : -(m*(expectation P (statistic t)-m)) ≤ |m| *ε₁ := by
     refine (neg_le_abs _).trans ?_
     rw [abs_mul]
     exact mul_le_mul_of_nonneg_left hm (abs_nonneg _)

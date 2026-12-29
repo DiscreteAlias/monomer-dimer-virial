@@ -42,7 +42,7 @@ theorem factor_bound {j : ℕ} (hj : 0 < j) (k : ℕ) :
     change |PowerSeries.coeff k (cycleFactor j)| ≤ _
     by_cases hk : j ≤ k
     · have h0 : k ≠ 0 := by omega
-      simp only [if_pos hk, if_neg h0, if_neg (Ne.symm h0)] at h
+      simp only [if_pos hk, if_neg h0] at h
       rw [eq_neg_of_add_eq_zero_left h,abs_neg]
       exact ih _ (by omega)
     · rw [if_neg hk,add_zero] at h
