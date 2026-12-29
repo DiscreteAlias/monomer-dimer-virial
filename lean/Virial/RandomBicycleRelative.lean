@@ -54,7 +54,7 @@ theorem inverse (h : Near a x y) (hy : 0 < y) (ha : a ≤ 1/2) :
   rw [show x⁻¹-y⁻¹ = (y-x)/(x*y) by field_simp,abs_div,abs_of_pos (mul_pos hx hy),abs_sub_comm,
     div_le_iff₀ (mul_pos hx hy)]
   refine h.error.trans ?_
-  rw [show 2*a*y⁻¹*(x*y) = a*(2*x) by field_simp; ring]
+  rw [show 2*a*y⁻¹*(x*y) = a*(2*x) by field_simp <;> ring]
   exact mul_le_mul_of_nonneg_left (by nlinarith [h.ge]) ha'
 
 theorem sum {ι : Type*} {S : Finset ι} {f g : ι → ℝ}
