@@ -535,3 +535,5 @@ import Virial.RandomBicyclePairs
 import Virial.RandomBicycleMoment
 import Virial.RandomBicycleRate
 import Virial.RandomBicycleChains
+import Virial.RandomBicycleRoutes
+import Virial.RandomBicycleExpansion
