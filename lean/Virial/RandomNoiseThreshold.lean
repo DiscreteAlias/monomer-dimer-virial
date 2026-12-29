@@ -1,4 +1,5 @@
 import Virial.RandomNoiseWindow
+import Virial.RandomNoiseSymmetry
 
 /-! The count experiment under exact-size deletion, uniform bipartite
 rematching and global conditioning. This reduction isolates the unconditioned
@@ -14,12 +15,6 @@ variable {r n : ℕ} {l : Filter ℕ} {F G : Base r} {a : ℝ}
 
 def experiment (F : Base r) (hd : 3 ≤ r) (ha : 0 ≤ a) (n : ℕ) :=
   simpleLaw (before (canonical F hd n) ha)
-
-theorem atom {X : Type} [Fintype X] (P : Law X) : ∃ x, 0 < P.mass x := by
-  by_contra! h
-  have ht : ∑ x, P.mass x ≤ 0 := sum_nonpos fun x _ => h x
-  rw [Lift.total] at ht
-  exact one_pos.not_ge ht
 
 theorem remains (P : Law (Pairing n r)) (ha : 0 ≤ a) (p : Pairing n r)
     (h : 0 < P.mass p) : 0 < (before P ha).mass p := by

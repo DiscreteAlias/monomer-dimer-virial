@@ -27,9 +27,9 @@ theorem fiber_eq {f : Stub n r → X} {p q : Pairing n r} (h : q ∈ fiber f p) 
 
 theorem scatter_eq {f : Stub n r → X} {p q : Pairing n r} (h : q ∈ fiber f p) :
     scatter f q = scatter f p := by
-  apply law_ext
-  intro t
-  simp only [scatter,uniform,fiber_eq h]
+  have hh := fiber_eq h
+  unfold scatter
+  simp only [hh]
 
 theorem symm_mem {f : Stub n r → X} {p q : Pairing n r} :
     q ∈ fiber f p ↔ p ∈ fiber f q := by
@@ -59,7 +59,7 @@ theorem rematch_support (D : EdgeSet n r) (p q : Pairing n r) :
     rw [p.symm_apply_apply,exposed,exposed,if_neg hx] at e
     split at e
     · contradiction
-    · rw [← Option.some.inj e,q.apply_symm_apply]
+    · exact q.symm.injective (by rw [q.symm_apply_apply,Option.some.inj e])
   · intro h y
     by_cases hp : p.symm y ∈ D
     · have hq : q.symm y ∈ D := by
@@ -89,7 +89,8 @@ def removed (n r : ℕ) (a : ℝ) := ⌊(1-a) * ((n*r:ℕ):ℝ)⌋₊
 theorem removed_le (n r : ℕ) {a : ℝ} (ha : 0 ≤ a) : removed n r a ≤ n*r := by
   have h := Nat.floor_mono (mul_le_of_le_one_left (Nat.cast_nonneg (n*r) (α := ℝ))
     (show 1-a ≤ 1 by linarith))
-  simpa [removed] using h
+  rw [Nat.floor_natCast] at h
+  exact h
 
 def before (P : Law (Pairing n r)) {a : ℝ} (ha : 0 ≤ a) :=
   raw P (removed n r a) (removed_le n r ha)

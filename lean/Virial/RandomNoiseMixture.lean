@@ -1,4 +1,4 @@
-import Virial.RandomNoiseThreshold
+import Virial.RandomNoisePool
 
 /-! A Poisson bound for mixtures of typed matchings, before any simplicity
 restriction. It suffices to control class sizes and the conditional means. -/
@@ -52,9 +52,6 @@ theorem mix_good {X : Type} [Fintype X] (R : Law X) (K : X → Law (Pairing n r)
   · next hx => rw [zero_add]; exact h x hx E
 
 variable {X : Type} [Fintype X] [DecidableEq X]
-
-def large (f : Stub n r → X) (A : ℝ) :=
-  ∀ x, 2*(n:ℝ) ≤ A * ((univ.filter fun z => f z = f x).card:ℝ)
 
 theorem block_scatter {f : Stub n r → X} (p : Pairing n r) (h : large f A) :
     Blocks (scatter f p) A := by

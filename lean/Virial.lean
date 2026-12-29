@@ -501,3 +501,5 @@ import Virial.RandomNoiseMask
 import Virial.RandomNoiseCovariance
 import Virial.RandomNoiseVariance
 import Virial.RandomNoiseSites
+import Virial.RandomNoiseExposure
+import Virial.RandomNoiseTotals

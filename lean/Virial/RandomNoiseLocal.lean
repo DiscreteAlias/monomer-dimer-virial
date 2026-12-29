@@ -1,4 +1,3 @@
-import Virial.RandomNoisePool
 import Virial.RandomNoiseCondition
 
 /-! Uniform incidence bounds and decoder cost after conditioning on simplicity. -/

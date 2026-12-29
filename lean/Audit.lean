@@ -38,6 +38,8 @@ open Lean
 #check Virial.RandomMatching.Inverse.Noise.deviation_probability
 #check Virial.RandomMatching.Inverse.Noise.site_family
 #check Virial.RandomMatching.Inverse.Noise.turn_family
+#check Virial.RandomMatching.Inverse.Noise.accuracy
+#check Virial.RandomMatching.Inverse.Noise.row_sum
 
 -- Finite spectra and random lifts.
 #check Virial.RandomMatching.Inverse.Bass.Incidence.even_trace

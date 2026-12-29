@@ -1,4 +1,4 @@
-import Virial.RandomNoiseMixture
+import Virial.RandomNoiseKernel
 import Virial.RandomCircuitMean
 
 /-! Rooted alternating words with two distinct ports at each vertex.

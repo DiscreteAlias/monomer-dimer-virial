@@ -1,4 +1,4 @@
-import Virial.RandomNoiseCensus
+import Virial.RandomNoiseKernel
 
 /-! Compare a prescription under a uniform block matching with independent
 sampling of each target stub. The error is relative, even for sparse words. -/

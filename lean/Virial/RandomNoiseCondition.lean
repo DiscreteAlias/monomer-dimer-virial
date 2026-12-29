@@ -1,4 +1,4 @@
-import Virial.RandomNoiseSampling
+import Virial.RandomNoiseKernel
 
 /-! Condition the joint approximation only after integrating over markings.
 Coordinate zero counts unordered pairs of parallel edges. -/

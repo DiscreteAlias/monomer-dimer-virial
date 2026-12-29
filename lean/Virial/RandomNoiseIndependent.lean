@@ -1,5 +1,5 @@
 import Virial.RandomNoiseWeight
-import Virial.RandomNoiseThreshold
+import Virial.RandomNoiseCensus
 
 /-! Comparison on all prescriptions, including those with zero probability. -/
 noncomputable section

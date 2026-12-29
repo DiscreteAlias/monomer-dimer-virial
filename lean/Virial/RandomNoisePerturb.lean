@@ -43,7 +43,7 @@ theorem Close.power (h : Close δ C A B) (hc : 1 ≤ C) (hd : 0 ≤ δ) (k : ℕ
   | zero =>
     constructor <;> intro i j <;> by_cases he : i = j <;> simp [Matrix.one_apply,he]
   | succ k ih =>
-    rw [pow_succ',pow_succ']
+    rw [pow_succ' A,pow_succ' B]
     have hz := h.product ih hp hd
     refine ⟨?_,?_,?_⟩
     · intro i j; refine (hz.left i j).trans_eq ?_; rw [pow_succ']; ring
