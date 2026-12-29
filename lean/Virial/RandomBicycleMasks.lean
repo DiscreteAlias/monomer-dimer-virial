@@ -31,7 +31,7 @@ theorem masks_card {G H : EdgeSet n d} (hd : Disjoint G H) (m : ℕ) :
     have ht : T.card = n*d - (G.card + H.card) := by
       rw [show T = univ \ (G ∪ H) by rfl,card_sdiff_of_subset (subset_univ _),
         card_union_of_disjoint hd]
-      simp [Stub]
+      simp [Inverse.Stub]
     rw [← ht,← card_powersetCard]
     refine card_bij (fun D _ => D \ H) ?_ ?_ ?_
     · intro D hD

@@ -16,10 +16,10 @@ open Inverse.Estimation Inverse.Lift Inverse.Noise Stein Forcing
 
 variable {n d : ℕ} {p q z : Pairing n d} {D s : EdgeSet n d}
 
-def code (D : EdgeSet n d) (x : Stub n d) :=
-  Fintype.equivFin (Option (Stub n d)) (exposed D x)
+def code (D : EdgeSet n d) (x : Inverse.Stub n d) :=
+  Fintype.equivFin (Option (Inverse.Stub n d)) (exposed D x)
 
-def back (D : EdgeSet n d) (p : Pairing n d) (y : Stub n d) := code D (p.symm y)
+def back (D : EdgeSet n d) (p : Pairing n d) (y : Inverse.Stub n d) := code D (p.symm y)
 
 def maskOK (D : EdgeSet n d) (p q : Pairing n d) (s : EdgeSet n d) :=
   ∀ x ∈ s, back D p (q x) = code D x
@@ -27,7 +27,7 @@ def maskOK (D : EdgeSet n d) (p q : Pairing n d) (s : EdgeSet n d) :=
 theorem mask_iff :
     maskOK D p q s ↔
       (∀ x ∈ s \ D, q x = p x) ∧ (∀ x ∈ s ∩ D, p.symm (q x) ∈ D) := by
-  simp only [maskOK,back,code,(Fintype.equivFin (Option (Stub n d))).injective.eq_iff,exposed]
+  simp only [maskOK,back,code,(Fintype.equivFin (Option (Inverse.Stub n d))).injective.eq_iff,exposed]
   constructor
   · intro h
     constructor
@@ -56,13 +56,13 @@ theorem flat_mask (D : EdgeSet n d) (p z : Pairing n d) :
       else 0 := by
   have he : z ∈ Inverse.Noise.fiber (exposed D) p ↔ ∀ x, back D p (z x) = code D x := by
     rw [mem_fiber]
-    simp only [back,code,(Fintype.equivFin (Option (Stub n d))).injective.eq_iff]
+    simp only [back,code,(Fintype.equivFin (Option (Inverse.Stub n d))).injective.eq_iff]
     exact ⟨fun h x => by simpa using (h (z x)).symm,
       fun h y => by simpa using (h (z.symm y)).symm⟩
   simp only [rematch,scatter,uniform,he]
 
 theorem mask_free (hz : ∀ x, back D p (z x) = code D x)
-    (hs : s ⊆ D) {x : Stub n d} (hx : x ∈ D) :
+    (hs : s ⊆ D) {x : Inverse.Stub n d} (hx : x ∈ D) :
     (free (back D p) z s x).card = D.card - s.card := by
   have he : (univ.filter fun y => back D p y = back D p (z x)) = D.image z := by
     ext y
@@ -96,6 +96,7 @@ theorem rematch_probability (D : EdgeSet n d) (p q : Pairing n d) (s : EdgeSet n
     have he : Inverse.Lift.weight (rematch D p) q s =
         Inverse.Lift.weight (rematch D p) z (s ∩ D) := by
       refine sum_congr rfl fun w _ => ?_
+      dsimp only
       by_cases hw : (rematch D p).mass w = 0
       · simp [hw]
       have ha := (rematch_support D p w).mp (lt_of_le_of_ne (Law.nonneg _ _) (Ne.symm hw))
@@ -137,9 +138,11 @@ theorem raw_probability (P : Law (Pairing n d)) (m : ℕ) (hm : m ≤ n*d)
   refine sum_congr rfl fun D _ => ?_
   by_cases h : (deletions n d m hm).mass D = 0
   · simp [h]
+  dsimp only
   rw [mix_event]
   congr 1
   refine sum_congr rfl fun p _ => ?_
+  dsimp only
   rw [← weight_eq,rematch_probability,deletion_size h]
 
 end Virial.RandomMatching.Bicycle
