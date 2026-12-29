@@ -32,7 +32,7 @@ theorem fibre_bound (a : Datum n) (hc : ClosedRows a.2 a.1) (K : Kind n) (t : �
     rw [he'] at hl hr
     exact mem_filter.mpr ⟨mem_product.mpr ⟨hl,hr⟩,congrArg Prod.fst he⟩
   · intro z hz w hw he
-    exact Prod.ext he (congrArg Prod.snd ((mem_filter.mp hz).2.trans (mem_filter.mp hw).2.symm))
+    exact Prod.ext he (congrArg (fun d : Datum n => d.2) ((mem_filter.mp hz).2.trans (mem_filter.mp hw).2.symm))
 
 theorem join_mem {K : Kind n} {z : Joint n} (h : z ∈ twoTable t K)
     (hm : (vertices z.2 z.1.1 ∩ vertices z.2 z.1.2).Nonempty)

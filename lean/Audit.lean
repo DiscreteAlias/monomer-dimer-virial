@@ -178,6 +178,10 @@ open Lean
 #print axioms Virial.RandomMatching.Bicycle.high_le_strips
 #print axioms Virial.RandomMatching.Bicycle.critical_le_strips
 #print axioms Virial.RandomMatching.Bicycle.base_le_strips
+#print axioms Virial.RandomMatching.Bicycle.Explore.live_erase
+#print axioms Virial.RandomMatching.Bicycle.Explore.live_count
+#print axioms Virial.RandomMatching.Bicycle.Explore.slots_count
+#print axioms Virial.RandomMatching.Bicycle.Explore.undisturbed
 
 -- Optimal testing error and the sublinear decoder.
 #check Virial.RandomMatching.Inverse.Noise.overlap_opt

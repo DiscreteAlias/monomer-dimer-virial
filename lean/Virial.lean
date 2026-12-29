@@ -576,3 +576,5 @@ import Virial.RandomBicycleDecay
 import Virial.RandomBicycleParity
 import Virial.RandomBicycleConnected
 import Virial.RandomBicycleUnionTable
+import Virial.RandomBicyclePorts
+import Virial.RandomBicyclePortRow

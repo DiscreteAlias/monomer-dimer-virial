@@ -116,7 +116,8 @@ theorem lost_bound (t : ℕ) :
   refine sum_le_sum fun a ha => ?_
   have hx := mul_le_mul_of_nonneg_left (meet_bound C ha) (base_nonneg N C.source C.target a)
   rw [← sum_filter] at hx
-  rw [← sum_filter,← mul_sum,mul_left_comm]
+  simp only [← sum_filter]
+  rw [← mul_sum,mul_left_comm]
   exact hx
 
 end Virial.RandomMatching.Bicycle
