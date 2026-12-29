@@ -64,8 +64,8 @@ theorem encode (hs : Support p s) (ho : Odd s.card) (hz : Segments p s u a b) :
   have hprod : (∏ c ∈ inside p s, cycleFactor c.card) =
       cycleFactor x.card * (cycleFactor y.card *
         (if flag then cycleFactor (z.length a.card b.card) else 1)) := by
-    rw [← hz'',mul_prod_erase _ _ hy]
-    exact (mul_prod_erase _ _ hx).symm
+    rw [← hz'',mul_prod_erase T (fun c => cycleFactor c.card) hy]
+    exact (mul_prod_erase (inside p s) (fun c => cycleFactor c.card) hx).symm
   simp only [weight,blockWeight,cycleBlock,route_length,support_size hz,hprod]
   congr 1
   ring

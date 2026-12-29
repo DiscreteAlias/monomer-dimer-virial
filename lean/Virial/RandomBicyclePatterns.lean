@@ -31,14 +31,13 @@ structure Patterns (N M z x y : ℝ) where
 
 theorem Patterns.bounds (H : Patterns N M z x y) (hn : 0 ≤ N) :
     |y| ≤ M*z ∧ |x-y| ≤ M*z/N := by
-  rw [H.sum_actual,H.sum_leading]
-  have hd := H.large
+  obtain ⟨m,f,g,D,hd,rfl,rfl,he,hw⟩ := H
   constructor
   · exact (abs_sum_le_sum_abs _ _).trans
-      ((le_mul_of_one_le_left (by positivity) hd).trans H.mass)
-  · refine (relative_error _ _ _ (by positivity) H.local_error le_rfl).trans ?_
+      ((le_mul_of_one_le_left (by positivity) hd).trans hw)
+  · refine (relative_error (range m) f g (show 0 ≤ D/N by positivity) he le_rfl).trans ?_
     rw [div_mul_eq_mul_div]
-    exact div_le_div_of_nonneg_right H.mass hn
+    exact div_le_div_of_nonneg_right hw hn
 
 def byLengths (F : Completion r B) (K L : ℕ → ℝ) (t h : ℕ) :=
   ∑ p ∈ range (t+1), ∑ q ∈ range (t+1),

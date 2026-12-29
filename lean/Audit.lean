@@ -57,6 +57,12 @@ open Lean
 #print axioms Virial.RandomMatching.Bicycle.variance_estimate
 #print axioms Virial.RandomMatching.Bicycle.normalized
 #print axioms Virial.RandomMatching.Bicycle.relative_variance
+#print axioms Virial.RandomMatching.Bicycle.simplicity_limit
+#print axioms Virial.RandomMatching.Bicycle.pair_rate_value
+#print axioms Virial.RandomMatching.Bicycle.chebyshev
+#print axioms Virial.RandomMatching.Bicycle.conditional_transfer
+#print axioms Virial.RandomMatching.Bicycle.raw_concentration
+#print axioms Virial.RandomMatching.Bicycle.noisy_concentration
 
 -- Optimal testing error and the sublinear decoder.
 #check Virial.RandomMatching.Inverse.Noise.overlap_opt
