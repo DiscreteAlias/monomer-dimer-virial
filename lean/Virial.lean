@@ -548,3 +548,4 @@ import Virial.RandomBicycleRematch
 import Virial.RandomBicycleMasks
 import Virial.RandomBicycleLocal
 import Virial.RandomBicycleExposure
+import Virial.RandomBicycleCollision

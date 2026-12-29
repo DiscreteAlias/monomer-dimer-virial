@@ -77,6 +77,11 @@ open Lean
 #print axioms Virial.RandomMatching.Bicycle.local_probability
 #print axioms Virial.RandomMatching.Bicycle.same_fibre
 #print axioms Virial.RandomMatching.Bicycle.exposure
+#print axioms Virial.RandomMatching.Bicycle.exponential_moment
+#print axioms Virial.RandomMatching.Bicycle.hits_eq
+#print axioms Virial.RandomMatching.Bicycle.moment_error
+#print axioms Virial.RandomMatching.Bicycle.collision_cost
+#print axioms Virial.RandomMatching.Bicycle.collision_error
 
 -- Optimal testing error and the sublinear decoder.
 #check Virial.RandomMatching.Inverse.Noise.overlap_opt

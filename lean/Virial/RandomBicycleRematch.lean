@@ -59,7 +59,7 @@ theorem flat_mask (D : EdgeSet n d) (p z : Pairing n d) :
     simp only [back,code,(Fintype.equivFin (Option (Inverse.Stub n d))).injective.eq_iff]
     exact ⟨fun h x => by simpa using (h (z x)).symm,
       fun h y => by simpa using (h (z.symm y)).symm⟩
-  simp only [rematch,scatter,uniform,he]
+  simp only [rematch,scatter,Inverse.Noise.uniform,he]
 
 theorem mask_free (hz : ∀ x, back D p (z x) = code D x)
     (hs : s ⊆ D) {x : Inverse.Stub n d} (hx : x ∈ D) :

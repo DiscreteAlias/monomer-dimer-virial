@@ -48,7 +48,7 @@ theorem same_fibre (h : Uniform P u v N) (hf : Reads U f) (hx : x ∉ U)
   have h1 : f (pre σ p) = f p := by
     refine hf _ _ fun a ha => ?_
     change p (σ a) = p a
-    rw [Equiv.swap_apply_of_ne_of_ne (fun he => hx (he ▸ ha)) (fun he => hz (he ▸ ha))]
+    rw [Equiv.swap_apply_of_ne_of_ne (fun he : a = x => hx (he ▸ ha)) (fun he : a = z => hz (he ▸ ha))]
   have h2 : pre σ p x = p z := congrArg p (Equiv.swap_apply_left _ _)
   rw [hp,markedHit,markedHit,h1,h2]
 
