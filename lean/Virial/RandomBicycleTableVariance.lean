@@ -94,9 +94,10 @@ theorem table_variance (C : Chart F n N) (hn : 0 < N)
 theorem canonical_chart (F : Base 9) (hF : F.order = 48) (N : ℕ) :
     ∃ C : Chart F (sheets N) N, canonical F (by decide) (sheets N) = C.law := by
   have hf : admissible F (sheets N) := ⟨N,by rw [sheets,hF]; omega⟩
-  have he := hf.choose_spec
-  rw [sheets,hF] at he
-  have he' : hf.choose = N := by omega
+  have hu (j : ℕ) (he : 2 * sheets N = F.order * j) : j = N := by
+    rw [sheets,hF] at he
+    omega
+  have he' : hf.choose = N := hu _ hf.choose_spec
   have hx : ∀ (k : ℕ) (C : Chart F (sheets N) k), k = N →
       ∃ B : Chart F (sheets N) N, C.law = B.law := by
     rintro _ C rfl

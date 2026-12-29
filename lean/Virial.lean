@@ -578,3 +578,8 @@ import Virial.RandomBicycleConnected
 import Virial.RandomBicycleUnionTable
 import Virial.RandomBicyclePorts
 import Virial.RandomBicyclePortRow
+import Virial.RandomBicycleSearch
+import Virial.RandomBicycleAdvance
+import Virial.RandomBicycleTilt
+import Virial.RandomBicyclePace
+import Virial.RandomBicycleGroup
