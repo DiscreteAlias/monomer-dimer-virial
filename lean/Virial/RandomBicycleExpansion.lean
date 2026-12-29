@@ -27,7 +27,8 @@ theorem unroll (f : Series) (t : ℕ) {j : ℕ} (hj : 0 < j) :
         _ = f * X^(i*j) * (cycleFactor j * (1 + X^j)) := by rw [he,mul_one]
         _ = _ := by ring
     unfold tail
-    rw [h,map_add,pow_succ]
+    conv_lhs => rw [h,map_add]
+    rw [pow_succ]
     ring
   have hz : tail (t+1) = 0 := by
     have h : t < (t+1)*j := by
@@ -51,12 +52,12 @@ theorem stretch_coeff (K : ℕ → ℝ) (a : ℕ) {n t : ℕ} (hn : n ≤ t) :
         intro he
         apply hk
         rw [he,Nat.mul_div_cancel_left _ (by omega)]
-      simp [hne,Ne.symm hne]
+      simp [hne]
   · rw [if_neg hd]
     symm
     exact sum_eq_zero fun k _ => by
       have hne : n ≠ (a+1)*k := fun h => hd ⟨k,h⟩
-      simp [hne,Ne.symm hne]
+      simp [hne]
 
 theorem extract_path (f : Series) (K : ℕ → ℝ) (a t : ℕ) :
     term t (f * stretch K a) =
