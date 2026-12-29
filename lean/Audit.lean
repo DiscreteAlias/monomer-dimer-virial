@@ -195,6 +195,15 @@ open Lean
 #print axioms Virial.RandomMatching.Bicycle.Explore.fee_limit
 #print axioms Virial.RandomMatching.Bicycle.Explore.turn_fee
 #print axioms Virial.RandomMatching.Bicycle.Explore.collect
+#print axioms Virial.RandomMatching.Bicycle.Explore.step_new
+#print axioms Virial.RandomMatching.Bicycle.Explore.State.bill_step
+#print axioms Virial.RandomMatching.Bicycle.Explore.stop_cost
+#print axioms Virial.RandomMatching.Bicycle.Explore.class_fee
+#print axioms Virial.RandomMatching.Bicycle.Explore.new_fee
+#print axioms Virial.RandomMatching.Bicycle.Explore.old_total
+#print axioms Virial.RandomMatching.Bicycle.Explore.new_total
+#print axioms Virial.RandomMatching.Bicycle.Explore.estimate
+#print axioms Virial.RandomMatching.Bicycle.Explore.network_cost
 
 -- Optimal testing error and the sublinear decoder.
 #check Virial.RandomMatching.Inverse.Noise.overlap_opt

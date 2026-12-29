@@ -91,6 +91,6 @@ theorem State.update (h : State a Z D A m) (hx : x ∈ A) (he : peer a.2 x = y) 
       simp only [← hz,live_iff,slots_iff,Prod.mk.eta,h1,h2,h3]
       tauto
     · have h1 : z ≠ y := fun h' => hz (congrArg Prod.fst h')
-      simp [hz,h1]
+      simp [hz,h1,and_assoc]
 
 end Virial.RandomMatching.Bicycle.Explore
