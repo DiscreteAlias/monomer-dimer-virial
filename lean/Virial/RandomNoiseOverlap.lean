@@ -63,7 +63,8 @@ theorem prefix_event (μ : Means) (E : Set (Fin m → ℕ)) :
     (fun v => Set.indicator_nonneg (fun _ _ => p.nonneg _) v)
     (Stein.Smoothing.mass_nonneg (μ.nonneg m)))
   rw [mul_one] at ht
-  let e : (Fin m → ℕ) × ℕ ≃ (Fin (m+1) → ℕ) := Fin.snocEquiv (fun _ => ℕ)
+  let e : (Fin m → ℕ) × ℕ ≃ (Fin (m+1) → ℕ) :=
+    (Equiv.prodComm _ _).trans (Fin.snocEquiv (fun _ => ℕ))
   apply HasSum.unique (eventMass_hasSum _ _)
   rw [← e.hasSum_iff]
   have he (v : (Fin m → ℕ) × ℕ) : trim (e v) = v.1 := by
