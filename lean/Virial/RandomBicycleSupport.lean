@@ -37,7 +37,7 @@ theorem vertices_mono (p : Pairing n d) (h : s ⊆ t) : vertices p s ⊆ vertice
   have hr : occupiedRows (s.image p) ⊆ occupiedRows (t.image p) :=
     image_mono _ (image_mono _ h)
   intro v
-  cases v <;> simp only [vertices,mem_disjSum_inl,mem_disjSum_inr]
+  cases v <;> simp [vertices]
   · exact fun h => hl h
   · exact fun h => hr h
 

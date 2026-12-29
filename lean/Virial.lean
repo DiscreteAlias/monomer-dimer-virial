@@ -525,3 +525,5 @@ import Virial.RandomNoiseOptimal
 import Virial.RandomNoiseRegimes
 import Virial.RandomNoiseTruncation
 import Virial.RandomBicycleSupport
+import Virial.RandomBicycleFilter
+import Virial.RandomBicycleProduct

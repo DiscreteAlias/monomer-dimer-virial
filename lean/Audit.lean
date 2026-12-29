@@ -9,6 +9,10 @@ open Lean
 #print axioms Virial.RandomMatching.Bicycle.union_size
 #print axioms Virial.RandomMatching.Bicycle.common_exact
 #print axioms Virial.RandomMatching.Bicycle.two_cases
+#print axioms Virial.RandomMatching.Bicycle.dilated
+#print axioms Virial.RandomMatching.Bicycle.path_difference
+#print axioms Virial.RandomMatching.Bicycle.third_difference
+#print axioms Virial.RandomMatching.Bicycle.contribution_bound
 
 -- Optimal testing error and the sublinear decoder.
 #check Virial.RandomMatching.Inverse.Noise.overlap_opt
