@@ -523,3 +523,4 @@ import Virial.RandomNoiseDecode
 import Virial.RandomNoiseSublinear
 import Virial.RandomNoiseOptimal
 import Virial.RandomNoiseRegimes
+import Virial.RandomNoiseTruncation

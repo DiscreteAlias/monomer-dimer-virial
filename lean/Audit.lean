@@ -14,6 +14,8 @@ open Lean
 #check Virial.RandomMatching.Inverse.Noise.sublinear_recovery
 #check Virial.RandomMatching.Inverse.Noise.optimal_error
 #check Virial.RandomMatching.Inverse.Noise.unit_iff
+#check Virial.RandomMatching.Inverse.Noise.truncation
+#print axioms Virial.RandomMatching.Inverse.Noise.truncation
 #check Virial.RandomMatching.Inverse.Noise.intermediate
 #print axioms Virial.RandomMatching.Inverse.Noise.unit_iff
 #print axioms Virial.RandomMatching.Inverse.Noise.intermediate

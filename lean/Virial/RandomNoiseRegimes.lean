@@ -26,7 +26,6 @@ theorem trace_spectral (h : F.characteristic = G.characteristic) (j : ℕ) :
   rw [trace_formula F.graph F.regular, trace_formula G.graph G.regular,
     dart_card F.graph F.regular, dart_card G.graph G.regular,hc]
   congr 1
-  exact hs
 
 theorem means_spectral (hd : 3 ≤ r) (ha : 0 ≤ a) (hu : a ≤ 1)
     (h : F.characteristic = G.characteristic) :
