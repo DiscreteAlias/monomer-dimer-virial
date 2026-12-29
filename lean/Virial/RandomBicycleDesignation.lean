@@ -20,18 +20,18 @@ theorem Near.average {α : Type} [Fintype α] (Q : Law α) {a : ℝ} {f g : α �
 def assigned (N : ℕ) (q : Pairing (sheets N) 9) (s R : EdgeSet (sheets N) 9)
     (p : Pairing (sheets N) 9) := designation p q s R (removed (sheets N) 9 keep)
 
-def factor (N : ℕ) (q : Pairing (sheets N) 9) (s R : EdgeSet (sheets N) 9)
+def maskTilt (N : ℕ) (q : Pairing (sheets N) 9) (s R : EdgeSet (sheets N) 9)
     (p : Pairing (sheets N) 9) : ℝ :=
   if Fits (word q (s \ R)) p then (50:ℝ)^(2*R.card-(forced p q R).card) else 0
 
-theorem assigned_factor (q p : Pairing (sheets N) 9)
+theorem assigned_maskTilt (q p : Pairing (sheets N) 9)
     (hr : R ⊆ s) (hk : s.card ≤ k) (hn : 2*k < N) (hs : 196*(k:ℝ)^2 ≤ N) :
     Near (32 * loss k N) (assigned N q s R p)
-      (portion N (s \ R).card R.card * factor N q s R p) := by
+      (portion N (s \ R).card R.card * maskTilt N q s R p) := by
   have he : retained p q s R ↔ Fits (word q (s \ R)) p := by
     rw [word_fits_iff]
     exact ⟨fun h x hx => (h x hx).symm,fun h x hx => (h x hx).symm⟩
-  unfold assigned designation factor
+  unfold assigned designation maskTilt
   by_cases hh : retained p q s R
   · rw [if_pos hh,if_pos (he.mp hh)]
     exact chance_estimate hn hs (by rw [card_sdiff_add_card_eq_card hr]; exact hk)
@@ -46,16 +46,16 @@ theorem assigned_estimate (h : Uniform P u v N) (q : Pairing (sheets N) 9)
   have hz := loss_nonneg k N
   have hu := loss_small (by omega : 0 < N) hs
   have he : (s \ R) ∪ R = s := sdiff_union_of_subset hr
-  have hc : Near (196 * loss k N) (expectation P (factor N q s R))
+  have hc : Near (196 * loss k N) (expectation P (maskTilt N q s R))
       (Inverse.Lift.weight P q (s \ R)) := by
     refine ⟨Inverse.Lift.nonneg P _, ?_⟩
     rw [loss,← mul_div_assoc]
     exact collision_error h q sdiff_disjoint (by rw [he]; exact hk) hn hs
   have ha := Near.average P (f := assigned N q s R)
-    (g := fun p => portion N (s \ R).card R.card * factor N q s R p)
-    (fun p => assigned_factor q p hr hk hn hs)
-  have hh : expectation P (fun p => portion N (s \ R).card R.card * factor N q s R p) =
-      portion N (s \ R).card R.card * expectation P (factor N q s R) := by
+    (g := fun p => portion N (s \ R).card R.card * maskTilt N q s R p)
+    (fun p => assigned_maskTilt q p hr hk hn hs)
+  have hh : expectation P (fun p => portion N (s \ R).card R.card * maskTilt N q s R p) =
+      portion N (s \ R).card R.card * expectation P (maskTilt N q s R) := by
     unfold expectation
     rw [mul_sum]
     exact sum_congr rfl fun _ _ => mul_left_comm _ _ _

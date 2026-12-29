@@ -557,3 +557,4 @@ import Virial.RandomBicycleRelative
 import Virial.RandomBicycleMaskEstimate
 import Virial.RandomBicycleRetained
 import Virial.RandomBicycleDesignation
+import Virial.RandomBicycleProductLaw

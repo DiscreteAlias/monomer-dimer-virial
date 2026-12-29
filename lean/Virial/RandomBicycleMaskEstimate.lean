@@ -40,6 +40,7 @@ private theorem ideal_portion (hn : 0 < N) (hf : f ≤ 2*h) (g : ℕ) :
     Nat.mul_comm 2 h,pow_mul]
   field_simp
   <;> ring
+  rw [show (10800:ℝ) = 50*216 by norm_num,mul_pow,mul_assoc]
 
 private theorem ratio {a b x y z : ℝ} (ha : Near (4*z) a x) (hb : Near (4*z) b y)
     (hz : 0 ≤ z) (hu : z ≤ 1/196) (hp : 0 ≤ b) :
