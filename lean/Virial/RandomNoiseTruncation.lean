@@ -87,31 +87,38 @@ theorem prefix_mul (μ ν : Means) (m t : ℕ) :
     (mul_le_mul (min_le_left _ _) (min_le_left _ _) (le_min (u.nonneg _) (v.nonneg _)) (p.nonneg _))
     (mul_le_mul (min_le_right _ _) (min_le_right _ _) (le_min (u.nonneg _) (v.nonneg _)) (q.nonneg _))
 
-theorem prefix_lower (μ ν : Means) (t : ℕ) :
-    1 - Real.sqrt (∑ i ∈ range t, energy μ ν i) ≤ prefixRisk μ ν t := by
+theorem prefix_lower (μ ν : Means) (t : ℕ) {T : ℝ}
+    (hs : (∑ i ∈ range t, energy μ ν i) ≤ T) :
+    1 - Real.sqrt (1 - Real.exp (-T)) ≤ prefixRisk μ ν t := by
   have h := affinity_overlap (productLaw μ t) (productLaw ν t)
   rw [product_affinity,sq (Real.exp _),← Real.exp_add] at h
-  let s := ∑ i ∈ range t, energy μ ν i
-  have hh : (1 - prefixRisk μ ν t)^2 ≤ s := by
-    refine h.trans ?_
-    change 1 - Real.exp (-s/2 + -s/2) ≤ s
-    linarith [Real.add_one_le_exp (-s/2 + -s/2)]
+  have hh : (1 - prefixRisk μ ν t)^2 ≤ 1 - Real.exp (-T) :=
+    h.trans (sub_le_sub_left (Real.exp_le_exp.mpr (by linarith only [hs])) 1)
   have he := Real.sqrt_le_sqrt hh
   rw [Real.sqrt_sq_eq_abs] at he
   have hx := (le_abs_self _).trans he
-  unfold s at hx
   linarith only [hx]
+
+/-- Keeping the exponential gives a positive factor even for a large
+finite bound T. The omitted tail is independent of the observed prefix. -/
+theorem truncation_exp (μ ν : Means) (m : ℕ) {T : ℝ}
+    (h : ∀ t : ℕ, (∑ i ∈ range t, energy μ ν (m+i)) ≤ T) :
+    prefixRisk μ ν m * (1 - Real.sqrt (1 - Real.exp (-T))) ≤ limitRisk μ ν ∧
+      limitRisk μ ν ≤ prefixRisk μ ν m := by
+  refine ⟨le_ciInf fun t => ?_,limit_le_prefix μ ν m⟩
+  refine le_trans ?_ (prefix_anti μ ν (show t ≤ m+t by omega))
+  refine le_trans ?_ (prefix_mul μ ν m t)
+  exact mul_le_mul_of_nonneg_left (prefix_lower (offset μ m) (offset ν m) t (h t))
+    (overlap_nonneg _ _)
 
 /-- A finite prefix and any uniform bound T on the remaining partial
 energy sums enclose the limit. The estimate allows zero means. -/
 theorem truncation (μ ν : Means) (m : ℕ) {T : ℝ}
     (h : ∀ t : ℕ, (∑ i ∈ range t, energy μ ν (m+i)) ≤ T) :
     prefixRisk μ ν m * (1 - Real.sqrt T) ≤ limitRisk μ ν ∧ limitRisk μ ν ≤ prefixRisk μ ν m := by
-  refine ⟨le_ciInf fun t => ?_,limit_le_prefix μ ν m⟩
-  refine le_trans ?_ (prefix_anti μ ν (show t ≤ m+t by omega))
-  refine le_trans ?_ (prefix_mul μ ν m t)
-  apply mul_le_mul_of_nonneg_left _ (overlap_nonneg _ _)
-  exact (sub_le_sub_left (Real.sqrt_le_sqrt (h t)) 1).trans
-    (prefix_lower (offset μ m) (offset ν m) t)
+  obtain ⟨hl,hu⟩ := truncation_exp μ ν m h
+  have he : 1 - Real.exp (-T) ≤ T := by linarith [Real.add_one_le_exp (-T)]
+  exact ⟨(mul_le_mul_of_nonneg_left (sub_le_sub_left (Real.sqrt_le_sqrt he) 1)
+    (overlap_nonneg _ _)).trans hl,hu⟩
 
 end Virial.RandomMatching.Inverse.Noise

@@ -103,4 +103,20 @@ theorem intermediate (hd : 3 ≤ r) (ha : 0 < a) (hu : a ≤ 1)
   rw [← overlap_opt]
   exact h m _
 
+/-- A zero limiting overlap is equivalent to the visible-root condition,
+including both retention endpoints and without a spectral inequality assumption. -/
+theorem zero_iff (F G : Base r) (hd : 3 ≤ r) (ha : 0 ≤ a) (hu : a ≤ 1) :
+    limitRisk (F.profile hd ha hu).means (G.profile hd ha hu).means = 0 ↔
+      ∃ z ∈ Profile.changed (F.profile hd ha hu) (G.profile hd ha hu),
+        Real.sqrt ((r:ℝ)-1) ≤ a * Real.sqrt ‖z‖ := by
+  refine ⟨fun hz => ?_,fun hv =>
+    limit_vanish (Profile.separated_of_visible (zero_lt_one.trans (q_pos hd)) ha hv)⟩
+  have he : ¬(a = 0 ∨ F.characteristic = G.characteristic) := by
+    intro h
+    exact zero_ne_one (hz.symm.trans ((unit_iff F G hd ha hu).mpr h))
+  by_contra! h
+  have hp := (intermediate hd (lt_of_le_of_ne ha (Ne.symm (not_or.mp he).1)) hu
+    (not_or.mp he).2 h).1
+  exact hp.ne' hz
+
 end Virial.RandomMatching.Inverse.Noise
