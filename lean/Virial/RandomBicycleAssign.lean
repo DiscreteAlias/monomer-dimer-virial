@@ -58,7 +58,7 @@ theorem realize {z : Fin (sites a).card → Fin N} (hz : z ∈ valid C a) :
     rw [← he,h1,h,ho y hy]
     exact mem_image_of_mem _ hy
 
-have hf (x : Vertex n) (_ : x ∈ world a) : C.vertex (f x) = C.vertex x := by
+  have hf (x : Vertex n) (_ : x ∈ world a) : C.vertex (f x) = C.vertex x := by
     unfold f
     split
     · simp [Chart.vertex]

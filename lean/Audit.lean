@@ -256,6 +256,11 @@ open Lean
 #print axioms Virial.RandomMatching.Bicycle.Slide.rigid
 #print axioms Virial.RandomMatching.Bicycle.Slide.valid_record
 #print axioms Virial.RandomMatching.Bicycle.Slide.realize
+#print axioms Virial.RandomMatching.Bicycle.Slide.paint_agree
+#print axioms Virial.RandomMatching.Bicycle.Slide.record_agree
+#print axioms Virial.RandomMatching.Bicycle.Slide.clones_card
+#print axioms Virial.RandomMatching.Bicycle.Slide.clone_price
+#print axioms Virial.RandomMatching.Bicycle.Slide.clone_sum
 
 -- Optimal testing error and the sublinear decoder.
 #check Virial.RandomMatching.Inverse.Noise.overlap_opt
