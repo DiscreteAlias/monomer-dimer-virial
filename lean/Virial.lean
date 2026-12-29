@@ -587,3 +587,7 @@ import Virial.RandomBicycleStep
 import Virial.RandomBicycleClasses
 import Virial.RandomBicycleExplore
 import Virial.RandomBicycleMatrix
+import Virial.RandomBicycleRoot
+import Virial.RandomBicycleTail
+import Virial.RandomBicycleUnsigned
+import Virial.RandomBicyclePoly

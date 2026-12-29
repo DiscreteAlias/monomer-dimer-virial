@@ -36,7 +36,7 @@ theorem class_fee (ih : Estimate K k m) (hn : 0 < N)
   have hQ (a : Datum n) (ha : a ∈ s) : advance A D x y (rest a y) = Q := by
     by_cases hh : y.1 ∈ D
     · simp [Q,advance,hh]
-    · rw [hq a ha hh]; rfl
+    · rw [hq a ha hh]
   have hN (a : Datum n) (ha : a ∈ s) : State a (insert i Z) (insert y.1 D) Q m := by
     have ht := (hs a ha).next hx (hp a ha)
     rw [(he a ha).1,hQ a ha] at ht
