@@ -215,6 +215,22 @@ open Lean
 #print axioms Virial.RandomMatching.Bicycle.Explore.Poly.mul
 #print axioms Virial.RandomMatching.Bicycle.Explore.Poly.add
 #print axioms Virial.RandomMatching.Bicycle.Explore.Poly.pow
+#print axioms Virial.RandomMatching.Bicycle.inflate_near
+#print axioms Virial.RandomMatching.Bicycle.inflate_exact
+#print axioms Virial.RandomMatching.Bicycle.fresh_count
+#print axioms Virial.RandomMatching.Bicycle.correction_near
+#print axioms Virial.RandomMatching.Bicycle.critical_correction
+#print axioms Virial.RandomMatching.Bicycle.Explore.budget_poly
+#print axioms Virial.RandomMatching.Bicycle.Explore.residue_poly
+#print axioms Virial.RandomMatching.Bicycle.Explore.price_compare
+#print axioms Virial.RandomMatching.Bicycle.Explore.residue_bound
+#print axioms Virial.RandomMatching.Bicycle.Explore.variance_reduced
+#print axioms Virial.RandomMatching.Bicycle.Explore.poly_limit
+#print axioms Virial.RandomMatching.Bicycle.Explore.residue_limit
+#print axioms Virial.RandomMatching.Bicycle.Explore.Grouped.bound
+#print axioms Virial.RandomMatching.Bicycle.Explore.critical_scale
+#print axioms Virial.RandomMatching.Bicycle.Explore.grouped_variance
+#print axioms Virial.RandomMatching.Bicycle.Explore.grouped_concentration
 
 -- Optimal testing error and the sublinear decoder.
 #check Virial.RandomMatching.Inverse.Noise.overlap_opt

@@ -65,7 +65,7 @@ theorem root_tail (K : Kernel n N) (hr : 0 < r) (h : (4096:ℝ) ≤ reward k N)
   have hp := product_pos K a.2 a.1
   unfold bill
   rw [sdiff_empty,card_singleton,hc,pow_add _ (excess a.2 a.1 + 1),
-    ← mul_assoc,mul_div_cancel_right₀ _ (by positivity)]
+    ← mul_assoc (product K a.2 a.1),mul_div_cancel_right₀ _ (by positivity)]
   refine le_trans ?_ (mul_le_mul_of_nonneg_left
     (le_mul_of_one_le_right (by positivity) (one_le_pow₀ (bend_one k))) (by positivity))
   linarith only [mul_le_mul_of_nonneg_right (power_tail h hE) hp]

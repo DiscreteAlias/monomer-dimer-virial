@@ -591,3 +591,8 @@ import Virial.RandomBicycleRoot
 import Virial.RandomBicycleTail
 import Virial.RandomBicycleUnsigned
 import Virial.RandomBicyclePoly
+import Virial.RandomBicycleReweight
+import Virial.RandomBicycleBill
+import Virial.RandomBicycleReduction
+import Virial.RandomBicycleResidualLimit
+import Virial.RandomBicycleGrouping
