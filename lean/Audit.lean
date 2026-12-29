@@ -16,6 +16,9 @@ open Lean
 #print axioms Virial.RandomMatching.Bicycle.completion_bound
 #print axioms Virial.RandomMatching.Bicycle.slice_bound
 #print axioms Virial.RandomMatching.Bicycle.overlap_bound
+#print axioms Virial.RandomMatching.Bicycle.branch_row
+#print axioms Virial.RandomMatching.Bicycle.cover
+#print axioms Virial.RandomMatching.Bicycle.three_cycles
 
 -- Optimal testing error and the sublinear decoder.
 #check Virial.RandomMatching.Inverse.Noise.overlap_opt

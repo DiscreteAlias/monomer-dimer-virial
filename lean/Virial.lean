@@ -529,3 +529,4 @@ import Virial.RandomBicycleFilter
 import Virial.RandomBicycleProduct
 import Virial.RandomBicycleRepeat
 import Virial.RandomBicycleOverlap
+import Virial.RandomBicycleCycles
