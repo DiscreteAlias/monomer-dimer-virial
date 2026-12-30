@@ -177,6 +177,8 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Window.word_size
 #print axioms Virial.RandomMatching.Connected.Window.irregular_word
 #print axioms Virial.RandomMatching.Connected.Window.regular_many
+#print axioms Virial.RandomMatching.Connected.Window.irregular_local
+#print axioms Virial.RandomMatching.Connected.Window.bad_part
 
 #print axioms Virial.RandomMatching.Connected.Route.mem_plans
 #print axioms Virial.RandomMatching.Connected.Route.expand

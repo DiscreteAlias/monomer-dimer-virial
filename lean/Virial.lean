@@ -708,3 +708,4 @@ import Virial.RandomConnectedCycleRates
 import Virial.RandomConnectedJointSimple
 import Virial.RandomConnectedOrbit
 import Virial.RandomConnectedRecordCost
+import Virial.RandomConnectedIrregular

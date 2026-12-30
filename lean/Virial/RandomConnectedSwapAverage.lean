@@ -63,7 +63,7 @@ theorem change_target (hx : x ∉ s) (hy : y ∈ spare u s x)
     rw [word_fits_iff]
     intro z hz
     change p (Equiv.swap x y z) = _
-    rw [Equiv.swap_apply_of_ne_of_ne (fun e => hx (e ▸ hz)) (fun e => (mem_sdiff.mp hy).2 (e ▸ hz))]
+    rw [Equiv.swap_apply_of_ne_of_ne (fun e : z = x => hx (e ▸ hz)) (fun e : z = y => (mem_sdiff.mp hy).2 (e ▸ hz))]
   have h3 : Noise.pre τ p x = p y := congrArg p (Equiv.swap_apply_left _ _)
   simp only [hp,reset,hs,h3]
 

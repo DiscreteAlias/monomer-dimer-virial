@@ -19,7 +19,7 @@ variable {X Y : Type} {P : Law X} {Q : Law Y} {δ : ℝ}
 theorem split_event (P : Law X) (A B : Set X) :
     eventMass P (A ∩ B) + eventMass P (A ∩ Bᶜ) = eventMass P A := by
   have hh := (eventMass_hasSum P (A ∩ B)).add (eventMass_hasSum P (A ∩ Bᶜ))
-  have he : (A ∩ B).indicator P.mass + (A ∩ Bᶜ).indicator P.mass = A.indicator P.mass := by
+  have he : (fun x => (A ∩ B).indicator P.mass x + (A ∩ Bᶜ).indicator P.mass x) = A.indicator P.mass := by
     ext x
     by_cases h : x ∈ B <;> simp [Set.indicator,h]
   rw [he] at hh
