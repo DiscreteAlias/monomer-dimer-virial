@@ -79,6 +79,8 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Residual.finite_jump
 #print axioms Virial.RandomMatching.Connected.Residual.window_jump
 #print axioms Virial.RandomMatching.Connected.window_comparison
+#print axioms Virial.RandomMatching.Connected.Residual.price_slack
+#print axioms Virial.RandomMatching.Connected.Residual.scale_slack
 
 #print axioms Virial.RandomMatching.Connected.port_loss
 #print axioms Virial.RandomMatching.Connected.balance_exact

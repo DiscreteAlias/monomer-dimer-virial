@@ -115,7 +115,7 @@ theorem enumerated_of_priced {s : EdgeSet n r} {q : Pairing n r} {i : Fin m} {b 
   · refine reading_from_prices hA hn hw hv (hkt p) ha hf h0 ?_ (h p ht).1
     unfold oldCenter starMass
     norm_num
-    <;> positivity
+    positivity
   · refine reading_from_prices hA hn hw hv (hkt (force (word q s) p)) ha hf h1 ?_ (h p ht).2
     unfold newCenter cycleMass
     split <;> positivity
