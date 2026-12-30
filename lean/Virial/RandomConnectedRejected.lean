@@ -25,9 +25,14 @@ def accepts (B : Mask n d) (F : Prescription n 3) (W : Finset (Bool × Fin n))
   Legal F x y i.1 i.2 ∧ (∀ j ∈ i.1 ++ i.2, vertex j.1 ∉ W) ∧
     realizes B.left B.right (F ++ code x y i)
 
+def terminal (B : Mask n d) (x y : Port n) (i : Duo n) :=
+  score B (finish turn x i.1) (finish turn y i.2)
+
+/-- Incompatible closing classes have zero score before any physical
+exclusions. Only a rejected reading of nonzero score incurs a loss. -/
 def rejected (B : Mask n d) (F : Prescription n 3) (W : Finset (Bool × Fin n))
     (x y : Port n) (u v : ℕ) :=
-  ∑ i ∈ scripts n u v, if accepts B F W x y i then 0 else mass (draw B) x y i
+  ∑ i ∈ scripts n u v, if accepts B F W x y i ∨ terminal B x y i = 0 then 0 else mass (draw B) x y i
 
 theorem on_support (B : Mask n d) (h : across (x,y)) :
     close (draw B) x y = score B x y := by
@@ -39,9 +44,6 @@ theorem on_support (B : Mask n d) (h : across (x,y)) :
   · unfold close
     rw [price_rl]
     simp [Noise.edge,score,shade,weights,eq_comm]
-
-def terminal (B : Mask n d) (x y : Port n) (i : Duo n) :=
-  score B (finish turn x i.1) (finish turn y i.2)
 
 theorem single_expansion (B : Mask n d) (F : Prescription n 3) (W : Finset (Bool × Fin n))
     (x y : Port n) (u v : ℕ) :
@@ -98,9 +100,11 @@ theorem deficit_le (hm : ∀ r s, (draw B r).mass s ≤ H)
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   rw [rejected,mul_sum]
   refine sum_le_sum fun i _ => ?_
-  split
-  · simp
-  rw [mul_comm H]
+  by_cases ha : accepts B F W x y i
+  · simp [ha]
+  by_cases ht : terminal B x y i = 0
+  · simp [ha,ht]
+  rw [if_neg ha,if_neg (not_or.mpr ⟨ha,ht⟩),mul_comm H]
   exact mul_le_mul_of_nonneg_left (hs _ _) (mul_nonneg (wt_nn _ _ _ _) (wt_nn _ _ _ _))
 
 end Route

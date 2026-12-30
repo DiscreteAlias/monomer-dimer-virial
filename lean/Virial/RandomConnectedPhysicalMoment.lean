@@ -55,7 +55,9 @@ theorem occurrences (hP : Blocks P A)
     simp only [expectation,unroll,present_join]
     rw [sum_comm (s := family F W x y u v)]
     refine sum_congr rfl fun p _ => ?_
-    by_cases hp : Fits F p <;> simp [present,hp,mul_sum]
+    by_cases hp : Fits F p
+    · simp only [present,if_pos hp,one_mul,mul_sum]
+    · simp [present,hp]
   · rw [← force_condition hP F (fun p => (count F W x y u v p:ℝ)^2)]
     let I := family F W x y u v
     let f := fun i => present (code x y i)

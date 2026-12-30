@@ -36,13 +36,12 @@ theorem scaled_energy (hn : 0 < n) {K : X → Law (X × X)} {f : I → X → ℝ
       refine (mul_le_mul_of_nonneg_left hj
         (show 0 ≤ (2:ℝ)^(u+v) * U^2 * D^2 / (n:ℝ)^2 by positivity)).trans_eq ?_
       field_simp
-      <;> ring
 
 /-- Arithmetic for the non-tree terms. X is 2^(p-1)/n, so X ≤ n.
 The rejection probability is bounded by Q/n. -/
 theorem scale_cost {x c H A Q R k η n : ℝ}
-    (hx : 0 ≤ x) (hxn : x ≤ n) (hc : 0 ≤ c) (hc' : c ≤ x) (hH : H = A*x)
-    (hA : 0 ≤ A) (hk : 0 ≤ k) (hr : 0 ≤ R) (hQ : 0 ≤ Q)
+    (hx : 0 ≤ x) (hxn : x ≤ n) (hc' : c ≤ x) (hH : H = A*x)
+    (hA : 0 ≤ A) (hk : 0 ≤ k) (hr : 0 ≤ R)
     (hη : n*η ≤ Q) (hη0 : 0 ≤ η)
     (hf : k*(A/n*k) ≤ 1/2) (hn : 0 < n) :
     2*c*(H*η) + H*R + 2*(k*(A/n*k))*(H^2 + H*R + c*H) ≤
@@ -58,7 +57,6 @@ theorem scale_cost {x c H A Q R k η n : ℝ}
         (show 0 ≤ A^2+A by positivity)]
     refine (mul_le_mul_of_nonneg_left he (show 0 ≤ k*(A/n*k) by positivity)).trans_eq ?_
     field_simp
-    <;> ring
   have h3 := mul_le_mul_of_nonneg_right hf (mul_nonneg hH0 hr)
   have h4 := mul_le_mul_of_nonneg_left h1 hH0
   rw [hH] at h2 h3 h4 ⊢

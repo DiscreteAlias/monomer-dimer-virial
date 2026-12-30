@@ -32,7 +32,7 @@ theorem scale_delta (u v : ℕ) (H : ℝ) :
       1 + (2:ℝ)^t * t * hazard u v H := by
     rw [mul_add,← mul_pow]
     norm_num
-    <;> ring
+    ring
   unfold delta toll
   rw [pow_add,mul_add,← h u,← h v]
   ring
