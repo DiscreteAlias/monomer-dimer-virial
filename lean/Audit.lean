@@ -51,6 +51,13 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Route.close_held
 #print axioms Virial.RandomMatching.Connected.Route.pinned_bound
 #print axioms Virial.RandomMatching.Connected.Route.sum_after_first
+#print axioms Virial.RandomMatching.Connected.Route.single_fee
+#print axioms Virial.RandomMatching.Connected.Route.single_le
+#print axioms Virial.RandomMatching.Connected.Route.enumerate
+#print axioms Virial.RandomMatching.Connected.Route.decode_edge
+#print axioms Virial.RandomMatching.Connected.Route.final_side
+#print axioms Virial.RandomMatching.Connected.Route.decode_arm
+#print axioms Virial.RandomMatching.Connected.Route.path_injective
 
 #print axioms Virial.RandomMatching.Connected.anchor_of_subset
 #print axioms Virial.RandomMatching.Connected.planted_left

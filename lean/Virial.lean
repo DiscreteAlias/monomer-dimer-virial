@@ -643,3 +643,5 @@ import Virial.RandomConnectedRouteProduct
 import Virial.RandomConnectedRouteFork
 import Virial.RandomConnectedRouteBill
 import Virial.RandomConnectedPathPairs
+import Virial.RandomConnectedEnumerate
+import Virial.RandomConnectedDecode
