@@ -628,3 +628,5 @@ import Virial.RandomConnectedPath
 import Virial.RandomConnectedRemainder
 import Virial.RandomConnectedSearch
 import Virial.RandomConnectedCover
+import Virial.RandomConnectedProducts
+import Virial.RandomConnectedGenerator

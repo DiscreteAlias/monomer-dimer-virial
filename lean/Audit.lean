@@ -63,6 +63,12 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Search.refresh_eq
 #print axioms Virial.RandomMatching.Connected.Search.paired_bound
 #print axioms Virial.RandomMatching.Connected.Search.tally_second
+#print axioms Virial.RandomMatching.Connected.Residual.product_bound
+#print axioms Virial.RandomMatching.Connected.Residual.joint_word
+#print axioms Virial.RandomMatching.Connected.drift_mean
+#print axioms Virial.RandomMatching.Connected.generator_split
+#print axioms Virial.RandomMatching.Connected.centered_drift
+#print axioms Virial.RandomMatching.Connected.generator_comparison
 
 #print axioms Virial.RandomMatching.Connected.port_loss
 #print axioms Virial.RandomMatching.Connected.balance_exact
