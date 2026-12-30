@@ -660,3 +660,5 @@ import Virial.RandomConnectedExtension
 import Virial.RandomConnectedAcceptance
 import Virial.RandomConnectedPhysicalRate
 import Virial.RandomConnectedTurnRows
+import Virial.RandomConnectedTrace
+import Virial.RandomConnectedBitCount

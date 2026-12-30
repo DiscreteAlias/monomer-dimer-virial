@@ -42,6 +42,7 @@ every fresh edge uses a source outside the frozen assignment. -/
 structure Legal (F : Prescription n 3) (x y : Port n) (a b : Arm n) : Prop where
   sides : ∀ e ∈ bridge x y a b, across e
   distinct : vertex x ≠ vertex y
+  simple : ((a ++ b).map (fun i => vertex i.1)).Nodup
   internal : ∀ e ∈ a ++ b, vertex e.1 ≠ vertex x ∧ vertex e.1 ≠ vertex y ∧
     ∀ f ∈ a ++ b, vertex f.1 = vertex e.1 → f = e
   unique : ((path x y a b).map Prod.fst).Nodup

@@ -27,6 +27,19 @@ theorem outside_rows (h : avoids U a) (i) (hi : i ∈ a) : vertex i.1 ∉ U := b
     · exact h.1
     exact fun he => ih h.2 hi (mem_insert.mpr (.inr he))
 
+theorem simple_rows (h : avoids U a) :
+    (a.map (fun i => vertex i.1)).Nodup := by
+  induction a generalizing U with
+  | nil => simp
+  | cons j a ih =>
+    obtain ⟨z,c⟩ := j
+    rw [avoids] at h
+    rw [List.map_cons,List.nodup_cons]
+    refine ⟨?_,ih h.2⟩
+    intro he
+    obtain ⟨i,hi,he'⟩ := List.mem_map.mp he
+    exact outside_rows h.2 i hi (mem_insert.mpr (.inl he'))
+
 theorem exclusive (h : avoids U a) (i) (hi : i ∈ a) (j) (hj : j ∈ a)
     (he : vertex j.1 = vertex i.1) : j = i := by
   induction a generalizing U with
@@ -73,7 +86,7 @@ theorem accepted {u v : ℕ} {i : Duo n} (h : Room B F U x y)
     by_contra he
     exact hc (if_neg (Ne.symm he))
   have hv' := both_arms h hs hl hr ha ht
-  refine ⟨⟨hv'.sides,h.apart,?_,hv'.unique,hv'.fresh⟩,outside_rows hs,hv'.fit⟩
+  refine ⟨⟨hv'.sides,h.apart,simple_rows hs,?_,hv'.unique,hv'.fresh⟩,outside_rows hs,hv'.fit⟩
   intro j hj
   have he := outside_rows hs j hj
   exact ⟨fun eq => he (eq.symm ▸ h.left),fun eq => he (eq.symm ▸ h.right),exclusive hs j hj⟩

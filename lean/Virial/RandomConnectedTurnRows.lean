@@ -30,8 +30,10 @@ def average (B : Mask n d) (g : Sector d → ℝ) (s : Sector d) :=
 theorem turn_row (B : Mask n d) (g : Sector d → ℝ) (x : Port n) :
     expectation (kernel turn (draw B) x)
       (fun y => (g (sector B y.1) + g (sector B y.2))/2) = average B g (sector B x) := by
-  rw [push]
-  rfl
+  have hh : pool B x = row B (sector B x) := by ext z; simp [pool,row,sector]
+  rw [push,expectation,average]
+  refine sum_congr rfl fun z _ => ?_
+  by_cases hz : z ∈ row B (sector B x) <;> simp [draw,Noise.uniform,hh,hz]
 
 theorem mean_close (P : Law X) (f g : X → ℝ) (h : ∀ x, |f x - g x| ≤ E) :
     |expectation P f - expectation P g| ≤ E := by

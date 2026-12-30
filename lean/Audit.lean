@@ -106,6 +106,7 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Route.side_end
 #print axioms Virial.RandomMatching.Connected.Route.accepted
 #print axioms Virial.RandomMatching.Connected.Route.rejected_bound
+#print axioms Virial.RandomMatching.Connected.Route.simple_rows
 #print axioms Virial.RandomMatching.Connected.Route.physical_rate
 #print axioms Virial.RandomMatching.Connected.Route.rate_of_rows
 #print axioms Virial.RandomMatching.Connected.Route.turn_row
@@ -113,6 +114,20 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Route.walk_stable
 #print axioms Virial.RandomMatching.Connected.Route.mixed_of_rows
 #print axioms Virial.RandomMatching.Connected.Route.mixed_at_depth
+#print axioms Virial.RandomMatching.Connected.Route.trace_bits
+#print axioms Virial.RandomMatching.Connected.Route.recover
+#print axioms Virial.RandomMatching.Connected.Route.trace_follows
+#print axioms Virial.RandomMatching.Connected.Route.mate_fits
+#print axioms Virial.RandomMatching.Connected.Route.mate_data
+#print axioms Virial.RandomMatching.Connected.Route.trace_weight
+#print axioms Virial.RandomMatching.Connected.Route.avoids_of_simple
+#print axioms Virial.RandomMatching.Connected.Route.trace_legal
+#print axioms Virial.RandomMatching.Connected.Route.mem_bits
+#print axioms Virial.RandomMatching.Connected.Route.seen_count
+#print axioms Virial.RandomMatching.Connected.Route.rebuild_bits
+#print axioms Virial.RandomMatching.Connected.Route.read_seen
+#print axioms Virial.RandomMatching.Connected.Route.build_seen
+#print axioms Virial.RandomMatching.Connected.Route.binary_count
 
 #print axioms Virial.RandomMatching.Connected.anchor_of_subset
 #print axioms Virial.RandomMatching.Connected.planted_left
