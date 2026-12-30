@@ -632,3 +632,4 @@ import Virial.RandomConnectedProducts
 import Virial.RandomConnectedGenerator
 import Virial.RandomConnectedPrices
 import Virial.RandomConnectedCertificate
+import Virial.RandomConnectedComparison
