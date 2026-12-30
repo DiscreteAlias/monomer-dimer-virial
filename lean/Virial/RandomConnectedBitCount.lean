@@ -68,7 +68,8 @@ theorem read_seen {i : Duo n} (hi : i ∈ seen F U x y u v p) :
   · simp [readBits,hv]
   dsimp only [readBits]
   rw [hx,hy]
-  exact ⟨avoids_of_simple hl.simple ho,he _ (by simp [bridge])⟩
+  exact ⟨avoids_of_simple hl.simple ho,
+    he (finish turn x i.1,finish turn y i.2) (by simp [bridge])⟩
 
 
 theorem build_seen (h : Room B F U x y) {i : List Bool × List Bool}
@@ -91,6 +92,22 @@ theorem binary_count (h : Room B F U x y) (p : Pairing n 3) (u v : ℕ) :
     simpa only [rebuild_bits] using congrArg readBits he
   intro i hi
   exact ⟨readBits i,(read_seen hi).2,(read_seen hi).1⟩
+
+variable {l k : ℕ} {P : Law (Pairing n 3)} {A w t M D J : ℝ}
+
+theorem binary_rate (hA : 0 ≤ A) (hn : 0 < n)
+    (hw : ∀ p, P.mass p = if ∀ i, B.right (p i) = B.left i then w else 0)
+    (hl : Noise.large B.right A) (hk : (Residual.sources F).card + 2*(u+v+1) ≤ k)
+    (ha : A*k ≤ (n:ℝ)) (hf : k*(A/n*k) ≤ (1:ℝ)/2)
+    (hp : 0 < prob P F) (hu : (2:ℝ)^u ≤ n) (hv : (2:ℝ)^v ≤ n)
+    (hr : Room B F U x y) (hs : side x.1 u ≠ side y.1 v)
+    (ht : 0 ≤ t) (hD : M^2 ≤ D) (hg : D + M^2 ≤ 2*D*t^2)
+    (hm : ∀ i, Fork.Mixed (kernel turn (draw B)) (feature B i) t M l)
+    (hu' : u ≤ l) (hv' : v ≤ l) (hj : (2*t^2)^(u+v) ≤ J*n) :
+    refreshed P F (fun p => (((readings p U x y u v).card:ℝ) - center n u v)^2) ≤
+      2^(u+v)/(n:ℝ) * rateConstant u v k d A (rowCost U u v A) D J := by
+  simpa only [binary_count hr] using
+    (physical_rate hA hn hw hl hk ha hf hp hu hv hr hs ht hD hg hm hu' hv' hj)
 
 
 end Route

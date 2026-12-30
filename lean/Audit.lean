@@ -128,6 +128,7 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Route.read_seen
 #print axioms Virial.RandomMatching.Connected.Route.build_seen
 #print axioms Virial.RandomMatching.Connected.Route.binary_count
+#print axioms Virial.RandomMatching.Connected.Route.binary_rate
 
 #print axioms Virial.RandomMatching.Connected.anchor_of_subset
 #print axioms Virial.RandomMatching.Connected.planted_left
