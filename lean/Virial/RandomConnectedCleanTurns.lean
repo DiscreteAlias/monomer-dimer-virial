@@ -36,19 +36,19 @@ theorem row_step (j : ℕ) (s : Bool) :
   have he (v : E → ℝ) (t : Bool) :
       gather G t (branch G t v) i = 2 * gather G t v i := by
     have hs (u w : E → ℝ) : gather G t (fun e => u e - w e) i =
-        gather G t u i - gather G t w i := sum_sub_distrib
+        gather G t u i - gather G t w i := by simp only [gather,sum_sub_distrib]
     unfold branch
     rw [hs,gather_lift]
     ring
   have hs (u w : E → ℝ) : gather G (!s) (fun e => u e - w e) i =
-      gather G (!s) u i - gather G (!s) w i := sum_sub_distrib
+      gather G (!s) u i - gather G (!s) w i := by simp only [gather,sum_sub_distrib]
   simp only [rows,Bool.not_not]
   rw [iterate]
   change gather G (!s) (fun e => liftRow G s (gather G s (iterate G f (j+1) (!s))) e -
     iterate G f (j+1) (!s) e) i = _
   rw [hs]
   congr 1
-  rw [iterate G f (j+1) (!s),he,Bool.not_not]
+  rw [iterate,he,Bool.not_not]
 
 variable {G f} {S b : ℝ}
 

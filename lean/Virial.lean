@@ -670,3 +670,4 @@ import Virial.RandomConnectedCleanTurns
 import Virial.RandomConnectedExponent
 import Virial.RandomConnectedPoolAction
 import Virial.RandomConnectedIdealGrowth
+import Virial.RandomConnectedTurnTable

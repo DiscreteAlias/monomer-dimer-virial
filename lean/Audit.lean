@@ -44,6 +44,10 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Window.ideal_decomposition
 #print axioms Virial.RandomMatching.Connected.Window.ideal_exact
 #print axioms Virial.RandomMatching.Connected.Window.ideal_decay
+#print axioms Virial.RandomMatching.Connected.Window.decompose
+#print axioms Virial.RandomMatching.Connected.Window.actual_table
+#print axioms Virial.RandomMatching.Connected.Window.target_table
+#print axioms Virial.RandomMatching.Connected.Window.one_turn
 
 #print axioms Virial.RandomMatching.Connected.Route.mem_plans
 #print axioms Virial.RandomMatching.Connected.Route.expand
