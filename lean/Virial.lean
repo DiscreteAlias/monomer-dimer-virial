@@ -630,3 +630,5 @@ import Virial.RandomConnectedSearch
 import Virial.RandomConnectedCover
 import Virial.RandomConnectedProducts
 import Virial.RandomConnectedGenerator
+import Virial.RandomConnectedPrices
+import Virial.RandomConnectedCertificate

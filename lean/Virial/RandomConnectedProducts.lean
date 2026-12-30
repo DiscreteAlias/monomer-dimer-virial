@@ -64,10 +64,14 @@ theorem joint_word (P : Law (Pairing n r)) (p : Pairing n r) (s t : EdgeSet n r)
     prob P (word p s ++ word p t) = Lift.weight P p (s ∪ (t \ s)) := by
   have h (q : Pairing n r) :
       Fits (word p s ++ word p t) q ↔ Fits (word p (s ∪ (t \ s))) q := by
-    have hu : s ∪ (t \ s) = s ∪ t := by ext; simp; tauto
+    have hu : s ∪ (t \ s) = s ∪ t := by ext; simp
     rw [hu,word_fits_iff]
     have hv : Fits (word p s ++ word p t) q ↔ Fits (word p s) q ∧ Fits (word p t) q := by
-      simp [Fits]
+      constructor
+      · exact fun h => ⟨fun e he => h e (List.mem_append.mpr (Or.inl he)),
+          fun e he => h e (List.mem_append.mpr (Or.inr he))⟩
+      · intro h e he
+        exact (List.mem_append.mp he).elim (h.1 e) (h.2 e)
     rw [hv,word_fits_iff,word_fits_iff]
     simp only [mem_union]
     exact ⟨fun hh a ha => ha.elim (hh.1 a) (hh.2 a),
