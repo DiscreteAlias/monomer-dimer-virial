@@ -26,7 +26,7 @@ theorem positive_word (hp : 0 < P.mass p) (s : EdgeSet n r) :
   refine lt_of_lt_of_le ?_ (single_le_sum (fun q _ => mul_nonneg (P.nonneg q)
     (show 0 ≤ (if Fits (word p s) q then (1:ℝ) else 0) by split <;> norm_num))
     (mem_univ p))
-  rw [if_pos (word_self ..),mul_one]
+  rw [if_pos (word_self p s),mul_one]
   exact hp
 
 theorem reveal_step (hP : Blocks P A) (hp : 0 < P.mass p) (s : EdgeSet n r)

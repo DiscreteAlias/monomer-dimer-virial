@@ -166,6 +166,10 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Window.many_rate
 #print axioms Virial.RandomMatching.Connected.Window.raw_rate
 #print axioms Virial.RandomMatching.Connected.Window.irregular_rate
+#print axioms Virial.RandomMatching.Connected.Window.split_event
+#print axioms Virial.RandomMatching.Connected.Window.ratio_one
+#print axioms Virial.RandomMatching.Connected.Window.joint_ratio
+#print axioms Virial.RandomMatching.Connected.Window.simple_transfer
 
 #print axioms Virial.RandomMatching.Connected.Route.mem_plans
 #print axioms Virial.RandomMatching.Connected.Route.expand

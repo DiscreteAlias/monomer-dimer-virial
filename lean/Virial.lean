@@ -705,3 +705,4 @@ import Virial.RandomConnectedSwapAverage
 import Virial.RandomConnectedPoincareStep
 import Virial.RandomConnectedDriftBound
 import Virial.RandomConnectedCycleRates
+import Virial.RandomConnectedJointSimple
