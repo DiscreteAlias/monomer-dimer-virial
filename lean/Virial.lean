@@ -640,3 +640,6 @@ import Virial.RandomConnectedMiddle
 import Virial.RandomConnectedPorts
 import Virial.RandomConnectedPhysical
 import Virial.RandomConnectedRouteProduct
+import Virial.RandomConnectedRouteFork
+import Virial.RandomConnectedRouteBill
+import Virial.RandomConnectedPathPairs

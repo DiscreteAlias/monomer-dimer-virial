@@ -37,6 +37,20 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Route.charge_free
 #print axioms Virial.RandomMatching.Connected.Route.charge_held
 #print axioms Virial.RandomMatching.Connected.Route.charged_sources
+#print axioms Virial.RandomMatching.Connected.Route.walk_eq
+#print axioms Virial.RandomMatching.Connected.Route.pair_eq
+#print axioms Virial.RandomMatching.Connected.Route.follow_mul
+#print axioms Virial.RandomMatching.Connected.Route.follow_sum
+#print axioms Virial.RandomMatching.Connected.Route.follow_avg
+#print axioms Virial.RandomMatching.Connected.Route.price_split
+#print axioms Virial.RandomMatching.Connected.Route.agree_held
+#print axioms Virial.RandomMatching.Connected.Route.union_fee
+#print axioms Virial.RandomMatching.Connected.Route.union_le
+#print axioms Virial.RandomMatching.Connected.Route.sum_fee
+#print axioms Virial.RandomMatching.Connected.Route.pins_bound
+#print axioms Virial.RandomMatching.Connected.Route.close_held
+#print axioms Virial.RandomMatching.Connected.Route.pinned_bound
+#print axioms Virial.RandomMatching.Connected.Route.sum_after_first
 
 #print axioms Virial.RandomMatching.Connected.anchor_of_subset
 #print axioms Virial.RandomMatching.Connected.planted_left

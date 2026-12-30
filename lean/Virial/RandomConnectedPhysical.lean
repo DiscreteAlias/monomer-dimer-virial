@@ -72,6 +72,7 @@ theorem source_pin (he : across e) (hp : p (orient e).1 = (orient e).2) :
   rcases e with ⟨⟨_|_,x⟩,⟨_|_,y⟩⟩ <;>
     simp [across,orient,pins] at he hp ⊢
   subst x
+  obtain ⟨i,j⟩ := y
   simp [p.injective.eq_iff]
 
 theorem edge_pin {l : Links n} (hm : e ∈ l) (he : across e)
@@ -126,8 +127,9 @@ theorem unused_exit (hl : Legal F x y a b) (hp : Fits (path x y a b) p)
     (i : Port n × Bool) (hi : i ∈ a ++ b) : turn i.1 (!i.2) ∉ used p x y a b := by
   let z := turn i.1 (!i.2)
   obtain ⟨hx,hy,hf⟩ := hl.internal i hi
-  have hleft : z ≠ x := fun h => hx (congrArg vertex h)
-  have hright : z ≠ y := fun h => hy (congrArg vertex h)
+  have hvi : vertex i.1 = vertex z := rfl
+  have hleft : z ≠ x := fun h => hx (hvi.trans (congrArg vertex h))
+  have hright : z ≠ y := fun h => hy (hvi.trans (congrArg vertex h))
   have hn (j : Port n × Bool) (hj : j ∈ a ++ b)
       (h : z = j.1 ∨ z = turn j.1 j.2) : False := by
     have hv : vertex j.1 = vertex i.1 := by
