@@ -638,3 +638,5 @@ import Virial.RandomConnectedRoutes
 import Virial.RandomConnectedClamp
 import Virial.RandomConnectedMiddle
 import Virial.RandomConnectedPorts
+import Virial.RandomConnectedPhysical
+import Virial.RandomConnectedRouteProduct

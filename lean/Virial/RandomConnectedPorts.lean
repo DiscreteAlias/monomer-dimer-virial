@@ -78,25 +78,23 @@ theorem pool_right (x : Stub n 3) :
 
 theorem price_lr (x y : Stub n 3) :
     (draw B (false,x)).mass (true,y) = Noise.edge B.left B.right x y := by
-  change (if (true,y) ∈ pool B (false,x) then ((pool B (false,x)).card:ℝ)⁻¹ else 0) = _
-  rw [pool_left]
+  simp only [draw,Noise.uniform,pool_left]
   by_cases h : B.left x = B.right y
   · simp [Noise.edge,pool,shade,h]
   · simp [Noise.edge,pool,shade,h,Ne.symm h]
 
 theorem price_rl (x y : Stub n 3) :
     (draw B (true,y)).mass (false,x) = Noise.edge B.left B.right x y := by
-  change (if (false,x) ∈ pool B (true,y) then ((pool B (true,y)).card:ℝ)⁻¹ else 0) = _
-  rw [pool_right]
+  simp only [draw,Noise.uniform,pool_right]
   simp [Noise.edge,pool,shade]
 
 theorem draw_small {A : ℝ} (hA : 0 ≤ A) (hn : 0 < n) (hv : Noise.large B.right A)
     (x z : Port n) : (draw B x).mass z ≤ A/n := by
   rcases x with ⟨_|_,x⟩ <;> rcases z with ⟨_|_,z⟩
-  · simp [draw,Noise.uniform,pool] <;> positivity
+  · simp [draw,Noise.uniform,pool]; positivity
   · rw [price_lr]; exact (Noise.edge_small _ hv hA hn _ _).2
   · rw [price_rl]; exact (Noise.edge_small _ hv hA hn _ _).2
-  · simp [draw,Noise.uniform,pool] <;> positivity
+  · simp [draw,Noise.uniform,pool]; positivity
 
 theorem port_rare {H : ℝ} (hH : 0 ≤ H) (h : ∀ x z, (draw B x).mass z ≤ H)
     (A : Finset (Port n)) : Rare turn (draw B) A (A.card * H) := by

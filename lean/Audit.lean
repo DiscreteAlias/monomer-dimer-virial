@@ -24,6 +24,19 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Route.price_rl
 #print axioms Virial.RandomMatching.Connected.Route.draw_small
 #print axioms Virial.RandomMatching.Connected.Route.port_rare
+#print axioms Virial.RandomMatching.Connected.Route.mate_pins
+#print axioms Virial.RandomMatching.Connected.Route.mate_of_fit
+#print axioms Virial.RandomMatching.Connected.Route.source_pin
+#print axioms Virial.RandomMatching.Connected.Route.edge_pin
+#print axioms Virial.RandomMatching.Connected.Route.pin_incident
+#print axioms Virial.RandomMatching.Connected.Route.arm_ports
+#print axioms Virial.RandomMatching.Connected.Route.unused_exit
+#print axioms Virial.RandomMatching.Connected.Route.physical_prefix
+#print axioms Virial.RandomMatching.Connected.Route.edge_product
+#print axioms Virial.RandomMatching.Connected.Route.all_charges
+#print axioms Virial.RandomMatching.Connected.Route.charge_free
+#print axioms Virial.RandomMatching.Connected.Route.charge_held
+#print axioms Virial.RandomMatching.Connected.Route.charged_sources
 
 #print axioms Virial.RandomMatching.Connected.anchor_of_subset
 #print axioms Virial.RandomMatching.Connected.planted_left

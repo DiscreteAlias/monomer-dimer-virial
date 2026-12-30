@@ -97,7 +97,9 @@ theorem common_prefix (hρ : 0 ≤ ρ) (hr : Rare T D A ρ) (hH : 0 ≤ H)
     rw [List.length_cons,pin_step T D A M hx hz b,follow,Nat.cast_add,Nat.cast_one]
     linarith only [ih ht,after_split (M := M) hρ hr hH hf hu a.length hb,mul_nonneg hρ hH]
 
+omit [Fintype X] in
 theorem flag_nn (A : Finset X) (x : X) : 0 ≤ flag A x := by unfold flag; split <;> norm_num
+omit [Fintype X] in
 theorem flag_one (A : Finset X) (x : X) : flag A x ≤ 1 := by unfold flag; split <;> norm_num
 
 theorem return_bound (hρ : 0 ≤ ρ) (hr : Rare T D A ρ) (d : ℕ) {x : X} (hx : x ∉ A) :
