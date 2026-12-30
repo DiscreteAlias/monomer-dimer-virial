@@ -9,6 +9,12 @@ open Lean
 #print axioms Virial.RandomMatching.Witness.Marking.regular
 #print axioms Virial.RandomMatching.Witness.Marking.blocks
 #print axioms Virial.RandomMatching.Witness.marked
+#print axioms Virial.RandomMatching.Witness.actual
+#print axioms Virial.RandomMatching.Witness.Regular.graph_regular
+#print axioms Virial.RandomMatching.Witness.Linked.connected
+#print axioms Virial.RandomMatching.Witness.rho_iso
+#print axioms Virial.RandomMatching.Witness.mass_join
+#print axioms Virial.RandomMatching.Witness.Linked.mass_graph
 
 -- Excess-one supports and overlap estimates.
 #print axioms Virial.RandomMatching.Bicycle.proper
