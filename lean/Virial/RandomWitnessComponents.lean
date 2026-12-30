@@ -119,13 +119,14 @@ def mass : ℝ := ∑ x, ((size G x)⁻¹)^2
 def rho : ℝ := Fintype.card I * mass G
 
 theorem mass_iso {G : SimpleGraph I} {H : SimpleGraph J} (e : G ≃g H) : mass G = mass H := by
+  have hh (x : I) : e.toEquiv x = e x := rfl
   have hs (x : I) : size H (e x) = size G x := by
     unfold size
     rw [← Equiv.sum_comp e.toEquiv]
-    simp only [RelIso.coe_toEquiv, Iso.reachable_iff]
+    simp only [hh, Iso.reachable_iff]
   unfold mass
   rw [← Equiv.sum_comp e.toEquiv]
-  simp only [RelIso.coe_toEquiv, hs]
+  simp only [hh, hs]
 
 theorem rho_iso {G : SimpleGraph I} {H : SimpleGraph J} (e : G ≃g H) : rho G = rho H := by
   rw [rho, rho, mass_iso e, Fintype.card_congr e.toEquiv]
@@ -146,6 +147,6 @@ theorem Linked.mass_graph {A : Matrix I I ℝ} (h : Linked A) :
     by_cases hx : x = 0
     · simp [hx]
     field_simp
-  simp [mass, size, hp, aux]
+  simp [mass, size, hp, -inv_pow, aux]
 
 end Virial.RandomMatching.Witness

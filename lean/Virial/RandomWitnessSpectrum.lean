@@ -100,10 +100,8 @@ def four (E F G : Matrix I I ℝ) :=
 def twins (E F G : Matrix I I ℝ) :=
   join (join (E + F + G) (E + F + G)) (four E F G)
 
-theorem klein_four (E F G : Matrix I I ℝ) :
-    (adjacency (three E F G)).charpoly = (adjacency (twins E F G)).charpoly := by
-  apply cospectral
-  intro t
+theorem klein_values (E F G : Matrix I I ℝ) (t : ℝ) :
+    spectrum (three E F G) t = spectrum (twins E F G) t := by
   have hp : cover E F + cover 0 G = cover E (F + G) := by
     simp [cover, fromBlocks_add]
   have hm : cover E F - cover 0 G = cover E (F - G) := by
@@ -114,5 +112,9 @@ theorem klein_four (E F G : Matrix I I ℝ) :
     show E + (F - G) = E + F - G by abel,
     show E + G + F = E + F + G by abel, ← add_assoc E F G]
   ring
+
+theorem klein_four (E F G : Matrix I I ℝ) :
+    (adjacency (three E F G)).charpoly = (adjacency (twins E F G)).charpoly :=
+  cospectral (klein_values E F G)
 
 end Virial.RandomMatching.Witness

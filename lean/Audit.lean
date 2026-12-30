@@ -15,6 +15,14 @@ open Lean
 #print axioms Virial.RandomMatching.Witness.rho_iso
 #print axioms Virial.RandomMatching.Witness.mass_join
 #print axioms Virial.RandomMatching.Witness.Linked.mass_graph
+#print axioms Virial.RandomMatching.Witness.explicitPair
+#print axioms Virial.RandomMatching.Witness.Base.actual_spectrum
+#print axioms Virial.RandomMatching.Witness.Pair.scores
+#print axioms Virial.RandomMatching.Witness.Pair.not_iso
+#print axioms Virial.RandomMatching.Witness.Pair.width
+#print axioms Virial.RandomMatching.Witness.Pair.spectral
+#print axioms Virial.RandomMatching.Witness.Pair.score
+#print axioms Virial.RandomMatching.Witness.Pair.separate
 
 -- Excess-one supports and overlap estimates.
 #print axioms Virial.RandomMatching.Bicycle.proper

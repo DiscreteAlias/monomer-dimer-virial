@@ -32,6 +32,7 @@ theorem Regular.join {A : Matrix I I ℝ} {B : Matrix J J ℝ}
   col := by
     rintro (j|j) <;> simp [Witness.join, Fintype.sum_sum_type, ha.col, hb.col]
 
+omit [Fintype I] in
 theorem Binary.cover {A B : Matrix I I ℝ} (ha : Binary A) (hb : Binary B) :
     Binary (Witness.cover A B) := by
   rintro (i|i) (j|j)
@@ -50,6 +51,7 @@ theorem cover_regular {A B : Matrix I I ℝ} (ha : Binary A) (hb : Binary B)
     rintro (j|j) <;> simpa [cover, Fintype.sum_sum_type, sum_add_distrib, add_comm]
       using h.col j
 
+omit [Fintype I] in
 theorem Linked.cover {A B : Matrix I I ℝ} (ha : Linked A)
     {x y : I} (hb : B x y = 1) : Linked (Witness.cover A B) := by
   intro p q h
@@ -65,6 +67,7 @@ theorem Linked.cover {A B : Matrix I I ℝ} (ha : Linked A)
   · exact (hr i y).trans ((hr x y).symm.trans (h₂.trans ((hl x y).symm.trans (hl x j))))
   · exact hr i j
 
+omit [Fintype I] in
 theorem linked_cross {A : Matrix I I ℝ} {u v : I}
     (hr : ∀ j, A u j = 1) (hc : ∀ i, A i v = 1) : Linked A := by
   intro p q h i j

@@ -610,3 +610,4 @@ import Virial.RandomBicycleClones
 import Virial.RandomWitnessSpectrum
 import Virial.RandomWitnessBases
 import Virial.RandomWitnessComponents
+import Virial.RandomWitnessFamily
