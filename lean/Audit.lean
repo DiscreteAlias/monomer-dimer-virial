@@ -3,6 +3,16 @@ import Lean.Util.CollectAxioms
 
 open Lean
 
+#print axioms Virial.RandomMatching.Connected.Window.three
+#print axioms Virial.RandomMatching.Connected.Window.enumerate_edges
+#print axioms Virial.RandomMatching.Connected.Window.gather_total
+#print axioms Virial.RandomMatching.Connected.Window.gather_size
+#print axioms Virial.RandomMatching.Connected.Window.lift_size
+#print axioms Virial.RandomMatching.Connected.Window.cross_size
+#print axioms Virial.RandomMatching.Connected.Window.transpose
+#print axioms Virial.RandomMatching.Connected.Window.branch_total
+#print axioms Virial.RandomMatching.Connected.Window.branch_size
+
 #print axioms Virial.RandomMatching.Connected.Route.mem_plans
 #print axioms Virial.RandomMatching.Connected.Route.expand
 #print axioms Virial.RandomMatching.Connected.Route.read_step
