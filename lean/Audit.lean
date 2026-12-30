@@ -12,6 +12,15 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Window.transpose
 #print axioms Virial.RandomMatching.Connected.Window.branch_total
 #print axioms Virial.RandomMatching.Connected.Window.branch_size
+#print axioms Virial.RandomMatching.Connected.Window.lower
+#print axioms Virial.RandomMatching.Connected.Window.upper
+#print axioms Virial.RandomMatching.Connected.Window.identity
+#print axioms Virial.RandomMatching.Connected.Window.propagate
+#print axioms Virial.RandomMatching.Connected.Window.vector_integer
+#print axioms Virial.RandomMatching.Connected.Window.image_integer
+#print axioms Virial.RandomMatching.Connected.Window.certificate
+#print axioms Virial.RandomMatching.Connected.Window.extremal
+#print axioms Virial.RandomMatching.Connected.Window.margin
 
 #print axioms Virial.RandomMatching.Connected.Route.mem_plans
 #print axioms Virial.RandomMatching.Connected.Route.expand

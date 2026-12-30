@@ -663,3 +663,6 @@ import Virial.RandomConnectedTurnRows
 import Virial.RandomConnectedTrace
 import Virial.RandomConnectedBitCount
 import Virial.RandomConnectedIncidence
+import Virial.RandomConnectedRecurrence
+import Virial.RandomConnectedLayouts
+import Virial.RandomConnectedMargin
