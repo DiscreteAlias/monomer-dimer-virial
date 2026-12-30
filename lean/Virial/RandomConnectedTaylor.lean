@@ -166,7 +166,7 @@ theorem regression_bound {Θ : Type} [Fintype Θ]
   simp only [abs_of_nonneg (hp t)] at ht
   refine le_trans (le_of_eq ?_) (ht.trans_eq (by ring))
   congr 1
-  simp only [mul_sub, mul_sum, mul_assoc]
+  simp only [mul_sub, sub_mul, mul_sum, mul_assoc, sum_sub_distrib]
 
 /-- An unnormalized size-bias identity. The hypothesis equates each
 planted mean, with its shift restored, to the mean on that occurrence.
