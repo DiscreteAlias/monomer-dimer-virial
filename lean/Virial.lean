@@ -655,3 +655,5 @@ import Virial.RandomConnectedPathSquare
 import Virial.RandomConnectedEnergyScale
 import Virial.RandomConnectedTerminalRate
 import Virial.RandomConnectedAvoid
+import Virial.RandomConnectedRoom
+import Virial.RandomConnectedExtension
