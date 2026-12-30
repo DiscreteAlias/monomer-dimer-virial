@@ -92,7 +92,6 @@ theorem charged_sources (B : Mask n d) (S : EdgeSet n 3) (l : Links n)
     rw [show Residual.sources ((e::l).map orient) =
       insert (orient e).1 (Residual.sources (l.map orient)) by simp [Residual.sources],
       prod_insert hx]
-    rfl
 
 end Route
 end Virial.RandomMatching.Connected

@@ -36,7 +36,7 @@ theorem final_side (ha : a.length = a'.length) (hx : x.1 = x'.1)
       have h2 : x'.1 ≠ w.1 := h' _ (List.mem_cons_self ..)
       have hi : z.1 = w.1 := by
         rw [hx] at h1
-        cases hz : z.1 <;> cases hw : w.1 <;> cases hv : x'.1 <;> simp_all
+        exact (by decide : ∀ i j k : Bool, i ≠ j → i ≠ k → j = k) _ _ _ h1 h2
       exact ih (Nat.succ.inj ha) (show (turn z c).1 = (turn w f).1 from hi)
         (fun e he => h e (List.mem_cons_of_mem _ he))
         (fun e he => h' e (List.mem_cons_of_mem _ he))
@@ -65,8 +65,9 @@ theorem decode_arm (hx : x.1 = x'.1)
         (fun e h0 => h' e (List.mem_cons_of_mem _ h0)) he.2 ht
       have hb : c = f := by
         by_contra hn
-        have hh : c = !f := by cases c <;> cases f <;> simp_all
-        exact (exits z f).2 (hh ▸ he')
+        have hh : c = !f := (by decide : ∀ c f : Bool, c ≠ f → c = !f) _ _ hn
+        rw [hh] at he'
+        exact (exits z f).2 he'
       subst f
       exact ⟨rfl,rfl⟩
 

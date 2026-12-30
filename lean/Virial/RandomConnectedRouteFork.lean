@@ -51,7 +51,9 @@ theorem pair_eq (x : X) (d : ℕ) (f g : X → ℝ) :
           follow T D x ((z,b)::a) g =
         (D x).mass z / 4 * (Fork.pair (kernel T D) f g d (T z b) +
           read T D (T z b) d f * read T D (T z (!b)) d g) := by
-      rw [ih,read T D (T z b),sum_mul,← sum_add_distrib,mul_sum]
+      rw [ih]
+      nth_rw 1 [read]
+      rw [sum_mul,← sum_add_distrib,mul_sum]
       refine sum_congr rfl fun a ha => ?_
       rw [wt,finish,follow,(mem_plans.mp ha)]
       ring
@@ -64,7 +66,7 @@ theorem follow_mul (x : X) (a : Plan X) (f : X → ℝ) (c : ℝ) :
   | nil => rfl
   | cons j a ih =>
     obtain ⟨z,b⟩ := j
-    rw [follow,follow T D x _ f,ih,read_mul]
+    simp only [follow,ih,read_mul]
     ring
 
 theorem follow_add (x : X) (a : Plan X) (f g : X → ℝ) :
@@ -73,7 +75,7 @@ theorem follow_add (x : X) (a : Plan X) (f g : X → ℝ) :
   | nil => rfl
   | cons j a ih =>
     obtain ⟨z,b⟩ := j
-    rw [follow,follow T D x _ f,follow T D x _ g,ih,read_add]
+    simp only [follow,ih,read_add]
     ring
 
 theorem follow_sum {I : Type} (s : Finset I) (x : X) (a : Plan X) (f : I → X → ℝ) :

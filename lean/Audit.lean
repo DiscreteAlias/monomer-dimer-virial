@@ -58,6 +58,10 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Route.final_side
 #print axioms Virial.RandomMatching.Connected.Route.decode_arm
 #print axioms Virial.RandomMatching.Connected.Route.path_injective
+#print axioms Virial.RandomMatching.Connected.Route.replay_avg
+#print axioms Virial.RandomMatching.Connected.Route.center_raw
+#print axioms Virial.RandomMatching.Connected.Route.replay_contrast
+#print axioms Virial.RandomMatching.Connected.Route.raw_energy
 
 #print axioms Virial.RandomMatching.Connected.anchor_of_subset
 #print axioms Virial.RandomMatching.Connected.planted_left
