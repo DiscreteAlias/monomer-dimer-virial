@@ -718,3 +718,4 @@ import Virial.RandomConnectedRegular
 import Virial.RandomConnectedJumpRate
 import Virial.RandomConnectedSharedNorm
 import Virial.RandomConnectedLiftLabels
+import Virial.RandomConnectedForceDistance
