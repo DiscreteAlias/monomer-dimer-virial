@@ -666,3 +666,5 @@ import Virial.RandomConnectedIncidence
 import Virial.RandomConnectedRecurrence
 import Virial.RandomConnectedLayouts
 import Virial.RandomConnectedMargin
+import Virial.RandomConnectedCleanTurns
+import Virial.RandomConnectedExponent

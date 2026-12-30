@@ -21,6 +21,18 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Window.certificate
 #print axioms Virial.RandomMatching.Connected.Window.extremal
 #print axioms Virial.RandomMatching.Connected.Window.margin
+#print axioms Virial.RandomMatching.Connected.Window.zero_sum
+#print axioms Virial.RandomMatching.Connected.Window.rows_zero
+#print axioms Virial.RandomMatching.Connected.Window.row_step
+#print axioms Virial.RandomMatching.Connected.Window.energy_growth
+#print axioms Virial.RandomMatching.Connected.Window.row_growth
+#print axioms Virial.RandomMatching.Connected.Window.clean_growth
+#print axioms Virial.RandomMatching.Connected.Window.Sstar_bounds
+#print axioms Virial.RandomMatching.Connected.Window.Sstar_bound
+#print axioms Virial.RandomMatching.Connected.Window.root_spec
+#print axioms Virial.RandomMatching.Connected.Window.beta_spec
+#print axioms Virial.RandomMatching.Connected.Window.growth_bounds
+#print axioms Virial.RandomMatching.Connected.Window.witness_clean
 
 #print axioms Virial.RandomMatching.Connected.Route.mem_plans
 #print axioms Virial.RandomMatching.Connected.Route.expand
