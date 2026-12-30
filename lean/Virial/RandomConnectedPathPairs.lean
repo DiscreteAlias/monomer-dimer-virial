@@ -90,8 +90,8 @@ variable {W : Finset (Bool × Fin n)} {i : Duo n}
 
 theorem sum_after_first (hH : 0 ≤ H) (hu : ∀ r s, (draw B r).mass s ≤ H)
     (hi : i ∈ family F W x y u v) :
-    ∑ j ∈ family F W x y u v, price B.left B.right F (code x y i ++ code x y j) ≤
-      price B.left B.right F (code x y i) *
+    ∑ j ∈ family F W x y u v, Residual.price B.left B.right F (code x y i ++ code x y j) ≤
+      Residual.price B.left B.right F (code x y i) *
         (2^(u+v) * (replay turn (draw B) x y i.1 i.2 (close (draw B)) +
           toll u v (hazard u v H) H)) := by
   by_cases h : realizes B.left B.right (F ++ code x y i)
@@ -101,7 +101,7 @@ theorem sum_after_first (hH : 0 ≤ H) (hu : ∀ r s, (draw B r).mass s ≤ H)
     obtain ⟨ha,hb⟩ := length_pair (mem_filter.mp hi).1
     dsimp only at he
     rw [ha,hb] at he
-    refine le_trans (b := price B.left B.right F (code x y i) *
+    refine le_trans (b := Residual.price B.left B.right F (code x y i) *
       (2^(u+v) * ∑ j ∈ scripts n u v, fee K x y j.1 j.2)) ?_ ?_
     · rw [mul_sum,mul_sum]
       refine le_trans ?_ (sum_le_sum_of_subset_of_nonneg
@@ -116,13 +116,13 @@ theorem sum_after_first (hH : 0 ≤ H) (hu : ∀ r s, (draw B r).mass s ≤ H)
     · rw [sum_fee]
       exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left he (by positivity))
         (price_nn _ _ _)
-  · have hz : price B.left B.right F (code x y i) = 0 := by rw [price,dif_neg h]
+  · have hz : Residual.price B.left B.right F (code x y i) = 0 := by rw [Residual.price,dif_neg h]
     rw [hz,zero_mul]
     refine sum_nonpos fun j _ => ?_
     have ht : ¬ realizes B.left B.right (F ++ (code x y i ++ code x y j)) := by
       rw [← List.append_assoc]
       exact fun ⟨p,hp,hq⟩ => h ⟨p,hp,fit_left hq⟩
-    rw [price,dif_neg ht]
+    rw [Residual.price,dif_neg ht]
 
 end Route
 end Virial.RandomMatching.Connected

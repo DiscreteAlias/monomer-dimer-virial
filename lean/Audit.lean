@@ -62,6 +62,14 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Route.center_raw
 #print axioms Virial.RandomMatching.Connected.Route.replay_contrast
 #print axioms Virial.RandomMatching.Connected.Route.raw_energy
+#print axioms Virial.RandomMatching.Connected.Route.scale_delta
+#print axioms Virial.RandomMatching.Connected.Route.rate
+#print axioms Virial.RandomMatching.Connected.Route.pair_rate
+#print axioms Virial.RandomMatching.Connected.Route.shade_positive
+#print axioms Virial.RandomMatching.Connected.Route.close_le
+#print axioms Virial.RandomMatching.Connected.Route.center_score
+#print axioms Virial.RandomMatching.Connected.Route.raw_mono
+#print axioms Virial.RandomMatching.Connected.Route.energy_comparison
 
 #print axioms Virial.RandomMatching.Connected.anchor_of_subset
 #print axioms Virial.RandomMatching.Connected.planted_left

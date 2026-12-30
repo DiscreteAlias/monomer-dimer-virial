@@ -3,7 +3,7 @@ import Virial.RandomConnectedRouteProduct
 /-!
 # Charging the second path after freezing the first
 
-The price of a union factors at the frozen first path. The clamped
+The Residual.price of a union factors at the frozen first path. The clamped
 kernel is independent of the chosen completion of the first word.
 -/
 noncomputable section
@@ -26,8 +26,8 @@ theorem fit_right (h : Fits (U ++ V) p) : Fits V p :=
   fun _ he => h _ (List.mem_append.mpr (.inr he))
 
 theorem price_split (ht : ∀ i, B.right (p i) = B.left i) (hp : Fits (F ++ (U ++ V)) p) :
-    price B.left B.right F (U ++ V) =
-    price B.left B.right F U *
+    Residual.price B.left B.right F (U ++ V) =
+    Residual.price B.left B.right F U *
       Noise.independent B.left B.right p (sources V \ (sources F ∪ sources U)) := by
   have hp' := hp
   rw [← List.append_assoc] at hp'
@@ -50,8 +50,12 @@ theorem agree_held (B : Mask n d) (hp : Fits U p) (hq : Fits U q) :
     exact (hp e he).trans (hq e he).symm
   have ha : pins p (sources U) = pins q (sources U) := by
     unfold pins
-    rw [image_congr (show ∀ i ∈ sources U, (true,p i) = (true,q i) from
-      fun i hi => by rw [he i hi])]
+    have ht : (sources U).image (fun i => (true,p i)) =
+        (sources U).image (fun i => (true,q i)) := by
+      apply image_congr
+      intro i hi
+      rw [he i hi]
+    rw [ht]
   funext x
   unfold held clamp
   rw [ha]
@@ -59,18 +63,19 @@ theorem agree_held (B : Mask n d) (hp : Fits U p) (hq : Fits U q) :
   · next hx =>
     rcases mem_union.mp hx with hx|hx <;> obtain ⟨i,hi,rfl⟩ := mem_image.mp hx
     · simp [mate,he i hi]
-    · simp [mate,← he i hi]
+    · change fixed (false,p.symm (q i)) = fixed (false,q.symm (q i))
+      rw [q.symm_apply_apply,← he i hi,p.symm_apply_apply]
   · rfl
 
 theorem fee_nn (D : Port n → Law (Port n)) (x y : Port n) (a b : Arm n) :
     0 ≤ fee D x y a b :=
   mul_nonneg (mul_nonneg (wt_nn _ _ _ _) (wt_nn _ _ _ _)) ((D _).nonneg _)
 
-/-- Exact price for a compatible second path, including the entire diagonal. -/
+/-- Exact Residual.price for a compatible second path, including the entire diagonal. -/
 theorem union_fee (hl : Legal F x y a b) (hq : Fits U q)
     (ht : ∀ i, B.right (p i) = B.left i) (hp : Fits (F ++ (U ++ path x y a b)) p) :
-    price B.left B.right F (U ++ path x y a b) =
-      price B.left B.right F U *
+    Residual.price B.left B.right F (U ++ path x y a b) =
+      Residual.price B.left B.right F U *
         ((2:ℝ)^(a.length+b.length) * fee (held B q (sources U)) x y a b) := by
   rw [price_split ht hp,← all_charges,← agree_held B (fit_left (fit_right hp)) hq,
     charged_sources B (sources U) _ hl.sides (fit_right (fit_right hp)) hl.unique]
@@ -82,11 +87,11 @@ theorem union_fee (hl : Legal F x y a b) (hq : Fits U q)
       fun h => disjoint_left.mp hl.fresh h
     tauto
   rw [he]
-  <;> rfl
+  rfl
 
 theorem price_nn (B : Mask n d) (F U : Prescription n 3) :
-    0 ≤ price B.left B.right F U := by
-  unfold price
+    0 ≤ Residual.price B.left B.right F U := by
+  unfold Residual.price
   split
   · refine prod_nonneg fun i _ => ?_
     unfold Noise.edge Noise.pop
@@ -94,13 +99,13 @@ theorem price_nn (B : Mask n d) (F U : Prescription n 3) :
   · exact le_rfl
 
 theorem union_le (B : Mask n d) (hl : Legal F x y a b) (hq : Fits U q) :
-    price B.left B.right F (U ++ path x y a b) ≤
-      price B.left B.right F U *
+    Residual.price B.left B.right F (U ++ path x y a b) ≤
+      Residual.price B.left B.right F U *
         ((2:ℝ)^(a.length+b.length) * fee (held B q (sources U)) x y a b) := by
   by_cases h : realizes B.left B.right (F ++ (U ++ path x y a b))
   · obtain ⟨p,ht,hp⟩ := h
     exact (union_fee hl hq ht hp).le
-  · rw [price,dif_neg h]
+  · rw [Residual.price,dif_neg h]
     exact mul_nonneg (price_nn _ _ _) (mul_nonneg (by positivity) (fee_nn _ _ _ _ _))
 
 end Route

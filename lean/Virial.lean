@@ -646,3 +646,6 @@ import Virial.RandomConnectedPathPairs
 import Virial.RandomConnectedEnumerate
 import Virial.RandomConnectedDecode
 import Virial.RandomConnectedTreeMoment
+import Virial.RandomConnectedRouteRate
+import Virial.RandomConnectedMargins
+import Virial.RandomConnectedSharedEnergy

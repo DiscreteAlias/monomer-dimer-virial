@@ -22,7 +22,7 @@ variable {n d u v : ℕ} {x y : Port n} {F : Prescription n 3}
 
 theorem single_fee (hl : Legal F x y a b) {p : Pairing n 3}
     (ht : ∀ i, B.right (p i) = B.left i) (hp : Fits (F ++ path x y a b) p) :
-    price B.left B.right F (path x y a b) =
+    Residual.price B.left B.right F (path x y a b) =
       2^(a.length+b.length) * fee (draw B) x y a b := by
   have h := charged_sources B ∅ _ hl.sides (fit_right hp) hl.unique
   have hz : held B p ∅ = draw B := by
@@ -38,22 +38,22 @@ theorem single_fee (hl : Legal F x y a b) {p : Pairing n 3}
   exact h.symm
 
 theorem single_le (B : Mask n d) (hl : Legal F x y a b) :
-    price B.left B.right F (path x y a b) ≤
+    Residual.price B.left B.right F (path x y a b) ≤
       2^(a.length+b.length) * fee (draw B) x y a b := by
   by_cases h : realizes B.left B.right (F ++ path x y a b)
   · obtain ⟨p,ht,hp⟩ := h
     exact (single_fee hl ht hp).le
-  rw [price,dif_neg h]
+  rw [Residual.price,dif_neg h]
   exact mul_nonneg (by positivity) (fee_nn _ _ _ _ _)
 
 def twoWords (B : Mask n d) (F : Prescription n 3) (W : Finset (Bool × Fin n))
     (x y : Port n) (u v : ℕ) :=
   ∑ i ∈ family F W x y u v, ∑ j ∈ family F W x y u v,
-    price B.left B.right F (code x y i ++ code x y j)
+    Residual.price B.left B.right F (code x y i ++ code x y j)
 
 def oneWord (B : Mask n d) (F : Prescription n 3) (W : Finset (Bool × Fin n))
     (x y : Port n) (u v : ℕ) :=
-  ∑ i ∈ family F W x y u v, price B.left B.right F (code x y i)
+  ∑ i ∈ family F W x y u v, Residual.price B.left B.right F (code x y i)
 
 def delta (u v : ℕ) (H : ℝ) := toll u v (hazard u v H) H
 

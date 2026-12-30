@@ -37,7 +37,8 @@ theorem final_side (ha : a.length = a'.length) (hx : x.1 = x'.1)
       have hi : z.1 = w.1 := by
         rw [hx] at h1
         exact (by decide : ∀ i j k : Bool, i ≠ j → i ≠ k → j = k) _ _ _ h1 h2
-      exact ih (Nat.succ.inj ha) (show (turn z c).1 = (turn w f).1 from hi)
+      rw [finish,finish]
+      exact ih (a' := l) (x := turn z c) (x' := turn w f) (Nat.succ.inj ha) (show (turn z c).1 = (turn w f).1 from hi)
         (fun e he => h e (List.mem_cons_of_mem _ he))
         (fun e he => h' e (List.mem_cons_of_mem _ he))
 
