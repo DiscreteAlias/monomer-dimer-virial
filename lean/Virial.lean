@@ -709,3 +709,5 @@ import Virial.RandomConnectedJointSimple
 import Virial.RandomConnectedOrbit
 import Virial.RandomConnectedRecordCost
 import Virial.RandomConnectedIrregular
+import Virial.RandomConnectedConvolution
+import Virial.RandomConnectedDyadic

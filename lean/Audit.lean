@@ -179,6 +179,14 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Window.regular_many
 #print axioms Virial.RandomMatching.Connected.Window.irregular_local
 #print axioms Virial.RandomMatching.Connected.Window.bad_part
+#print axioms Virial.RandomMatching.Connected.Window.smooth_bound
+#print axioms Virial.RandomMatching.Connected.Window.smooth_move
+#print axioms Virial.RandomMatching.Connected.Window.smooth_diff
+#print axioms Virial.RandomMatching.Connected.Window.triple_identity
+#print axioms Virial.RandomMatching.Connected.Window.triple_diff
+#print axioms Virial.RandomMatching.Connected.Window.shell_cost
+#print axioms Virial.RandomMatching.Connected.Window.geometric_shells
+#print axioms Virial.RandomMatching.Connected.Window.delayed
 
 #print axioms Virial.RandomMatching.Connected.Route.mem_plans
 #print axioms Virial.RandomMatching.Connected.Route.expand
