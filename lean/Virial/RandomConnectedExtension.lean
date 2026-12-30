@@ -68,6 +68,35 @@ theorem fresh_draw {c : Bool} (hw : wt turn (draw B) x ((z,c)::a) ≠ 0) :
   exact ⟨hp.1.symm,hp.2,ht⟩
 
 
+theorem second_arm (h : Room B F U x y) (hb : avoids U b) (hw : wt turn (draw B) y b ≠ 0)
+    (ha : across (x,finish turn y b)) (ht : shade B (finish turn y b) = shade B x) :
+    Extends B F (edges y b ++ [(x,finish turn y b)]) := by
+  induction b generalizing U F y with
+  | nil => exact h.join_tips ha ht
+  | cons i b ih =>
+    obtain ⟨z,c⟩ := i
+    rw [avoids] at hb
+    obtain ⟨hs,hz,hw'⟩ := fresh_draw hw
+    have h' := h.flip.advance hb.1 c hs hz
+    exact prepend hs (free_new h.stop (h.outside hb.1) hs)
+      (ih h'.flip hb.2 hw' ha ht)
+
+theorem both_arms (h : Room B F U x y) (hs : avoids U (a++b))
+    (hw : wt turn (draw B) x a ≠ 0) (hw' : wt turn (draw B) y b ≠ 0)
+    (ha : across (finish turn x a,finish turn y b))
+    (ht : shade B (finish turn y b) = shade B (finish turn x a)) :
+    Extends B F (bridge x y a b) := by
+  induction a generalizing U F x with
+  | nil => exact second_arm h hs hw' ha ht
+  | cons i a ih =>
+    obtain ⟨z,c⟩ := i
+    rw [List.cons_append,avoids] at hs
+    obtain ⟨hd,hz,hw''⟩ := fresh_draw hw
+    have h' := h.advance hs.1 c hd hz
+    exact prepend hd (free_new h.start (h.outside hs.1) hd)
+      (ih h' hs.2 hw'' ha ht)
+
+
 end Route
 end Virial.RandomMatching.Connected
 

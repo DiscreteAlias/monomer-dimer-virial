@@ -61,7 +61,7 @@ theorem free_new (hx : Free F x) (hz : Free F z) (ha : across (x,z)) :
   have h := hx e he
   have k := hz e he
   rcases x with ⟨_|_,i⟩ <;> rcases z with ⟨_|_,j⟩ <;>
-    simp [across,orient] at ha h k ⊢ <;> constructor <;> symm <;> assumption
+    simp [across,orient] at ha h k ⊢ <;> constructor <;> apply Ne.symm <;> assumption
 
 theorem left_right (ha : across (x,z)) (ht : shade B z = shade B x) :
     B.right (orient (x,z)).2 = B.left (orient (x,z)).1 := by
@@ -94,7 +94,9 @@ theorem Room.advance (h : Room B F U x y) (hz : vertex z ∉ U) (c : Bool)
       rcases x with ⟨_|_,i⟩ <;> rcases z with ⟨_|_,j⟩ <;>
         simp [across,orient] at ha ⊢ <;> exact Or.inr hx
     exact ⟨mem_insert.mpr (.inr (h.covered _ he).1),mem_insert.mpr (.inr (h.covered _ he).2)⟩
-  · exact free_cons (t := turn z c) (h.outside (z := turn z c) hz) (fun he => hne (congrArg vertex he)) (exits z c).1 ha
+  · exact free_cons (t := turn z c) (h.outside (z := turn z c) hz) (fun he => by
+      have hh := congrArg vertex he
+      exact hne hh) (exits z c).1 ha
   exact free_cons h.stop (fun he => h.apart (congrArg vertex he.symm))
     (fun he => hne' (congrArg vertex he.symm)) ha
 
