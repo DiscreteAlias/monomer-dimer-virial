@@ -18,6 +18,17 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.rewire_eq
 #print axioms Virial.RandomMatching.Connected.rewire_mass
 #print axioms Virial.RandomMatching.Connected.transcript_transport
+#print axioms Virial.RandomMatching.Connected.jump_local
+#print axioms Virial.RandomMatching.Connected.transcript_tower
+#print axioms Virial.RandomMatching.Connected.transport_probability
+#print axioms Virial.RandomMatching.Connected.refresh_transport
+#print axioms Virial.RandomMatching.Connected.local_second
+#print axioms Virial.RandomMatching.Connected.jump_second
+#print axioms Virial.RandomMatching.Connected.nearby_realized
+#print axioms Virial.RandomMatching.Connected.touching_sum
+#print axioms Virial.RandomMatching.Connected.first_reading
+#print axioms Virial.RandomMatching.Connected.second_reading
+#print axioms Virial.RandomMatching.Connected.square_reading
 
 #print axioms Virial.RandomMatching.Connected.port_loss
 #print axioms Virial.RandomMatching.Connected.balance_exact

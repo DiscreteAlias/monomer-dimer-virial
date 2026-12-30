@@ -38,7 +38,6 @@ theorem query_sources (w p : Pairing n r) (s : EdgeSet n r) :
 theorem query_targets (w p : Pairing n r) (s : EdgeSet n r) :
     (queried w s p).image p = s.image p ∪ s.image w := by
   simp only [queried,image_union,image_image,Function.comp_def,p.apply_symm_apply]
-  simp
 
 theorem record_fiber (w p q : Pairing n r) (s : EdgeSet n r) :
     Fits (recordPairs w s p) q ↔ recordPairs w s q = recordPairs w s p := by
