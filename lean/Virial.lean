@@ -679,3 +679,4 @@ import Virial.RandomConnectedSampled
 import Virial.RandomConnectedHorizon
 import Virial.RandomConnectedGoodMasks
 import Virial.RandomConnectedFrozenCode
+import Virial.RandomConnectedRecordRank

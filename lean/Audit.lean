@@ -78,6 +78,11 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Window.no_leaf
 #print axioms Virial.RandomMatching.Connected.Window.coded_leaf
 #print axioms Virial.RandomMatching.Connected.Window.coded_local
+#print axioms Virial.RandomMatching.Connected.Window.single_cycle
+#print axioms Virial.RandomMatching.Connected.Window.add_left
+#print axioms Virial.RandomMatching.Connected.Window.add_right
+#print axioms Virial.RandomMatching.Connected.Window.old_rank
+#print axioms Virial.RandomMatching.Connected.Window.new_rank
 
 #print axioms Virial.RandomMatching.Connected.Route.mem_plans
 #print axioms Virial.RandomMatching.Connected.Route.expand
