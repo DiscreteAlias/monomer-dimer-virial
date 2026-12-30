@@ -211,6 +211,10 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Window.step_distance
 #print axioms Virial.RandomMatching.Connected.Window.force_distance
 #print axioms Virial.RandomMatching.Connected.Window.distance_two
+#print axioms Virial.RandomMatching.Connected.Window.amplitude_diff
+#print axioms Virial.RandomMatching.Connected.Window.amplitude_shift
+#print axioms Virial.RandomMatching.Connected.Window.plateau_bound
+#print axioms Virial.RandomMatching.Connected.Window.plateau_shift
 
 #print axioms Virial.RandomMatching.Connected.Route.mem_plans
 #print axioms Virial.RandomMatching.Connected.Route.expand
