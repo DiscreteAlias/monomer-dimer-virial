@@ -26,14 +26,18 @@ theorem tested_len (U : EdgeSet n 3) (j : ℕ) :
   obtain ⟨x,hx,rfl⟩ := mem_image.mp h
   exact mem_bits.mp (mem_product.mp hx).2
 
-theorem plans_le (j : ℕ) : (plans Unit j).card ≤ 2^j := by
+theorem plans_any (X : Type) [Fintype X] (j : ℕ) :
+    (plans X j).card ≤ (Fintype.card X * 2)^j := by
   induction j with
   | zero => simp [plans]
   | succ j ih =>
     rw [plans]
     refine card_image_le.trans ?_
-    rw [card_product,card_univ,pow_succ']
-    simpa using Nat.mul_le_mul_left 2 ih
+    rw [card_product,card_univ,pow_succ',Fintype.card_prod,Fintype.card_bool]
+    exact Nat.mul_le_mul_left _ ih
+
+theorem plans_le (j : ℕ) : (plans Unit j).card ≤ 2^j := by
+  simpa using plans_any Unit j
 
 theorem tested_card (U : EdgeSet n 3) (j : ℕ) : (tested U j).card ≤ U.card*2^j := by
   refine card_image_le.trans ?_

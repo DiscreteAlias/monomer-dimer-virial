@@ -145,6 +145,7 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Window.many_second
 #print axioms Virial.RandomMatching.Connected.Window.fresh_second
 #print axioms Virial.RandomMatching.Connected.Window.arbitrary_second
+#print axioms Virial.RandomMatching.Connected.Window.reveal_product
 
 #print axioms Virial.RandomMatching.Connected.Route.mem_plans
 #print axioms Virial.RandomMatching.Connected.Route.expand

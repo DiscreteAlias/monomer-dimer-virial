@@ -32,7 +32,8 @@ theorem trail_head (c : Bool) (l : List Bool) :
     trail p (atEdge p b x) (c::l) =
       insert x (trail p (advance (atEdge p b x) (look b p (sheet p b x)) c) l) := by
   have he : sourceOf p (atEdge p b x) = x := by cases b <;> simp [sourceOf,atEdge,sheet]
-  rw [trail,he] <;> rfl
+  rw [trail,he]
+  rfl
 
 theorem chain_walk (hs : Circuit p S) (h : Chain p S U r b x) (j : ℕ)
     (hj : S.card = U.card+j) :
@@ -49,7 +50,7 @@ theorem chain_walk (hs : Circuit p S) (h : Chain p S U r b x) (j : ℕ)
       refine ⟨[false],by simp; omega,?_⟩
       rw [trail_head,trail,← hd]
       ext e
-      simp [or_comm]
+      simp
     obtain ⟨y,hy,hn⟩ := chain_next hs h hr
     obtain ⟨c,hc⟩ := step_edge hy (fun e => hn.fresh (mem_insert.mpr (.inl e)))
     obtain ⟨l,hl,hw⟩ := ih hn (by omega)

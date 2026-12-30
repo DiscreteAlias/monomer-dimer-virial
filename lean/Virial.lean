@@ -698,3 +698,4 @@ import Virial.RandomConnectedScripts
 import Virial.RandomConnectedLandings
 import Virial.RandomConnectedCrossings
 import Virial.RandomConnectedCycleMoment
+import Virial.RandomConnectedReveals
