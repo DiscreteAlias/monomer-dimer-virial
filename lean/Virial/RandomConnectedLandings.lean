@@ -79,7 +79,7 @@ theorem discover (ha : Fits a p) {x : Port n} (ho : occupied a x) :
   rw [hr,hs]
   by_cases h : y.1 ∈ usedRows (known (!x.1) a)
   · rw [insert_eq_of_mem h]
-    simp only [feeHit,marked,mem_product,mem_univ,and_true,hx,not_false_eq_true,true_and,h,if_true]
+    simp only [feeHit,marked,mem_product,mem_univ,and_true,hx,not_false_eq_true,h,if_true]
     omega
   rw [card_insert_of_notMem h]
   simp only [feeHit,marked,mem_product,mem_univ,and_true,hx,not_false_eq_true,true_and,h,if_false]
