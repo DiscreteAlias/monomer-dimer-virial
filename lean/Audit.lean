@@ -154,6 +154,11 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Window.positive_word
 #print axioms Virial.RandomMatching.Connected.Window.reveal_step
 #print axioms Virial.RandomMatching.Connected.Window.increment
+#print axioms Virial.RandomMatching.Connected.Window.has_type
+#print axioms Virial.RandomMatching.Connected.Window.change_target
+#print axioms Virial.RandomMatching.Connected.Window.reindex_targets
+#print axioms Virial.RandomMatching.Connected.Window.avg_sum
+#print axioms Virial.RandomMatching.Connected.Window.one_reveal
 
 #print axioms Virial.RandomMatching.Connected.Route.mem_plans
 #print axioms Virial.RandomMatching.Connected.Route.expand

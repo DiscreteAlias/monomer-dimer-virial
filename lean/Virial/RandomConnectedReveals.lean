@@ -41,7 +41,7 @@ theorem reveal_product (hP : Blocks P A) (s : EdgeSet n r) (f g : Pairing n r �
   have hp (q) : (if Fits (R p) q then g q * reveal P s f q else 0) =
       (if Fits (R p) q then (1:ℝ) else 0) * (g p * refreshed P (R p) f) := by
     split
-    · next h => rw [hg _ _ h,reveal,← word_eq_of_fits h,one_mul]; rfl
+    · next h => rw [hg _ _ h,reveal,← word_eq_of_fits h,one_mul]
     simp
   have hq (q) : (if Fits (R p) q then g q * f q else 0) =
       g p * (if Fits (R p) q then f q else 0) := by
