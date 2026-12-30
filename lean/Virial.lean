@@ -692,3 +692,4 @@ import Virial.RandomConnectedReread
 import Virial.RandomConnectedPairRead
 import Virial.RandomConnectedSecondScan
 import Virial.RandomConnectedCircuitSite
+import Virial.RandomConnectedOpenChain

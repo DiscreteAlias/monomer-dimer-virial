@@ -33,7 +33,7 @@ theorem display_le {T : Finset (EdgeSet n 3)} (h : displays R p a t T) :
     obtain ⟨i,hi,he,ht⟩ := h s hs
     exact mem_image.mpr ⟨i,mem_filter.mpr ⟨hi,ht⟩,he⟩
   refine (Nat.cast_le.mpr ((card_le_card hw).trans card_image_le)).trans_eq ?_
-  simp [readsAt,← sum_filter,W]
+  simp [readsAt,W]
 
 theorem total_le {b : Prescription n 3} {T : Finset (EdgeSet n 3)}
     (h : displays R p a t T) (hs : T ⊆ circuits p j)
@@ -67,7 +67,10 @@ theorem end_length (p : Pairing n 3) (a : Prescription n 3) (x : Port n) (l : Li
     rw [endList,List.length_cons]
     apply (ih _ _).trans
     unfold record
-    split <;> simp only [Search.extend,List.length_cons] <;> omega
+    split
+    · omega
+    simp only [Search.extend,List.length_cons]
+    omega
 
 end Window
 end Virial.RandomMatching.Connected

@@ -120,6 +120,10 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Window.site_next
 #print axioms Virial.RandomMatching.Connected.Window.site_unique
 #print axioms Virial.RandomMatching.Connected.Window.sealed
+#print axioms Virial.RandomMatching.Connected.Window.fill_site
+#print axioms Virial.RandomMatching.Connected.Window.extend_cut
+#print axioms Virial.RandomMatching.Connected.Window.loop_done
+#print axioms Virial.RandomMatching.Connected.Window.chain_next
 
 #print axioms Virial.RandomMatching.Connected.Route.mem_plans
 #print axioms Virial.RandomMatching.Connected.Route.expand
