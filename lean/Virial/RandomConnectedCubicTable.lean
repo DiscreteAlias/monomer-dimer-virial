@@ -44,7 +44,7 @@ theorem pay_sum (u : Stub n 3 → Label) (i j : Label) :
   refine sum_congr rfl fun x _ => ?_
   rw [Fintype.sum_bool]
   by_cases hi : u x = i <;> simp [rowPay,atom,hi,div_eq_mul_inv]
-  <;> ring
+  ring
 
 theorem port_table (B : Mask n 67) (x : Port n) (j : Label) :
     table B x j = Noise.table (if x.1 then B.left else B.right) (shade B x) j / 2 := by

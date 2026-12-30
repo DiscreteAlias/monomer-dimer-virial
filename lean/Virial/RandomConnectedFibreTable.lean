@@ -35,8 +35,13 @@ theorem Fibres.local_row (hf : Fibres u G s) (x : Stub n 3) (f : E → ℝ) :
       a (pivot i true) + a (pivot i false) = (∑ b, a b) - a i := by
     intro i a
     rw [Fin.sum_univ_three]
-    have hs : i = 0 ∨ i = 1 ∨ i = 2 := by omega
-    rcases hs with rfl|rfl|rfl <;> norm_num [pivot] <;> ring
+    have hs : (pivot i true = 1 ∧ pivot i false = 2 ∧ i = 0) ∨
+        (pivot i true = 2 ∧ pivot i false = 0 ∧ i = 1) ∨
+        (pivot i true = 0 ∧ pivot i false = 1 ∧ i = 2) :=
+      (by decide : ∀ i : F, (pivot i true = 1 ∧ pivot i false = 2 ∧ i = 0) ∨
+        (pivot i true = 2 ∧ pivot i false = 0 ∧ i = 1) ∨
+        (pivot i true = 0 ∧ pivot i false = 1 ∧ i = 2)) i
+    rcases hs with ⟨h₁,h₂,h₃⟩|⟨h₁,h₂,h₃⟩|⟨h₁,h₂,h₃⟩ <;> rw [h₁,h₂,h₃] <;> ring
   simp only [Fintype.sum_bool,exit3,h,branch,liftRow,Equiv.symm_apply_apply,gather]
   exact ht i (fun b => f (G s (k,b)))
 
@@ -50,12 +55,11 @@ theorem Fibres.table (hf : Fibres u G s) (hn : 0 < n) (i j : E) :
     · refine sum_congr rfl fun x _ => ?_
       by_cases hi : u x = i
       · simp only [hi,true_and,if_true]
-        exact (hf.local_row x f).trans (by rw [hi]; rfl)
+        exact (hf.local_row x f).trans (by rw [hi])
       simp [hi]
     rw [← sum_filter,sum_const,nsmul_eq_mul]
   have hp : Noise.pop u i ≠ 0 := by rw [hf.uniform]; positivity
   rw [Noise.table_value,he,mul_comm,mul_div_cancel_right₀ _ hp]
-  rfl
 
 theorem Fibres.ideal (hf : Fibres u G s) (hn : 0 < n) (i j : Label) :
     Noise.ideal u retention i j / 2 = idealStep G s (atom j) i := by
@@ -67,7 +71,7 @@ theorem Fibres.ideal (hf : Fibres u G s) (hn : 0 < n) (i j : Label) :
     rw [Noise.freq,hf.uniform]
     push_cast
     field_simp
-    <;> ring
+    ring
   have hex : Noise.extra 3 = 2 := by norm_num [Noise.extra]
   obtain ⟨h0,hl,hr,ht⟩ := Noise.ideal_value (by decide : 3 ≤ 3) u retention
   refine Fin.cases ?_ (fun e => ?_) i
@@ -79,7 +83,6 @@ theorem Fibres.ideal (hf : Fibres u G s) (hn : 0 < n) (i j : Label) :
   refine Fin.cases ?_ (fun k => ?_) j
   · rw [hr,hz,hex]
     simp [atom,branch,liftRow,gather]
-    <;> ring
   rw [ht,hf.table hn]
   simp only [atom,Fin.succ_inj,Ne.symm (Fin.succ_ne_zero k),if_false,mul_zero,add_zero]
   ring

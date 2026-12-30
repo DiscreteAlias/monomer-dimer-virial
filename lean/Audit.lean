@@ -67,6 +67,17 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Window.decay_pos
 #print axioms Virial.RandomMatching.Connected.Window.reserve
 #print axioms Virial.RandomMatching.Connected.Window.cut_bounds
+#print axioms Virial.RandomMatching.Connected.Window.horizon_error
+#print axioms Virial.RandomMatching.Connected.Window.risk_bound
+#print axioms Virial.RandomMatching.Connected.Window.masks_mix
+#print axioms Virial.RandomMatching.Connected.Window.double_even
+#print axioms Virial.RandomMatching.Connected.Window.delta_closed
+#print axioms Virial.RandomMatching.Connected.Window.code_unique
+#print axioms Virial.RandomMatching.Connected.Window.frozen_count
+#print axioms Virial.RandomMatching.Connected.Window.coded_hit
+#print axioms Virial.RandomMatching.Connected.Window.no_leaf
+#print axioms Virial.RandomMatching.Connected.Window.coded_leaf
+#print axioms Virial.RandomMatching.Connected.Window.coded_local
 
 #print axioms Virial.RandomMatching.Connected.Route.mem_plans
 #print axioms Virial.RandomMatching.Connected.Route.expand
