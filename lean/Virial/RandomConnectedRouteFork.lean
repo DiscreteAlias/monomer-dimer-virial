@@ -104,5 +104,10 @@ theorem follow_avg (x : X) (d : ℕ) (g : X → ℝ) :
       ring
   simpa only [pair_eq,mul_one] using hp x
 
+variable {I : Type} [Fintype I]
+
+def contrast (f : I → X → ℝ) (w : I → ℝ) (s t : X) :=
+  ∑ i, f i s * f i t * w i
+
 end Route
 end Virial.RandomMatching.Connected

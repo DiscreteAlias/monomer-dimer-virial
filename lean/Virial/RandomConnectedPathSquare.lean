@@ -1,3 +1,4 @@
+import Virial.RandomConnectedSharedEnergy
 import Virial.RandomConnectedRejected
 import Virial.RandomConnectedPhysicalMoment
 

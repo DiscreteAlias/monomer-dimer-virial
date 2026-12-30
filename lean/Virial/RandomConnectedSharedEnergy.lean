@@ -1,3 +1,4 @@
+import Virial.RandomConnectedTreeMoment
 import Virial.RandomConnectedMargins
 import Virial.RandomConnectedRouteRate
 
@@ -37,11 +38,6 @@ variable {n d u v : ℕ} {A H : ℝ} {B : Mask n d}
     {F : Prescription n 3} {x y : Port n} {W : Finset (Bool × Fin n)}
 
 def center (n u v : ℕ) := (2:ℝ)^(u+v) * pivotMass n
-
-/-- Exact deficit relative to all single scripts, in unnormalized path units. -/
-def loss (B : Mask n d) (F : Prescription n 3) (W : Finset (Bool × Fin n))
-    (x y : Port n) (u v : ℕ) :=
-  (2:ℝ)^(u+v) * join turn (draw B) x y u v (score B) - oneWord B F W x y u v
 
 theorem energy_comparison (hn : 0 < n) (hH : 0 ≤ H) (hA : n*H ≤ A)
     (hu : (2:ℝ)^u ≤ n) (hv : (2:ℝ)^v ≤ n) (hm : ∀ r s, (draw B r).mass s ≤ H)

@@ -652,3 +652,4 @@ import Virial.RandomConnectedSharedEnergy
 import Virial.RandomConnectedRejected
 import Virial.RandomConnectedPhysicalMoment
 import Virial.RandomConnectedPathSquare
+import Virial.RandomConnectedEnergyScale

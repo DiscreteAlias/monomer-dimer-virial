@@ -1,4 +1,5 @@
 import Virial.RandomConnectedPathPairs
+import Virial.RandomConnectedMargins
 
 /-!
 # The full ordered sum, including the diagonal
@@ -78,6 +79,11 @@ theorem enumerate (hH : 0 ≤ H) (hu : ∀ r s, (draw B r).mass s ≤ H)
       refine sum_congr rfl fun a _ => sum_congr rfl fun b _ => ?_
       simp only [term,pay,L,D,fee,close]
       ring
+
+/-- Exact deficit relative to all single scripts, in unnormalized path units. -/
+def loss (B : Mask n d) (F : Prescription n 3) (W : Finset (Bool × Fin n))
+    (x y : Port n) (u v : ℕ) :=
+  (2:ℝ)^(u+v) * join turn (draw B) x y u v (score B) - oneWord B F W x y u v
 
 end Route
 end Virial.RandomMatching.Connected

@@ -1,4 +1,4 @@
-import Virial.RandomConnectedSharedEnergy
+import Virial.RandomConnectedEnumerate
 
 /-!
 # The exact single-reading deficit

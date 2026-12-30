@@ -62,9 +62,6 @@ theorem center_raw (g : X → X → ℝ) (c : ℝ) :
 
 variable {I : Type} [Fintype I]
 
-def contrast (f : I → X → ℝ) (w : I → ℝ) (s t : X) :=
-  ∑ i, f i s * f i t * w i
-
 theorem replay_contrast (a b : Plan X) (f : I → X → ℝ) (w : I → ℝ) :
     replay T D x y a b (contrast f w) =
       ∑ i, follow T D x a (f i) * follow T D y b (f i) * w i := by
@@ -78,12 +75,16 @@ theorem replay_contrast (a b : Plan X) (f : I → X → ℝ) (w : I → ℝ) :
       rw [mul_comm]
     rw [follow_mul]
     ring
-  simp only [replay,contrast,follow_sum,hm,follow_mul]
+  change follow T D x a (fun s => follow T D y b (fun t =>
+    ∑ i, f i s * f i t * w i)) = _
+  simp only [follow_sum,hm]
+  simp only [follow_mul]
 
 private theorem grid {Y Z : Type} (s : Finset Y) (t : Finset Z) (h : Y → ℝ) (k : Z → ℝ)
     (c : ℝ) : c * (∑ i ∈ s, h i) * (∑ j ∈ t, k j) =
       ∑ i ∈ s, ∑ j ∈ t, c * h i * k j := by
-  rw [mul_sum,sum_mul]
+  conv_lhs => lhs; rw [mul_sum]
+  rw [sum_mul]
   simp only [mul_sum]
 
 theorem raw_energy (f : I → X → ℝ) (w : I → ℝ) :

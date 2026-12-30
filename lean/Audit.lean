@@ -81,6 +81,8 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Route.one_cap
 #print axioms Virial.RandomMatching.Connected.Route.raw_cap
 #print axioms Virial.RandomMatching.Connected.Route.conditional_square
+#print axioms Virial.RandomMatching.Connected.Route.scaled_energy
+#print axioms Virial.RandomMatching.Connected.Route.scale_cost
 
 #print axioms Virial.RandomMatching.Connected.anchor_of_subset
 #print axioms Virial.RandomMatching.Connected.planted_left

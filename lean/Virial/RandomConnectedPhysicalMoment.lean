@@ -39,7 +39,7 @@ theorem unroll (F : Prescription n 3) (W : Finset (Bool × Fin n)) (x y : Port n
       ∑ i ∈ family F W x y u v, present (code x y i) p :=
     by rw [sum_image hh]
   rw [← he]
-  simp [present,← sum_filter,count]
+  simp [present,count]
 
 theorem occurrences (hP : Blocks P A)
     (F : Prescription n 3) (W : Finset (Bool × Fin n)) (x y : Port n) (u v : ℕ) :
@@ -50,13 +50,13 @@ theorem occurrences (hP : Blocks P A)
         prob P (F ++ (code x y i ++ code x y j)) := by
   unfold refreshed
   constructor
-  · rw [← force_condition hP]
+  · rw [← force_condition hP F (fun p => (count F W x y u v p:ℝ))]
     change _ = ∑ i ∈ family F W x y u v, expectation P (present (F ++ code x y i))
     simp only [expectation,unroll,present_join]
     rw [sum_comm (s := family F W x y u v)]
     refine sum_congr rfl fun p _ => ?_
     by_cases hp : Fits F p <;> simp [present,hp,mul_sum]
-  · rw [← force_condition hP]
+  · rw [← force_condition hP F (fun p => (count F W x y u v p:ℝ)^2)]
     let I := family F W x y u v
     let f := fun i => present (code x y i)
     have he (p : Pairing n 3) : (count F W x y u v p : ℝ)^2 =
