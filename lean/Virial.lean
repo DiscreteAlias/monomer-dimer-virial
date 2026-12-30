@@ -659,3 +659,4 @@ import Virial.RandomConnectedRoom
 import Virial.RandomConnectedExtension
 import Virial.RandomConnectedAcceptance
 import Virial.RandomConnectedPhysicalRate
+import Virial.RandomConnectedTurnRows

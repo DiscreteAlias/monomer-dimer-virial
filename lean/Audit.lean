@@ -107,6 +107,12 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Route.accepted
 #print axioms Virial.RandomMatching.Connected.Route.rejected_bound
 #print axioms Virial.RandomMatching.Connected.Route.physical_rate
+#print axioms Virial.RandomMatching.Connected.Route.rate_of_rows
+#print axioms Virial.RandomMatching.Connected.Route.turn_row
+#print axioms Virial.RandomMatching.Connected.Route.mean_close
+#print axioms Virial.RandomMatching.Connected.Route.walk_stable
+#print axioms Virial.RandomMatching.Connected.Route.mixed_of_rows
+#print axioms Virial.RandomMatching.Connected.Route.mixed_at_depth
 
 #print axioms Virial.RandomMatching.Connected.anchor_of_subset
 #print axioms Virial.RandomMatching.Connected.planted_left
