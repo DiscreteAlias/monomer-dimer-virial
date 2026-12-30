@@ -115,6 +115,11 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Window.reread
 #print axioms Virial.RandomMatching.Connected.Window.pair_read
 #print axioms Virial.RandomMatching.Connected.Window.second_scan
+#print axioms Virial.RandomMatching.Connected.Window.opposite
+#print axioms Virial.RandomMatching.Connected.Window.sheet_rows
+#print axioms Virial.RandomMatching.Connected.Window.site_next
+#print axioms Virial.RandomMatching.Connected.Window.site_unique
+#print axioms Virial.RandomMatching.Connected.Window.sealed
 
 #print axioms Virial.RandomMatching.Connected.Route.mem_plans
 #print axioms Virial.RandomMatching.Connected.Route.expand
