@@ -687,3 +687,5 @@ import Virial.RandomConnectedEndMass
 import Virial.RandomConnectedHitWeight
 import Virial.RandomConnectedSamplePath
 import Virial.RandomConnectedFootprint
+import Virial.RandomConnectedRouteCover
+import Virial.RandomConnectedReread
