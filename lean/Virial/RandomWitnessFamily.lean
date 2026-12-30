@@ -107,7 +107,7 @@ def build {I : Type} [Fintype I] [DecidableEq I] {E F G : Matrix I I ℝ}
     simp only [Fintype.card_sum, hc, Nat.cast_add]
     have hd' : (0:ℝ) < d := by exact_mod_cast (show 0 < d by omega)
     field_simp
-    <;> ring
+    ring
   rm := by
     obtain ⟨_,_,_,h₁,h₂⟩ := h.blocks
     change mass (graph (twins E F G)) = _
@@ -115,7 +115,7 @@ def build {I : Type} [Fintype I] [DecidableEq I] {E F G : Matrix I I ℝ}
     simp only [Fintype.card_sum, hc, Nat.cast_add]
     have hd' : (0:ℝ) < d := by exact_mod_cast (show 0 < d by omega)
     field_simp
-    <;> ring
+    ring
 
 def explicitPair (hd : 3 ≤ d) : Pair d :=
   let x : Fin d := ⟨0, by omega⟩
@@ -166,7 +166,7 @@ theorem score (hd : 3 ≤ d) (hi : i ≤ m) :
   rw [Base.rho_eq, P.width hi, member, Base.mass_copies, Base.mass_copies, P.lm, P.rm, he]
   push_cast [Nat.cast_sub hi]
   field_simp
-  <;> ring
+  ring
 
 theorem separate (hd : 3 ≤ d) (hij : i < j) (hj : j ≤ m) :
     rho (P.member m i).asGraph < rho (P.member m j).asGraph := by
@@ -176,4 +176,34 @@ theorem separate (hd : 3 ≤ d) (hij : i < j) (hj : j ≤ m) :
   gcongr
 
 end Pair
+theorem bipartite (A : Base d) : Inverse.Bass.Signs A.asGraph := by
+  refine ⟨Sum.elim (fun _ => (1 : ℝ)) (fun _ => (-1 : ℝ)), ?_, ?_⟩
+  · rintro (i|i) <;> norm_num
+  · rintro (i|i) (j|j) <;> simp [Base.asGraph, graph, adjacency]
+
+/-- For every d ≥ 3 obtain m+1 concrete simple regular bipartite graphs
+of common side size 6dm. They have equal adjacency characteristic polynomials
+and different reciprocal component statistics, even up to uncoloured
+graph isomorphism. The case m = 1 gives the scores 9 and 27/2. -/
+theorem every_degree (hd : 3 ≤ d) (m : ℕ) :
+    ∃ F : Fin (m+1) → Base d,
+      (∀ i, (F i).width = m * (6*d) ∧
+        (F i).asGraph.IsRegularOfDegree d ∧ Inverse.Bass.Signs (F i).asGraph ∧
+        rho (F i).asGraph = 9 * (m:ℝ)^2 + 9/2 * m * (i.val:ℝ)) ∧
+      (∀ i j, ((F i).asGraph.adjMatrix ℝ).charpoly =
+        ((F j).asGraph.adjMatrix ℝ).charpoly) ∧
+      (∀ i j, i < j → rho (F i).asGraph < rho (F j).asGraph ∧
+        ¬Nonempty ((F i).asGraph ≃g (F j).asGraph)) := by
+  let P := explicitPair hd
+  refine ⟨fun i => P.member m i.val, ?_, ?_, ?_⟩
+  · intro i
+    have hi : i.val ≤ m := Nat.le_of_lt_succ i.isLt
+    exact ⟨P.width hi, (P.member m i.val).regular.graph_regular,
+      bipartite _, P.score hd hi⟩
+  · intro i j
+    exact P.spectral (Nat.le_of_lt_succ i.isLt) (Nat.le_of_lt_succ j.isLt)
+  · intro i j hij
+    have lt := P.separate hd (show i.val < j.val from hij) (Nat.le_of_lt_succ j.isLt)
+    exact ⟨lt, fun ⟨e⟩ => lt.ne (rho_iso e)⟩
+
 end Virial.RandomMatching.Witness

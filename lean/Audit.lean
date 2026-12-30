@@ -23,6 +23,8 @@ open Lean
 #print axioms Virial.RandomMatching.Witness.Pair.spectral
 #print axioms Virial.RandomMatching.Witness.Pair.score
 #print axioms Virial.RandomMatching.Witness.Pair.separate
+#print axioms Virial.RandomMatching.Witness.bipartite
+#print axioms Virial.RandomMatching.Witness.every_degree
 
 -- Excess-one supports and overlap estimates.
 #print axioms Virial.RandomMatching.Bicycle.proper
