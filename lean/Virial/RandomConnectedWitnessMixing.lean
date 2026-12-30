@@ -12,13 +12,15 @@ open Inverse Inverse.Estimation Inverse.Lift Stein Forcing Route
 
 namespace Window
 
+set_option maxHeartbeats 1000000
+
 variable {n l : ℕ} {B : Mask n 67} {h : Bool} {δ : ℝ}
 
 def reference (h : Bool) (i : Label) (j : ℕ) (s : Sector 67) :=
   idealWalk (witness h) i j s.1 s.2
 
 theorem witness_mixed (hg : Accurate B h δ) (hd : δ+l*(67*(δ*42)) ≤ decay^l)
-    (i : Label) : Fork.Mixed (kernel turn (draw B)) (feature B i) decay 43 l := by
+    (i : Label) : Fork.Mixed (Route.kernel Route.turn (draw B)) (feature B i) decay 43 l := by
   obtain ⟨ht,hu,_⟩ := growth_bounds
   have hz := hg.nonneg
   rw [show (43:ℝ) = 42+1 by norm_num]
@@ -45,13 +47,13 @@ theorem witness_path {P : Law (Pairing n 3)} {w : ℝ} {u v k : ℕ}
     (hp : 0 < prob P Fz) (hu : (2:ℝ)^u ≤ n) (hv : (2:ℝ)^v ≤ n)
     (hr : Room B Fz U x y) (hs : side x.1 u ≠ side y.1 v)
     (hu' : u ≤ l) (hv' : v ≤ l) (hj : growth^(u+v) ≤ n) :
-    refreshed P Fz (fun p => ((count Fz U x y u v p:ℝ) - center n u v)^2) ≤
+    refreshed P Fz (fun p => ((Route.count Fz U x y u v p:ℝ) - Route.center n u v)^2) ≤
       2^(u+v)/(n:ℝ) * rateConstant u v k 67 200 (rowCost U u v 200) 3000 1 := by
   have hc : (3000:ℝ) + 43^2 ≤ 2*3000*decay^2 := by
     have h0 := growth_bounds.2.2.1
     unfold growth at h0
     linarith
-  exact physical_rate (by norm_num) hn hw hl hk ha hf hp hu hv hr hs growth_bounds.1
+  exact Route.physical_rate (by norm_num) hn hw hl hk ha hf hp hu hv hr hs growth_bounds.1
     (by norm_num) hc (witness_mixed hg hd) hu' hv' (by rw [one_mul]; exact hj)
 
 end Window

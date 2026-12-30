@@ -63,6 +63,10 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Window.ratios
 #print axioms Virial.RandomMatching.Connected.Window.both_rows
 #print axioms Virial.RandomMatching.Connected.Window.sampled
+#print axioms Virial.RandomMatching.Connected.Window.ampl_bound
+#print axioms Virial.RandomMatching.Connected.Window.decay_pos
+#print axioms Virial.RandomMatching.Connected.Window.reserve
+#print axioms Virial.RandomMatching.Connected.Window.cut_bounds
 
 #print axioms Virial.RandomMatching.Connected.Route.mem_plans
 #print axioms Virial.RandomMatching.Connected.Route.expand

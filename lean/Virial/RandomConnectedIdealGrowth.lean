@@ -20,7 +20,7 @@ def idealWalk : ℕ → Bool → Label → ℝ
 theorem start_stats : baseMean (initial i) = 0 ∧ diff (initial i) = diff (atom i) := by
   have he : keptMean (initial i) = keptMean (atom i) - pi0 i := by
     simp [keptMean,initial,E,sum_sub_distrib]
-    <;> ring
+    ring
   constructor
   · rw [baseMean,he,initial,pi0,baseMean]
     ring

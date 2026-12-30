@@ -32,7 +32,7 @@ theorem turn_sum {d : ℕ} (u : Stub n 3 → Fin d) (i j : Fin d) :
   rw [Noise.incidence_sum,Fintype.sum_prod_type,Fintype.sum_prod_type]
   refine sum_congr rfl fun k _ => ?_
   rw [← (Equiv.ofBijective choice3 choice_bijective).sum_comp,Fintype.sum_prod_type]
-  <;> rfl
+  rfl
 
 def rowPay (u : Stub n 3 → Label) (i j : Label) (x : Stub n 3) :=
   (if u x = i then (Noise.pop u i)⁻¹ else 0) *
@@ -42,7 +42,8 @@ theorem pay_sum (u : Stub n 3 → Label) (i j : Label) :
     ∑ x, rowPay u i j x = Noise.table u i j / 2 := by
   rw [Noise.table_value,turn_sum,sum_div,sum_div]
   refine sum_congr rfl fun x _ => ?_
-  by_cases hi : u x = i <;> simp [rowPay,atom,Fintype.sum_bool,hi,div_eq_mul_inv]
+  rw [Fintype.sum_bool]
+  by_cases hi : u x = i <;> simp [rowPay,atom,hi,div_eq_mul_inv]
   <;> ring
 
 theorem port_table (B : Mask n 67) (x : Port n) (j : Label) :
