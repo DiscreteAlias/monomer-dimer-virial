@@ -6,6 +6,9 @@ open Lean
 #print axioms Virial.RandomMatching.Witness.cospectral
 #print axioms Virial.RandomMatching.Witness.spectrum_cover
 #print axioms Virial.RandomMatching.Witness.klein_four
+#print axioms Virial.RandomMatching.Witness.Marking.regular
+#print axioms Virial.RandomMatching.Witness.Marking.blocks
+#print axioms Virial.RandomMatching.Witness.marked
 
 -- Excess-one supports and overlap estimates.
 #print axioms Virial.RandomMatching.Bicycle.proper
