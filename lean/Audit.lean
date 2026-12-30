@@ -3,6 +3,15 @@ import Lean.Util.CollectAxioms
 
 open Lean
 
+#print axioms Virial.RandomMatching.Connected.anchor_of_subset
+#print axioms Virial.RandomMatching.Connected.planted_left
+#print axioms Virial.RandomMatching.Connected.planted_right
+#print axioms Virial.RandomMatching.Connected.conditional_plant
+#print axioms Virial.RandomMatching.Connected.birth_death
+#print axioms Virial.RandomMatching.Connected.pool_birth_death
+#print axioms Virial.RandomMatching.Connected.jump_death
+#print axioms Virial.RandomMatching.Connected.jump_covariance
+
 #print axioms Virial.RandomMatching.Connected.port_loss
 #print axioms Virial.RandomMatching.Connected.balance_exact
 #print axioms Virial.RandomMatching.Connected.two_sided

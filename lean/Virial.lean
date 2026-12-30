@@ -614,3 +614,4 @@ import Virial.RandomWitnessFamily
 import Virial.RandomConnectedBalance
 import Virial.RandomConnectedFilter
 import Virial.RandomConnectedTaylor
+import Virial.RandomConnectedPlant
