@@ -8,6 +8,13 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.two_sided
 #print axioms Virial.RandomMatching.Connected.geometric_bound
 #print axioms Virial.RandomMatching.Connected.overlap_bound
+#print axioms Virial.RandomMatching.Connected.kill_affine
+#print axioms Virial.RandomMatching.Connected.keep_quadratic
+#print axioms Virial.RandomMatching.Connected.leading_ne
+#print axioms Virial.RandomMatching.Connected.stem_step
+#print axioms Virial.RandomMatching.Connected.stem_twice
+#print axioms Virial.RandomMatching.Connected.stem_bound
+#print axioms Virial.RandomMatching.Connected.filtered_bound
 
 #print axioms Virial.RandomMatching.Witness.cospectral
 #print axioms Virial.RandomMatching.Witness.spectrum_cover

@@ -75,7 +75,7 @@ The constant does not grow with the number of allowed intersections. -/
 theorem geometric_bound {z : ℝ} (hz : 0 ≤ z) (hu : z < 1) (m : ℕ) :
     ∑ r ∈ range m, z^r ≤ (1-z)⁻¹ := by
   induction m with
-  | zero => simp; exact inv_nonneg.mpr (sub_nonneg.mpr hu.le)
+  | zero => simp [hu.le]
   | succ m ih =>
     rw [sum_range_succ']
     simp only [pow_succ, ← sum_mul, pow_zero]
