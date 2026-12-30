@@ -204,6 +204,9 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Window.right_suffices
 #print axioms Virial.RandomMatching.Connected.Window.norm_transfer
 #print axioms Virial.RandomMatching.Connected.Window.same_parameter
+#print axioms Virial.RandomMatching.Connected.Window.lift_fibres
+#print axioms Virial.RandomMatching.Connected.Window.lift_type
+#print axioms Virial.RandomMatching.Connected.Window.lift_mixing
 
 #print axioms Virial.RandomMatching.Connected.Route.mem_plans
 #print axioms Virial.RandomMatching.Connected.Route.expand
