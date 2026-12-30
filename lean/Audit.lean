@@ -170,6 +170,13 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Window.ratio_one
 #print axioms Virial.RandomMatching.Connected.Window.joint_ratio
 #print axioms Virial.RandomMatching.Connected.Window.simple_transfer
+#print axioms Virial.RandomMatching.Connected.Window.half_phase
+#print axioms Virial.RandomMatching.Connected.Window.toss_factor
+#print axioms Virial.RandomMatching.Connected.Window.fair_decay
+#print axioms Virial.RandomMatching.Connected.Window.word_domain
+#print axioms Virial.RandomMatching.Connected.Window.word_size
+#print axioms Virial.RandomMatching.Connected.Window.irregular_word
+#print axioms Virial.RandomMatching.Connected.Window.regular_many
 
 #print axioms Virial.RandomMatching.Connected.Route.mem_plans
 #print axioms Virial.RandomMatching.Connected.Route.expand

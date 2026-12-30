@@ -706,3 +706,5 @@ import Virial.RandomConnectedPoincareStep
 import Virial.RandomConnectedDriftBound
 import Virial.RandomConnectedCycleRates
 import Virial.RandomConnectedJointSimple
+import Virial.RandomConnectedOrbit
+import Virial.RandomConnectedRecordCost
