@@ -68,6 +68,7 @@ theorem ReadingBound.of_pieces (hP : Blocks P A) (ha : 0 < prob P a)
     unfold squareCost refreshed expectation
     refine sum_congr rfl fun p _ => ?_
     obtain ⟨w,_,hw⟩ := witness_of_prob ha
+    dsimp only
     rw [hs _ (force_fits a (consistent_of_fits hw) p)]
   rw [ht]
   exact hm.trans ((mul_le_mul_of_nonneg_left (sum_le_sum fun i _ => he i)

@@ -626,3 +626,4 @@ import Virial.RandomConnectedFork
 import Virial.RandomConnectedPieces
 import Virial.RandomConnectedPath
 import Virial.RandomConnectedRemainder
+import Virial.RandomConnectedSearch
