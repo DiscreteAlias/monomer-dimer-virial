@@ -34,7 +34,7 @@ theorem expand (d : ℕ) (f : Plan X → ℝ) :
   have hi : Function.Injective (fun a : (X × Bool) × Plan X => a.1 :: a.2) := by
     rintro ⟨x,a⟩ ⟨y,c⟩ h
     simpa using h
-  rw [plans,sum_image_of_injective _ hi,sum_product,Fintype.sum_prod_type]
+  rw [plans,sum_image hi.injOn,sum_product,Fintype.sum_prod_type]
 
 variable (T : X → Bool → X) (D : X → Law X)
 
@@ -53,6 +53,7 @@ def follow : X → Plan X → (X → ℝ) → ℝ
   | x, [], f => f x
   | _, (z,b)::a, f => (follow (T z b) a f + read T D (T z (!b)) a.length f) / 2
 
+omit [Fintype X] in
 theorem wt_nn (x : X) (a : Plan X) : 0 ≤ wt T D x a := by
   induction a generalizing x with
   | nil => simp [wt]
@@ -70,7 +71,7 @@ theorem read_step (x : X) (d : ℕ) (f : X → ℝ) :
   unfold read
   rw [expand,expectation]
   refine sum_congr rfl fun z _ => ?_
-  simp only [Fintype.sum_bool,wt,finish,← mul_assoc]
+  simp only [Fintype.sum_bool,wt,finish]
   simp only [mul_assoc, ← mul_sum]
   ring
 
@@ -87,7 +88,7 @@ theorem read_const (x : X) (d : ℕ) (c : ℝ) : read T D x d (fun _ => c) = c :
 
 theorem read_mono (x : X) (d : ℕ) {f g : X → ℝ} (h : ∀ z, f z ≤ g z) :
     read T D x d f ≤ read T D x d g :=
-  sum_le_sum fun a _ => mul_le_mul_of_nonneg_left (h _) (wt_nn _ _ _ _)
+  sum_le_sum fun _ _ => mul_le_mul_of_nonneg_left (h _) (wt_nn _ _ _ _)
 
 theorem read_le (x : X) (d : ℕ) {f : X → ℝ} {c : ℝ} (h : ∀ z, f z ≤ c) :
     read T D x d f ≤ c :=

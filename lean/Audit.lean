@@ -8,6 +8,22 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Route.read_step
 #print axioms Virial.RandomMatching.Connected.Route.read_const
 #print axioms Virial.RandomMatching.Connected.Route.follow_nn
+#print axioms Virial.RandomMatching.Connected.Route.fixed_avg
+#print axioms Virial.RandomMatching.Connected.Route.pin_step
+#print axioms Virial.RandomMatching.Connected.Route.after_split
+#print axioms Virial.RandomMatching.Connected.Route.common_prefix
+#print axioms Virial.RandomMatching.Connected.Route.return_bound
+#print axioms Virial.RandomMatching.Connected.Route.terminal_bound
+#print axioms Virial.RandomMatching.Connected.Route.two_arms
+#print axioms Virial.RandomMatching.Connected.Route.shared_cut
+#print axioms Virial.RandomMatching.Connected.Route.middle_bound
+#print axioms Virial.RandomMatching.Connected.Route.turn_inj
+#print axioms Virial.RandomMatching.Connected.Route.exits
+#print axioms Virial.RandomMatching.Connected.Route.mate_twice
+#print axioms Virial.RandomMatching.Connected.Route.price_lr
+#print axioms Virial.RandomMatching.Connected.Route.price_rl
+#print axioms Virial.RandomMatching.Connected.Route.draw_small
+#print axioms Virial.RandomMatching.Connected.Route.port_rare
 
 #print axioms Virial.RandomMatching.Connected.anchor_of_subset
 #print axioms Virial.RandomMatching.Connected.planted_left

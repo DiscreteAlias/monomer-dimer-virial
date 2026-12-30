@@ -635,3 +635,6 @@ import Virial.RandomConnectedCertificate
 import Virial.RandomConnectedComparison
 import Virial.RandomConnectedSlack
 import Virial.RandomConnectedRoutes
+import Virial.RandomConnectedClamp
+import Virial.RandomConnectedMiddle
+import Virial.RandomConnectedPorts
