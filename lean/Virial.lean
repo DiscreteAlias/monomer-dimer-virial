@@ -615,3 +615,4 @@ import Virial.RandomConnectedBalance
 import Virial.RandomConnectedFilter
 import Virial.RandomConnectedTaylor
 import Virial.RandomConnectedPlant
+import Virial.RandomConnectedTranscript

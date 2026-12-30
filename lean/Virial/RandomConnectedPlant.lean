@@ -37,7 +37,7 @@ theorem anchor_le (h : Anchor u a) (P : Law (Pairing n r)) : prob P a ≤ prob P
   refine sum_le_sum fun p _ => mul_le_mul_of_nonneg_left ?_ (P.nonneg p)
   by_cases hp : Fits a p
   · simp only [if_pos hp, if_pos (h p hp), le_refl]
-  · rw [if_neg hp]
+  · simp only [if_neg hp]
     split <;> norm_num
 
 /-- Joint kernel evaluated on any test of both pairings. -/

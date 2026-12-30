@@ -11,6 +11,13 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.pool_birth_death
 #print axioms Virial.RandomMatching.Connected.jump_death
 #print axioms Virial.RandomMatching.Connected.jump_covariance
+#print axioms Virial.RandomMatching.Connected.query_card
+#print axioms Virial.RandomMatching.Connected.record_fiber
+#print axioms Virial.RandomMatching.Connected.untouched
+#print axioms Virial.RandomMatching.Connected.frozen_targets
+#print axioms Virial.RandomMatching.Connected.rewire_eq
+#print axioms Virial.RandomMatching.Connected.rewire_mass
+#print axioms Virial.RandomMatching.Connected.transcript_transport
 
 #print axioms Virial.RandomMatching.Connected.port_loss
 #print axioms Virial.RandomMatching.Connected.balance_exact
