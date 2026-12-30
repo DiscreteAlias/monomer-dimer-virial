@@ -30,7 +30,9 @@ def extend (b : Bool) (x y : Stub n r) (a : Prescription n r) :=
 
 theorem extend_fits (b : Bool) (x y : Stub n r) (a : Prescription n r) (p : Pairing n r) :
     Fits (extend b x y a) p ↔ look b p x = y ∧ Fits a p := by
-  cases b <;> simp [Fits,extend,look,Equiv.symm_apply_eq,eq_comm]
+  cases b <;> simp [Fits,extend,look,eq_comm]
+  intro _
+  rw [Equiv.eq_symm_apply,eq_comm]
 
 theorem reads (b : Bool) (a : Prescription n r) (p q : Pairing n r)
     (h : ∀ y ∈ known b a, look b p y = look b q y) : present a p = present a q := by
@@ -76,6 +78,7 @@ theorem next_hit (hP : Blocks P A) (hn : 0 < n) (hA : 0 ≤ A)
     rw [sum_comm]
     refine sum_congr rfl fun p _ => ?_
     rw [← mul_sum]
+    dsimp only
     by_cases hx' : look b p x ∈ W
     · rw [if_pos hx',sum_eq_single_of_mem _ hx']
       · simp [present,extend_fits]
@@ -144,7 +147,7 @@ theorem script_mass (hP : Blocks P A) (hn : 0 < n) (hA : 0 ≤ A)
         · simp only [if_pos hy]
           exact le_add_of_nonneg_left (mul_nonneg (hp y) (by positivity))
         · simp only [if_neg hy,add_zero]
-          <;> rfl
+          rfl
       _ = prob P a * u^(t+1) + (∑ y ∈ W, p y) * u^t := by
         rw [sum_add_distrib,← sum_filter,filter_mem_eq_inter,univ_inter,
           ← sum_mul,← sum_mul]

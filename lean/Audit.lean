@@ -59,6 +59,10 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Search.split_query
 #print axioms Virial.RandomMatching.Connected.Search.next_hit
 #print axioms Virial.RandomMatching.Connected.Search.script_mass
+#print axioms Virial.RandomMatching.Connected.Search.cover_bound
+#print axioms Virial.RandomMatching.Connected.Search.refresh_eq
+#print axioms Virial.RandomMatching.Connected.Search.paired_bound
+#print axioms Virial.RandomMatching.Connected.Search.tally_second
 
 #print axioms Virial.RandomMatching.Connected.port_loss
 #print axioms Virial.RandomMatching.Connected.balance_exact
