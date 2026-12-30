@@ -711,3 +711,5 @@ import Virial.RandomConnectedRecordCost
 import Virial.RandomConnectedIrregular
 import Virial.RandomConnectedConvolution
 import Virial.RandomConnectedDyadic
+import Virial.RandomConnectedSpectrum
+import Virial.RandomConnectedPanel
