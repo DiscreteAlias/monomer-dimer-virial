@@ -623,3 +623,6 @@ import Virial.RandomConnectedDefects
 import Virial.RandomConnectedCenters
 import Virial.RandomConnectedEstimate
 import Virial.RandomConnectedFork
+import Virial.RandomConnectedPieces
+import Virial.RandomConnectedPath
+import Virial.RandomConnectedRemainder

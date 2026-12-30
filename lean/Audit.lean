@@ -45,6 +45,16 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.jump_estimate
 #print axioms Virial.RandomMatching.Connected.Fork.pair_bound
 #print axioms Virial.RandomMatching.Connected.Fork.energy_bound
+#print axioms Virial.RandomMatching.Connected.sum_sq_bound
+#print axioms Virial.RandomMatching.Connected.moment_sum
+#print axioms Virial.RandomMatching.Connected.bill_decomposition
+#print axioms Virial.RandomMatching.Connected.ReadingBound.of_square
+#print axioms Virial.RandomMatching.Connected.ReadingBound.of_pieces
+#print axioms Virial.RandomMatching.Connected.Fork.centered_moment
+#print axioms Virial.RandomMatching.Connected.Fork.path_bound
+#print axioms Virial.RandomMatching.Connected.Fork.critical_power
+#print axioms Virial.RandomMatching.Connected.remainder_bound
+#print axioms Virial.RandomMatching.Connected.averaged_remainder
 
 #print axioms Virial.RandomMatching.Connected.port_loss
 #print axioms Virial.RandomMatching.Connected.balance_exact
