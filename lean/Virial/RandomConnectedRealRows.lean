@@ -44,6 +44,7 @@ theorem proportions (hf : Fibres u (witness h) s)
   change |Noise.pop m i * pivotMass n - pi0 i| ≤ _
   rw [pivotMass,← div_eq_mul_inv,div_sub' (by positivity : (n:ℝ)*3 ≠ 0),abs_div,
     abs_of_pos (by positivity : (0:ℝ) < n*3),tolerance,div_le_div_iff₀ (by positivity) hp]
+  rw [mul_comm (pi0 i)] at he
   nlinarith only [mul_le_mul_of_nonneg_right he hp.le,mul_pos (by linarith : 0 < z) hp]
 
 theorem ratios (hf : Fibres u (witness h) s)
@@ -58,7 +59,7 @@ theorem ratios (hf : Fibres u (witness h) s)
   rw [tolerance,div_right_comm]
   apply div_le_div_of_nonneg_right _ hp.le
   norm_num [Noise.Stable.loss,Noise.Stable.coeff]
-  <;> linarith
+  linarith
 
 def masked (hp : ∀ i, v (p i) = u i) (D : EdgeSet n 3) : Mask n 67 :=
   ⟨Noise.markLabel u (Equiv.refl _) D,Noise.markLabel v p.symm D,p,Noise.marked_right hp D⟩

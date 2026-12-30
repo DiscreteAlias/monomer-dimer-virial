@@ -1,3 +1,4 @@
+import Virial.RandomConnectedPorts
 import Virial.RandomSimpleCyclesParity
 import Virial.RandomConnectedEstimate
 

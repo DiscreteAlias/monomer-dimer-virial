@@ -83,6 +83,15 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Window.add_right
 #print axioms Virial.RandomMatching.Connected.Window.old_rank
 #print axioms Virial.RandomMatching.Connected.Window.new_rank
+#print axioms Virial.RandomMatching.Connected.Window.end_fits
+#print axioms Virial.RandomMatching.Connected.Window.hits_length
+#print axioms Virial.RandomMatching.Connected.Window.marked_card
+#print axioms Virial.RandomMatching.Connected.Window.exposed_eq
+#print axioms Virial.RandomMatching.Connected.Window.hits_script
+#print axioms Virial.RandomMatching.Connected.Window.hits_tail
+#print axioms Virial.RandomMatching.Connected.Window.known_right
+#print axioms Virial.RandomMatching.Connected.Window.rank_step
+#print axioms Virial.RandomMatching.Connected.Window.end_rank
 
 #print axioms Virial.RandomMatching.Connected.Route.mem_plans
 #print axioms Virial.RandomMatching.Connected.Route.expand

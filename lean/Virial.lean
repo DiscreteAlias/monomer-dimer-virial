@@ -680,3 +680,6 @@ import Virial.RandomConnectedHorizon
 import Virial.RandomConnectedGoodMasks
 import Virial.RandomConnectedFrozenCode
 import Virial.RandomConnectedRecordRank
+import Virial.RandomConnectedExcursions
+import Virial.RandomConnectedExcursionTail
+import Virial.RandomConnectedExcursionRank
