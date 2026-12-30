@@ -92,6 +92,12 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Window.known_right
 #print axioms Virial.RandomMatching.Connected.Window.rank_step
 #print axioms Virial.RandomMatching.Connected.Window.end_rank
+#print axioms Virial.RandomMatching.Connected.Window.nested
+#print axioms Virial.RandomMatching.Connected.Window.ending
+#print axioms Virial.RandomMatching.Connected.Window.end_compare
+#print axioms Virial.RandomMatching.Connected.Window.charge_series
+#print axioms Virial.RandomMatching.Connected.Window.geom_two
+#print axioms Virial.RandomMatching.Connected.Window.charge_mass
 
 #print axioms Virial.RandomMatching.Connected.Route.mem_plans
 #print axioms Virial.RandomMatching.Connected.Route.expand
