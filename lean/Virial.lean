@@ -607,3 +607,4 @@ import Virial.RandomBicycleSlides
 import Virial.RandomBicycleRigid
 import Virial.RandomBicycleAssign
 import Virial.RandomBicycleClones
+import Virial.RandomWitnessSpectrum

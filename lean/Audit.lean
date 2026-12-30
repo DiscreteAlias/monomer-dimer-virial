@@ -3,6 +3,10 @@ import Lean.Util.CollectAxioms
 
 open Lean
 
+#print axioms Virial.RandomMatching.Witness.cospectral
+#print axioms Virial.RandomMatching.Witness.spectrum_cover
+#print axioms Virial.RandomMatching.Witness.klein_four
+
 -- Excess-one supports and overlap estimates.
 #print axioms Virial.RandomMatching.Bicycle.proper
 #print axioms Virial.RandomMatching.Bicycle.common_le
