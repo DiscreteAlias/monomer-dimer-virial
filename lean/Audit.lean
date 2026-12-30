@@ -43,6 +43,8 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.local_estimate
 #print axioms Virial.RandomMatching.Connected.allowance_bound
 #print axioms Virial.RandomMatching.Connected.jump_estimate
+#print axioms Virial.RandomMatching.Connected.Fork.pair_bound
+#print axioms Virial.RandomMatching.Connected.Fork.energy_bound
 
 #print axioms Virial.RandomMatching.Connected.port_loss
 #print axioms Virial.RandomMatching.Connected.balance_exact

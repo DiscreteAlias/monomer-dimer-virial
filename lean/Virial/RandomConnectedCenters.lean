@@ -51,7 +51,7 @@ theorem center_gap (i m : ℕ) (b : ℝ) :
 theorem gap_bound {i m : ℕ} {b : ℝ} (hb : 0 ≤ b)
     (hw : b ≤ ((2:ℝ)^m)^2) :
     (newCenter i m b - oldCenter i b)^2 ≤ (i:ℝ)^2 * b := by
-  rw [center_gap,neg_sq,inv_pow,mul_pow,inv_pow,← div_eq_mul_inv]
+  rw [center_gap,mul_pow,neg_sq,inv_pow,inv_pow,← div_eq_mul_inv]
   rw [div_le_iff₀ (by positivity : (0:ℝ) < ((2:ℝ)^m)^2)]
   calc
     _ ≤ (i:ℝ)^2 * b * b := by

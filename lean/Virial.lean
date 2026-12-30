@@ -622,3 +622,4 @@ import Virial.RandomConnectedReveal
 import Virial.RandomConnectedDefects
 import Virial.RandomConnectedCenters
 import Virial.RandomConnectedEstimate
+import Virial.RandomConnectedFork
