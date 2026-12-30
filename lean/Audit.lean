@@ -54,6 +54,15 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Window.turn_sum
 #print axioms Virial.RandomMatching.Connected.Window.pay_sum
 #print axioms Virial.RandomMatching.Connected.Window.port_table
+#print axioms Virial.RandomMatching.Connected.Window.Fibres.separated
+#print axioms Virial.RandomMatching.Connected.Window.Fibres.local_row
+#print axioms Virial.RandomMatching.Connected.Window.Fibres.table
+#print axioms Virial.RandomMatching.Connected.Window.Fibres.ideal
+#print axioms Virial.RandomMatching.Connected.Window.allowance
+#print axioms Virial.RandomMatching.Connected.Window.proportions
+#print axioms Virial.RandomMatching.Connected.Window.ratios
+#print axioms Virial.RandomMatching.Connected.Window.both_rows
+#print axioms Virial.RandomMatching.Connected.Window.sampled
 
 #print axioms Virial.RandomMatching.Connected.Route.mem_plans
 #print axioms Virial.RandomMatching.Connected.Route.expand

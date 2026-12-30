@@ -673,3 +673,6 @@ import Virial.RandomConnectedIdealGrowth
 import Virial.RandomConnectedTurnTable
 import Virial.RandomConnectedWitnessMixing
 import Virial.RandomConnectedCubicTable
+import Virial.RandomConnectedFibreTable
+import Virial.RandomConnectedRealRows
+import Virial.RandomConnectedSampled
