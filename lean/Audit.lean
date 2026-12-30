@@ -3,6 +3,12 @@ import Lean.Util.CollectAxioms
 
 open Lean
 
+#print axioms Virial.RandomMatching.Connected.Route.mem_plans
+#print axioms Virial.RandomMatching.Connected.Route.expand
+#print axioms Virial.RandomMatching.Connected.Route.read_step
+#print axioms Virial.RandomMatching.Connected.Route.read_const
+#print axioms Virial.RandomMatching.Connected.Route.follow_nn
+
 #print axioms Virial.RandomMatching.Connected.anchor_of_subset
 #print axioms Virial.RandomMatching.Connected.planted_left
 #print axioms Virial.RandomMatching.Connected.planted_right

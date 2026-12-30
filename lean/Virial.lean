@@ -634,3 +634,4 @@ import Virial.RandomConnectedPrices
 import Virial.RandomConnectedCertificate
 import Virial.RandomConnectedComparison
 import Virial.RandomConnectedSlack
+import Virial.RandomConnectedRoutes
