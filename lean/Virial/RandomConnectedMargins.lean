@@ -1,4 +1,5 @@
 import Virial.RandomConnectedTreeMoment
+import Virial.RandomConnectedPorts
 import Virial.RandomNoiseTotals
 
 /-!

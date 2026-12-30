@@ -17,29 +17,11 @@ open Residual
 variable {n d u v : ℕ} {x y : Port n} {F : Prescription n 3}
     {B : Mask n d} {H : ℝ} {a b : Arm n}
 
-abbrev Duo (n : ℕ) := Arm n × Arm n
-
-def scripts (n u v : ℕ) := plans (Port n) u ×ˢ plans (Port n) v
-
-def family (F : Prescription n 3) (W : Finset (Bool × Fin n)) (x y : Port n) (u v : ℕ) :=
-  (scripts n u v).filter fun i => Legal F x y i.1 i.2 ∧
-    ∀ j ∈ i.1 ++ i.2, vertex j.1 ∉ W
-
-def code (x y : Port n) (i : Duo n) := path x y i.1 i.2
-
-def mass (D : Port n → Law (Port n)) (x y : Port n) (i : Duo n) :=
-  wt turn D x i.1 * wt turn D y i.2
-
-def close (D : Port n → Law (Port n)) (i j : Port n) := (D i).mass j
-
 theorem sum_fee (D : Port n → Law (Port n)) (x y : Port n) (u v : ℕ) :
     ∑ i ∈ scripts n u v, fee D x y i.1 i.2 = join turn D x y u v (close D) := by
   unfold scripts join
   rw [sum_product]
   simp only [fee,read,close,mul_sum,mul_assoc]
-
-theorem length_pair {i : Duo n} (h : i ∈ scripts n u v) : i.1.length = u ∧ i.2.length = v :=
-  ⟨mem_plans.mp (mem_product.mp h).1,mem_plans.mp (mem_product.mp h).2⟩
 
 theorem pins_bound (p : Pairing n 3) (x y : Port n) (a b : Arm n) :
     (used p x y a b).card ≤ 2*(a.length + b.length + 1) := by

@@ -46,21 +46,7 @@ theorem single_le (B : Mask n d) (hl : Legal F x y a b) :
   rw [Residual.price,dif_neg h]
   exact mul_nonneg (by positivity) (fee_nn _ _ _ _ _)
 
-def twoWords (B : Mask n d) (F : Prescription n 3) (W : Finset (Bool × Fin n))
-    (x y : Port n) (u v : ℕ) :=
-  ∑ i ∈ family F W x y u v, ∑ j ∈ family F W x y u v,
-    Residual.price B.left B.right F (code x y i ++ code x y j)
-
-def oneWord (B : Mask n d) (F : Prescription n 3) (W : Finset (Bool × Fin n))
-    (x y : Port n) (u v : ℕ) :=
-  ∑ i ∈ family F W x y u v, Residual.price B.left B.right F (code x y i)
-
 def delta (u v : ℕ) (H : ℝ) := toll u v (hazard u v H) H
-
-def raw (T : X → Bool → X) (D : X → Law X) (x y : X)
-    (u v : ℕ) (g : X → X → ℝ) :=
-  ∑ a ∈ plans X u, ∑ b ∈ plans X v,
-    wt T D x a * wt T D y b * g (finish T x a) (finish T y b) * replay T D x y a b g
 
 theorem enumerate (hH : 0 ≤ H) (hu : ∀ r s, (draw B r).mass s ≤ H)
     (F : Prescription n 3) (W : Finset (Bool × Fin n)) (x y : Port n) (u v : ℕ) :

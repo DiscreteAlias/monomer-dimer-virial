@@ -120,6 +120,31 @@ theorem arm_ports (x : Port n) (a : Arm n) (z : Port n)
     · exact Or.inr ⟨_,List.mem_cons_self ..,Or.inr h'⟩
     · exact Or.inr ⟨e,List.mem_cons_of_mem _ he,hr⟩
 
+abbrev Duo (n : ℕ) := Arm n × Arm n
+
+def scripts (n u v : ℕ) := plans (Port n) u ×ˢ plans (Port n) v
+
+def family (F : Prescription n 3) (W : Finset (Bool × Fin n)) (x y : Port n) (u v : ℕ) :=
+  (scripts n u v).filter fun i => Legal F x y i.1 i.2 ∧
+    ∀ j ∈ i.1 ++ i.2, vertex j.1 ∉ W
+
+def code (x y : Port n) (i : Duo n) := path x y i.1 i.2
+
+def mass (D : Port n → Law (Port n)) (x y : Port n) (i : Duo n) :=
+  wt turn D x i.1 * wt turn D y i.2
+
+theorem length_pair {i : Duo n} (h : i ∈ scripts n u v) : i.1.length = u ∧ i.2.length = v :=
+  ⟨mem_plans.mp (mem_product.mp h).1,mem_plans.mp (mem_product.mp h).2⟩
+
+def twoWords (B : Mask n d) (F : Prescription n 3) (W : Finset (Bool × Fin n))
+    (x y : Port n) (u v : ℕ) :=
+  ∑ i ∈ family F W x y u v, ∑ j ∈ family F W x y u v,
+    Residual.price B.left B.right F (code x y i ++ code x y j)
+
+def oneWord (B : Mask n d) (F : Prescription n 3) (W : Finset (Bool × Fin n))
+    (x y : Port n) (u v : ℕ) :=
+  ∑ i ∈ family F W x y u v, Residual.price B.left B.right F (code x y i)
+
 def used (p : Pairing n 3) (x y : Port n) (a b : Arm n) :=
   pins p (Residual.sources (path x y a b))
 

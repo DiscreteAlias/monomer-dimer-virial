@@ -54,6 +54,7 @@ theorem agree_held (B : Mask n d) (hp : Fits U p) (hq : Fits U q) :
         (sources U).image (fun i => (true,q i)) := by
       apply image_congr
       intro i hi
+      dsimp only
       rw [he i hi]
     rw [ht]
   funext x

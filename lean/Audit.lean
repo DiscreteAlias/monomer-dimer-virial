@@ -70,6 +70,17 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Route.center_score
 #print axioms Virial.RandomMatching.Connected.Route.raw_mono
 #print axioms Virial.RandomMatching.Connected.Route.energy_comparison
+#print axioms Virial.RandomMatching.Connected.Route.on_support
+#print axioms Virial.RandomMatching.Connected.Route.single_expansion
+#print axioms Virial.RandomMatching.Connected.Route.deficit_eq
+#print axioms Virial.RandomMatching.Connected.Route.deficit_le
+#print axioms Virial.RandomMatching.Connected.Route.unroll
+#print axioms Virial.RandomMatching.Connected.Route.occurrences
+#print axioms Virial.RandomMatching.Connected.Route.word_length
+#print axioms Virial.RandomMatching.Connected.Route.moment_sandwich
+#print axioms Virial.RandomMatching.Connected.Route.one_cap
+#print axioms Virial.RandomMatching.Connected.Route.raw_cap
+#print axioms Virial.RandomMatching.Connected.Route.conditional_square
 
 #print axioms Virial.RandomMatching.Connected.anchor_of_subset
 #print axioms Virial.RandomMatching.Connected.planted_left

@@ -1,4 +1,3 @@
-import Virial.RandomConnectedEnumerate
 import Virial.RandomConnectedRouteFork
 
 /-!

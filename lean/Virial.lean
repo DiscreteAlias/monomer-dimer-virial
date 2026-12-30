@@ -649,3 +649,6 @@ import Virial.RandomConnectedTreeMoment
 import Virial.RandomConnectedRouteRate
 import Virial.RandomConnectedMargins
 import Virial.RandomConnectedSharedEnergy
+import Virial.RandomConnectedRejected
+import Virial.RandomConnectedPhysicalMoment
+import Virial.RandomConnectedPathSquare

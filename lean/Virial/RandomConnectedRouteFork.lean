@@ -14,6 +14,11 @@ variable {X : Type} [Fintype X]
 
 variable (T : X → Bool → X) (D : X → Law X)
 
+def raw (T : X → Bool → X) (D : X → Law X) (x y : X)
+    (u v : ℕ) (g : X → X → ℝ) :=
+  ∑ a ∈ plans X u, ∑ b ∈ plans X v,
+    wt T D x a * wt T D y b * g (finish T x a) (finish T y b) * replay T D x y a b g
+
 def kernel (x : X) : Law (X × X) :=
   Noise.mix (D x) fun z => fixed (T z false,T z true)
 

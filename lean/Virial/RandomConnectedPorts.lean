@@ -47,6 +47,8 @@ structure Mask (n d : ℕ) where
 
 variable (B : Mask n d)
 
+def close (D : Port n → Law (Port n)) (i j : Port n) := (D i).mass j
+
 def shade (z : Port n) := if z.1 then B.right z.2 else B.left z.2
 
 def pool (x : Port n) := univ.filter (fun z : Port n => z.1 ≠ x.1 ∧ shade B z = shade B x)
