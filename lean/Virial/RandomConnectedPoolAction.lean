@@ -23,19 +23,22 @@ def keptMean (f : Label → ℝ) := (∑ i : E, f i.succ)/66
 def baseMean (f : Label → ℝ) := retention*keptMean f + (1-retention)*f 0
 def diff (f : Label → ℝ) (e : E) := f e.succ - keptMean f
 def atom (i j : Label) : ℝ := if j = i then 1 else 0
+def table {n : ℕ} (B : Mask n 67) (x : Port n) (i : Label) :=
+  average B (fun s => atom i s.2) (sector B x)
+
 def pi0 (i : Label) := baseMean (atom i)
 def initial (i j : Label) := atom i j - pi0 i
 
 theorem sum_diff (f : Label → ℝ) : ∑ e, diff f e = 0 := by
   simp [diff,keptMean,sum_sub_distrib,E]
-  <;> ring
+  ring
 
 theorem pi_values : pi0 0 = 1-retention ∧ ∀ i : E, pi0 i.succ = retention/66 := by
   constructor
   · simp [pi0,baseMean,keptMean,atom]
   intro i
-  simp [pi0,baseMean,keptMean,atom]
-  <;> ring
+  simp [pi0,baseMean,keptMean,atom,Ne.symm (Fin.succ_ne_zero i)]
+  ring
 
 theorem start_small (i j : Label) : |initial i j| ≤ 1 := by
   have h : 0 ≤ pi0 i ∧ pi0 i ≤ 1 := by
@@ -67,7 +70,7 @@ def idealStep (G : Layout) (s : Bool) (f : Label → ℝ) (i : Label) :=
 theorem branch_shift (G : Layout) (s : Bool) (f : E → ℝ) (c : ℝ) (e : E) :
     branch G s (fun i => f i - c) e = branch G s f e - 2*c := by
   simp [branch,liftRow,gather,sum_sub_distrib,F]
-  <;> ring
+  ring
 
 theorem ideal_rows (G : Layout) (s : Bool) (f : Label → ℝ) :
     idealStep G s f 0 = baseMean f ∧

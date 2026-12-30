@@ -671,3 +671,5 @@ import Virial.RandomConnectedExponent
 import Virial.RandomConnectedPoolAction
 import Virial.RandomConnectedIdealGrowth
 import Virial.RandomConnectedTurnTable
+import Virial.RandomConnectedWitnessMixing
+import Virial.RandomConnectedCubicTable

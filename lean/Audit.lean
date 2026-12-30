@@ -48,6 +48,12 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Window.actual_table
 #print axioms Virial.RandomMatching.Connected.Window.target_table
 #print axioms Virial.RandomMatching.Connected.Window.one_turn
+#print axioms Virial.RandomMatching.Connected.Window.witness_mixed
+#print axioms Virial.RandomMatching.Connected.Window.witness_path
+#print axioms Virial.RandomMatching.Connected.Window.choice_bijective
+#print axioms Virial.RandomMatching.Connected.Window.turn_sum
+#print axioms Virial.RandomMatching.Connected.Window.pay_sum
+#print axioms Virial.RandomMatching.Connected.Window.port_table
 
 #print axioms Virial.RandomMatching.Connected.Route.mem_plans
 #print axioms Virial.RandomMatching.Connected.Route.expand

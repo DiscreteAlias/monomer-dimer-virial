@@ -13,9 +13,6 @@ namespace Window
 
 variable {n : ℕ} {B : Mask n 67} {h : Bool} {δ : ℝ}
 
-def table (B : Mask n 67) (x : Port n) (i : Label) :=
-  average B (fun s => atom i s.2) (sector B x)
-
 def target (h : Bool) (s : Bool) (a i : Label) :=
   idealStep (witness h) (!s) (atom i) a
 
