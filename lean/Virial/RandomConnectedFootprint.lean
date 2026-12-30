@@ -42,7 +42,7 @@ theorem record_eq (ha : Fits a p) (x : Port n) :
       rw [known_right ha] at hx
       obtain ⟨y,hy,rfl⟩ := mem_image.mp hx
       simpa [sourceOf] using hy
-  rcases x with ⟨_|_,x⟩ <;> simp [sourceOf,known,extend,look,start]
+  rcases x with ⟨_|_,x⟩ <;> simp [sourceOf,known,Search.extend,look,start]
 
 theorem trail_sub (ha : Fits a p) (x : Port n) (l : List Bool) :
     known false (endList p a x l) = known false a ∪ trail p x l := by

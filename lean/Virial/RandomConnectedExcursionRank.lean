@@ -33,9 +33,9 @@ theorem rank_step {d : ℕ} (ha : Fits a p) (hc : coded p (known false a) d)
   · simpa only [record,feeHit,hx,if_true,not_true_eq_false,false_and,if_false,Nat.add_zero] using hc
   simp only [record,feeHit,hx,if_false,not_false_eq_true,true_and]
   rcases x with ⟨_|_,x⟩
-  · have he : known false (extend false x (p x) a) = insert x (known false a) := by
-      simp [known,extend,start]
-    change coded p (known false (extend false x (p x) a)) (d + if p x ∈ marked a false then 1 else 0)
+  · have he : known false (Search.extend false x (p x) a) = insert x (known false a) := by
+      simp [known,Search.extend,start]
+    change coded p (known false (Search.extend false x (p x) a)) (d + if p x ∈ marked a false then 1 else 0)
     rw [he]
     split
     · exact coded_hit hc x
@@ -45,9 +45,9 @@ theorem rank_step {d : ℕ} (ha : Fits a p) (hc : coded p (known false a) d)
       apply hh
       rw [marked,Bool.not_false,known_right ha]
       exact mem_product.mpr ⟨hr,mem_univ _⟩
-  have he : known false (extend true x (p.symm x) a) =
-      insert (p.symm x) (known false a) := by simp [known,extend,start]
-  change coded p (known false (extend true x (p.symm x) a))
+  have he : known false (Search.extend true x (p.symm x) a) =
+      insert (p.symm x) (known false a) := by simp [known,Search.extend,start]
+  change coded p (known false (Search.extend true x (p.symm x) a))
     (d + if p.symm x ∈ marked a true then 1 else 0)
   rw [he]
   split

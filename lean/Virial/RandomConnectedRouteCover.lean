@@ -67,7 +67,7 @@ theorem end_length (p : Pairing n 3) (a : Prescription n 3) (x : Port n) (l : Li
     rw [endList,List.length_cons]
     apply (ih _ _).trans
     unfold record
-    split <;> simp only [extend,List.length_cons] <;> omega
+    split <;> simp only [Search.extend,List.length_cons] <;> omega
 
 end Window
 end Virial.RandomMatching.Connected

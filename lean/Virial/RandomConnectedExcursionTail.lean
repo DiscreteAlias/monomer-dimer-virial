@@ -35,8 +35,8 @@ theorem hits_script (hA : 0 ≤ A) (hk : A*k ≤ n)
     | zero => exact Script.stop (by intro p hp; simpa using hz p hp)
     | succ t =>
       rw [List.length_cons] at hb ⊢
-      have hlen (y) : 3*((extend x.1 x.2 y a).length + l.length) ≤ k := by
-        simp only [extend,List.length_cons]
+      have hlen (y) : 3*((Search.extend x.1 x.2 y a).length + l.length) ≤ k := by
+        simp only [Search.extend,List.length_cons]
         omega
       by_cases hx : x.2 ∈ known x.1 a
       · by_cases hp : ∃ p, Fits a p
@@ -58,7 +58,7 @@ theorem hits_script (hA : 0 ≤ A) (hk : A*k ≤ n)
       obtain ⟨he,hq'⟩ := (extend_fits ..).mp hq
       have hh := hz q hq'
       by_cases hy : y ∈ marked a x.1
-      · simpa [hits,he,feeHit,record,hx,hy,Nat.add_comm] using hh
+      · simpa [hits,he,feeHit,record,hx,hy,Nat.one_add] using hh
       simpa [hits,he,feeHit,record,hx,hy] using hh
 
 
