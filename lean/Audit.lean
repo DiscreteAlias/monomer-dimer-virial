@@ -199,6 +199,11 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Window.regular_word
 #print axioms Virial.RandomMatching.Connected.Window.regular_local
 #print axioms Virial.RandomMatching.Connected.Window.jump_rate
+#print axioms Virial.RandomMatching.Connected.Window.switch_rows
+#print axioms Virial.RandomMatching.Connected.Window.common_gram
+#print axioms Virial.RandomMatching.Connected.Window.right_suffices
+#print axioms Virial.RandomMatching.Connected.Window.norm_transfer
+#print axioms Virial.RandomMatching.Connected.Window.same_parameter
 
 #print axioms Virial.RandomMatching.Connected.Route.mem_plans
 #print axioms Virial.RandomMatching.Connected.Route.expand

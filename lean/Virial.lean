@@ -716,3 +716,4 @@ import Virial.RandomConnectedPanel
 import Virial.RandomConnectedJointClosure
 import Virial.RandomConnectedRegular
 import Virial.RandomConnectedJumpRate
+import Virial.RandomConnectedSharedNorm
