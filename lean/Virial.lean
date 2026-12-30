@@ -668,3 +668,5 @@ import Virial.RandomConnectedLayouts
 import Virial.RandomConnectedMargin
 import Virial.RandomConnectedCleanTurns
 import Virial.RandomConnectedExponent
+import Virial.RandomConnectedPoolAction
+import Virial.RandomConnectedIdealGrowth

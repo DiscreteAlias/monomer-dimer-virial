@@ -33,6 +33,17 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Window.beta_spec
 #print axioms Virial.RandomMatching.Connected.Window.growth_bounds
 #print axioms Virial.RandomMatching.Connected.Window.witness_clean
+#print axioms Virial.RandomMatching.Connected.Window.sum_diff
+#print axioms Virial.RandomMatching.Connected.Window.pi_values
+#print axioms Virial.RandomMatching.Connected.Window.start_small
+#print axioms Virial.RandomMatching.Connected.Window.seed_small
+#print axioms Virial.RandomMatching.Connected.Window.branch_shift
+#print axioms Virial.RandomMatching.Connected.Window.ideal_rows
+#print axioms Virial.RandomMatching.Connected.Window.start_stats
+#print axioms Virial.RandomMatching.Connected.Window.mean_step
+#print axioms Virial.RandomMatching.Connected.Window.ideal_decomposition
+#print axioms Virial.RandomMatching.Connected.Window.ideal_exact
+#print axioms Virial.RandomMatching.Connected.Window.ideal_decay
 
 #print axioms Virial.RandomMatching.Connected.Route.mem_plans
 #print axioms Virial.RandomMatching.Connected.Route.expand
