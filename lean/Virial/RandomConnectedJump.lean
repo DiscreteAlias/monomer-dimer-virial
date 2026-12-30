@@ -40,7 +40,7 @@ theorem jump_local (w p : Pairing n r) (s : EdgeSet n r) (i j : Fin m) :
       (((circuits q (lengthOf j)).filter (Disjoint U)).card : ℝ) + touching U j q := by
     have h : ((circuits q (lengthOf j)).filter (Disjoint U)).card +
         ((circuits q (lengthOf j)).filter fun t => ¬ Disjoint U t).card =
-        Lift.counts q m j := card_filter_add_card_filter_not _ _
+        Lift.counts q m j := card_filter_add_card_filter_not _
     unfold touching
     exact_mod_cast h.symm
   unfold jump
@@ -67,9 +67,9 @@ theorem transcript_tower (hP : Blocks P A) (w : Pairing n r) (s : EdgeSet n r)
     rw [sum_comm (s := B)]
     refine sum_congr rfl fun q _ => ?_
     rw [sum_eq_single_of_mem (R q) (mem_image_of_mem _ (mem_univ q))]
-    · rw [if_pos (word_self _ _)]
+    · simp only [if_pos (show Fits (R q) q from word_self _ _)]
     · intro a ha hne
-      rw [if_neg (fun h => hne ((hf a ha q).mp h).symm),mul_zero]
+      simp only [if_neg (fun h => hne ((hf a ha q).mp h).symm),mul_zero]
   rw [parts,parts f]
   refine sum_congr rfl fun a ha => ?_
   rw [force_condition hP a f]

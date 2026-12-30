@@ -29,6 +29,12 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.first_reading
 #print axioms Virial.RandomMatching.Connected.second_reading
 #print axioms Virial.RandomMatching.Connected.square_reading
+#print axioms Virial.RandomMatching.Connected.backwards_blocks
+#print axioms Virial.RandomMatching.Connected.adaptive_hit
+#print axioms Virial.RandomMatching.Connected.deficit_insert
+#print axioms Virial.RandomMatching.Connected.tilt_step
+#print axioms Virial.RandomMatching.Connected.tilt_bound
+#print axioms Virial.RandomMatching.Connected.defect_bound
 
 #print axioms Virial.RandomMatching.Connected.port_loss
 #print axioms Virial.RandomMatching.Connected.balance_exact

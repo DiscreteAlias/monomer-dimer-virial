@@ -618,3 +618,5 @@ import Virial.RandomConnectedPlant
 import Virial.RandomConnectedTranscript
 import Virial.RandomConnectedJump
 import Virial.RandomConnectedReadings
+import Virial.RandomConnectedReveal
+import Virial.RandomConnectedDefects
