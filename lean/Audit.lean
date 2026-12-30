@@ -98,6 +98,13 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Window.charge_series
 #print axioms Virial.RandomMatching.Connected.Window.geom_two
 #print axioms Virial.RandomMatching.Connected.Window.charge_mass
+#print axioms Virial.RandomMatching.Connected.Window.half_depth
+#print axioms Virial.RandomMatching.Connected.Window.sampled_path
+#print axioms Virial.RandomMatching.Connected.Window.record_fits
+#print axioms Virial.RandomMatching.Connected.Window.record_eq
+#print axioms Virial.RandomMatching.Connected.Window.trail_sub
+#print axioms Virial.RandomMatching.Connected.Window.peel
+#print axioms Virial.RandomMatching.Connected.Window.no_hit
 
 #print axioms Virial.RandomMatching.Connected.Route.mem_plans
 #print axioms Virial.RandomMatching.Connected.Route.expand

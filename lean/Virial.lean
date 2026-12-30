@@ -685,3 +685,5 @@ import Virial.RandomConnectedExcursionTail
 import Virial.RandomConnectedExcursionRank
 import Virial.RandomConnectedEndMass
 import Virial.RandomConnectedHitWeight
+import Virial.RandomConnectedSamplePath
+import Virial.RandomConnectedFootprint
