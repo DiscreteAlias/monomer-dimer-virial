@@ -139,7 +139,10 @@ theorem signed_taylor (f : (ι → ℕ) → ℝ) (c : ι → ℝ) (x y : ι → 
     ring
   rw [he,spanCost_sum] at ht
   refine ht.trans_eq ?_
-  rw [sq, ← mul_assoc, spanCost_sum, mul_sum]
-  exact sum_congr rfl (fun i _ => by ring)
+  rw [sq, ← mul_assoc, spanCost_sum]
+  conv_rhs => rw [mul_sum]
+  refine sum_congr rfl ?_
+  intro i _
+  ring
 
 end Virial.RandomMatching.Connected
