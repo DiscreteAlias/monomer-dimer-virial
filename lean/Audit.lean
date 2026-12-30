@@ -18,6 +18,8 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.spanCost_sum
 #print axioms Virial.RandomMatching.Connected.box_bound
 #print axioms Virial.RandomMatching.Connected.signed_taylor
+#print axioms Virial.RandomMatching.Connected.regression_bound
+#print axioms Virial.RandomMatching.Connected.signed_mean
 
 #print axioms Virial.RandomMatching.Witness.cospectral
 #print axioms Virial.RandomMatching.Witness.spectrum_cover

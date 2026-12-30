@@ -27,6 +27,7 @@ theorem bump_cost (c : ι → ℝ) (x : ι → ℕ) (i : ι) :
     linearCost c (bump x i) = linearCost c x + c i := by
   simp [linearCost, bump, add_mul, ite_mul, sum_add_distrib]
 
+omit [DecidableEq ι] in
 theorem spanCost_sum (c : ι → ℝ) (x y : ι → ℕ) :
     spanCost c x y = ∑ i, |(y i : ℝ) - x i| * c i := by
   unfold spanCost linearCost
@@ -144,5 +145,62 @@ theorem signed_taylor (f : (ι → ℕ) → ℝ) (c : ι → ℝ) (x y : ι → 
   refine sum_congr rfl ?_
   intro i _
   ring
+
+/-- Average over all prescribed jumps before taking the absolute value of
+the linear part. The weights need not sum to one. -/
+theorem regression_bound {Θ : Type} [Fintype Θ]
+    (p : Θ → ℝ) (hp : ∀ t, 0 ≤ p t)
+    (f : (ι → ℕ) → ℝ) (c : ι → ℝ) (x : ι → ℕ) (y : Θ → ι → ℕ)
+    (hc : ∀ i, 0 ≤ c i) {B : ℝ} (hB : 0 ≤ B)
+    (h : ∀ z i j, |diff (diff f i) j z| ≤ B * c i * c j) :
+    |(∑ t, p t * (f (y t) - f x)) -
+      ∑ i, (∑ t, p t * ((y t i : ℝ) - x i)) * diff f i x| ≤
+      B * ∑ t, p t * (spanCost c x (y t))^2 := by
+  simp only [sum_mul]
+  rw [sum_comm (f := fun i t => p t * ((y t i : ℝ) - x i) * diff f i x),
+    ← sum_sub_distrib, mul_sum]
+  refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum ?_)
+  intro t _
+  have ht := mul_le_mul_of_nonneg_left (signed_taylor f c x (y t) hc hB h) (hp t)
+  rw [← abs_of_nonneg (hp t), ← abs_mul] at ht
+  simp only [abs_of_nonneg (hp t)] at ht
+  refine le_trans (le_of_eq ?_) (ht.trans_eq (by ring))
+  congr 1
+  simp only [mul_sub, mul_sum, mul_assoc]
+
+/-- An unnormalized size-bias identity. The hypothesis equates each
+planted mean, with its shift restored, to the mean on that occurrence.
+The right side is a covariance less the diagonal correction. -/
+theorem signed_mean {Ω Θ : Type} [Fintype Ω] [Fintype Θ]
+    (q : Ω → ℝ) (p : Θ → ℝ) (occ : Θ → Ω → ℝ)
+    (v : Ω → ℝ) (y : Ω → Θ → ℝ) (shift : ℝ)
+    (hq : ∑ o, q o = 1)
+    (h : ∀ t, p t * (∑ o, q o * (y o t + shift)) =
+      ∑ o, q o * (occ t o * v o)) :
+    (∑ o, q o * ∑ t, p t * (y o t - v o)) =
+      (∑ o, q o * ((∑ t, occ t o) * v o)) -
+      (∑ t, p t) * (∑ o, q o * v o) - (∑ t, p t) * shift := by
+  have hs (t : Θ) : (∑ o, q o * (p t * (y o t - v o))) =
+      (∑ o, q o * (occ t o * v o)) - p t * (∑ o, q o * v o) - p t * shift := by
+    rw [← h t]
+    calc
+      _ = p t * (∑ o, q o * (y o t + shift)) -
+          p t * (∑ o, q o * v o) - p t * shift * (∑ o, q o) := by
+            simp only [mul_sum, ← sum_sub_distrib]
+            refine sum_congr rfl ?_
+            intro o _
+            ring
+      _ = _ := by rw [hq, mul_one]
+  calc
+    _ = ∑ t, ∑ o, q o * (p t * (y o t - v o)) := by
+      simp only [mul_sum]
+      rw [sum_comm]
+    _ = (∑ t, ∑ o, q o * (occ t o * v o)) -
+        (∑ t, p t) * (∑ o, q o * v o) - (∑ t, p t) * shift := by
+      simp_rw [hs]
+      simp only [sum_sub_distrib, sum_mul]
+    _ = _ := by
+      rw [sum_comm]
+      simp only [sum_mul, mul_sum]
 
 end Virial.RandomMatching.Connected
