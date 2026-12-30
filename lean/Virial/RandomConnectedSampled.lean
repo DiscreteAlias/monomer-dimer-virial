@@ -41,7 +41,7 @@ theorem sampled (hu : Fibres u (witness h) false) (hv : Fibres v (witness h) tru
     (zero_lt_one.trans_le hz) hu.separated (Equiv.refl _)
   have hy := Noise.accuracy positive unit (by decide : 3 ≤ 3) hn
     (zero_lt_one.trans_le hz) hv.separated p.symm
-  refine le_trans ?_ ((add_le_add hx hy).trans_eq (by unfold failure; norm_num <;> ring))
+  refine le_trans ?_ ((add_le_add hx hy).trans_eq (by unfold failure; norm_num; ring))
   refine (Noise.supported_mono _ ?_).trans (error_union _ (Set.Subset.refl _))
   intro S hS hbad
   by_contra he

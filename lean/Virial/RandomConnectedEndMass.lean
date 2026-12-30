@@ -22,7 +22,6 @@ theorem nested (p : Pairing n 3) (a : Prescription n 3) (x : Port n) (r : List B
   | nil => exact h
   | cons c r ih =>
     rw [endList] at h
-    dsimp only at h
     have hb := ih (a := _) (x := _) h
     unfold record at hb
     split at hb
@@ -44,7 +43,6 @@ theorem ending (ha : Fits a p) (x : Port n) (r : List Bool)
   | nil => rfl
   | cons c r ih =>
     rw [endList] at h
-    dsimp only at h
     have hb := nested _ _ _ _ h
     have he : look x.1 q x.2 = look x.1 p x.2 := by
       unfold record at hb
@@ -52,7 +50,6 @@ theorem ending (ha : Fits a p) (x : Port n) (r : List Bool)
       · next hx => exact exposed_eq hx hb ha
       exact ((extend_fits ..).mp hb).1
     rw [hits,hits]
-    dsimp only
     rw [he]
     congr 1
     refine ih (a := _) ?_ _ h

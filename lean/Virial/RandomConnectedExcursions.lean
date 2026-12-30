@@ -46,7 +46,6 @@ theorem end_fits (hp : Fits a p) (x : Port n) (l : List Bool) :
   | nil => exact hp
   | cons c l ih =>
     rw [endList]
-    dsimp only
     apply ih
     unfold record
     split
@@ -59,7 +58,6 @@ theorem hits_length (p : Pairing n 3) (a : Prescription n 3) (x : Port n) (l : L
   | nil => exact le_rfl
   | cons c l ih =>
     rw [hits,List.length_cons]
-    dsimp only
     let y := look x.1 p x.2
     have hh := ih (record a x y) (advance x y c)
     unfold y at hh
@@ -69,12 +67,13 @@ theorem hits_length (p : Pairing n 3) (a : Prescription n 3) (x : Port n) (l : L
 theorem known_card (b : Bool) (a : Prescription n 3) :
     (known b a).card ≤ a.length := by
   unfold known
-  exact List.toFinset_card_le.trans_eq (List.length_map ..)
+  refine le_trans (List.toFinset_card_le _) ?_
+  simp
 
 theorem marked_card (b : Bool) (a : Prescription n 3) :
     (marked a b).card ≤ 3*a.length := by
   rw [marked,card_product,card_univ,Fintype.card_fin,mul_comm]
-  exact Nat.mul_le_mul_right _ (card_image_le.trans (known_card _ _))
+  exact Nat.mul_le_mul_left 3 (le_trans card_image_le (known_card (!b) a))
 
 theorem exposed_eq {q : Pairing n 3} {b : Bool} {x : Stub n 3}
     (hx : x ∈ known b a) (hp : Fits a p) (hq : Fits a q) :

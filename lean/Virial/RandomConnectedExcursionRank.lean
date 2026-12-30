@@ -62,7 +62,6 @@ theorem end_rank {d : ℕ} (ha : Fits a p) (hc : coded p (known false a) d)
   | nil => exact hc
   | cons c l ih =>
     rw [endList,hits]
-    dsimp only
     rw [← Nat.add_assoc]
     refine ih ?_ (rank_step ha hc x) _
     unfold record

@@ -24,8 +24,8 @@ theorem horizon_error (hn : 0 < n) (l : ℕ) :
   apply le_of_eq
   unfold tolerance cutoff
   field_simp
-  <;> unfold ampl
-  <;> ring
+  unfold ampl
+  ring
 
 theorem risk_bound (hn : 0 < n) (hc : growth^l ≤ n) :
     failure n (cutoff n l) ≤ risk l := by
@@ -38,7 +38,6 @@ theorem risk_bound (hn : 0 < n) (hc : growth^l ≤ n) :
   apply le_of_eq
   unfold failure cutoff
   field_simp
-  <;> ring
 
 def mixes (h : Bool) (hp : ∀ i, v (p i) = u i) (D : EdgeSet n 3) (l : ℕ) :=
   good h hp D (cutoff n l) ∧
