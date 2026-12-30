@@ -35,6 +35,14 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.tilt_step
 #print axioms Virial.RandomMatching.Connected.tilt_bound
 #print axioms Virial.RandomMatching.Connected.defect_bound
+#print axioms Virial.RandomMatching.Connected.mass_difference
+#print axioms Virial.RandomMatching.Connected.center_gap
+#print axioms Virial.RandomMatching.Connected.gap_bound
+#print axioms Virial.RandomMatching.Connected.length_budget
+#print axioms Virial.RandomMatching.Connected.ReadingBound.square
+#print axioms Virial.RandomMatching.Connected.local_estimate
+#print axioms Virial.RandomMatching.Connected.allowance_bound
+#print axioms Virial.RandomMatching.Connected.jump_estimate
 
 #print axioms Virial.RandomMatching.Connected.port_loss
 #print axioms Virial.RandomMatching.Connected.balance_exact

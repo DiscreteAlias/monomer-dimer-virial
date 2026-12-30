@@ -620,3 +620,5 @@ import Virial.RandomConnectedJump
 import Virial.RandomConnectedReadings
 import Virial.RandomConnectedReveal
 import Virial.RandomConnectedDefects
+import Virial.RandomConnectedCenters
+import Virial.RandomConnectedEstimate

@@ -60,7 +60,11 @@ theorem touching_sum (U : EdgeSet n r) (j : Fin m) (p : Pairing n r) :
 theorem present_join (a b : Prescription n r) (p : Pairing n r) :
     present (a ++ b) p = present a p * present b p := by
   have he : Fits (a ++ b) p ↔ Fits a p ∧ Fits b p := by
-    simp [Fits]
+    constructor
+    · exact fun h => ⟨fun d hd => h d (List.mem_append.mpr (Or.inl hd)),
+        fun d hd => h d (List.mem_append.mpr (Or.inr hd))⟩
+    · intro h d hd
+      exact (List.mem_append.mp hd).elim (h.1 d) (h.2 d)
   unfold present
   rw [if_congr he rfl rfl]
   split_ifs <;> simp_all

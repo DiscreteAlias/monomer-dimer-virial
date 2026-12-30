@@ -78,7 +78,8 @@ theorem tilt_step (hP : Blocks P A) (hn : 0 < n) (hA : 0 ≤ A)
   have hstep (p : Pairing n r) : tilt (insert x s) t p = tilt s t p + 15 * g p := by
     unfold g tilt
     rw [deficit_insert hx, pow_add]
-    split <;> norm_num <;> ring
+    split <;> norm_num
+    ring
   have hid : expectation P (tilt (insert x s) t) =
       expectation P (tilt s t) + 15 * expectation P g := by
     simp only [expectation,mul_sum,← sum_add_distrib]
