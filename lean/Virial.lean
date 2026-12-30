@@ -654,3 +654,4 @@ import Virial.RandomConnectedPhysicalMoment
 import Virial.RandomConnectedPathSquare
 import Virial.RandomConnectedEnergyScale
 import Virial.RandomConnectedTerminalRate
+import Virial.RandomConnectedAvoid

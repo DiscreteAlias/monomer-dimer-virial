@@ -85,6 +85,13 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Route.scale_cost
 #print axioms Virial.RandomMatching.Connected.Route.weights_le
 #print axioms Virial.RandomMatching.Connected.Route.terminal_rate
+#print axioms Virial.RandomMatching.Connected.Route.test_append
+#print axioms Virial.RandomMatching.Connected.Route.test_zero
+#print axioms Virial.RandomMatching.Connected.Route.row_hit
+#print axioms Virial.RandomMatching.Connected.Route.plan_step
+#print axioms Virial.RandomMatching.Connected.Route.test_bound
+#print axioms Virial.RandomMatching.Connected.Route.pass_set
+#print axioms Virial.RandomMatching.Connected.Route.collision_bound
 
 #print axioms Virial.RandomMatching.Connected.anchor_of_subset
 #print axioms Virial.RandomMatching.Connected.planted_left
