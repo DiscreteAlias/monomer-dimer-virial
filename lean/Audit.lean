@@ -3,6 +3,12 @@ import Lean.Util.CollectAxioms
 
 open Lean
 
+#print axioms Virial.RandomMatching.Connected.port_loss
+#print axioms Virial.RandomMatching.Connected.balance_exact
+#print axioms Virial.RandomMatching.Connected.two_sided
+#print axioms Virial.RandomMatching.Connected.geometric_bound
+#print axioms Virial.RandomMatching.Connected.overlap_bound
+
 #print axioms Virial.RandomMatching.Witness.cospectral
 #print axioms Virial.RandomMatching.Witness.spectrum_cover
 #print axioms Virial.RandomMatching.Witness.klein_four
