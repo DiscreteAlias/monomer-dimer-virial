@@ -713,3 +713,6 @@ import Virial.RandomConnectedConvolution
 import Virial.RandomConnectedDyadic
 import Virial.RandomConnectedSpectrum
 import Virial.RandomConnectedPanel
+import Virial.RandomConnectedJointClosure
+import Virial.RandomConnectedRegular
+import Virial.RandomConnectedJumpRate

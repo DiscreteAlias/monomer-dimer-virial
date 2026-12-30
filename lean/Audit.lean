@@ -194,6 +194,11 @@ open Lean
 #print axioms Virial.RandomMatching.Connected.Window.smooth_orbit
 #print axioms Virial.RandomMatching.Connected.Window.piece_bound
 #print axioms Virial.RandomMatching.Connected.Window.single_bound
+#print axioms Virial.RandomMatching.Connected.Window.joint_close
+#print axioms Virial.RandomMatching.Connected.Window.joint_simple
+#print axioms Virial.RandomMatching.Connected.Window.regular_word
+#print axioms Virial.RandomMatching.Connected.Window.regular_local
+#print axioms Virial.RandomMatching.Connected.Window.jump_rate
 
 #print axioms Virial.RandomMatching.Connected.Route.mem_plans
 #print axioms Virial.RandomMatching.Connected.Route.expand
