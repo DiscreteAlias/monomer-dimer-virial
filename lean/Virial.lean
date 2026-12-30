@@ -696,3 +696,5 @@ import Virial.RandomConnectedOpenChain
 import Virial.RandomConnectedCircuitWalk
 import Virial.RandomConnectedScripts
 import Virial.RandomConnectedLandings
+import Virial.RandomConnectedCrossings
+import Virial.RandomConnectedCycleMoment
