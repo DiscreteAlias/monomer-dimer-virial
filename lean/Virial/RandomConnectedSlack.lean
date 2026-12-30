@@ -87,7 +87,6 @@ theorem scale_slack {b : ℝ} {I : ℕ} (hA : 0 ≤ A) (hn : 0 < n)
       (mul_le_mul_of_nonneg_right hb' hb0) (sq_nonneg (I:ℝ))]
   refine (mul_le_mul_of_nonneg_left he (show 0 ≤ (k:ℝ)*(A/n*k) by positivity)).trans_eq ?_
   field_simp
-  ring
 
 end Residual
 
